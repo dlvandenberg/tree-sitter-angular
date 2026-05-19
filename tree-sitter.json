@@ -6,7 +6,8 @@
       "scope": "source.angular",
       "path": ".",
       "file-types": [
-        "component.html"
+        "component.html",
+        "html"
       ],
       "highlights": "queries/highlights.scm",
       "injections": "queries/injections.scm",

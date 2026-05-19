@@ -296,7 +296,8 @@ NgFor with alias
                 (identifier)))
             (structural_assignment
               (identifier)
-              (identifier))))))
+              (expression
+                (identifier)))))))
     (end_tag
       (tag_name))))
 
@@ -340,7 +341,8 @@ NgFor with single quotes
                 (identifier)))
             (structural_assignment
               (identifier)
-              (identifier)))))
+              (expression
+                (identifier))))))
       (attribute
         (attribute_name)
         (quoted_attribute_value
@@ -480,5 +482,31 @@ Directive with parameters
                     (identifier))))
               (coalescing_operator)
               (string))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Directive with expression in parameter
+======================================
+
+<span *appMyDirective="let x; prefix: 'alt.id'"></span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+                (identifier))
+            (structural_assignment
+                (identifier)
+            (expression
+                (string)))))))
     (end_tag
       (tag_name))))
