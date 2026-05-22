@@ -431,7 +431,7 @@ module.exports = grammar(HTML, {
 
       microsyntax_property_binding: ($) =>
         choice(
-          prec(3, seq(
+          prec(1, seq(
             field('value', $.identifier),
             optional($._alias)
           )),
@@ -441,7 +441,7 @@ module.exports = grammar(HTML, {
             optional($._alias)
           )),
 
-          prec(1, seq(
+          prec(3, seq(
             field('name', $.identifier),
             optional(':'),
             field('value', $._any_expression),
