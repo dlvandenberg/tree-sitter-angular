@@ -422,40 +422,25 @@ module.exports = grammar(HTML, {
         ),
       ),
 
-      implicit_microsyntax_binding: ($) =>
-        seq(
-          choice(
-            $._any_expression,
-            seq(alias('let', $.special_keyword), $.identifier),
-          ),
-          optional($._alias)
-        ),
-
-      // The router that decides which type of binding we are looking at
       microsyntax_binding: ($) =>
         choice(
           $.microsyntax_property_binding,
           $.microsyntax_keyword_binding,
           $.microsyntax_variable_declaration,
-          // $.microsyntax_expression_binding
         ),
 
-      // Path A: Named inputs with explicit colons (e.g., query: service.query())
       microsyntax_property_binding: ($) =>
         choice(
-          // Path 1: The Bulletproof Single Identifier Fallback (*ngIf="buttonClicked")
           prec(3, seq(
             field('value', $.identifier),
             optional($._alias)
           )),
 
-          // Path 2: Complex Standalone Value (e.g. function calls)
           prec(2, seq(
             field('value', $._any_expression),
             optional($._alias)
           )),
 
-          // Path 3: Name + Value Pair (e.g. trackBy trackFn)
           prec(1, seq(
             field('name', $.identifier),
             optional(':'),
@@ -464,7 +449,6 @@ module.exports = grammar(HTML, {
           )),
         ),
 
-      // Path B: Hardcoded fallback keywords (e.g., else elseBlock)
       microsyntax_keyword_binding: ($) =>
         seq(
           field('name', choice(
@@ -477,7 +461,6 @@ module.exports = grammar(HTML, {
           optional($._alias)
         ),
 
-      // Path C: Variable iteration loops (e.g., let item of items)
       microsyntax_variable_declaration: ($) =>
           seq(
             alias('let', $.special_keyword),
@@ -486,23 +469,7 @@ module.exports = grammar(HTML, {
             optional($._alias),
         ),
 
-      // Path D: Naked standalone expressions
-      microsyntax_expression_binding: ($) =>
-        seq(
-          field('value', $._any_expression),
-          optional($._alias)
-        ),
-
     _alias: ($) => seq(alias('as', $.special_keyword), field('alias', $.identifier)),
-    _else_template_expression: ($) =>
-      seq(';', optional(seq(alias('then', $.special_keyword), $.identifier)), alias('else', $.special_keyword), $.identifier),
-    _context_expression: ($) =>
-      seq(
-        ';',
-        choice(alias('context', $.special_keyword), field('named', $.identifier)),
-        ':',
-        $._any_expression,
-      ),
 
     // ---------- Bindings ----------
     property_binding: ($) =>
