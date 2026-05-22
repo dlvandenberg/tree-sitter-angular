@@ -22,6 +22,7 @@ module.exports = grammar(HTML, {
     [$.arrow_function_parameters, $._primitive],
     [$._any_expression, $.arguments],
     [$.expression, $.arguments],
+    [$.microsyntax_property_binding, $._primitive],
 
   ],
 
@@ -416,11 +417,24 @@ module.exports = grammar(HTML, {
     microsyntax: ($) =>
       prec.left(
         seq(
-          $.microsyntax_binding,
+          choice($.microsyntax_implicit_binding, $.microsyntax_binding),
           repeat(seq(optional(choice(';', ',')), $.microsyntax_binding)),
           optional(choice(';', ',')),
         ),
       ),
+
+      microsyntax_implicit_binding: ($) =>
+        choice(
+          prec(2, seq(
+            field('value', $.identifier),
+            optional($._alias)
+          )),
+
+          prec(1, seq(
+            field('value', $._any_expression),
+            optional($._alias)
+          )),
+        ),
 
       microsyntax_binding: ($) =>
         choice(
@@ -431,22 +445,12 @@ module.exports = grammar(HTML, {
 
       microsyntax_property_binding: ($) =>
         choice(
-          prec(1, seq(
-            field('value', $.identifier),
-            optional($._alias)
-          )),
-
-          prec(2, seq(
-            field('value', $._any_expression),
-            optional($._alias)
-          )),
-
-          prec(3, seq(
+          seq(
             field('name', $.identifier),
             optional(':'),
             field('value', $._any_expression),
             optional($._alias)
-          )),
+          ),
         ),
 
       microsyntax_keyword_binding: ($) =>
