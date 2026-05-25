@@ -417,20 +417,19 @@ module.exports = grammar(HTML, {
     microsyntax: ($) =>
       prec.left(
         seq(
-          choice($.microsyntax_implicit_binding, $.microsyntax_binding),
+          choice($.microsyntax_anonymous_binding, $.microsyntax_binding),
           repeat(seq(optional(choice(';', ',')), $.microsyntax_binding)),
           optional(choice(';', ',')),
         ),
       ),
 
-      microsyntax_implicit_binding: ($) =>
+      microsyntax_anonymous_binding: ($) =>
         choice(
-          prec(2, seq(
+          prec(3, seq(
             field('value', $.identifier),
             optional($._alias)
           )),
-
-          prec(1, seq(
+          prec(2, seq(
             field('value', $._any_expression),
             optional($._alias)
           )),
@@ -438,9 +437,10 @@ module.exports = grammar(HTML, {
 
       microsyntax_binding: ($) =>
         choice(
-          $.microsyntax_property_binding,
-          $.microsyntax_keyword_binding,
-          $.microsyntax_variable_declaration,
+          // evaluate explicit rules first
+          prec(2, $.microsyntax_variable_declaration),
+          prec(2, $.microsyntax_keyword_binding),
+          prec(1, $.microsyntax_property_binding),
         ),
 
       microsyntax_property_binding: ($) =>

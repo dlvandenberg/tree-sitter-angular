@@ -2178,7 +2178,7 @@
             "members": [
               {
                 "type": "SYMBOL",
-                "name": "microsyntax_implicit_binding"
+                "name": "microsyntax_anonymous_binding"
               },
               {
                 "type": "SYMBOL",
@@ -2243,12 +2243,12 @@
         ]
       }
     },
-    "microsyntax_implicit_binding": {
+    "microsyntax_anonymous_binding": {
       "type": "CHOICE",
       "members": [
         {
           "type": "PREC",
-          "value": 2,
+          "value": 3,
           "content": {
             "type": "SEQ",
             "members": [
@@ -2277,7 +2277,7 @@
         },
         {
           "type": "PREC",
-          "value": 1,
+          "value": 2,
           "content": {
             "type": "SEQ",
             "members": [
@@ -2310,16 +2310,28 @@
       "type": "CHOICE",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "microsyntax_property_binding"
+          "type": "PREC",
+          "value": 2,
+          "content": {
+            "type": "SYMBOL",
+            "name": "microsyntax_variable_declaration"
+          }
         },
         {
-          "type": "SYMBOL",
-          "name": "microsyntax_keyword_binding"
+          "type": "PREC",
+          "value": 2,
+          "content": {
+            "type": "SYMBOL",
+            "name": "microsyntax_keyword_binding"
+          }
         },
         {
-          "type": "SYMBOL",
-          "name": "microsyntax_variable_declaration"
+          "type": "PREC",
+          "value": 1,
+          "content": {
+            "type": "SYMBOL",
+            "name": "microsyntax_property_binding"
+          }
         }
       ]
     },

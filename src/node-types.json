@@ -2274,41 +2274,18 @@
       "required": true,
       "types": [
         {
+          "type": "microsyntax_anonymous_binding",
+          "named": true
+        },
+        {
           "type": "microsyntax_binding",
           "named": true
-        },
-        {
-          "type": "microsyntax_implicit_binding",
-          "named": true
         }
       ]
     }
   },
   {
-    "type": "microsyntax_binding",
-    "named": true,
-    "fields": {},
-    "children": {
-      "multiple": false,
-      "required": true,
-      "types": [
-        {
-          "type": "microsyntax_keyword_binding",
-          "named": true
-        },
-        {
-          "type": "microsyntax_property_binding",
-          "named": true
-        },
-        {
-          "type": "microsyntax_variable_declaration",
-          "named": true
-        }
-      ]
-    }
-  },
-  {
-    "type": "microsyntax_implicit_binding",
+    "type": "microsyntax_anonymous_binding",
     "named": true,
     "fields": {
       "alias": {
@@ -2370,6 +2347,29 @@
       "types": [
         {
           "type": "special_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "microsyntax_binding",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "microsyntax_keyword_binding",
+          "named": true
+        },
+        {
+          "type": "microsyntax_property_binding",
+          "named": true
+        },
+        {
+          "type": "microsyntax_variable_declaration",
           "named": true
         }
       ]
