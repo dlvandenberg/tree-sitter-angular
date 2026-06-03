@@ -47,9 +47,6 @@
    "\"\""
   ] @punctuation.delimiter)
 
-(structural_assignment
-  operator: (identifier) @keyword)
-
 (member_expression
   property: (identifier) @property)
 

@@ -14,8 +14,8 @@ NgIf
       (attribute
         (structural_directive
           (identifier)
-          (structural_expression
-            (expression
+          (microsyntax
+            (microsyntax_anonymous_binding
               (identifier))))))
     (interpolation
       (expression
@@ -28,11 +28,12 @@ NgIf
       (attribute
         (structural_directive
           (identifier)
-          (structural_expression
-            (conditional_expression
-              (identifier)
-              (conditional_operator)
-              (identifier))))))
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (conditional_expression
+                (identifier)
+                (conditional_operator)
+                (identifier)))))))
     (interpolation
       (expression
         (identifier)))
@@ -55,11 +56,14 @@ NgIf else
       (attribute
         (structural_directive
           (identifier)
-          (structural_expression
-            (expression
+          (microsyntax
+            (microsyntax_anonymous_binding
               (identifier))
-            (special_keyword)
-            (identifier)))))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+              (special_keyword)
+              (expression
+                (identifier))))))))
     (interpolation
       (expression
         (identifier)))
@@ -95,19 +99,20 @@ NgIf with alias
       (attribute
         (structural_directive
           (identifier)
-          (structural_expression
-            (expression
-              (object
-                (pair
-                  (identifier)
-                  (expression
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (expression
+                (object
+                  (pair
                     (identifier)
-                    (pipe_sequence
-                      (pipe_operator)
-                      (pipe_call
-                        (identifier)))))))
-            (special_keyword)
-            (identifier)))))
+                    (expression
+                      (identifier)
+                      (pipe_sequence
+                        (pipe_operator)
+                        (pipe_call
+                          (identifier)))))))
+              (special_keyword)
+              (identifier))))))
     (interpolation
       (expression
         (member_expression
@@ -137,11 +142,86 @@ NgIf binary expression
       (attribute
         (structural_directive
           (identifier)
-          (structural_expression
-            (binary_expression
-              left: (expression
-                (identifier))
-              right: (expression
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (conditional_expression
+                (identifier)
+                (conditional_operator)
                 (identifier)))))))
     (end_tag
       (tag_name)))
@@ -151,83 +231,14 @@ NgIf binary expression
       (attribute
         (structural_directive
           (identifier)
-          (structural_expression
-            (binary_expression
-              left: (expression
-                (identifier))
-              right: (expression
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (conditional_expression
+                (identifier)
+                (conditional_operator)
                 (identifier)))))))
-    (end_tag
-      (tag_name)))
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (structural_expression
-            (binary_expression
-              left: (expression
-                (identifier))
-              right: (expression
-                (identifier)))))))
-    (end_tag
-      (tag_name)))
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (structural_expression
-            (binary_expression
-              left: (expression
-                (identifier))
-              right: (expression
-                (identifier)))))))
-    (end_tag
-      (tag_name)))
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (structural_expression
-            (binary_expression
-              left: (expression
-                (identifier))
-              right: (expression
-                (identifier)))))))
-    (end_tag
-      (tag_name)))
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (structural_expression
-            (conditional_expression
-              left: (identifier)
-              (conditional_operator)
-              right: (identifier))))))
-    (end_tag
-      (tag_name)))
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (structural_expression
-            (conditional_expression
-              left: (identifier)
-              (conditional_operator)
-              right: (identifier))))))
     (end_tag
       (tag_name))))
-
 =====
 NgFor
 =====
@@ -243,13 +254,16 @@ NgFor
       (attribute
         (structural_directive
           (identifier)
-          (structural_declaration
-            (special_keyword)
-            (structural_assignment
-              (identifier)
-              (identifier)
-              (expression
-                (identifier)))))))
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
     (interpolation
       (expression
         (identifier)))
@@ -272,31 +286,39 @@ NgFor with alias
       (attribute
         (structural_directive
           (identifier)
-          (structural_declaration
-            (special_keyword)
-            (structural_assignment
-              (identifier)
-              (identifier)
-              (expression
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
                 (identifier)))
-            (structural_assignment
-              (special_keyword)
-              (identifier)
-              (expression
-                (identifier)))
-            (structural_assignment
-              (special_keyword)
-              (identifier)
-              (expression
-                (identifier)))
-            (structural_assignment
-              (special_keyword)
-              (identifier)
-              (expression
-                (identifier)))
-            (structural_assignment
-              (identifier)
-              (identifier))))))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))))))))
     (end_tag
       (tag_name))))
 
@@ -316,31 +338,39 @@ NgFor with single quotes
       (attribute
         (structural_directive
           (identifier)
-          (structural_declaration
-            (special_keyword)
-            (structural_assignment
-              (identifier)
-              (identifier)
-              (expression
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
                 (identifier)))
-            (structural_assignment
-              (special_keyword)
-              (identifier)
-              (expression
-                (identifier)))
-            (structural_assignment
-              (special_keyword)
-              (identifier)
-              (expression
-                (identifier)))
-            (structural_assignment
-              (special_keyword)
-              (identifier)
-              (expression
-                (identifier)))
-            (structural_assignment
-              (identifier)
-              (identifier)))))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier)))))))
       (attribute
         (attribute_name)
         (quoted_attribute_value
@@ -377,9 +407,10 @@ NgSwitch
         (attribute
           (structural_directive
             (identifier)
-            (structural_expression
-              (expression
-                (string))))))
+            (microsyntax
+              (microsyntax_anonymous_binding
+                (expression
+                  (string)))))))
       (end_tag
         (tag_name)))
     (element
@@ -414,48 +445,56 @@ Template Outlet context
       (attribute
         (structural_directive
           (identifier)
-          (structural_expression
-            (ternary_expression
-              condition: (conditional_expression
-                left: (binary_expression
-                  left: (expression
-                    (member_expression
-                      object: (identifier)
-                      property: (identifier)))
-                  right: (expression
-                    (identifier)))
-                (conditional_operator)
-                right: (binary_expression
-                  left: (expression
-                    (member_expression
-                      object: (identifier)
-                      property: (identifier)))
-                  right: (expression
-                    (identifier))))
-              (ternary_operator)
-              consequence: (identifier)
-              (ternary_operator)
-              alternative: (expression
-                (identifier)))
-            (special_keyword)
-            (expression
-              (object
-                (pair
-                  key: (identifier)
-                  value: (expression
-                    (identifier)))
-                (pair
-                  key: (identifier)
-                  value: (expression
-                    (identifier)))))))))
+          (microsyntax
+            (microsyntax_anonymous_binding
+              value: (ternary_expression
+                condition: (conditional_expression
+                  left: (binary_expression
+                    left: (expression
+                      (member_expression
+                        object: (identifier)
+                        property: (identifier)))
+                    right: (expression
+                      (identifier)))
+                  (conditional_operator)
+                  right: (binary_expression
+                    left: (expression
+                      (member_expression
+                        object: (identifier)
+                        property: (identifier)))
+                    right: (expression
+                      (identifier))))
+                (ternary_operator)
+                consequence: (identifier)
+                (ternary_operator)
+                alternative: (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                name: (identifier)
+                value: (expression
+                  (object
+                    (pair
+                      key: (identifier)
+                      value: (expression
+                        (identifier)))
+                    (pair
+                      key: (identifier)
+                      value: (expression
+                        (identifier)))))))))))
     (end_tag
       (tag_name))))
 
-=========================
-Directive with parameters
-=========================
+======================================
+Directive with primary bindings
+======================================
 
-<span *appMyDirective="person.name; query: service.query() ?? ''"></span>
+<span *appMyDirective="isVisible"></span>
+<span *appMyDirective="isVisible;"></span>
+<span *appMyDirective="isVisible,"></span>
+<span *appMyDirective="service.getData()"></span>
+<span *appMyDirective="isVisible && hasAccess"></span>
+<span *appMyDirective="user$ | async as user"></span>
 
 ---
 
@@ -466,19 +505,582 @@ Directive with parameters
       (attribute
         (structural_directive
           (identifier)
-          (structural_expression
-            (expression
-              (member_expression
-                (identifier)
-                (identifier)))
-            (identifier)
-            (nullish_coalescing_expression
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
               (expression
                 (member_expression
                   (identifier)
                   (call_expression
+                    (identifier)))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (conditional_expression
+                (identifier)
+                (conditional_operator)
+                (identifier)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (expression
+                (identifier)
+                (pipe_sequence
+                  (pipe_operator)
+                  (pipe_call
                     (identifier))))
-              (coalescing_operator)
-              (string))))))
+              (special_keyword)
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Directive with variable declarations
+======================================
+
+<span *appMyDirective="let item"></span>
+<span *appMyDirective="let item; let i = index"></span>
+<span *appMyDirective="let i=index"></span>
+<span *appMyDirective="let a = x, let b = y, let c = z"></span>
+<span *appMyDirective="isVisible; let flag"></span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Directive with keyword bindings
+======================================
+
+<span *appMyDirective="let item of items"></span>
+<span *appMyDirective="condition; else fallbackTemplate"></span>
+<span *appMyDirective="condition; then mainTemplate; else fallbackTemplate"></span>
+<span *appMyDirective="let item of: items; else: fallbackTemplate"></span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Directive with property bindings (key-value)
+======================================
+
+<span *appMyDirective="items; trackBy: myTrackFn"></span>
+<span *appMyDirective="items; trackBy myTrackFn"></span>
+<span *appMyDirective="items; trackBy (index, item) => item.id"></span>
+<span *appMyDirective="items; trackBy: (index, item) => item.id"></span>
+<span *appMyDirective="items; params: filters$ | async as f"></span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (arrow_function
+                  (arrow_function_parameters
+                    (identifier)
+                    (identifier))
+                  (expression
+                    (member_expression
+                      (identifier)
+                      (identifier))))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (arrow_function
+                  (arrow_function_parameters
+                    (identifier)
+                    (identifier))
+                  (expression
+                    (member_expression
+                      (identifier)
+                      (identifier))))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier)
+                  (pipe_sequence
+                    (pipe_operator)
+                    (pipe_call
+                      (identifier))))
+                (special_keyword)
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Directive with advanced combinations & edge cases
+======================================
+
+<span *appMyDirective="let item of items; let i = index; trackBy: trackFn"></span>
+<span *appMyDirective="data$ | async as d; else loading; filterBy: (val) => val > 5"></span>
+<span *appMyDirective="let x, let y=2; let z = 3, of data;"></span>
+<span *appMyDirective="trackBy: trackFn; let item of items"></span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (expression
+                (identifier)
+                (pipe_sequence
+                  (pipe_operator)
+                  (pipe_call
+                    (identifier))))
+              (special_keyword)
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (arrow_function
+                  (arrow_function_parameters
+                    (identifier))
+                  (binary_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (number))))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (number))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (number))))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Directive without delimiters
+======================================
+
+<span *appMyDirective="let x abc xyz"></span>
+<span *appMyDirective="let x as y abc xyz"></span>
+<span *appMyDirective="let x abc xyz as a"></span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                  (expression
+                    (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))
+                (special_keyword)
+                (identifier)))))))
     (end_tag
       (tag_name))))
