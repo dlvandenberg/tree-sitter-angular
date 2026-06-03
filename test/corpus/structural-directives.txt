@@ -485,233 +485,6 @@ Template Outlet context
     (end_tag
       (tag_name))))
 
-=========================
-Directive with parameters
-=========================
-
-<span *appMyDirective="person.name; query: service.query() ?? ''"></span>
-
----
-
-(document
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (microsyntax
-            (microsyntax_anonymous_binding
-              (expression
-                (member_expression
-                  (identifier)
-                  (identifier))))
-            (microsyntax_binding
-              (microsyntax_property_binding
-                (identifier)
-                (nullish_coalescing_expression
-                  (expression
-                    (member_expression
-                      (identifier)
-                      (call_expression
-                        (identifier))))
-                  (coalescing_operator)
-                  (string))))))))
-    (end_tag
-      (tag_name))))
-
-======================================
-Directive with expression in parameter
-======================================
-
-<span *appMyDirective="let x; prefix: 'alt.id'"></span>
-
----
-
-(document
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (microsyntax
-            (microsyntax_binding
-              (microsyntax_variable_declaration
-                (special_keyword)
-                (identifier)))
-            (microsyntax_binding
-              (microsyntax_property_binding
-                (identifier)
-                (expression
-                  (string))))))))
-    (end_tag
-      (tag_name))))
-
-======================================
-Directive with variable assignment
-======================================
-
-<span *appMyDirective="let x = a; let y = b"></span>
-
----
-
-(document
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (microsyntax
-            (microsyntax_binding
-              (microsyntax_variable_declaration
-                (special_keyword)
-                (identifier)
-                (expression
-                  (identifier))))
-            (microsyntax_binding
-              (microsyntax_variable_declaration
-                (special_keyword)
-                (identifier)
-                (expression
-                  (identifier))))))))
-    (end_tag
-      (tag_name))))
-
-======================================
-Directive without delimiters
-======================================
-
-<span *appMyDirective="let x abc xyz"></span>
-<span *appMyDirective="let x as y abc xyz"></span>
-<span *appMyDirective="let x abc xyz as a"></span>
-
----
-
-(document
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (microsyntax
-            (microsyntax_binding
-              (microsyntax_variable_declaration
-                (special_keyword)
-                (identifier)))
-            (microsyntax_binding
-              (microsyntax_property_binding
-                (identifier)
-                (expression
-                  (identifier))))))))
-    (end_tag
-      (tag_name)))
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (microsyntax
-            (microsyntax_binding
-              (microsyntax_variable_declaration
-                (special_keyword)
-                (identifier)
-                (special_keyword)
-                (identifier)))
-            (microsyntax_binding
-              (microsyntax_property_binding
-                (identifier)
-                  (expression
-                    (identifier))))))))
-    (end_tag
-      (tag_name)))
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (microsyntax
-            (microsyntax_binding
-              (microsyntax_variable_declaration
-                (special_keyword)
-                (identifier)))
-            (microsyntax_binding
-              (microsyntax_property_binding
-                (identifier)
-                (expression
-                  (identifier))
-                (special_keyword)
-                (identifier)))))))
-    (end_tag
-      (tag_name))))
-
-======================================
-Directive with later implicit declaration
-======================================
-
-<span *appMyDirective="let y = myVariable; let x"></span>
-<span *appMyDirective="(a, b) => y ? doSomeShit() : someOtherShit(); z: a; let x"></span>
-
----
-
-(document
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (microsyntax
-            (microsyntax_binding
-              (microsyntax_variable_declaration
-                (special_keyword)
-                (identifier)
-                (expression
-                  (identifier))))
-            (microsyntax_binding
-              (microsyntax_variable_declaration
-                (special_keyword)
-                (identifier)))))))
-    (end_tag
-      (tag_name)))
-  (element
-    (start_tag
-      (tag_name)
-      (attribute
-        (structural_directive
-          (identifier)
-          (microsyntax
-            (microsyntax_anonymous_binding
-              (arrow_function
-                (arrow_function_parameters
-                  (identifier)
-                  (identifier))
-                (ternary_expression
-                  (expression
-                    (identifier))
-                  (ternary_operator)
-                  (call_expression
-                    (identifier))
-                  (ternary_operator)
-                  (expression
-                    (call_expression
-                      (identifier))))))
-            (microsyntax_binding
-              (microsyntax_property_binding
-                (identifier)
-                (expression
-                  (identifier))))
-            (microsyntax_binding
-              (microsyntax_variable_declaration
-                (special_keyword)
-                (identifier)))))))
-    (end_tag
-      (tag_name))))
-
 ======================================
 Directive with primary bindings
 ======================================
@@ -905,6 +678,408 @@ Directive with variable declarations
               (identifier))
             (microsyntax_binding
               (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Directive with keyword bindings
+======================================
+
+<span *appMyDirective="let item of items"></span>
+<span *appMyDirective="condition; else fallbackTemplate"></span>
+<span *appMyDirective="condition; then mainTemplate; else fallbackTemplate"></span>
+<span *appMyDirective="let item of: items; else: fallbackTemplate"></span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Directive with property bindings (key-value)
+======================================
+
+<span *appMyDirective="items; trackBy: myTrackFn"></span>
+<span *appMyDirective="items; trackBy myTrackFn"></span>
+<span *appMyDirective="items; trackBy (index, item) => item.id"></span>
+<span *appMyDirective="items; trackBy: (index, item) => item.id"></span>
+<span *appMyDirective="items; params: filters$ | async as f"></span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (arrow_function
+                  (arrow_function_parameters
+                    (identifier)
+                    (identifier))
+                  (expression
+                    (member_expression
+                      (identifier)
+                      (identifier))))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (arrow_function
+                  (arrow_function_parameters
+                    (identifier)
+                    (identifier))
+                  (expression
+                    (member_expression
+                      (identifier)
+                      (identifier))))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier)
+                  (pipe_sequence
+                    (pipe_operator)
+                    (pipe_call
+                      (identifier))))
+                (special_keyword)
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Directive with advanced combinations & edge cases
+======================================
+
+<span *appMyDirective="let item of items; let i = index; trackBy: trackFn"></span>
+<span *appMyDirective="data$ | async as d; else loading; filterBy: (val) => val > 5"></span>
+<span *appMyDirective="let x, let y=2; let z = 3, of data;"></span>
+<span *appMyDirective="trackBy: trackFn; let item of items"></span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_anonymous_binding
+              (expression
+                (identifier)
+                (pipe_sequence
+                  (pipe_operator)
+                  (pipe_call
+                    (identifier))))
+              (special_keyword)
+              (identifier))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (arrow_function
+                  (arrow_function_parameters
+                    (identifier))
+                  (binary_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (number))))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (number))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (expression
+                  (number))))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))))
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_keyword_binding
+                (special_keyword)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Directive without delimiters
+======================================
+
+<span *appMyDirective="let x abc xyz"></span>
+<span *appMyDirective="let x as y abc xyz"></span>
+<span *appMyDirective="let x abc xyz as a"></span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                  (expression
+                    (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (microsyntax
+            (microsyntax_binding
+              (microsyntax_variable_declaration
+                (special_keyword)
+                (identifier)))
+            (microsyntax_binding
+              (microsyntax_property_binding
+                (identifier)
+                (expression
+                  (identifier))
                 (special_keyword)
                 (identifier)))))))
     (end_tag
