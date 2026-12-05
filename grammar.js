@@ -28,6 +28,7 @@ module.exports = grammar(HTML, {
       $._interpolation_end,
       $._control_flow_start,
       $._empty_quoted_string,
+      $._after_nul,
     ]),
 
   rules: {
@@ -35,6 +36,7 @@ module.exports = grammar(HTML, {
     _node: ($, original) =>
       choice(
         prec(1, $.icu_expression),
+        $._after_nul,
         prec(1, $.interpolation),
         prec(1, $._any_statement),
         original,
