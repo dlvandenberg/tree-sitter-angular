@@ -58,8 +58,10 @@ NgIf else
           (structural_expression
             (expression
               (identifier))
-            (special_keyword)
-            (identifier)))))
+            (structural_assignment
+              (special_keyword)
+              (expression
+                (identifier)))))))
     (interpolation
       (expression
         (identifier)))
@@ -73,6 +75,53 @@ NgIf else
     (interpolation
       (expression
         (identifier)))
+    (end_tag
+      (tag_name))))
+
+==============
+NgIf then else
+==============
+
+<div *ngIf="cond; then thenBlock else elseBlock"></div>
+<div *ngIf="cond; then: thenBlock; else: elseBlock"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (special_keyword)
+              (expression
+                (identifier)))
+            (structural_assignment
+              (special_keyword)
+              (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (special_keyword)
+              (identifier))
+            (structural_assignment
+              (special_keyword)
+              (identifier))))))
     (end_tag
       (tag_name))))
 
@@ -282,18 +331,15 @@ NgFor with alias
             (structural_assignment
               (special_keyword)
               (identifier)
-              (expression
-                (identifier)))
+              (identifier))
             (structural_assignment
               (special_keyword)
               (identifier)
-              (expression
-                (identifier)))
+              (identifier))
             (structural_assignment
               (special_keyword)
               (identifier)
-              (expression
-                (identifier)))
+              (identifier))
             (structural_assignment
               (identifier)
               (identifier))))))
@@ -326,18 +372,15 @@ NgFor with single quotes
             (structural_assignment
               (special_keyword)
               (identifier)
-              (expression
-                (identifier)))
+              (identifier))
             (structural_assignment
               (special_keyword)
               (identifier)
-              (expression
-                (identifier)))
+              (identifier))
             (structural_assignment
               (special_keyword)
               (identifier)
-              (expression
-                (identifier)))
+              (identifier))
             (structural_assignment
               (identifier)
               (identifier)))))
@@ -437,17 +480,18 @@ Template Outlet context
               (ternary_operator)
               alternative: (expression
                 (identifier)))
-            (special_keyword)
-            (expression
-              (object
-                (pair
-                  key: (identifier)
-                  value: (expression
-                    (identifier)))
-                (pair
-                  key: (identifier)
-                  value: (expression
-                    (identifier)))))))))
+            (structural_assignment
+              name: (special_keyword)
+              value: (expression
+                (object
+                  (pair
+                    key: (identifier)
+                    value: (expression
+                      (identifier)))
+                  (pair
+                    key: (identifier)
+                    value: (expression
+                      (identifier))))))))))
     (end_tag
       (tag_name))))
 
@@ -471,14 +515,787 @@ Directive with parameters
               (member_expression
                 (identifier)
                 (identifier)))
-            (identifier)
-            (nullish_coalescing_expression
-              (expression
-                (member_expression
-                  (identifier)
-                  (call_expression
-                    (identifier))))
-              (coalescing_operator)
-              (string))))))
+            (structural_assignment
+              (identifier)
+              (nullish_coalescing_expression
+                (expression
+                  (member_expression
+                    (identifier)
+                    (call_expression
+                      (identifier))))
+                (coalescing_operator)
+                (string)))))))
     (end_tag
       (tag_name))))
+
+============================================
+NgIf then with an alias and comma separators
+============================================
+
+<b *ngIf="c, then a as tpl, else b"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              name: (special_keyword)
+              value: (expression
+                (identifier))
+              (special_keyword)
+              alias: (identifier))
+            (structural_assignment
+              name: (special_keyword)
+              value: (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+===================================
+NgIf then and else with expressions
+===================================
+
+<b *ngIf="c; then templates.a; else templates.b"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              name: (special_keyword)
+              value: (expression
+                (member_expression
+                  object: (identifier)
+                  property: (identifier))))
+            (structural_assignment
+              name: (special_keyword)
+              value: (expression
+                (member_expression
+                  object: (identifier)
+                  property: (identifier))))))))
+    (end_tag
+      (tag_name))))
+
+===================================
+NgFor over a conditional expression
+===================================
+
+<li *ngFor="let item of condition ? a : b"></li>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              name: (identifier)
+              operator: (identifier)
+              value: (ternary_expression
+                condition: (expression
+                  (identifier))
+                (ternary_operator)
+                consequence: (identifier)
+                (ternary_operator)
+                alternative: (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name))))
+
+==========================
+Empty structural directive
+==========================
+
+<b *ngIf=""></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier))))
+    (end_tag
+      (tag_name))))
+
+====================================================
+Keyed bindings with aliases and a trailing separator
+====================================================
+
+<b *foo="let a = b; of items as all; index as i;"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              name: (identifier)
+              value: (identifier))
+            (structural_assignment
+              name: (identifier)
+              value: (expression
+                (identifier))
+              (special_keyword)
+              alias: (identifier))
+            (structural_assignment
+              name: (identifier)
+              (special_keyword)
+              alias: (identifier))))))
+    (end_tag
+      (tag_name))))
+
+=========================================
+Keyed bindings after the first expression
+=========================================
+
+<div *foo="x; bar baz(1)"></div>
+<div *foo="x bar: 1, qux 2 as q; let y = z; key"></div>
+<b *ngIf="c; else b; then a"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              name: (identifier)
+              value: (expression
+                (call_expression
+                  function: (identifier)
+                  arguments: (arguments
+                    (number)))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              name: (identifier)
+              value: (expression
+                (number)))
+            (structural_assignment
+              name: (identifier)
+              value: (expression
+                (number))
+              (special_keyword)
+              alias: (identifier))
+            (structural_assignment
+              (special_keyword)
+              name: (identifier)
+              value: (identifier))
+            (structural_assignment
+              name: (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              name: (special_keyword)
+              value: (expression
+                (identifier)))
+            (structural_assignment
+              name: (special_keyword)
+              value: (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+==========================================================
+Aliases and let declarations after keys and context
+==========================================================
+
+<ng-container *ngTemplateOutlet="tpl; context: ctx as c"></ng-container>
+<div *dir="cond; key let x"></div>
+<div *dir="cond; then as previous"></div>
+<div *dir="cond as 'item'"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (special_keyword)
+              (expression
+                (identifier))
+              (special_keyword)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (identifier))
+            (structural_assignment
+              (special_keyword)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (special_keyword)
+              (special_keyword)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (special_keyword)
+            (string)))))
+    (end_tag
+      (tag_name))))
+
+=====================================================
+Hyphenated, quoted and colon-led microsyntax keys
+=====================================================
+
+<div *dir="let item of items; let i = index; track-by: fn"></div>
+<div *dir="let item of items; 'trackBy': fn"></div>
+<div *dir="let item of items; let item-name = $implicit"></div>
+<div *dir=": expr"></div>
+<div *dir="let x=y; ; key: q"></div>
+<div *myDir="value; track-by: fn"></div>
+<div *myDir="value; 'by': fn"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier)
+              (expression
+                (identifier)))
+            (structural_assignment
+              (special_keyword)
+              (identifier)
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier)
+              (expression
+                (identifier)))
+            (structural_assignment
+              (string)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier)
+              (expression
+                (identifier)))
+            (structural_assignment
+              (special_keyword)
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (string)
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+=====================================================
+Directive bindings with only a colon or an alias
+=====================================================
+
+<div *dir=":"></div>
+<div *dir=": let y = z; k: v"></div>
+<div *dir="as x"></div>
+<div *dir=": as x; let y"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (special_keyword)
+            (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (special_keyword)
+            (identifier)
+            (structural_assignment
+              (special_keyword)
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+=====================================================
+Microsyntax keys with string parts
+=====================================================
+
+<div *dir="cond as 'a'-b"></div>
+<div *dir="cond; 'a'-b: 1"></div>
+<div *dir="cond; a - 'b' as c"></div>
+<div *dir="let 'a'-'b' = c"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (special_keyword)
+            (string)
+            (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (string)
+              (identifier)
+              (expression
+                (number)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (string)
+              (special_keyword)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (string)
+              (string)
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+=====================================================
+Keyed bindings with a colon and no expression
+=====================================================
+
+<div *dir="cond; key: as x"></div>
+<div *dir="cond; key: let y"></div>
+<div *dir="cond; key:"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (special_keyword)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (identifier))
+            (structural_assignment
+              (special_keyword)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+=====================================================
+Colon before a separator
+:error
+=====================================================
+
+<div *dir=":;"></div>
+
+---
+
+=====================================================
+Number in a microsyntax key
+:error
+=====================================================
+
+<div *dir="cond as 'a'-1"></div>
+
+---
+
+=================================================================
+Two separators after a later binding and one after the directive's
+=================================================================
+
+<div *dir="a; k: v;; j: w"></div>
+<div *dir="let x;; k: v"></div>
+<div *dir="a as x, k as y;, j: w"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (special_keyword)
+            (identifier)
+            (structural_assignment
+              (identifier)
+              (special_keyword)
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+=================================================
+A second separator after the directive's binding
+:error
+=================================================
+
+<div *ngIf="a;; else b"></div>
+
+---
+
+=====================================
+Let declarations take a key as value
+=====================================
+
+<div *ngFor="let a-b = c-d"></div>
+<div *ngFor="let x = 'y'"></div>
+<div *ngFor="let x = y as z"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (string))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+==========================================
+A let declaration with an expression value
+:error
+==========================================
+
+<div *ngFor="let x = y + 1"></div>
+
+---
