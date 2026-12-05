@@ -50,3 +50,47 @@ Directive with hyphen
     (text)
     (end_tag
       (tag_name))))
+
+============
+long identifier repro
+============
+
+@switch (f === agagagagagagaga) {
+  @case (true) {
+    <button>1</button>
+  }
+  @default {
+    <button>2</button>
+  }
+}
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    (binary_expression
+      (expression
+        (identifier))
+      (expression
+        (identifier)))
+    (switch_body
+      (case_statement
+        (control_keyword)
+        (expression
+          (identifier))
+        (statement_block
+          (element
+            (start_tag
+              (tag_name))
+            (text)
+            (end_tag
+              (tag_name)))))
+      (default_statement
+        (control_keyword)
+        (statement_block
+          (element
+            (start_tag
+              (tag_name))
+            (text)
+            (end_tag
+              (tag_name))))))))
