@@ -61,7 +61,8 @@ Array Binding with pipes
               (expression
                 (group
                   (expression
-                    (identifier)
+                    (expression
+                      (identifier))
                     (pipe_sequence
                       (pipe_operator)
                       (pipe_call
@@ -135,9 +136,10 @@ With pipes
       (attribute
         (property_binding
           (binding_name
-              (identifier))
+            (identifier))
           (expression
-            (identifier)
+            (expression
+              (identifier))
             (pipe_sequence
               (pipe_operator)
               (pipe_call
@@ -182,7 +184,8 @@ Event binding
             (call_expression
               (identifier)
               (arguments
-                (identifier)))))))))
+                (expression
+                  (identifier))))))))))
 
 ========================
 Event binding expression
@@ -225,11 +228,12 @@ Event binding with mutiple expressions
             (call_expression
               (identifier)
               (arguments
-                (identifier))))
+                (expression
+                  (identifier)))))
           (expression
-            (member_expression
-              (identifier)
-              (call_expression
+            (call_expression
+              (member_expression
+                (identifier)
                 (identifier)))))))))
 
 ========================
@@ -246,32 +250,78 @@ Event binding with multiple assigns and expressions
       (tag_name)
       (attribute
         (event_binding
-            (binding_name
-              (identifier))
-            (expression
-              (call_expression
-                function: (identifier)
-                arguments: (arguments
-                  (identifier))))
-            (assignment_expression
-              name: (member_expression
-                object: (member_expression
-                  object: (identifier)
-                  property: (identifier))
-                property: (identifier))
-              value: (expression
-                (string)))
-            (assignment_expression
-              name: (member_expression
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (expression
+                  (identifier)))))
+          (assignment_expression
+            name: (member_expression
+              object: (member_expression
                 object: (identifier)
                 property: (identifier))
-              value: (expression
-                (string)))
-            (expression
-              (member_expression
+              property: (identifier))
+            value: (expression
+              (string)))
+          (assignment_expression
+            name: (member_expression
+              object: (identifier)
+              property: (identifier))
+            value: (expression
+              (string)))
+          (expression
+            (call_expression
+              function: (member_expression
                 object: (identifier)
-                call: (call_expression
-                  function: (identifier)))))))))
+                property: (identifier)))))))))
+
+======================================
+Trailing comment in a property binding
+======================================
+
+<p [title]="name // shown as a tooltip"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))
+          (comment))))
+    (end_tag
+      (tag_name))))
+
+====================================
+Trailing comment in an event binding
+====================================
+
+<button (click)="save(); // saves the form"></button>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))
+          (comment))))
+    (end_tag
+      (tag_name))))
 
 =================
 Regular attribute
@@ -495,13 +545,15 @@ Binding with array access from a complex expression
             (bracket_expression
               (identifier)
               (expression
-                (identifier)
+                (expression
+                  (identifier))
                 (pipe_sequence
                   (pipe_operator)
                   (pipe_call
                     (identifier)
                     (pipe_arguments
-                      (number))))))))))
+                      (expression
+                        (number)))))))))))
     (end_tag
       (tag_name))))
 
@@ -527,7 +579,8 @@ Nullish coalescing
                 (identifier)
                 (identifier)))
             (coalescing_operator)
-            (identifier)))))
+            (expression
+              (identifier))))))
     (end_tag
       (tag_name))))
 
@@ -552,7 +605,8 @@ Ternary expression
             (expression
               (identifier))
             (ternary_operator)
-            (identifier)
+            (expression
+              (identifier))
             (ternary_operator)
             (expression
               (identifier))))))
@@ -579,15 +633,19 @@ Nested ternary expression
             (expression
               (identifier))
             (ternary_operator)
-            (string)
+            (expression
+              (string))
             (ternary_operator)
             (ternary_expression
               (conditional_expression
-                (identifier)
+                (expression
+                  (identifier))
                 (conditional_operator)
-                (identifier))
+                (expression
+                  (identifier)))
               (ternary_operator)
-              (string)
+              (expression
+                (string))
               (ternary_operator)
               (expression
                 (string)))))))
@@ -693,16 +751,16 @@ NgStyle with complex calculation
               (pair
                 key: (identifier)
                 value: (binary_expression
-                  left: (expression
-                    (identifier))
-                  right: (binary_expression
-                    left: (expression
-                      (identifier))
-                    right: (binary_expression
+                  left: (binary_expression
+                    left: (binary_expression
                       left: (expression
                         (identifier))
                       right: (expression
-                        (string)))))))))))
+                        (identifier)))
+                    right: (expression
+                      (identifier)))
+                  right: (expression
+                    (string)))))))))
     (end_tag
       (tag_name))))
 
@@ -750,7 +808,8 @@ Object with shorthand properties
                 value: (expression
                   (identifier)))
               (spread
-                (identifier)))))))))
+                (expression
+                  (identifier))))))))))
 
 ================
 Pipe with object with shorthand properties
@@ -769,15 +828,17 @@ Pipe with object with shorthand properties
           (binding_name
             (identifier))
           (expression
-            (string)
+            (expression
+              (string))
             pipes: (pipe_sequence
               (pipe_operator)
               (pipe_call
-               name: (identifier)
-               arguments: (pipe_arguments
-                 (object
-                  (identifier)
-                  (identifier)))))))))))
+                name: (identifier)
+                arguments: (pipe_arguments
+                  (expression
+                    (object
+                      (identifier)
+                      (identifier))))))))))))
 
 ================
 Class modifier property
@@ -906,9 +967,10 @@ Object spread with member expression
           (expression
             (object
               (spread
-                (member_expression
-                  object: (identifier)
-                  property: (identifier)))
+                (expression
+                  (member_expression
+                    object: (identifier)
+                    property: (identifier))))
               (pair
                 key: (identifier)
                 value: (expression
@@ -933,7 +995,8 @@ Array with spread
           (expression
             (array
               (spread
-                (identifier))
+                (expression
+                  (identifier)))
               (expression
                 (number))
               (expression
@@ -960,7 +1023,8 @@ Function call with spread arguments
               function: (identifier)
               arguments: (arguments
                 (spread
-                  (identifier))))))))))
+                  (expression
+                    (identifier)))))))))))
 
 ================
 Function call with multiple spread arguments
@@ -983,9 +1047,11 @@ Function call with multiple spread arguments
               function: (identifier)
               arguments: (arguments
                 (spread
-                  (identifier))
+                  (expression
+                    (identifier)))
                 (spread
-                  (identifier))))))))))
+                  (expression
+                    (identifier)))))))))))
 
 ================
 Property binding with boolean coercion
@@ -1009,3 +1075,170 @@ Property binding with boolean coercion
               (unary_operator)
               (expression
                 (identifier)))))))))
+
+================
+Event binding with void
+================
+
+<button (click)="void save()"></button>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (unary_expression
+            operator: (unary_operator)
+            value: (expression
+              (call_expression
+                function: (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+================
+Event binding with increment and decrement
+================
+
+<button (click)="count++"></button>
+<button (click)="--count"></button>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (update_expression
+            argument: (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (update_expression
+            argument: (expression
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+================
+Event binding with increment of a member and a key
+================
+
+<button (click)="item.count++; counts[0]--"></button>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (update_expression
+            argument: (member_expression
+              object: (identifier)
+              property: (identifier)))
+          (update_expression
+            argument: (bracket_expression
+              object: (identifier)
+              property: (expression
+                (number)))))))
+    (end_tag
+      (tag_name))))
+
+================
+Event binding with increment and decrement as call arguments
+================
+
+<button (click)="select(i++, --j)"></button>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (update_expression
+                  argument: (identifier))
+                (update_expression
+                  argument: (expression
+                    (identifier)))))))))
+    (end_tag
+      (tag_name))))
+
+================
+Property binding with a trailing non-null assertion
+================
+
+<a [activated]="isActivated(item.path!)"></a>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (expression
+                  (non_null_expression
+                    (member_expression
+                      object: (identifier)
+                      property: (identifier))))))))))
+    (end_tag
+      (tag_name))))
+
+================
+Non-null assertion before a key
+================
+
+<a [title]="items![0]"></a>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (bracket_expression
+              object: (non_null_expression
+                (identifier))
+              property: (expression
+                (number)))))))
+    (end_tag
+      (tag_name))))

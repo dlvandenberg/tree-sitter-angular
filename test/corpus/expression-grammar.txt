@@ -1,0 +1,615 @@
+===================================
+Increment and decrement as operands
+===================================
+
+<b (click)="a + ++b"></b>
+<b (click)="a++ + b; void a++; (a)++"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (expression
+              (identifier))
+            right: (update_expression
+              argument: (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (update_expression
+              argument: (identifier))
+            right: (expression
+              (identifier)))
+          (unary_expression
+            operator: (unary_operator)
+            value: (update_expression
+              argument: (identifier)))
+          (update_expression
+            argument: (group
+              (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+========================
+Calls on any callee
+========================
+
+{{ (f)() }} {{ a[k]() }} {{ f()() }} {{ f!() }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (call_expression
+        function: (group
+          (expression
+            (identifier))))))
+  (interpolation
+    (expression
+      (call_expression
+        function: (bracket_expression
+          object: (identifier)
+          property: (expression
+            (identifier))))))
+  (interpolation
+    (expression
+      (call_expression
+        function: (call_expression
+          function: (identifier)))))
+  (interpolation
+    (expression
+      (call_expression
+        function: (non_null_expression
+          (identifier))))))
+
+=============================================
+Regular expressions as operands and receivers
+=============================================
+
+{{ !/a/ }} {{ x === /a/ }} {{ /a/.test(x).value }} {{ /x/ | p }}
+
+---
+
+(document
+  (interpolation
+    (unary_expression
+      operator: (unary_operator)
+      value: (expression
+        (regular_expression
+          pattern: (regular_expression_pattern)))))
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (expression
+        (regular_expression
+          pattern: (regular_expression_pattern)))))
+  (interpolation
+    (expression
+      (member_expression
+        object: (call_expression
+          function: (member_expression
+            object: (regular_expression
+              pattern: (regular_expression_pattern))
+            property: (identifier))
+          arguments: (arguments
+            (expression
+              (identifier))))
+        property: (identifier))))
+  (interpolation
+    (expression
+      (expression
+        (regular_expression
+          pattern: (regular_expression_pattern)))
+      pipes: (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          name: (identifier))))))
+
+==========================================
+Assignments to keys and nested assignments
+==========================================
+
+<b (click)="a[k] = b; a = b = c; f(a = b); a + b = c"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (assignment_expression
+            name: (bracket_expression
+              object: (identifier)
+              property: (expression
+                (identifier)))
+            value: (expression
+              (identifier)))
+          (assignment_expression
+            name: (identifier)
+            value: (assignment_expression
+              name: (identifier)
+              value: (expression
+                (identifier))))
+          (expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (assignment_expression
+                  name: (identifier)
+                  value: (expression
+                    (identifier))))))
+          (binary_expression
+            left: (expression
+              (identifier))
+            right: (assignment_expression
+              name: (identifier)
+              value: (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+===========================
+Arrow functions as operands
+===========================
+
+{{ a + x => x }} {{ (x => x)(a) }} {{ a ? x => x : y }} {{ a | p:x => x }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (arrow_function
+        parameters: (identifier)
+        body: (expression
+          (identifier)))))
+  (interpolation
+    (expression
+      (call_expression
+        function: (group
+          (arrow_function
+            parameters: (identifier)
+            body: (expression
+              (identifier))))
+        arguments: (arguments
+          (expression
+            (identifier))))))
+  (interpolation
+    (ternary_expression
+      condition: (expression
+        (identifier))
+      (ternary_operator)
+      consequence: (arrow_function
+        parameters: (identifier)
+        body: (expression
+          (identifier)))
+      (ternary_operator)
+      alternative: (expression
+        (identifier))))
+  (interpolation
+    (expression
+      (expression
+        (identifier))
+      pipes: (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          name: (identifier)
+          arguments: (pipe_arguments
+            (arrow_function
+              parameters: (identifier)
+              body: (expression
+                (identifier)))))))))
+
+============================================
+Spread of any expression and trailing commas
+============================================
+
+{{ f(...a || b) }} {{ [...a || b, c,] }} {{ {...a || b} }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (call_expression
+        function: (identifier)
+        arguments: (arguments
+          (spread
+            (conditional_expression
+              left: (expression
+                (identifier))
+              (conditional_operator)
+              right: (expression
+                (identifier))))))))
+  (interpolation
+    (expression
+      (array
+        (spread
+          (conditional_expression
+            left: (expression
+              (identifier))
+            (conditional_operator)
+            right: (expression
+              (identifier))))
+        (expression
+          (identifier)))))
+  (interpolation
+    (expression
+      (object
+        (spread
+          (conditional_expression
+            left: (expression
+              (identifier))
+            (conditional_operator)
+            right: (expression
+              (identifier))))))))
+
+====================================================
+Numbers with exponents, separators and a leading dot
+====================================================
+
+{{ 1e-2 + 1_000 + .5 }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (binary_expression
+        left: (expression
+          (number))
+        right: (expression
+          (number)))
+      right: (expression
+        (number)))))
+
+==================================
+Dollar signs in a template literal
+==================================
+
+{{ `$` }} {{ tag`a $b` }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (template_string
+        (template_chars))))
+  (interpolation
+    (expression
+      (tagged_template
+        tag: (identifier)
+        template: (template_string
+          (template_chars))))))
+
+======================================================
+Pipe in the alternative of a conditional pipe argument
+======================================================
+
+{{ a | p: b ? c : d | q }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (expression
+        (identifier))
+      pipes: (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          name: (identifier)
+          arguments: (pipe_arguments
+            (ternary_expression
+              condition: (expression
+                (identifier))
+              (ternary_operator)
+              consequence: (expression
+                (identifier))
+              (ternary_operator)
+              alternative: (expression
+                (expression
+                  (identifier))
+                pipes: (pipe_sequence
+                  (pipe_operator)
+                  (pipe_call
+                    name: (identifier)))))))))))
+
+===========================================
+Non-null assertion before a member or a key
+===========================================
+
+{{ a!.b }} {{ a!.b() }} {{ a!.b!.c }} {{ a![0] }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (member_expression
+        object: (non_null_expression
+          (identifier))
+        property: (identifier))))
+  (interpolation
+    (expression
+      (call_expression
+        function: (member_expression
+          object: (non_null_expression
+            (identifier))
+          property: (identifier)))))
+  (interpolation
+    (expression
+      (member_expression
+        object: (non_null_expression
+          (member_expression
+            object: (non_null_expression
+              (identifier))
+            property: (identifier)))
+        property: (identifier))))
+  (interpolation
+    (expression
+      (bracket_expression
+        object: (non_null_expression
+          (identifier))
+        property: (expression
+          (number))))))
+
+=====================================
+Numeric separators in the exponent
+=====================================
+
+{{ 1e1_0 }} {{ 1_000e1_0 }} {{ 1e+1_0 - 2E-3_4 }}
+<p [x]="1_000e1_0" (click)="1_0.5_5e1_0"></p>
+
+---
+
+(document
+  (interpolation
+    (expression
+      (number)))
+  (interpolation
+    (expression
+      (number)))
+  (interpolation
+    (binary_expression
+      (expression
+        (number))
+      (expression
+        (number))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (number))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (number)))))
+    (end_tag
+      (tag_name))))
+
+=========================================
+Numeric separator without a digit after it
+:error
+=========================================
+
+{{ 1e1_ }}
+
+---
+
+=====================================
+Assignment to a group
+:error
+=====================================
+
+<p (click)="(a + b) = c"></p>
+
+---
+
+=====================================
+Assignment to a non-null assertion
+:error
+=====================================
+
+<p (click)="a! = b"></p>
+
+---
+
+=====================================
+Compound assignment to a call
+:error
+=====================================
+
+<p (click)="f() += 1"></p>
+
+---
+
+=====================================
+Assignment to a property and a key
+=====================================
+
+<p (click)="a!.b = c; f().x = 1; a[0] = 1"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (assignment_expression
+            (member_expression
+              (non_null_expression
+                (identifier))
+              (identifier))
+            (expression
+              (identifier)))
+          (assignment_expression
+            (member_expression
+              (call_expression
+                (identifier))
+              (identifier))
+            (expression
+              (number)))
+          (assignment_expression
+            (bracket_expression
+              (identifier)
+              (expression
+                (number)))
+            (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
+
+=====================================
+A duration outside a defer trigger
+:error
+=====================================
+
+{{ fn(/a/, 100ms) }}
+
+---
+
+=====================================
+Operands after keyword operators
+=====================================
+
+{{ key in a + /x/ }}
+{{ key in (/x/) }}
+{{ typeof !/x/ }}
+{{ typeof a / b }}
+{{ key in x => x }}
+<p (click)="key in a += 1"></p>
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      (expression
+        (identifier))
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (regular_expression
+            (regular_expression_pattern))))))
+  (interpolation
+    (binary_expression
+      (expression
+        (identifier))
+      (expression
+        (group
+          (expression
+            (regular_expression
+              (regular_expression_pattern)))))))
+  (interpolation
+    (unary_expression
+      (unary_operator)
+      (unary_expression
+        (unary_operator)
+        (expression
+          (regular_expression
+            (regular_expression_pattern))))))
+  (interpolation
+    (binary_expression
+      (unary_expression
+        (unary_operator)
+        (expression
+          (identifier)))
+      (expression
+        (identifier))))
+  (interpolation
+    (binary_expression
+      (expression
+        (identifier))
+      (arrow_function
+        (identifier)
+        (expression
+          (identifier)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (identifier))
+            (binary_expression
+              (identifier)
+              (expression
+                (number)))))))
+    (end_tag
+      (tag_name))))
+
+=====================================
+Regular expression after in
+:error
+=====================================
+
+{{ key in /foo/ }}
+
+---
+
+=====================================
+Regular expression after instanceof
+:error
+=====================================
+
+{{ key instanceof /foo/ }}
+
+---
+
+=====================================
+Regular expression after typeof
+:error
+=====================================
+
+{{ typeof /foo/ }}
+
+---
+
+=====================================
+Regular expression after void
+:error
+=====================================
+
+{{ void /foo/ }}
+
+---

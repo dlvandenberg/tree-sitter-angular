@@ -13,13 +13,13 @@ Identifier with hyphen
     (control_keyword)
     condition: (if_condition
       (binary_expression
-        left: (expression
-          (identifier))
-        right: (binary_expression
+        left: (binary_expression
           left: (expression
             (identifier))
           right: (expression
-            (identifier)))))
+            (identifier)))
+        right: (expression
+          (identifier))))
     consequence: (statement_block
       (element
         (start_tag
