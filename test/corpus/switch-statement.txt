@@ -335,6 +335,66 @@ Switch-default
             (self_closing_tag
               (tag_name))))))))
 
+========================================
+Switch and case with trailing separators
+========================================
+
+@switch (status;) {
+  @case ('done';) {
+    <p>Done</p>
+  }
+}
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    value: (expression
+      (identifier))
+    body: (switch_body
+      (case_statement
+        (control_keyword)
+        value: (expression
+          (string))
+        body: (statement_block
+          (element
+            (start_tag
+              (tag_name))
+            (text)
+            (end_tag
+              (tag_name))))))))
+
+=======================================
+Switch and case with leading separators
+=======================================
+
+@switch (;status) {
+  @case (;'done') {
+    <p>Done</p>
+  }
+}
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    value: (expression
+      (identifier))
+    body: (switch_body
+      (case_statement
+        (control_keyword)
+        value: (expression
+          (string))
+        body: (statement_block
+          (element
+            (start_tag
+              (tag_name))
+            (text)
+            (end_tag
+              (tag_name))))))))
+
 ==============
 Switch multiple cases
 ==============

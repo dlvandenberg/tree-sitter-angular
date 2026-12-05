@@ -109,7 +109,7 @@ module.exports = grammar(HTML, {
 
     _switch_body_expression: ($) =>
       prec.left(
-        seq('(', field('value', $._any_expression), ')', field('body', $.switch_body)),
+        seq('(', repeat(';'), field('value', $._any_expression), repeat(';'), ')', field('body', $.switch_body)),
       ),
 
     switch_body: ($) =>
@@ -120,7 +120,9 @@ module.exports = grammar(HTML, {
         alias($._control_flow_start, '@'),
         alias('case', $.control_keyword),
         '(',
+        repeat(';'),
         field('value', $._any_expression),
+        repeat(';'),
         ')',
         optional(field('body', $.statement_block)),
       ),
@@ -341,8 +343,9 @@ module.exports = grammar(HTML, {
       prec.left(
         seq(
           '(',
+          repeat(';'),
           field('condition', $.if_condition),
-          optional(field('reference', $.if_reference)),
+          repeat(choice(';', field('reference', $.if_reference))),
           ')',
           field('consequence', $.statement_block),
         ),
