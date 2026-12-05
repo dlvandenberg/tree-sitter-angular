@@ -353,15 +353,15 @@ module.exports = grammar(HTML, {
         ',',
         $.icu_clause,
         ',',
-        repeat1($.icu_case),
+        repeat($.icu_case),
         '}',
       ),
 
     icu_clause: () => choice('plural', 'select'),
 
-    icu_case: ($) => seq($.icu_category, '{', repeat1($._node), '}'),
+    icu_case: ($) => seq($.icu_category, '{', repeat($._node), '}'),
 
-    icu_category: () => /[^{}]+/i,
+    icu_category: () => /[^{}\s]([^{}]*[^{}\s])?/i,
 
     // ---------- Interpolation ---------
     interpolation: ($) =>
