@@ -1375,7 +1375,7 @@
         ]
       },
       "reference": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
@@ -2050,7 +2050,7 @@
         ]
       },
       "reference": {
-        "multiple": false,
+        "multiple": true,
         "required": false,
         "types": [
           {
