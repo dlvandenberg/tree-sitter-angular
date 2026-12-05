@@ -155,3 +155,18 @@ Switch multiple cases
           (element
             (self_closing_tag
               (tag_name))))))))
+
+=========================
+Switch with an empty body
+=========================
+
+@switch (status) {}
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    value: (expression
+      (identifier))
+    body: (switch_body)))

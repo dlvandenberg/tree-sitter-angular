@@ -94,7 +94,7 @@ module.exports = grammar(HTML, {
       ),
 
     switch_body: ($) =>
-      seq('{', repeat1(choice($.case_statement, $.default_statement)), '}'),
+      seq('{', repeat(choice($.case_statement, $.default_statement)), '}'),
 
     case_statement: ($) =>
       seq(
