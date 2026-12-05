@@ -41,7 +41,7 @@ module.exports = grammar(HTML, {
       ),
 
     // ---------- Overrides ----------
-    attribute_name: (_) => /[^<>\*.\[\]\(\)"'=\s]+/,
+    attribute_name: (_) => /[^<>\*\[\]\(\)"'=\s][^<>"'=\s]*/,
     text: (_) => /[^<>@{}&\s]([^<>@{}&]*[^<>@{}&\s])?/,
 
     // ----------- Statement block --------
@@ -491,7 +491,7 @@ module.exports = grammar(HTML, {
       token(
         repeat1(
           choice(
-            /[\!a-zA-Z0-9_\-\/:'"()]+/, // regular characters (no brackets)
+            /[\!a-zA-Z0-9_\-\/:'"().]+/, // regular characters (no brackets)
             /\[[^\]]+\]/, // bracket pairs for arbitrary variants like [size='large']
           ),
         ),
