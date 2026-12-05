@@ -1357,6 +1357,23 @@
           }
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_block_parameter_comment"
+              },
+              "named": true,
+              "value": "comment"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "STRING",
           "value": ";"
         },
@@ -1376,6 +1393,23 @@
             "type": "SYMBOL",
             "name": "expression"
           }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_block_parameter_comment"
+              },
+              "named": true,
+              "value": "comment"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         }
       ]
     },
@@ -1607,8 +1641,30 @@
       "type": "PREC_RIGHT",
       "value": 1,
       "content": {
-        "type": "SYMBOL",
-        "name": "_any_expression"
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "_any_expression"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_block_parameter_comment"
+                },
+                "named": true,
+                "value": "comment"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
       }
     },
     "if_reference": {
@@ -1632,6 +1688,88 @@
           "name": "identifier"
         }
       ]
+    },
+    "_block_parameter_comment": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_block_parameter_comment_start"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_block_parameter_comment_text"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_block_parameter_comment_group"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "_block_parameter_comment_group": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_block_parameter_comment_open"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_block_parameter_comment_text"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "_block_parameter_comment_group"
+              }
+            ]
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_block_parameter_comment_close"
+        }
+      ]
+    },
+    "_block_parameter_comment_start": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "\\/\\/([^;()'\"`\\\\]|\\\\[\\s\\S]|'([^'\\\\]|\\\\[\\s\\S])*'|\"([^\"\\\\]|\\\\[\\s\\S])*\"|`([^`\\\\]|\\\\[\\s\\S])*`)*"
+      }
+    },
+    "_block_parameter_comment_open": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "\\("
+      }
+    },
+    "_block_parameter_comment_close": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "\\)"
+      }
+    },
+    "_block_parameter_comment_text": {
+      "type": "IMMEDIATE_TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "([^;()'\"`\\\\]|\\\\[\\s\\S]|'([^'\\\\]|\\\\[\\s\\S])*'|\"([^\"\\\\]|\\\\[\\s\\S])*\"|`([^`\\\\]|\\\\[\\s\\S])*`)+"
+      }
     },
     "_any_expression": {
       "type": "CHOICE",
