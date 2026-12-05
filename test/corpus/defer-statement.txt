@@ -422,3 +422,230 @@ Consecutive Defer statement
         (text)
         (end_tag
           (tag_name))))))
+
+==================
+Defer with hydrate
+==================
+
+@defer (hydrate on viewport; hydrate when ready) {
+  <calendar-cmp/>
+}
+
+---
+
+(document
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      condition: (defer_trigger_condition
+        (hydrate_keyword)
+        (special_keyword)
+        trigger: (identifier))
+      condition: (defer_trigger_condition
+        (hydrate_keyword)
+        (special_keyword)
+        trigger: (expression
+          (identifier))))
+    body: (statement_block
+      (element
+        (self_closing_tag
+          (tag_name))))))
+
+========================
+Defer with hydrate never
+========================
+
+@defer (on idle; hydrate never) {
+  <calendar-cmp/>
+}
+
+---
+
+(document
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      condition: (defer_trigger_condition
+        (special_keyword)
+        trigger: (identifier))
+      condition: (defer_trigger_condition
+        (hydrate_keyword)
+        (special_keyword)))
+    body: (statement_block
+      (element
+        (self_closing_tag
+          (tag_name))))))
+
+================================
+Defer with a list of on triggers
+================================
+
+@defer (on idle, timer(5ms)) {
+  <large-cmp />
+}
+
+---
+
+(document
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      condition: (defer_trigger_condition
+        (special_keyword)
+        trigger: (identifier)
+        trigger: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            (number)
+            (unit)))))
+    body: (statement_block
+      (element
+        (self_closing_tag
+          (tag_name))))))
+
+=====================================
+Defer with a list of hydrate triggers
+=====================================
+
+@defer (hydrate on idle, timer(5ms)) {
+  <large-cmp />
+}
+
+---
+
+(document
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      condition: (defer_trigger_condition
+        (hydrate_keyword)
+        (special_keyword)
+        trigger: (identifier)
+        trigger: (call_expression
+          function: (identifier)
+          arguments: (arguments
+            (number)
+            (unit)))))
+    body: (statement_block
+      (element
+        (self_closing_tag
+          (tag_name))))))
+
+=================
+Defer with a name
+=================
+
+@defer (name lazy) {
+  <large-cmp />
+}
+
+---
+
+(document
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      (special_keyword)
+      name: (identifier))
+    body: (statement_block
+      (element
+        (self_closing_tag
+          (tag_name))))))
+
+==============================================
+Placeholder with a minimum time without a unit
+==============================================
+
+@defer {
+  <large-cmp />
+} @placeholder (minimum 100) {
+  <p>Placeholder</p>
+}
+
+---
+
+(document
+  (defer_statement
+    (control_keyword)
+    body: (statement_block
+      (element
+        (self_closing_tag
+          (tag_name)))))
+  placeholder: (placeholder_statement
+    (control_keyword)
+    (placeholder_minimum
+      minimum: (timed_expression
+        (special_keyword)
+        value: (number)))
+    body: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name))))))
+
+===========================
+Defer with empty parameters
+===========================
+
+@defer () {
+  <large-cmp />
+}
+
+---
+
+(document
+  (defer_statement
+    (control_keyword)
+    (defer_trigger)
+    body: (statement_block
+      (element
+        (self_closing_tag
+          (tag_name))))))
+
+===========================
+Defer with extra separators
+===========================
+
+@defer (;on viewport;; prefetch on idle;) {
+  <large-cmp />
+} @loading (;after 100ms;; minimum 1s;) {
+  <p>Loading</p>
+}
+
+---
+
+(document
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      condition: (defer_trigger_condition
+        (special_keyword)
+        trigger: (identifier))
+      condition: (defer_trigger_condition
+        (prefetch_keyword)
+        (special_keyword)
+        trigger: (identifier)))
+    body: (statement_block
+      (element
+        (self_closing_tag
+          (tag_name)))))
+  loading: (loading_statement
+    (control_keyword)
+    (loading_condition
+      condition: (timed_expression
+        (special_keyword)
+        value: (number)
+        (unit))
+      condition: (timed_expression
+        (special_keyword)
+        value: (number)
+        (unit)))
+    body: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name))))))

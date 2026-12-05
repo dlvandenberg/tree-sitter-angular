@@ -152,38 +152,50 @@ module.exports = grammar(HTML, {
         field('body', $.statement_block),
       ),
 
-    defer_trigger: ($) =>
-      seq(
-        '(',
+    defer_trigger: ($) => {
+      const parameter = choice(
         field('condition', $.defer_trigger_condition),
-        optional(repeat(seq(';', field('condition', $.defer_trigger_condition)))),
-        ')',
-      ),
+        seq(alias('name', $.special_keyword), field('name', $.identifier)),
+      );
+      return seq('(', optional(parameter), repeat(seq(';', optional(parameter))), ')');
+    },
 
-    placeholder_minimum: ($) => seq('(', field('minimum', $.timed_expression), ')'),
+    placeholder_minimum: ($) => {
+      const parameter = field('minimum', $.timed_expression);
+      return seq('(', optional(parameter), repeat(seq(';', optional(parameter))), ')');
+    },
 
-    loading_condition: ($) =>
-      seq(
-        '(',
-        field('condition', $.timed_expression),
-        optional(seq(';', field('condition', $.timed_expression))),
-        ')',
-      ),
+    loading_condition: ($) => {
+      const parameter = field('condition', $.timed_expression);
+      return seq('(', optional(parameter), repeat(seq(';', optional(parameter))), ')');
+    },
 
     defer_trigger_condition: ($) =>
-      seq(
-        optional(alias('prefetch', $.prefetch_keyword)),
-        choice(
-          seq(alias('when', $.special_keyword), field('trigger', $._any_expression)),
-          seq(alias('on', $.special_keyword), field('trigger', $._primitive)),
+      choice(
+        seq(
+          optional(
+            choice(
+              alias('prefetch', $.prefetch_keyword),
+              alias('hydrate', $.hydrate_keyword),
+            ),
+          ),
+          choice(
+            seq(alias('when', $.special_keyword), field('trigger', $._any_expression)),
+            seq(
+              alias('on', $.special_keyword),
+              field('trigger', $._primitive),
+              repeat(seq(',', field('trigger', $._primitive))),
+            ),
+          ),
         ),
+        seq(alias('hydrate', $.hydrate_keyword), alias('never', $.special_keyword)),
       ),
 
     timed_expression: ($) =>
       seq(
         alias(choice('after', 'minimum'), $.special_keyword),
         field('value', $.number),
-        $.unit,
+        optional($.unit),
       ),
 
     // ---------- For Statement ----------
