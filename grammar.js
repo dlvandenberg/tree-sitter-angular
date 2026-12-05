@@ -453,7 +453,16 @@ module.exports = grammar(HTML, {
     event_binding: ($) => seq('(', $.binding_name, ')', $._binding_assignment),
     two_way_binding: ($) => seq('[(', $.binding_name, ')]', $._binding_assignment),
     animation_binding: ($) =>
-      seq('[@', $.binding_name, ']', optional(field('trigger', $._binding_assignment))),
+      choice(
+        seq(
+          '[@',
+          optional('.'),
+          $.binding_name,
+          ']',
+          optional(field('trigger', $._binding_assignment)),
+        ),
+        seq('(@', $.binding_name, ')', $._binding_assignment),
+      ),
 
     _binding_assignment: ($) =>
       choice(

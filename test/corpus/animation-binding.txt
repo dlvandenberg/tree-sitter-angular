@@ -33,3 +33,50 @@ Animation without trigger
         (animation_binding
           (binding_name
             (identifier)))))))
+
+==================
+Animation callback
+==================
+
+<div (@fadeIn.done)="onDone($event)"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (animation_binding
+          (binding_name
+            (member_expression
+              object: (identifier)
+              property: (identifier)))
+          (expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+==================
+Disable animations
+==================
+
+<div [@.disabled]="isDisabled"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier))
+          trigger: (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
