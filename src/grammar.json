@@ -99,6 +99,10 @@
               "name": "erroneous_end_tag"
             }
           ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "processing_instruction"
         }
       ]
     },
@@ -505,6 +509,35 @@
           {
             "type": "STRING",
             "value": "}"
+          }
+        ]
+      }
+    },
+    "processing_instruction": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "<?"
+          },
+          {
+            "type": "PATTERN",
+            "value": "([^?>\"'`]|\"([^\"\\\\]|\\\\[\\s\\S])*\"|'([^'\\\\]|\\\\[\\s\\S])*'|`([^`\\\\]|\\\\[\\s\\S])*`)*"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "?>"
+              },
+              {
+                "type": "STRING",
+                "value": ">"
+              }
+            ]
           }
         ]
       }
