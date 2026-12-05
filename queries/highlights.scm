@@ -80,7 +80,7 @@
   (#any-of? @keyword.coroutine "defer" "placeholder" "loading"))
 
 ((control_keyword) @keyword.exception
-  (#eq? @keyword.exception "error"))
+  (#any-of? @keyword.exception "boundary" "error"))
 
 ((identifier) @boolean
   (#any-of? @boolean "true" "false"))
