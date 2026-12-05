@@ -28,6 +28,11 @@ module.exports = grammar(HTML, {
       $._interpolation_end,
       $._control_flow_start,
       $._empty_quoted_string,
+      $._interpolation_comment,
+      $._interpolation_text,
+      $._unclosed_interpolation_start,
+      $._reference_string,
+      $._reference_template_string,
     ]),
 
   rules: {
@@ -36,6 +41,8 @@ module.exports = grammar(HTML, {
       choice(
         prec(1, $.icu_expression),
         prec(1, $.interpolation),
+        alias($._unclosed_interpolation, $.text),
+        alias($._interpolation_text, $.text),
         prec(1, $._any_statement),
         original,
       ),
@@ -368,8 +375,14 @@ module.exports = grammar(HTML, {
       seq(
         alias($._interpolation_start, '{{'),
         choice($._any_expression, $.concatenation_expression),
+        optional(alias($._interpolation_comment, $.comment)),
         alias($._interpolation_end, '}}'),
       ),
+
+    // A "{{" that the binding parser finds no end for, with the rest of the text, which Angular keeps
+    // as text (splitInterpolation in packages/compiler/src/expression_parser/parser.ts).
+    _unclosed_interpolation: ($) =>
+      prec.right(seq($._unclosed_interpolation_start, optional($._interpolation_text))),
 
     concatenation_expression: ($) =>
       prec(
@@ -593,6 +606,7 @@ module.exports = grammar(HTML, {
         $.identifier,
         $.string,
         $.template_string,
+        alias($._reference_template_string, $.template_string),
         $.number,
         $.group,
         $.call_expression,
@@ -631,6 +645,7 @@ module.exports = grammar(HTML, {
     // String
     string: ($) =>
       choice(
+        $._reference_string,
         seq(
           $._double_quote,
           repeat(choice(token.immediate(/[^"]/), $._escape_sequence)),

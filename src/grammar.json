@@ -60,6 +60,24 @@
           }
         },
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_unclosed_interpolation"
+          },
+          "named": true,
+          "value": "text"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_interpolation_text"
+          },
+          "named": true,
+          "value": "text"
+        },
+        {
           "type": "PREC",
           "value": 1,
           "content": {
@@ -2029,6 +2047,23 @@
           ]
         },
         {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "ALIAS",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_interpolation_comment"
+              },
+              "named": true,
+              "value": "comment"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
           "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
@@ -2038,6 +2073,31 @@
           "value": "}}"
         }
       ]
+    },
+    "_unclosed_interpolation": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "SYMBOL",
+            "name": "_unclosed_interpolation_start"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "_interpolation_text"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "concatenation_expression": {
       "type": "PREC",
@@ -3272,6 +3332,15 @@
           "name": "template_string"
         },
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_reference_template_string"
+          },
+          "named": true,
+          "value": "template_string"
+        },
+        {
           "type": "SYMBOL",
           "name": "number"
         },
@@ -3502,6 +3571,10 @@
     "string": {
       "type": "CHOICE",
       "members": [
+        {
+          "type": "SYMBOL",
+          "name": "_reference_string"
+        },
         {
           "type": "SEQ",
           "members": [
@@ -4093,6 +4166,26 @@
     {
       "type": "SYMBOL",
       "name": "_empty_quoted_string"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_interpolation_comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_interpolation_text"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_unclosed_interpolation_start"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_reference_string"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_reference_template_string"
     }
   ],
   "inline": [],
