@@ -110,7 +110,21 @@ module.exports = grammar(HTML, {
       seq(
         alias($._control_flow_start, '@'),
         alias('default', $.control_keyword),
-        field('body', $.statement_block),
+        choice(
+          seq(optional(seq('(', repeat(';'), ')')), field('body', $.statement_block)),
+          seq(
+            alias('never', $.special_keyword),
+            optional(
+              seq(
+                '(',
+                optional(field('value', $._any_expression)),
+                repeat(seq(';', optional(field('value', $._any_expression)))),
+                ')',
+              ),
+            ),
+            ';',
+          ),
+        ),
       ),
 
     // ---------- Defer Statement ----------
