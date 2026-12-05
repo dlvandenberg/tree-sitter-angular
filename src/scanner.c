@@ -309,6 +309,30 @@ static bool scan_self_closing_tag_delimiter(Scanner *scanner, TSLexer *lexer) {
   return false;
 }
 
+static const char *const SUPPORTED_BLOCKS[] = {
+    "if",    "else",        "for",     "switch",   "case",  "default", "empty",
+    "defer", "placeholder", "loading", "boundary", "error", "content", "let",
+};
+
+static bool block_name_follows(TSLexer *lexer) {
+  char name[12];
+  unsigned length = 0;
+  while (length < sizeof(name) && lexer->lookahead >= 'a' &&
+         lexer->lookahead <= 'z') {
+    name[length++] = (char)lexer->lookahead;
+    advance(lexer);
+  }
+
+  for (unsigned i = 0; i < sizeof(SUPPORTED_BLOCKS) / sizeof(SUPPORTED_BLOCKS[0]); i++) {
+    size_t block_length = strlen(SUPPORTED_BLOCKS[i]);
+    if (block_length <= length &&
+        strncmp(name, SUPPORTED_BLOCKS[i], block_length) == 0) {
+      return true;
+    }
+  }
+  return false;
+}
+
 static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   if (valid_symbols[RAW_TEXT] && !valid_symbols[START_TAG_NAME] &&
       !valid_symbols[END_TAG_NAME]) {
@@ -386,7 +410,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
       advance(lexer);
       lexer->mark_end(lexer);
       lexer->result_symbol = CONTROL_FLOW_START;
-      return true;
+      return block_name_follows(lexer);
     }
     break;
 
