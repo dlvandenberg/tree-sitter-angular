@@ -28,6 +28,7 @@ module.exports = grammar(HTML, {
       $._interpolation_end,
       $._control_flow_start,
       $._empty_quoted_string,
+      $._escapable_raw_text,
     ]),
 
   rules: {
@@ -37,6 +38,7 @@ module.exports = grammar(HTML, {
         prec(1, $.icu_expression),
         prec(1, $.interpolation),
         prec(1, $._any_statement),
+        alias($._escapable_raw_text, $.text),
         original,
       ),
 
