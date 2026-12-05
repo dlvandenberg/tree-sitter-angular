@@ -933,6 +933,71 @@
     }
   },
   {
+    "type": "content_reference",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "special_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "content_statement",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "statement_block",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "reference": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "content_reference",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "control_keyword",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "default_statement",
     "named": true,
     "fields": {
@@ -1248,6 +1313,10 @@
           "named": true
         },
         {
+          "type": "content_statement",
+          "named": true
+        },
+        {
           "type": "defer_statement",
           "named": true
         },
@@ -1377,6 +1446,10 @@
       "types": [
         {
           "type": "boundary_statement",
+          "named": true
+        },
+        {
+          "type": "content_statement",
           "named": true
         },
         {
@@ -2070,6 +2143,10 @@
       "types": [
         {
           "type": "boundary_statement",
+          "named": true
+        },
+        {
+          "type": "content_statement",
           "named": true
         },
         {
@@ -3109,6 +3186,10 @@
       "types": [
         {
           "type": "boundary_statement",
+          "named": true
+        },
+        {
+          "type": "content_statement",
           "named": true
         },
         {

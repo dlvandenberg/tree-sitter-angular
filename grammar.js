@@ -53,6 +53,7 @@ module.exports = grammar(HTML, {
         $.if_statement,
         $.for_statement,
         $.defer_statement,
+        $.content_statement,
         $.switch_statement,
         $.let_statement,
         $.boundary_statement,
@@ -80,6 +81,23 @@ module.exports = grammar(HTML, {
           ';',
         ),
       ),
+
+    // ---------- Content Statement ----------
+
+    content_statement: ($) =>
+      seq(
+        alias($._control_flow_start, '@'),
+        alias('content', $.control_keyword),
+        '(',
+        repeat(';'),
+        field('name', $.identifier),
+        repeat(choice(';', field('reference', $.content_reference))),
+        ')',
+        field('body', $.statement_block),
+      ),
+
+    content_reference: ($) =>
+      seq(';', alias('let', $.special_keyword), $.identifier, repeat(seq(',', $.identifier))),
 
     // ---------- Switch Statement ----------
     //
