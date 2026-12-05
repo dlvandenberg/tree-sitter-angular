@@ -1010,14 +1010,34 @@
     "fields": {
       "condition": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "defer_trigger_condition",
             "named": true
           }
         ]
+      },
+      "name": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
       }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "special_keyword",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -1025,8 +1045,8 @@
     "named": true,
     "fields": {
       "trigger": {
-        "multiple": false,
-        "required": true,
+        "multiple": true,
+        "required": false,
         "types": [
           {
             "type": "array",
@@ -1107,6 +1127,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "hydrate_keyword",
+          "named": true
+        },
         {
           "type": "prefetch_keyword",
           "named": true
@@ -2241,7 +2265,7 @@
     "fields": {
       "condition": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "timed_expression",
@@ -2645,8 +2669,8 @@
     "named": true,
     "fields": {
       "minimum": {
-        "multiple": false,
-        "required": true,
+        "multiple": true,
+        "required": false,
         "types": [
           {
             "type": "timed_expression",
@@ -3873,6 +3897,10 @@
   },
   {
     "type": "erroneous_end_tag_name",
+    "named": true
+  },
+  {
+    "type": "hydrate_keyword",
     "named": true
   },
   {
