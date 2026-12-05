@@ -16,6 +16,10 @@
             "named": false
           },
           {
+            "type": "'",
+            "named": false
+          },
+          {
             "type": ";",
             "named": false
           },
@@ -3220,6 +3224,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "special_keyword",
+            "named": true
           }
         ]
       },
@@ -3364,7 +3372,7 @@
     },
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "arrow_function",
@@ -3396,6 +3404,10 @@
         },
         {
           "type": "special_keyword",
+          "named": true
+        },
+        {
+          "type": "structural_assignment",
           "named": true
         },
         {

@@ -43,6 +43,10 @@ module.exports = grammar(HTML, {
       $._interpolation_end,
       $._control_flow_start,
       $._empty_quoted_string,
+      $._unquoted_value_start,
+      $._unquoted_value_end,
+      $._double_quoted_binding_start,
+      $._single_quoted_binding_start,
     ]),
 
   rules: {
@@ -312,10 +316,12 @@ module.exports = grammar(HTML, {
 
     _interpolation_comment: (_) => token(seq('//', /([^}]|\}[^}])*/)),
     _binding_comment: (_) => token(seq('//', /[^"]*/)),
+    _single_quoted_binding_comment: (_) => token(seq('//', /[^']*/)),
 
     // ---------- Property Binding ---------
     attribute: ($) =>
       choice(
+        prec(1, alias($._unquoted_structural_directive, $.structural_directive)),
         prec(1, $.property_binding),
         prec(1, $.two_way_binding),
         prec(1, $.animation_binding),
@@ -385,24 +391,105 @@ module.exports = grammar(HTML, {
 
     // ---------- Bindings ----------
     property_binding: ($) =>
-      seq('[', choice($.binding_name, $.class_binding), ']', $._binding_assignment),
+      seq('[', choice($.binding_name, $.class_binding), ']', optional($._binding_assignment)),
     event_binding: ($) => seq('(', $.binding_name, ')', $._binding_assignment),
     two_way_binding: ($) => seq('[(', $.binding_name, ')]', $._binding_assignment),
     animation_binding: ($) =>
       seq('[@', $.binding_name, ']', optional(field('trigger', $._binding_assignment))),
 
+    // An `=` with no value before `>`, `/` or another `=` gives an empty value. The scanner claims
+    // any other character after `=` for an unquoted value or a quote.
     _binding_assignment: ($) =>
       choice(
+        '=',
         seq('=', alias($._empty_quoted_string, '""')),
+        ...[
+          [$._double_quoted_binding_start, '"', $._double_quote, $._binding_comment],
+          [$._single_quoted_binding_start, "'", $._single_quote, $._single_quoted_binding_comment],
+        ].map(([start, quote_text, quote, comment]) =>
+          seq(
+            '=',
+            alias(start, quote_text),
+            optional($._any_expression),
+            repeat(seq(';', optional($._any_expression))),
+            optional(alias(comment, $.comment)),
+            quote,
+          ),
+        ),
+        // An unquoted value holds actions between `;` too, as in `(click)=a();b()`. Angular rejects
+        // a leading `;`, so the first action is required.
         seq(
           '=',
-          $._double_quote,
-          optional($._any_expression),
+          $._unquoted_value_start,
+          $._any_expression,
           repeat(seq(';', optional($._any_expression))),
-          optional(alias($._binding_comment, $.comment)),
-          $._double_quote,
+          $._unquoted_value_end,
         ),
       ),
+
+    _unquoted_structural_directive: ($) =>
+      seq(
+        '*',
+        alias($.attribute_name, $.identifier),
+        '=',
+        optional(
+          seq(
+            $._unquoted_value_start,
+            alias($._unquoted_template_bindings, $.structural_expression),
+            $._unquoted_value_end,
+          ),
+        ),
+      ),
+
+    // parseTemplateBindings without `let`, `as` or a key followed by whitespace, which an unquoted
+    // value cannot hold: a first expression, then keys, each after an optional `;` or `,` and with
+    // an optional `:` and value.
+    _unquoted_template_bindings: ($) =>
+      choice(
+        ':',
+        seq(
+          optional(':'),
+          $._any_expression,
+          repeat(
+            seq(
+              optional(choice(';', ',')),
+              alias($._unquoted_keyed_binding, $.structural_assignment),
+            ),
+          ),
+          optional(
+            choice(
+              ';',
+              ',',
+              seq(
+                optional(choice(';', ',')),
+                alias($._unquoted_key_without_value, $.structural_assignment),
+              ),
+            ),
+          ),
+        ),
+      ),
+    // Keys and values take the shapes the quoted microsyntax gives them.
+    _unquoted_keyed_binding: ($) =>
+      prec.right(
+        choice(
+          prec(1, seq(field('name', $._unquoted_binding_key), ':', field('value', $.identifier))),
+          seq(
+            field('name', $._unquoted_binding_key),
+            optional(seq(optional(':'), field('value', $._any_expression))),
+          ),
+        ),
+      ),
+    // getDirectiveBoundTarget gives no value at the end of the input, even after a `:`.
+    _unquoted_key_without_value: ($) =>
+      seq(field('name', $._unquoted_binding_key), ':'),
+    _unquoted_binding_key: ($) =>
+      choice(
+        alias(choice('then', 'else', 'context'), $.special_keyword),
+        alias($._template_binding_key, $.identifier),
+      ),
+    // expectTemplateBindingKey: identifiers joined by `-`.
+    _template_binding_key: (_) =>
+      token(/[a-zA-Z_$][a-zA-Z0-9_$]*(-[a-zA-Z_$][a-zA-Z0-9_$]*)*/),
 
     binding_identifier: () => /[-a-zA-Z_\$][-a-zA-Z0-9_\$]*/,
     binding_name: ($) => $._binding_primitive,
@@ -890,6 +977,16 @@ module.exports = grammar(HTML, {
           $._single_quote,
           repeat(choice(token.immediate(/[^']/), $._escape_sequence)),
           $._single_quote,
+        ),
+        seq(
+          alias(token(choice('&quot;', '&#34;')), '"'),
+          repeat(choice(token.immediate(/[^"]/), $._escape_sequence)),
+          alias(token.immediate(choice('&quot;', '&#34;')), '"'),
+        ),
+        seq(
+          alias(token(choice('&#39;', '&apos;')), "'"),
+          repeat(choice(token.immediate(/[^']/), $._escape_sequence)),
+          alias(token.immediate(choice('&#39;', '&apos;')), "'"),
         ),
       ),
 
