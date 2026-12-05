@@ -1,0 +1,71 @@
+==================================
+Event binding with a global target
+==================================
+
+<div (window:resize)="onResize()" (body:click)="close($event)"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            target: (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (event_binding
+          (binding_name
+            target: (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+==================================================
+Event binding with a global target and a key event
+==================================================
+
+<div (document:keydown.escape)="close()" (window:keydown.control.shift.z)="redo()"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            target: (identifier)
+            (member_expression
+              object: (identifier)
+              property: (identifier)))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (event_binding
+          (binding_name
+            target: (identifier)
+            (member_expression
+              object: (member_expression
+                object: (member_expression
+                  object: (identifier)
+                  property: (identifier))
+                property: (identifier))
+              property: (identifier)))
+          (expression
+            (call_expression
+              function: (identifier))))))
+    (end_tag
+      (tag_name))))
