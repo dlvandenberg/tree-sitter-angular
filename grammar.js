@@ -53,8 +53,10 @@ module.exports = grammar(HTML, {
         $.if_statement,
         $.for_statement,
         $.defer_statement,
+        $.content_statement,
         $.switch_statement,
         $.let_statement,
+        $.boundary_statement,
         $._alternative_statement,
       ),
 
@@ -80,6 +82,23 @@ module.exports = grammar(HTML, {
         ),
       ),
 
+    // ---------- Content Statement ----------
+
+    content_statement: ($) =>
+      seq(
+        alias($._control_flow_start, '@'),
+        alias('content', $.control_keyword),
+        '(',
+        repeat(';'),
+        field('name', $.identifier),
+        repeat(choice(';', field('reference', $.content_reference))),
+        ')',
+        field('body', $.statement_block),
+      ),
+
+    content_reference: ($) =>
+      seq(';', alias('let', $.special_keyword), $.identifier, repeat(seq(',', $.identifier))),
+
     // ---------- Switch Statement ----------
     //
     switch_statement: ($) =>
@@ -90,18 +109,20 @@ module.exports = grammar(HTML, {
 
     _switch_body_expression: ($) =>
       prec.left(
-        seq('(', field('value', $.expression), ')', field('body', $.switch_body)),
+        seq('(', repeat(';'), field('value', $._any_expression), repeat(';'), ')', field('body', $.switch_body)),
       ),
 
     switch_body: ($) =>
-      seq('{', repeat1(choice($.case_statement, $.default_statement)), '}'),
+      seq('{', repeat(choice($.case_statement, $.default_statement)), '}'),
 
     case_statement: ($) =>
       seq(
         alias($._control_flow_start, '@'),
         alias('case', $.control_keyword),
         '(',
+        repeat(';'),
         field('value', $._any_expression),
+        repeat(';'),
         ')',
         optional(field('body', $.statement_block)),
       ),
@@ -110,7 +131,21 @@ module.exports = grammar(HTML, {
       seq(
         alias($._control_flow_start, '@'),
         alias('default', $.control_keyword),
-        field('body', $.statement_block),
+        choice(
+          seq(optional(seq('(', repeat(';'), ')')), field('body', $.statement_block)),
+          seq(
+            alias('never', $.special_keyword),
+            optional(
+              seq(
+                '(',
+                optional(field('value', $._any_expression)),
+                repeat(seq(';', optional(field('value', $._any_expression)))),
+                ')',
+              ),
+            ),
+            ';',
+          ),
+        ),
       ),
 
     // ---------- Defer Statement ----------
@@ -149,41 +184,81 @@ module.exports = grammar(HTML, {
       seq(
         alias($._control_flow_start, '@'),
         alias('error', $.control_keyword),
+        optional($.error_parameters),
         field('body', $.statement_block),
       ),
 
-    defer_trigger: ($) =>
-      seq(
-        '(',
+    defer_trigger: ($) => {
+      const parameter = choice(
         field('condition', $.defer_trigger_condition),
-        optional(repeat(seq(';', field('condition', $.defer_trigger_condition)))),
-        ')',
-      ),
+        seq(alias('name', $.special_keyword), field('name', $.identifier)),
+      );
+      return seq('(', optional(parameter), repeat(seq(';', optional(parameter))), ')');
+    },
 
-    placeholder_minimum: ($) => seq('(', field('minimum', $.timed_expression), ')'),
+    placeholder_minimum: ($) => {
+      const parameter = field('minimum', $.timed_expression);
+      return seq('(', optional(parameter), repeat(seq(';', optional(parameter))), ')');
+    },
 
-    loading_condition: ($) =>
-      seq(
-        '(',
-        field('condition', $.timed_expression),
-        optional(seq(';', field('condition', $.timed_expression))),
-        ')',
-      ),
+    loading_condition: ($) => {
+      const parameter = field('condition', $.timed_expression);
+      return seq('(', optional(parameter), repeat(seq(';', optional(parameter))), ')');
+    },
 
     defer_trigger_condition: ($) =>
-      seq(
-        optional(alias('prefetch', $.prefetch_keyword)),
-        choice(
-          seq(alias('when', $.special_keyword), field('trigger', $._any_expression)),
-          seq(alias('on', $.special_keyword), field('trigger', $._primitive)),
+      choice(
+        seq(
+          optional(
+            choice(
+              alias('prefetch', $.prefetch_keyword),
+              alias('hydrate', $.hydrate_keyword),
+            ),
+          ),
+          choice(
+            seq(alias('when', $.special_keyword), field('trigger', $._any_expression)),
+            seq(
+              alias('on', $.special_keyword),
+              field('trigger', $._primitive),
+              repeat(seq(',', field('trigger', $._primitive))),
+            ),
+          ),
         ),
+        seq(alias('hydrate', $.hydrate_keyword), alias('never', $.special_keyword)),
       ),
 
     timed_expression: ($) =>
       seq(
         alias(choice('after', 'minimum'), $.special_keyword),
         field('value', $.number),
-        $.unit,
+        optional($.unit),
+      ),
+
+    // ---------- Boundary Statement ----------
+
+    boundary_statement: ($) =>
+      seq(
+        alias($._control_flow_start, '@'),
+        alias('boundary', $.control_keyword),
+        field('body', $.statement_block),
+      ),
+
+    error_parameters: ($) =>
+      seq(
+        '(',
+        optional($._error_parameter),
+        repeat(seq(';', optional($._error_parameter))),
+        ')',
+      ),
+
+    _error_parameter: ($) =>
+      choice(
+        seq(alias('when', $.special_keyword), field('condition', $._any_expression)),
+        seq(
+          optional(alias('let', $.special_keyword)),
+          field('alias', choice($.assignment_expression, $.identifier)),
+          repeat(seq(',', field('alias', choice($.assignment_expression, $.identifier)))),
+        ),
       ),
 
     // ---------- For Statement ----------
@@ -197,8 +272,8 @@ module.exports = grammar(HTML, {
       prec.left(
         seq(
           '(',
+          repeat(';'),
           field('declaration', $.for_declaration),
-          optional(field('reference', $.for_reference)),
           ')',
           field('body', $.statement_block),
         ),
@@ -213,12 +288,12 @@ module.exports = grammar(HTML, {
 
     for_declaration: ($) =>
       seq(
-        field('name', $.identifier),
-        alias('of', $.special_keyword),
-        field('value', $.expression),
+        $._for_of,
+        repeat(choice(';', field('reference', $.for_reference))),
         ';',
         alias('track', $.special_keyword),
-        field('track', $.expression),
+        field('track', $._any_expression),
+        repeat(choice(';', field('reference', $.for_reference))),
       ),
 
     for_reference: ($) =>
@@ -226,7 +301,17 @@ module.exports = grammar(HTML, {
         ';',
         alias('let', $.special_keyword),
         field('alias', $.assignment_expression),
-        repeat(seq(choice(';', ','), field('alias', $.assignment_expression))),
+        repeat(seq(',', field('alias', $.assignment_expression))),
+      ),
+
+    _for_of: ($) =>
+      choice(
+        seq(
+          field('name', $.identifier),
+          alias('of', $.special_keyword),
+          field('value', $._any_expression),
+        ),
+        seq('(', $._for_of, ')'),
       ),
 
     // ---------- If Statement ----------
@@ -258,8 +343,9 @@ module.exports = grammar(HTML, {
       prec.left(
         seq(
           '(',
+          repeat(';'),
           field('condition', $.if_condition),
-          optional(field('reference', $.if_reference)),
+          repeat(choice(';', field('reference', $.if_reference))),
           ')',
           field('consequence', $.statement_block),
         ),

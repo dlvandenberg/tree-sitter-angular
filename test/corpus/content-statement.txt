@@ -1,0 +1,137 @@
+=================
+Content statement
+=================
+
+<react-card>
+  @content(header) {
+    <h2>Header</h2>
+  }
+</react-card>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (content_statement
+      (control_keyword)
+      name: (identifier)
+      body: (statement_block
+        (element
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+    (end_tag
+      (tag_name))))
+
+================================
+Content statement with variables
+================================
+
+<react-list [items]="items">
+  @content(row; let item, index) {
+    <li>{{ index }} {{ item.name }}</li>
+  }
+</react-list>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))
+    (content_statement
+      (control_keyword)
+      name: (identifier)
+      reference: (content_reference
+        (special_keyword)
+        (identifier)
+        (identifier))
+      body: (statement_block
+        (element
+          (start_tag
+            (tag_name))
+          (interpolation
+            (expression
+              (identifier)))
+          (interpolation
+            (expression
+              (member_expression
+                object: (identifier)
+                property: (identifier))))
+          (end_tag
+            (tag_name)))))
+    (end_tag
+      (tag_name))))
+
+===========================================
+Content statement with a trailing separator
+===========================================
+
+<react-list>
+  @content(row; let item;) {
+    <li>{{ item }}</li>
+  }
+</react-list>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (content_statement
+      (control_keyword)
+      name: (identifier)
+      reference: (content_reference
+        (special_keyword)
+        (identifier))
+      body: (statement_block
+        (element
+          (start_tag
+            (tag_name))
+          (interpolation
+            (expression
+              (identifier)))
+          (end_tag
+            (tag_name)))))
+    (end_tag
+      (tag_name))))
+
+==========================================
+Content statement with a leading separator
+==========================================
+
+<react-card>
+  @content(;header) {
+    <h2>Header</h2>
+  }
+</react-card>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (content_statement
+      (control_keyword)
+      name: (identifier)
+      body: (statement_block
+        (element
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+    (end_tag
+      (tag_name))))
