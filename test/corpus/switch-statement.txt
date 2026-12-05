@@ -89,6 +89,217 @@ Switch case with ternary
               (tag_name))))))))
 
 ==============
+Switch exhaustive default
+==============
+
+@switch (shape.kind) {
+  @case ('circle') { <app-circle /> }
+  @default never;
+}
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    value: (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier)))
+    body: (switch_body
+      (case_statement
+        (control_keyword)
+        value: (expression
+          (string))
+        body: (statement_block
+          (element
+            (self_closing_tag
+              (tag_name)))))
+      (default_statement
+        (control_keyword)
+        (special_keyword)))))
+
+==============
+Switch exhaustive default with expression
+==============
+
+@switch (shape.kind) {
+  @case ('circle') { <app-circle /> }
+  @default never(shape);
+}
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    value: (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier)))
+    body: (switch_body
+      (case_statement
+        (control_keyword)
+        value: (expression
+          (string))
+        body: (statement_block
+          (element
+            (self_closing_tag
+              (tag_name)))))
+      (default_statement
+        (control_keyword)
+        (special_keyword)
+        value: (expression
+          (identifier))))))
+
+=============================================
+Switch exhaustive default with two parameters
+=============================================
+
+@switch (shape.kind) {
+  @case ('circle') {
+    <circle-cmp />
+  }
+  @default never(shape; kind);
+}
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    value: (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier)))
+    body: (switch_body
+      (case_statement
+        (control_keyword)
+        value: (expression
+          (string))
+        body: (statement_block
+          (element
+            (self_closing_tag
+              (tag_name)))))
+      (default_statement
+        (control_keyword)
+        (special_keyword)
+        value: (expression
+          (identifier))
+        value: (expression
+          (identifier))))))
+
+===============================================
+Switch exhaustive default with empty parameters
+===============================================
+
+@switch (shape.kind) {
+  @case ('circle') {
+    <circle-cmp />
+  }
+  @default never();
+}
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    value: (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier)))
+    body: (switch_body
+      (case_statement
+        (control_keyword)
+        value: (expression
+          (string))
+        body: (statement_block
+          (element
+            (self_closing_tag
+              (tag_name)))))
+      (default_statement
+        (control_keyword)
+        (special_keyword)))))
+
+===============================================
+Switch exhaustive default with extra separators
+===============================================
+
+@switch (shape.kind) {
+  @case ('circle') {
+    <circle-cmp />
+  }
+  @default never(;shape;);
+}
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    value: (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier)))
+    body: (switch_body
+      (case_statement
+        (control_keyword)
+        value: (expression
+          (string))
+        body: (statement_block
+          (element
+            (self_closing_tag
+              (tag_name)))))
+      (default_statement
+        (control_keyword)
+        (special_keyword)
+        value: (expression
+          (identifier))))))
+
+====================================
+Switch default with empty parameters
+====================================
+
+@switch (status) {
+  @case ('done') {
+    <p>Done</p>
+  }
+  @default () {
+    <p>Pending</p>
+  }
+}
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    value: (expression
+      (identifier))
+    body: (switch_body
+      (case_statement
+        (control_keyword)
+        value: (expression
+          (string))
+        body: (statement_block
+          (element
+            (start_tag
+              (tag_name))
+            (text)
+            (end_tag
+              (tag_name)))))
+      (default_statement
+        (control_keyword)
+        body: (statement_block
+          (element
+            (start_tag
+              (tag_name))
+            (text)
+            (end_tag
+              (tag_name))))))))
+
+==============
 Switch-default
 ==============
 
