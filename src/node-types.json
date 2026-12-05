@@ -319,7 +319,15 @@
           "named": true
         },
         {
+          "type": "entity",
+          "named": true
+        },
+        {
           "type": "event_binding",
+          "named": true
+        },
+        {
+          "type": "interpolation",
           "named": true
         },
         {
@@ -340,6 +348,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "attribute_value",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "binary_expression",
@@ -2648,11 +2661,19 @@
     "named": true,
     "fields": {},
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": false,
       "types": [
         {
           "type": "attribute_value",
+          "named": true
+        },
+        {
+          "type": "entity",
+          "named": true
+        },
+        {
+          "type": "interpolation",
           "named": true
         }
       ]
@@ -3738,10 +3759,6 @@
   },
   {
     "type": "attribute_name",
-    "named": true
-  },
-  {
-    "type": "attribute_value",
     "named": true
   },
   {
