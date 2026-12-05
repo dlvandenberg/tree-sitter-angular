@@ -18,6 +18,10 @@ const PREC = {
 module.exports = grammar(HTML, {
   name: 'angular',
 
+  // Angular's HTML lexer also skips U+00A0 and the control characters below a space between
+  // attributes (chars.isWhitespace). Text that starts with one still starts there.
+  extras: ($) => [$.comment, /[\t-\x20\xA0]+/],
+
   conflicts: ($) => [
     [$.arrow_function_parameters, $._primitive],
   ],
@@ -28,6 +32,7 @@ module.exports = grammar(HTML, {
       $._interpolation_end,
       $._control_flow_start,
       $._empty_quoted_string,
+      $._empty_attribute_value,
     ]),
 
   rules: {
@@ -41,8 +46,26 @@ module.exports = grammar(HTML, {
       ),
 
     // ---------- Overrides ----------
-    attribute_name: (_) => /[^<>\*.\[\]\(\)"'=\s]+/,
+    attribute_name: (_) => /[^<>\*.\[\]\(\)"'=\/\t-\x20\xA0]+/,
     text: (_) => /[^<>@{}&\s]([^<>@{}&]*[^<>@{}&\s])?/,
+
+    start_tag: ($) => seq('<', alias($._start_tag_name, $.tag_name), repeat($._tag_member), '>'),
+    script_start_tag: ($) =>
+      seq('<', alias($._script_start_tag_name, $.tag_name), repeat($._tag_member), '>'),
+    style_start_tag: ($) =>
+      seq('<', alias($._style_start_tag_name, $.tag_name), repeat($._tag_member), '>'),
+    self_closing_tag: ($) =>
+      seq('<', alias($._start_tag_name, $.tag_name), repeat($._tag_member), '/>'),
+    _tag_member: ($) =>
+      choice($.attribute, alias($._tag_comment, $.comment), alias($._unnamed_attribute, $.attribute)),
+    // An `=` after a name continues that attribute, so the `=` of a nameless one ranks lower.
+    _unnamed_attribute: ($) => seq(alias(token(prec(-1, '=')), '='), $._attribute_value),
+    // _consumeAttributeValue: a quoted value, or an unquoted one up to isNameEnd, which may be empty.
+    _attribute_value: ($) =>
+      choice($.attribute_value, $.quoted_attribute_value, $._empty_attribute_value),
+    attribute_value: (_) => /[^<>"'=\/\t-\x20\xA0]+/,
+    _tag_comment: (_) =>
+      token(prec(1, choice(seq('//', /[^\r\n]*/), seq('/*', /[^*]*\*+([^/*][^*]*\*+)*/, '/')))),
 
     // ----------- Statement block --------
     statement_block: ($) => prec.right(seq('{', repeat($._node), '}')),
@@ -500,7 +523,7 @@ module.exports = grammar(HTML, {
     _normal_attribute: ($) =>
       seq(
         $.attribute_name,
-        optional(seq('=', choice($.attribute_value, $.quoted_attribute_value))),
+        optional(seq('=', $._attribute_value)),
       ),
 
     // ---------- Expressions ---------

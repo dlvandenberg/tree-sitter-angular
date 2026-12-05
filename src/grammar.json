@@ -220,7 +220,7 @@
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "attribute"
+            "name": "_tag_member"
           }
         },
         {
@@ -249,7 +249,7 @@
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "attribute"
+            "name": "_tag_member"
           }
         },
         {
@@ -278,7 +278,7 @@
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "attribute"
+            "name": "_tag_member"
           }
         },
         {
@@ -307,7 +307,7 @@
           "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
-            "name": "attribute"
+            "name": "_tag_member"
           }
         },
         {
@@ -406,11 +406,11 @@
     },
     "attribute_name": {
       "type": "PATTERN",
-      "value": "[^<>\\*.\\[\\]\\(\\)\"'=\\s]+"
+      "value": "[^<>\\*.\\[\\]\\(\\)\"'=\\/\\t-\\x20\\xA0]+"
     },
     "attribute_value": {
       "type": "PATTERN",
-      "value": "[^<>\"'=\\s]+"
+      "value": "[^<>\"'=\\/\\t-\\x20\\xA0]+"
     },
     "entity": {
       "type": "PATTERN",
@@ -484,6 +484,117 @@
     "text": {
       "type": "PATTERN",
       "value": "[^<>@{}&\\s]([^<>@{}&]*[^<>@{}&\\s])?"
+    },
+    "_tag_member": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "attribute"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_tag_comment"
+          },
+          "named": true,
+          "value": "comment"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_unnamed_attribute"
+          },
+          "named": true,
+          "value": "attribute"
+        }
+      ]
+    },
+    "_unnamed_attribute": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "TOKEN",
+            "content": {
+              "type": "PREC",
+              "value": -1,
+              "content": {
+                "type": "STRING",
+                "value": "="
+              }
+            }
+          },
+          "named": false,
+          "value": "="
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_attribute_value"
+        }
+      ]
+    },
+    "_attribute_value": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "attribute_value"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "quoted_attribute_value"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "_empty_attribute_value"
+        }
+      ]
+    },
+    "_tag_comment": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PREC",
+        "value": 1,
+        "content": {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "//"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "[^\\r\\n]*"
+                }
+              ]
+            },
+            {
+              "type": "SEQ",
+              "members": [
+                {
+                  "type": "STRING",
+                  "value": "/*"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "[^*]*\\*+([^/*][^*]*\\*+)*"
+                },
+                {
+                  "type": "STRING",
+                  "value": "/"
+                }
+              ]
+            }
+          ]
+        }
+      }
     },
     "statement_block": {
       "type": "PREC_RIGHT",
@@ -2805,17 +2916,8 @@
                   "value": "="
                 },
                 {
-                  "type": "CHOICE",
-                  "members": [
-                    {
-                      "type": "SYMBOL",
-                      "name": "attribute_value"
-                    },
-                    {
-                      "type": "SYMBOL",
-                      "name": "quoted_attribute_value"
-                    }
-                  ]
+                  "type": "SYMBOL",
+                  "name": "_attribute_value"
                 }
               ]
             },
@@ -4031,7 +4133,7 @@
     },
     {
       "type": "PATTERN",
-      "value": "\\s+"
+      "value": "[\\t-\\x20\\xA0]+"
     }
   ],
   "conflicts": [
@@ -4093,6 +4195,10 @@
     {
       "type": "SYMBOL",
       "name": "_empty_quoted_string"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_empty_attribute_value"
     }
   ],
   "inline": [],
