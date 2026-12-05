@@ -1,5 +1,10 @@
 [
   {
+    "type": ".",
+    "named": false,
+    "fields": {}
+  },
+  {
     "type": "animation_binding",
     "named": true,
     "fields": {
@@ -63,11 +68,47 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
+          "type": "arrow_function",
+          "named": true
+        },
+        {
+          "type": "assignment_expression",
+          "named": true
+        },
+        {
+          "type": "binary_expression",
+          "named": true
+        },
+        {
           "type": "binding_name",
+          "named": true
+        },
+        {
+          "type": "conditional_expression",
+          "named": true
+        },
+        {
+          "type": "expression",
+          "named": true
+        },
+        {
+          "type": "nullish_coalescing_expression",
+          "named": true
+        },
+        {
+          "type": "regular_expression",
+          "named": true
+        },
+        {
+          "type": "ternary_expression",
+          "named": true
+        },
+        {
+          "type": "unary_expression",
           "named": true
         }
       ]
@@ -509,6 +550,16 @@
     "type": "binding_name",
     "named": true,
     "fields": {
+      "target": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
       "unit": {
         "multiple": true,
         "required": false,
@@ -3742,6 +3793,18 @@
     "named": true
   },
   {
+    "type": "bind-",
+    "named": false
+  },
+  {
+    "type": "bind-@",
+    "named": false
+  },
+  {
+    "type": "bindon-",
+    "named": false
+  },
+  {
     "type": "class_name",
     "named": true
   },
@@ -3793,6 +3856,14 @@
   {
     "type": "number",
     "named": true
+  },
+  {
+    "type": "on-",
+    "named": false
+  },
+  {
+    "type": "on-@",
+    "named": false
   },
   {
     "type": "pipe_operator",

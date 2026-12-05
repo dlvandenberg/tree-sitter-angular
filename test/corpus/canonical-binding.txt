@@ -1,0 +1,262 @@
+==============================================
+Canonical property, event and two-way bindings
+==============================================
+
+<input bind-value="v" bind-hidden on-input="f()" bindon-ngModel="m">
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (two_way_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))))
+
+======================================================================
+Canonical animation, attribute, class, style and global event bindings
+======================================================================
+
+<div bind-@fade="state" on-@fade.done="f()" bind-attr.role="r" bind-class.active="a" bind-style.width.px="w" on-window:resize="g()"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier))
+          trigger: (expression
+            (identifier))))
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier))))
+      (attribute
+        (event_binding
+          (binding_name
+            target: (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+let- and ref- prefixes stay attributes
+======================================
+
+<ng-template let-item="x" ref-tpl></ng-template>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)))
+    (end_tag
+      (tag_name))))
+
+==========================================================
+Binding names with letters beyond ASCII and leading digits
+==========================================================
+
+<div bind-título="value" bind-123="v" [123]="w" on-título="f()" bindon-modelo="m" bind-@título="t" on-@título.done="g()"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (two_way_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier))
+          trigger: (expression
+            (identifier))))
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Whitespace after a canonical prefix is an error
+:error
+==============================================
+
+<div bind- title="user.name"></div>
+<div on- click="f()"></div>
+
+---
+
+
+=================================
+Binding names that end with a dot
+=================================
+
+<div bind-title.="x" [title.]="y" on-click.="f()"></div>
+<div bind-title. extra="x"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+=======================================
+Animation trigger written with a bare @
+=======================================
+
+<div @fade @.disabled="" @fade.done></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier))))
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier))))
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier)
+            (identifier)))))
+    (end_tag
+      (tag_name))))
