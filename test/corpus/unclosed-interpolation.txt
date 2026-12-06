@@ -1,0 +1,193 @@
+========================================
+Interpolation without an end before a tag
+========================================
+
+<p>{{ a // x <b>c</b></p>
+<p>{{ a <b>c</b></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+=========================================================================
+Interpolation without an end before a comment, a quote or the end of input
+=========================================================================
+
+<p>{{ a <!-- c --></p>
+<p>x {{ 'b }} @if (c) { d } e</p>
+{{ f
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (comment)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (text))
+
+==============================================
+Interpolation without an end after a closed one
+==============================================
+
+<p>{{ a }} {{ b <b>c</b></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (text)
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+=================================================
+Interpolation without an end in a block and an ICU
+=================================================
+
+@if (a) { {{ b } <i>c</i> }
+{a, plural, =0 {{{ b <i>c</i>} other {d}}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (text)
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))))
+  (icu_expression
+    (expression
+      (identifier))
+    (icu_clause)
+    (icu_case
+      (icu_category)
+      (text)
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name))))
+    (icu_case
+      (icu_category)
+      (text))))
+
+======================================================
+Tag starts that do not end an interpolation
+======================================================
+
+<p>{{ a //<b> }}</p>
+<p>{{ 'x <é' }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (comment))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (string)))
+    (end_tag
+      (tag_name))))
+
+===========================================
+Text before an interpolation without an end
+===========================================
+
+<p>a {{ b <i>x</i></p>
+<p>a &lbrace;&lbrace; b</p>
+<p>x {{ y }} z {{ w</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (interpolation
+      (expression
+        (identifier)))
+    (text)
+    (end_tag
+      (tag_name))))

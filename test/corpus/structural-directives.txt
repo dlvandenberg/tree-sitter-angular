@@ -30,9 +30,11 @@ NgIf
           (identifier)
           (structural_expression
             (conditional_expression
-              (identifier)
+              (expression
+                (identifier))
               (conditional_operator)
-              (identifier))))))
+              (expression
+                (identifier)))))))
     (interpolation
       (expression
         (identifier)))
@@ -101,7 +103,8 @@ NgIf with alias
                 (pair
                   (identifier)
                   (expression
-                    (identifier)
+                    (expression
+                      (identifier))
                     (pipe_sequence
                       (pipe_operator)
                       (pipe_call
@@ -209,9 +212,11 @@ NgIf binary expression
           (identifier)
           (structural_expression
             (conditional_expression
-              left: (identifier)
+              left: (expression
+                (identifier))
               (conditional_operator)
-              right: (identifier))))))
+              right: (expression
+                (identifier)))))))
     (end_tag
       (tag_name)))
   (element
@@ -222,9 +227,11 @@ NgIf binary expression
           (identifier)
           (structural_expression
             (conditional_expression
-              left: (identifier)
+              left: (expression
+                (identifier))
               (conditional_operator)
-              right: (identifier))))))
+              right: (expression
+                (identifier)))))))
     (end_tag
       (tag_name))))
 
@@ -433,7 +440,8 @@ Template Outlet context
                   right: (expression
                     (identifier))))
               (ternary_operator)
-              consequence: (identifier)
+              consequence: (expression
+                (identifier))
               (ternary_operator)
               alternative: (expression
                 (identifier)))
@@ -474,11 +482,12 @@ Directive with parameters
             (identifier)
             (nullish_coalescing_expression
               (expression
-                (member_expression
-                  (identifier)
-                  (call_expression
+                (call_expression
+                  (member_expression
+                    (identifier)
                     (identifier))))
               (coalescing_operator)
-              (string))))))
+              (expression
+                (string)))))))
     (end_tag
       (tag_name))))

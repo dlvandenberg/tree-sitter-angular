@@ -135,7 +135,8 @@ other {some minutes ago}}
   (text)
   (icu_expression
     (expression
-      (identifier)
+      (expression
+        (identifier))
       (pipe_sequence
         (pipe_operator)
         (pipe_call

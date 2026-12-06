@@ -1,0 +1,178 @@
+=====================
+Interpolation comment
+=====================
+
+{{ a // note }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (identifier))
+    (comment)))
+
+===========================================
+Interpolation comment that consumes a brace
+===========================================
+
+{{ a //}} text }}
+{{ a //}} b } c
+
+---
+
+(document
+  (interpolation
+    (expression
+      (identifier))
+    (comment))
+  (text)
+  (interpolation
+    (expression
+      (identifier))
+    (comment))
+  (text))
+
+======================================================
+Interpolation comment before a tag or the end of input
+======================================================
+
+<p>{{ a //}}</p>
+{{ a //}}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (comment))
+    (end_tag
+      (tag_name)))
+  (interpolation
+    (expression
+      (identifier))
+    (comment)))
+
+==================================================================
+Text after an interpolation comment ends at the next interpolation
+==================================================================
+
+{{ a //}} and {{ b }}
+{{ a //}}}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (identifier))
+    (comment))
+  (text)
+  (interpolation
+    (expression
+      (identifier)))
+  (interpolation
+    (expression
+      (identifier))
+    (comment))
+  (text))
+
+============================================
+Escaped brace after an interpolation comment
+============================================
+
+{{ a //\}} b }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (identifier))
+    (comment))
+  (text))
+
+================================================================
+Text after an interpolation token goes on to where the text ends
+================================================================
+
+<p>{{ a //}} b }} c {{ d</p>
+<p>{{ a //}} b }} c & d</p>
+<p>{{ a //}} b }} c &amp; d</p>
+<p>{{ a //}} b }} c {{ d }}</p>
+<p>{{ a //}} b }} c &lbrace;&lbrace; d</p>
+@if (x) { {{ a //}} b }} c }
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (comment))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (comment))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (comment))
+    (text)
+    (entity)
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (comment))
+    (text)
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (comment))
+    (text)
+    (end_tag
+      (tag_name)))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier)))
+    (statement_block
+      (interpolation
+        (expression
+          (identifier))
+        (comment))
+      (text))))

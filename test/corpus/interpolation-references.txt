@@ -1,0 +1,261 @@
+==========================================
+Interpolation braces as character references
+==========================================
+
+<p>{{ a &#125;&#125;</p>
+<p>{{ a &rbrace;&rcub; b }}</p>
+<p>{{ a &#x7d;&#X7D;</p>
+<p>&#123;&#123;name&#125;&#125;</p>
+<p>&lbrace;&lcub; name &rbrace;&rcub;</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name))))
+
+=================================================
+Quotes as character references in an interpolation
+=================================================
+
+<p>{{ a && &quot;x&quot; }}</p>
+<p>{{ 'a&bsol;' }}</p>
+<p>&#123;&#123; a <b>x</b></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+=========================================================
+Interpolation comment that consumes a brace in a block or an ICU
+=========================================================
+
+@if (x) { {{ a //}} b {{ 'c }} }
+{n, plural, =1 { {{ a //}} b {{ 'c }} } other {x}}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier)))
+    (statement_block
+      (interpolation
+        (expression
+          (identifier))
+        (comment))
+      (text)))
+  (icu_expression
+    (expression
+      (identifier))
+    (icu_clause)
+    (icu_case
+      (icu_category)
+      (interpolation
+        (expression
+          (identifier))
+        (comment))
+      (text))
+    (icu_case
+      (icu_category)
+      (text))))
+
+=====================================================
+String literals that character references delimit
+=====================================================
+
+<p>{{ &quot;a&quot; }}</p>
+<p>{{ &quot; }} &quot; &#125;&#125;</p>
+<p>{{ &grave;a&grave; }}</p>
+<p>{{ 'a&apos; }} }</p>
+<p>{{ "a&quot; }}</p>
+<p>{{ &#39;b&#x27; }}</p>
+<p>{{ &QUOT;c&quot; }}</p>
+<p>{{ {&quot;k&quot;: 1} }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (string)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (string)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (string)))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (string)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (string)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (string)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (object
+          (pair
+            (string)
+            (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
+
+===============================================
+String literals after a '&' that no ';' follows
+===============================================
+
+<p>{{ '&' //}} {{ 'a&apos;b' }}</p>
+{{ a && 'it&apos;s' }}
+{{ 'a&b' + 'c&apos;d' }}
+{{ a && "b&quot;" }}
+{{ 'a&b&apos;' }}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (string))
+      (comment))
+    (interpolation
+      (expression
+        (string)))
+    (end_tag
+      (tag_name)))
+  (interpolation
+    (conditional_expression
+      (expression
+        (identifier))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (binary_expression
+      (expression
+        (string))
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (identifier))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (expression
+      (string))))
