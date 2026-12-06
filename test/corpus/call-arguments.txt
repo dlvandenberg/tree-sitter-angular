@@ -1,0 +1,152 @@
+==========================================
+Binary expression as a later call argument
+==========================================
+
+{{ f(a, b * c) }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (call_expression
+        function: (identifier)
+        arguments: (arguments
+          (expression
+            (identifier))
+          (binary_expression
+            left: (expression
+              (identifier))
+            right: (expression
+              (identifier))))))))
+
+=====================================
+Ternary expression as a call argument
+=====================================
+
+{{ f(a ? b : c, d) }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (call_expression
+        function: (identifier)
+        arguments: (arguments
+          (ternary_expression
+            condition: (expression
+              (identifier))
+            (ternary_operator)
+            consequence: (expression
+              (identifier))
+            (ternary_operator)
+            alternative: (expression
+              (identifier)))
+          (expression
+            (identifier)))))))
+
+===========================================
+Logical expression as a later call argument
+===========================================
+
+<button (click)="select(item, $event.shiftKey || $event.metaKey)"></button>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (expression
+                  (identifier))
+                (conditional_expression
+                  left: (expression
+                    (member_expression
+                      object: (identifier)
+                      property: (identifier)))
+                  (conditional_operator)
+                  right: (expression
+                    (member_expression
+                      object: (identifier)
+                      property: (identifier))))))))))
+    (end_tag
+      (tag_name))))
+
+===========================================
+Nullish coalescing as a later call argument
+===========================================
+
+{{ format(value, 'short', locale ?? 'en') }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (call_expression
+        function: (identifier)
+        arguments: (arguments
+          (expression
+            (identifier))
+          (expression
+            (string))
+          (nullish_coalescing_expression
+            condition: (expression
+              (identifier))
+            (coalescing_operator)
+            default: (expression
+              (string))))))))
+
+=========================================
+Unary expression as a later call argument
+=========================================
+
+{{ greet(a, !b) }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (call_expression
+        function: (identifier)
+        arguments: (arguments
+          (expression
+            (identifier))
+          (unary_expression
+            operator: (unary_operator)
+            value: (expression
+              (identifier))))))))
+
+=========================================
+Piped expression as a later call argument
+=========================================
+
+{{ format(value, date | async) }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (call_expression
+        function: (identifier)
+        arguments: (arguments
+          (expression
+            (identifier))
+          (expression
+            (expression
+              (identifier))
+            pipes: (pipe_sequence
+              (pipe_operator)
+              (pipe_call
+                name: (identifier)))))))))

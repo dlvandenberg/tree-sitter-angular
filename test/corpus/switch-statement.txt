@@ -77,9 +77,10 @@ Switch case with ternary
                   right: (expression
                     (string))))))
           (ternary_operator)
-          consequence: (member_expression
-            object: (identifier)
-            property: (identifier))
+          consequence: (expression
+            (member_expression
+              object: (identifier)
+              property: (identifier)))
           (ternary_operator)
           alternative: (expression
             (string)))

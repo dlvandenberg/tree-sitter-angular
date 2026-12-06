@@ -97,17 +97,17 @@ In member call expression
 (document
   (interpolation
     (expression
-      (member_expression
-        object: (identifier)
-        call: (call_expression
-          function: (identifier)
-          arguments: (arguments
-            (arrow_function
-              parameters: (identifier)
-              body: (expression
-                (member_expression
-                  object: (identifier)
-                  property: (identifier))))))))))
+      (call_expression
+        function: (member_expression
+          object: (identifier)
+          property: (identifier))
+        arguments: (arguments
+          (arrow_function
+            parameters: (identifier)
+            body: (expression
+              (member_expression
+                object: (identifier)
+                property: (identifier)))))))))
 
 ===========================
 In property binding
@@ -126,17 +126,17 @@ In property binding
           (binding_name
             (identifier))
           (expression
-            (member_expression
-              object: (identifier)
-              call: (call_expression
-                function: (identifier)
-                arguments: (arguments
-                  (arrow_function
-                    parameters: (identifier)
-                    body: (expression
-                      (member_expression
-                        object: (identifier)
-                        property: (identifier)))))))))))))
+            (call_expression
+              function: (member_expression
+                object: (identifier)
+                property: (identifier))
+              arguments: (arguments
+                (arrow_function
+                  parameters: (identifier)
+                  body: (expression
+                    (member_expression
+                      object: (identifier)
+                      property: (identifier))))))))))))
 
 ===========================
 In event binding
@@ -155,20 +155,20 @@ In event binding
           (binding_name
             (identifier))
           (expression
-            (member_expression
-              object: (identifier)
-              call: (call_expression
-                function: (identifier)
-                arguments: (arguments
-                  (arrow_function
-                    parameters: (arrow_function_parameters
-                      (identifier)
+            (call_expression
+              function: (member_expression
+                object: (identifier)
+                property: (identifier))
+              arguments: (arguments
+                (arrow_function
+                  parameters: (arrow_function_parameters
+                    (identifier)
+                    (identifier))
+                  body: (binary_expression
+                    left: (expression
                       (identifier))
-                    body: (binary_expression
-                      left: (expression
-                        (identifier))
-                      right: (expression
-                        (identifier)))))))))))))
+                    right: (expression
+                      (identifier))))))))))))
 
 ===========================
 Arrow returning object via group

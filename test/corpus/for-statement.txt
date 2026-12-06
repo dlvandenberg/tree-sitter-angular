@@ -91,11 +91,12 @@ For with pipes
       name: (identifier)
       (special_keyword)
       value: (expression
-        (identifier)
+        (expression
+          (identifier))
         pipes: (pipe_sequence
           (pipe_operator)
           (pipe_call
-           name: (identifier))))
+            name: (identifier))))
       (special_keyword)
       track: (expression
         (member_expression

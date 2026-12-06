@@ -1,0 +1,63 @@
+============================
+Array with a ternary element
+============================
+
+<div [class]="[base, active ? 'on' : 'off']"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier))
+          (expression
+            (array
+              (expression
+                (identifier))
+              (ternary_expression
+                condition: (expression
+                  (identifier))
+                (ternary_operator)
+                consequence: (expression
+                  (string))
+                (ternary_operator)
+                alternative: (expression
+                  (string))))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Array with binary and nullish elements
+======================================
+
+<div [items]="[a + b, first ?? 'none']"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (array
+              (binary_expression
+                left: (expression
+                  (identifier))
+                right: (expression
+                  (identifier)))
+              (nullish_coalescing_expression
+                condition: (expression
+                  (identifier))
+                (coalescing_operator)
+                default: (expression
+                  (string))))))))
+    (end_tag
+      (tag_name))))

@@ -128,9 +128,11 @@ Nested if
     (control_keyword)
     condition: (if_condition
       (conditional_expression
-        left: (identifier)
+        left: (expression
+          (identifier))
         (conditional_operator)
-        right: (identifier)))
+        right: (expression
+          (identifier))))
     consequence: (statement_block
       (element
         (start_tag
@@ -178,7 +180,8 @@ If with reference
     (control_keyword)
     condition: (if_condition
       (expression
-        (identifier)
+        (expression
+          (identifier))
         pipes: (pipe_sequence
           (pipe_operator)
           (pipe_call
@@ -192,7 +195,8 @@ If with reference
           (tag_name))
         (interpolation
           (expression
-            (identifier)
+            (expression
+              (identifier))
             pipes: (pipe_sequence
               (pipe_operator)
               (pipe_call
@@ -230,7 +234,8 @@ If with object reference
           (tag_name))
         (interpolation
           (expression
-            (identifier)
+            (expression
+              (identifier))
             pipes: (pipe_sequence
               (pipe_operator)
               (pipe_call
