@@ -155,7 +155,7 @@ const decodeReferences = (angular) => {
     }
   };
   const reach = (name) => {
-    if (!reached.has(name)) {
+    if (!reached.has(name) && name in rules) {
       reached.add(name);
       rules[name] = decode(rules[name]);
     }
@@ -187,6 +187,13 @@ module.exports = grammar(HTML, {
       $._control_flow_start,
       $._empty_quoted_string,
       $._empty_attribute_value,
+      $._double_quoted_value_text,
+      $._single_quoted_value_text,
+      $._unquoted_value_text,
+      $._brace_before_entity,
+      $._unquoted_value_end,
+      $._reference_string,
+      $._reference_template_string,
     ]),
 
   rules: {
@@ -219,7 +226,7 @@ module.exports = grammar(HTML, {
     _unnamed_attribute: ($) => seq(alias(token(prec(-1, '=')), '='), $._attribute_value),
     // _consumeAttributeValue: a quoted value, or an unquoted one up to isNameEnd, which may be empty.
     _attribute_value: ($) =>
-      choice($.attribute_value, $.quoted_attribute_value, $._empty_attribute_value),
+      choice($._unquoted_attribute_value, $.quoted_attribute_value, $._empty_attribute_value),
     attribute_value: (_) => /[^<>"'=\/\t-\x20\xA0]+/,
     _tag_comment: (_) =>
       token(prec(1, choice(seq('//', /[^\r\n]*/), seq('/*', /[^*]*\*+([^/*][^*]*\*+)*/, '/')))),
@@ -836,6 +843,50 @@ module.exports = grammar(HTML, {
         optional(seq('=', $._attribute_value)),
       ),
 
+    // A plain attribute value with interpolations in it, which Angular turns into a property
+    // binding (_consumeAttributeValue in its lexer, then parsePropertyInterpolation). Neighboring
+    // text tokens make one attribute_value, as in Angular's lexer (scan_attribute_value).
+    quoted_attribute_value: ($) =>
+      choice(
+        seq(
+          "'",
+          repeat(
+            choice(
+              alias(prec.right(repeat1($._single_quoted_value_text)), $.attribute_value),
+              $.entity,
+              $.interpolation,
+              $._brace_before_entity,
+            ),
+          ),
+          "'",
+        ),
+        seq(
+          '"',
+          repeat(
+            choice(
+              alias(prec.right(repeat1($._double_quoted_value_text)), $.attribute_value),
+              $.entity,
+              $.interpolation,
+              $._brace_before_entity,
+            ),
+          ),
+          '"',
+        ),
+      ),
+
+    _unquoted_attribute_value: ($) =>
+      seq(
+        repeat1(
+          choice(
+            alias(prec.right(repeat1($._unquoted_value_text)), $.attribute_value),
+            $.entity,
+            $.interpolation,
+            $._brace_before_entity,
+          ),
+        ),
+        $._unquoted_value_end,
+      ),
+
     // ---------- Expressions ---------
     // untagged template literal
     template_string: ($) =>
@@ -926,6 +977,7 @@ module.exports = grammar(HTML, {
         $.identifier,
         $.string,
         $.template_string,
+        alias($._reference_template_string, $.template_string),
         $.number,
         $.group,
         $.call_expression,
@@ -964,6 +1016,7 @@ module.exports = grammar(HTML, {
     // String
     string: ($) =>
       choice(
+        $._reference_string,
         seq(
           $._double_quote,
           repeat(choice(token.immediate(/[^"]/), $._escape_sequence)),

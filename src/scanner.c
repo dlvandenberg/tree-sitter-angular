@@ -1,3 +1,4 @@
+#include "interpolation.h"
 #include "tag.h"
 #include "tree_sitter/parser.h"
 
@@ -18,10 +19,21 @@ enum TokenType {
   CONTROL_FLOW_START,
   EMPTY_QUOTED_STRING,
   EMPTY_ATTRIBUTE_VALUE,
+  DOUBLE_QUOTED_VALUE_TEXT,
+  SINGLE_QUOTED_VALUE_TEXT,
+  UNQUOTED_VALUE_TEXT,
+  BRACE_BEFORE_ENTITY,
+  UNQUOTED_VALUE_END,
+  REFERENCE_STRING,
+  REFERENCE_TEMPLATE_STRING,
 };
 
 typedef struct {
   Array(Tag) tags;
+  PendingText text;
+  // Bit i says whether the i-th string literal in single or double quotes that holds a '&' in the
+  // open interpolation starts where Angular decodes no references (interpolation_closes).
+  uint32_t literal_strings;
 } Scanner;
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
@@ -30,44 +42,94 @@ static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
 
 static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
 
-static unsigned serialize(Scanner *scanner, char *buffer) {
-  uint16_t tag_count =
-      scanner->tags.size > UINT16_MAX ? UINT16_MAX : scanner->tags.size;
-  uint16_t serialized_tag_count = 0;
+static bool in_interpolation(Scanner *scanner) {
+  return scanner->tags.size > 0 && array_back(&scanner->tags)->type == INTERPOLATION;
+}
 
-  unsigned size = sizeof(tag_count);
-  memcpy(&buffer[size], &tag_count, sizeof(tag_count));
-  size += sizeof(tag_count);
+// ---------- Serialized state ----------
+//
+// The pending text in two bytes, then a varint that holds the number of tags shifted left by two,
+// a bit for an open interpolation, whose tag is always the last one, and a bit for the
+// literal_strings that follow in four bytes. Then one record per tag from the bottom of the stack,
+// until the buffer is full:
+// - a tag type up to END_, other than CUSTOM, in one byte,
+// - CUSTOM, the name's length in a byte, or 0 and the length in two bytes, then the name,
+// - END_ + n, a custom tag with the same name as the one n levels below it.
+// Tags that don't fit come back as END_, which matches no end tag.
 
-  for (; serialized_tag_count < tag_count; serialized_tag_count++) {
-    Tag tag = scanner->tags.contents[serialized_tag_count];
+#define MAX_NAME_DISTANCE (UINT8_MAX - END_)
 
-    if (tag.type == CUSTOM) {
-      unsigned name_length = tag.custom_tag_name.size;
-      if (name_length > UINT8_MAX) {
-        name_length = UINT8_MAX;
-      }
+static unsigned write_varint(unsigned char *buffer, unsigned size, uint32_t value) {
+  for (; value > 0x7F; value >>= 7) {
+    buffer[size++] = (unsigned char)(value | 0x80);
+  }
+  buffer[size++] = (unsigned char)value;
+  return size;
+}
 
-      if (size + 2 + name_length >= TREE_SITTER_SERIALIZATION_BUFFER_SIZE) {
-        break;
-      }
-
-      // TODO try to cast to char
-      buffer[size++] =
-          (unsigned char)tag.type; // <-- This is because otherwise it is read
-                                   // as a negative value
-      buffer[size++] = (unsigned char)name_length;
-      strncpy(&buffer[size], tag.custom_tag_name.contents, name_length);
-      size += name_length;
-    } else {
-      if (size + 1 >= TREE_SITTER_SERIALIZATION_BUFFER_SIZE) {
-        break;
-      }
-      buffer[size++] = (char)tag.type;
+static uint32_t read_varint(const unsigned char *buffer, unsigned *size) {
+  uint32_t value = 0;
+  for (unsigned shift = 0;; shift += 7) {
+    unsigned char byte = buffer[(*size)++];
+    value |= (uint32_t)(byte & 0x7F) << shift;
+    if (byte < 0x80) {
+      return value;
     }
   }
+}
 
-  memcpy(&buffer[0], &serialized_tag_count, sizeof(serialized_tag_count));
+// How many levels below the tag at `index` the nearest tag with the same custom name is, or 0 when
+// no record can say so.
+static unsigned same_name_distance(Scanner *scanner, unsigned index) {
+  Tag *tag = &scanner->tags.contents[index];
+  for (unsigned distance = 1; distance <= MAX_NAME_DISTANCE && distance <= index; distance++) {
+    if (tag_eq(&scanner->tags.contents[index - distance], tag)) {
+      return distance;
+    }
+  }
+  return 0;
+}
+
+static unsigned serialize(Scanner *scanner, char *buffer) {
+  unsigned char *bytes = (unsigned char *)buffer;
+  bool interpolation = in_interpolation(scanner);
+  bool literal_strings = scanner->literal_strings != 0;
+  unsigned tag_count = scanner->tags.size - interpolation;
+  uint16_t text = pack_text(scanner->text);
+  bytes[0] = (unsigned char)text;
+  bytes[1] = (unsigned char)(text >> 8);
+  unsigned size = write_varint(bytes, 2, tag_count << 2 | interpolation << 1 | literal_strings);
+  if (literal_strings) {
+    memcpy(&bytes[size], &scanner->literal_strings, sizeof(scanner->literal_strings));
+    size += sizeof(scanner->literal_strings);
+  }
+
+  for (unsigned i = 0; i < tag_count; i++) {
+    Tag *tag = &scanner->tags.contents[i];
+    unsigned distance = tag->type == CUSTOM ? same_name_distance(scanner, i) : 0;
+    unsigned name_length = tag->custom_tag_name.size;
+    bool long_name = name_length > UINT8_MAX;
+    unsigned record_size = tag->type != CUSTOM || distance ? 1 : 2 + 2 * long_name + name_length;
+    if (size + record_size > TREE_SITTER_SERIALIZATION_BUFFER_SIZE) {
+      break;
+    }
+    if (distance) {
+      bytes[size++] = (unsigned char)(END_ + distance);
+    } else if (tag->type != CUSTOM) {
+      bytes[size++] = (unsigned char)tag->type;
+    } else {
+      bytes[size++] = CUSTOM;
+      if (long_name) {
+        bytes[size++] = 0;
+        bytes[size++] = (unsigned char)name_length;
+        bytes[size++] = (unsigned char)(name_length >> 8);
+      } else {
+        bytes[size++] = (unsigned char)name_length;
+      }
+      memcpy(&bytes[size], tag->custom_tag_name.contents, name_length);
+      size += name_length;
+    }
+  }
   return size;
 }
 
@@ -75,47 +137,58 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   for (unsigned i = 0; i < scanner->tags.size; i++) {
     tag_free(&scanner->tags.contents[i]);
   }
-
   array_clear(&scanner->tags);
+  scanner->text = (PendingText){0};
+  scanner->literal_strings = 0;
+  if (length == 0) {
+    return;
+  }
 
-  if (length > 0) {
-    unsigned size = 0;
-    uint16_t tag_count = 0;
-    uint16_t serialized_tag_count = 0;
+  const unsigned char *bytes = (const unsigned char *)buffer;
+  scanner->text = unpack_text(bytes[0] | bytes[1] << 8);
+  unsigned size = 2;
+  uint32_t header = read_varint(bytes, &size);
+  if (header & 1) {
+    memcpy(&scanner->literal_strings, &bytes[size], sizeof(scanner->literal_strings));
+    size += sizeof(scanner->literal_strings);
+  }
+  bool interpolation = header >> 1 & 1;
+  unsigned tag_count = header >> 2;
+  array_reserve(&scanner->tags, tag_count + interpolation);
 
-    memcpy(&serialized_tag_count, &buffer[size], sizeof(serialized_tag_count));
-    size += sizeof(serialized_tag_count);
-
-    memcpy(&tag_count, &buffer[size], sizeof(tag_count));
-    size += sizeof(tag_count);
-
-    array_reserve(&scanner->tags, tag_count);
-
-    if (tag_count > 0) {
-      unsigned iter = 0;
-
-      for (iter = 0; iter < serialized_tag_count; iter++) {
-        Tag tag = tag_new();
-
-        // Try to cast to char
-        tag.type =
-            (unsigned char)buffer[size++]; // <-- This is because otherwise it
-                                           // is read as a negative value
-        if (tag.type == CUSTOM) {
-          uint16_t name_length = (uint8_t)buffer[size++];
-          array_reserve(&tag.custom_tag_name, name_length);
-          tag.custom_tag_name.size = name_length;
-          memcpy(tag.custom_tag_name.contents, &buffer[size], name_length);
-          size += name_length;
-        }
-        array_push(&scanner->tags, tag);
+  while (size < length) {
+    Tag tag = tag_new();
+    unsigned type = bytes[size++];
+    unsigned name_length = 0;
+    const char *name = NULL;
+    if (type > END_) {
+      String *same = &scanner->tags.contents[scanner->tags.size - (type - END_)].custom_tag_name;
+      name_length = same->size;
+      name = same->contents;
+    } else if (type == CUSTOM) {
+      name_length = bytes[size++];
+      if (name_length == 0) {
+        name_length = bytes[size] | bytes[size + 1] << 8;
+        size += 2;
       }
-      // add zero tags if we didn't read enough, this is because the
-      // buffer had no more room but we held more tags.
-      for (; iter < tag_count; iter++) {
-        array_push(&scanner->tags, tag_new());
-      }
+      name = (const char *)&bytes[size];
+      size += name_length;
     }
+    if (name) {
+      tag.type = CUSTOM;
+      array_reserve(&tag.custom_tag_name, name_length);
+      tag.custom_tag_name.size = name_length;
+      memcpy(tag.custom_tag_name.contents, name, name_length);
+    } else {
+      tag.type = type;
+    }
+    array_push(&scanner->tags, tag);
+  }
+  while (scanner->tags.size < tag_count) {
+    array_push(&scanner->tags, tag_new());
+  }
+  if (interpolation) {
+    array_push(&scanner->tags, ((Tag){INTERPOLATION, {0}}));
   }
 }
 
@@ -334,10 +407,167 @@ static bool block_name_follows(TSLexer *lexer) {
   return false;
 }
 
+// chars.isWhitespace in Angular's packages/compiler/src/chars.ts, which its HTML lexer uses.
+static bool is_html_whitespace(int32_t c) { return (c >= '\t' && c <= ' ') || c == 0xA0; }
+
+// isNameEnd in packages/compiler/src/ml_parser/lexer.ts.
+static bool is_unquoted_value_end(int32_t c) {
+  return is_html_whitespace(c) || c == '>' || c == '<' || c == '/' || c == '\'' || c == '"' ||
+         c == '=' || c == '\0';
+}
+
+// Reads the next character of an attribute value as read_character does, and says whether it is a
+// character reference that the lexer makes an entity of: one outside an interpolation token.
+static int32_t read_value_character(TemplateLexer *raw, Context context, TSLexer *lexer,
+                                    bool *entity) {
+  *entity = false;
+  if (raw->interpolation || raw->step != RAW_CHECK || lexer->lookahead != '&') {
+    return read_character(raw, context, lexer);
+  }
+  advance(lexer);
+  Reference reference = read_reference(lexer, false);
+  *entity = reference.entity;
+  return reference.character;
+}
+
+// A part of an attribute value. Angular's lexer reads the value up to its end with interpolations
+// and entities in it (_consumeAttributeValue and _consumeWithInterpolation in
+// packages/compiler/src/ml_parser/lexer.ts), and the binding parser splits the decoded value. Text
+// ends before a "{{" that the parser closes within the value, and before an entity, which the
+// grammar's entity reads. After a "{{" without an end, the rest of the value is text. After an
+// interpolation whose interpolation token goes on, such as "{{ a //}}", the lexer reads on in that
+// token, where a backslash hides the next character from the end of the value.
+//
+// A '{' that an entity follows is text up to the entity, unless the entity is a '{' and the two
+// start an interpolation that the parser closes. Only the text after the entity tells, so the
+// scanner reads on, ends the text before the '{' or returns an empty BRACE_BEFORE_ENTITY there,
+// and keeps what it found for the next token. The grammar joins the text on both sides of that
+// end, as Angular's lexer joins neighboring text tokens (mergeTextTokens).
+static bool scan_attribute_value(Scanner *scanner, TSLexer *lexer, Context context,
+                                 enum TokenType text_symbol, PendingText pending) {
+  lexer->result_symbol = text_symbol;
+  lexer->mark_end(lexer);
+  TemplateLexer raw = pending.kind == IN_INTERPOLATION_TOKEN ? pending.lexer : (TemplateLexer){0};
+  bool text = false;
+  for (;;) {
+    TemplateLexer before = raw;
+    bool entity;
+    int32_t c = read_value_character(&raw, context, lexer, &entity);
+    if (c == END_OF_TEXT) {
+      return text;
+    }
+    if (c == '{' && may_be_brace(lexer)) {
+      if (pending.kind == BRACE_TEXT) {
+        lexer->mark_end(lexer);
+        return true;
+      }
+      bool second_entity;
+      c = read_value_character(&raw, context, lexer, &second_entity);
+      if (!entity && second_entity && pending.kind != BRACE_INTERPOLATION) {
+        uint32_t literal_strings;
+        bool closes = c == '{' && interpolation_closes(&raw, context, lexer, &literal_strings);
+        scanner->text = (PendingText){closes ? BRACE_INTERPOLATION : BRACE_TEXT};
+        if (!text) {
+          lexer->result_symbol = BRACE_BEFORE_ENTITY;
+        }
+        return true;
+      }
+      if (c == '{') {
+        if (!text) {
+          lexer->mark_end(lexer);
+        }
+        uint32_t literal_strings;
+        if (interpolation_closes(&raw, context, lexer, &literal_strings)) {
+          if (text && before.interpolation) {
+            scanner->text = (PendingText){IN_INTERPOLATION_TOKEN, before};
+          } else if (!text) {
+            array_push(&scanner->tags, ((Tag){INTERPOLATION, {0}}));
+            if (raw.interpolation) {
+              scanner->text = (PendingText){AFTER_EXPRESSION, raw};
+            }
+            scanner->literal_strings = literal_strings;
+            lexer->result_symbol = INTERPOLATION_START;
+          }
+          return true;
+        }
+        if (entity) {
+          return text;
+        }
+        // Only a "{{" written as itself starts an interpolation token, which takes the rest.
+        lexer->mark_end(lexer);
+        return true;
+      }
+    }
+    if (entity) {
+      return text;
+    }
+    lexer->mark_end(lexer);
+    text = true;
+    if (c == END_OF_TEXT) {
+      return true;
+    }
+  }
+}
+
+// The "}}" that ends an interpolation, each brace written as itself or as a character reference.
+static bool scan_interpolation_end(Scanner *scanner, TSLexer *lexer, PendingText pending) {
+  if (!in_interpolation(scanner) || !read_closing_brace(lexer) || !read_closing_brace(lexer)) {
+    return false;
+  }
+  lexer->mark_end(lexer);
+  pop_tag(scanner);
+  scanner->literal_strings = 0;
+  if (pending.kind == AFTER_EXPRESSION) {
+    scanner->text = (PendingText){IN_INTERPOLATION_TOKEN, pending.lexer};
+  }
+  lexer->result_symbol = INTERPOLATION_END;
+  return true;
+}
+
+// A string literal in an interpolation that holds a '&', where the grammar's own rules can't tell how
+// Angular decodes it, or a template literal that a reference opens, closes or escapes. A string in
+// single or double quotes takes its start state from literal_strings.
+static bool scan_reference_string(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
+  bool template_literal = lexer->lookahead == '`';
+  StringLiteral string =
+      scan_string_literal(lexer, !template_literal && (scanner->literal_strings & 1));
+  if (string.quote == '`') {
+    lexer->result_symbol = REFERENCE_TEMPLATE_STRING;
+    return string.reference && valid_symbols[REFERENCE_TEMPLATE_STRING];
+  }
+  lexer->result_symbol = REFERENCE_STRING;
+  if (!string.quote || !string.ampersand || !valid_symbols[REFERENCE_STRING]) {
+    return false;
+  }
+  scanner->literal_strings >>= 1;
+  return true;
+}
+
 static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
+  PendingText pending = scanner->text;
+  if (pending.kind != AFTER_EXPRESSION) {
+    scanner->text = (PendingText){0};
+  }
+
   if (valid_symbols[RAW_TEXT] && !valid_symbols[START_TAG_NAME] &&
       !valid_symbols[END_TAG_NAME]) {
     return scan_raw_text(scanner, lexer);
+  }
+
+  if (valid_symbols[UNQUOTED_VALUE_END] && !valid_symbols[RAW_TEXT] &&
+      is_unquoted_value_end(lexer->lookahead)) {
+    lexer->result_symbol = UNQUOTED_VALUE_END;
+    return true;
+  }
+
+  if (valid_symbols[DOUBLE_QUOTED_VALUE_TEXT] && !valid_symbols[RAW_TEXT]) {
+    return scan_attribute_value(scanner, lexer, IN_DOUBLE_QUOTED_VALUE, DOUBLE_QUOTED_VALUE_TEXT,
+                                pending);
+  }
+
+  if (valid_symbols[SINGLE_QUOTED_VALUE_TEXT] && !valid_symbols[RAW_TEXT]) {
+    return scan_attribute_value(scanner, lexer, IN_SINGLE_QUOTED_VALUE, SINGLE_QUOTED_VALUE_TEXT,
+                                pending);
   }
 
   // U+00A0 is whitespace in the extras too, so a token after it, such as the `@` of a block, still
@@ -353,6 +583,25 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
        lexer->lookahead == '<' || lexer->lookahead == '=')) {
     lexer->result_symbol = EMPTY_ATTRIBUTE_VALUE;
     return true;
+  }
+
+  if (valid_symbols[UNQUOTED_VALUE_TEXT] && !valid_symbols[RAW_TEXT]) {
+    // Before the first part, Angular skips whitespace after the `=`, U+00A0 included
+    // (_consumeAttribute in packages/compiler/src/ml_parser/lexer.ts).
+    while (!valid_symbols[UNQUOTED_VALUE_END] && is_html_whitespace(lexer->lookahead)) {
+      skip(lexer);
+    }
+    return scan_attribute_value(scanner, lexer, IN_UNQUOTED_VALUE, UNQUOTED_VALUE_TEXT, pending);
+  }
+
+  if (valid_symbols[INTERPOLATION_END] && lexer->lookahead == '&') {
+    return scan_interpolation_end(scanner, lexer, pending);
+  }
+
+  if ((valid_symbols[REFERENCE_STRING] || valid_symbols[REFERENCE_TEMPLATE_STRING]) &&
+      !valid_symbols[INTERPOLATION_END] && in_interpolation(scanner) &&
+      (is_quote(lexer->lookahead) || lexer->lookahead == '&')) {
+    return scan_reference_string(scanner, lexer, valid_symbols);
   }
 
   switch (lexer->lookahead) {
@@ -400,21 +649,8 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
 
   case '}':
     if (valid_symbols[INTERPOLATION_END]) {
-      lexer->mark_end(lexer);
-      advance(lexer);
-
-    if (lexer->lookahead == '}' &&
-        scanner->tags.size > 0 &&
-        array_back(&scanner->tags)->type == INTERPOLATION) {
-        advance(lexer);
-        lexer->mark_end(lexer);
-        // VEC_POP(scanner->tags);
-        pop_tag(scanner);
-        lexer->result_symbol = INTERPOLATION_END;
-        return true;
-      }
+      return scan_interpolation_end(scanner, lexer, pending);
     }
-
     break;
 
   case '@':
