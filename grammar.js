@@ -691,7 +691,8 @@ module.exports = grammar(HTML, {
     // ---------- Bindings ----------
     property_binding: ($) =>
       seq('[', choice($.binding_name, $.class_binding), ']', $._binding_assignment),
-    event_binding: ($) => seq('(', $.binding_name, ')', $._binding_assignment),
+    event_binding: ($) =>
+      seq('(', alias($._event_name, $.binding_name), ')', $._binding_assignment),
     two_way_binding: ($) => seq('[(', $.binding_name, ')]', $._binding_assignment),
     animation_binding: ($) =>
       choice(
@@ -732,6 +733,12 @@ module.exports = grammar(HTML, {
           field('property', alias($.binding_identifier, $.identifier)),
           field('unit', $.style_unit),
         ),
+      ),
+
+    _event_name: ($) =>
+      seq(
+        optional(seq(field('target', alias($.binding_identifier, $.identifier)), ':')),
+        $._binding_primitive,
       ),
 
     class_binding: ($) =>
