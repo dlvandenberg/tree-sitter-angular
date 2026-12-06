@@ -9,6 +9,160 @@
 
 const HTML = require('tree-sitter-html/grammar');
 
+// The names that Angular's NAMED_ENTITIES map to each printable ASCII character. Generated from
+// @angular/compiler 22.3.2 by scripts/character-references.mjs.
+const NAMED_REFERENCES = {
+  // <character-references>
+  '!': ['excl'],
+  '"': ['QUOT', 'quot'],
+  '#': ['num'],
+  '$': ['dollar'],
+  '%': ['percnt'],
+  '&': ['AMP', 'amp'],
+  '\'': ['apos'],
+  '(': ['lpar'],
+  ')': ['rpar'],
+  '*': ['ast', 'midast'],
+  '+': ['plus'],
+  ',': ['comma'],
+  '.': ['period'],
+  '/': ['sol'],
+  ':': ['colon'],
+  ';': ['semi'],
+  '<': ['LT', 'lt'],
+  '=': ['equals'],
+  '>': ['GT', 'gt'],
+  '?': ['quest'],
+  '@': ['commat'],
+  '[': ['lbrack', 'lsqb'],
+  '\\': ['bsol'],
+  ']': ['rbrack', 'rsqb'],
+  '^': ['Hat'],
+  '_': ['UnderBar', 'lowbar'],
+  '`': ['DiacriticalGrave', 'grave'],
+  '{': ['lbrace', 'lcub'],
+  '|': ['VerticalLine', 'verbar', 'vert'],
+  '}': ['rbrace', 'rcub'],
+  // </character-references>
+};
+
+// A pattern for any character reference that Angular decodes to one of `chars`: a named one, or a
+// decimal or hex one with any number of leading zeros (_consumeEntity in Angular's ml_parser).
+const references = (chars) => {
+  const codes = [...chars].map((c) => c.charCodeAt(0));
+  const hex = codes.map((code) => code.toString(16).replace(/[a-f]/g, (d) => `[${d}${d.toUpperCase()}]`));
+  const names = [...chars].flatMap((c) => NAMED_REFERENCES[c] ?? []);
+  return [`&#0*(${codes.join('|')});`, `&#[xX]0*(${hex.join('|')});`, ...(names.length ? [`&(${names.join('|')});`] : [])].join('|');
+};
+
+const escape = (c) => c.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&');
+
+// A token for every spelling of `text`, or with `raw` false, for the spellings that hold at least
+// one reference: plain characters up to the first reference, then any spelling.
+const spellings = (text, raw) => {
+  const chars = [...text];
+  const any = (c) => `(${escape(c)}|${references(c)})`;
+  if (raw) {
+    return token(new RegExp(chars.map(any).join('')));
+  }
+  const pattern = chars.map((c, i) =>
+    chars.slice(0, i).map(escape).join('') + `(${references(c)})` + chars.slice(i + 1).map(any).join(''),
+  );
+  return token(new RegExp(pattern.join('|')));
+};
+
+// The characters a class such as `a-zA-Z_\$` matches.
+const classChars = (body) => {
+  let chars = '';
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i] === '\\' ? body[++i] : body[i];
+    if (body[i + 1] === '-' && i + 2 < body.length) {
+      for (let code = c.charCodeAt(0); code <= body.charCodeAt(i + 2); code++) chars += String.fromCharCode(code);
+      i += 2;
+    } else {
+      chars += c === 'd' && body[i - 1] === '\\' ? '0123456789' : c;
+    }
+  }
+  return chars;
+};
+
+// The pattern with each character class, escaped character and plain letter, digit or `_` also
+// matching a reference to the characters it matches. Negated classes stay as they are.
+const decodePattern = (source) => {
+  let decoded = '';
+  for (let i = 0; i < source.length;) {
+    let atom = source[i];
+    let chars = /[A-Za-z0-9_]/.test(atom) ? atom : '';
+    if (atom === '[') {
+      let end = i + 1;
+      while (source[end] !== ']') end += source[end] === '\\' ? 2 : 1;
+      atom = source.slice(i, end + 1);
+      chars = source[i + 1] === '^' ? '' : classChars(source.slice(i + 1, end));
+    } else if (atom === '\\') {
+      atom = source.slice(i, i + 2);
+      chars = atom === '\\d' ? '0123456789' : /[A-Za-z]/.test(atom[1]) ? '' : atom[1];
+    }
+    decoded += chars ? `(${atom}|${references(chars)})` : atom;
+    i += atom.length;
+  }
+  return decoded;
+};
+
+// `,` and `)` also end block parameters, and quotes end attribute values, where Angular reads them
+// raw. One token for every spelling would compete with the plain token in the same parse states,
+// so their references get a token of their own.
+const SHARED = /[,)"']/;
+
+// Angular decodes references in text and attribute values before it lexes an expression, so each
+// token in a rule an expression reaches also matches its spellings with references. Punctuation
+// and string quotes keep the plain token's name, and so do keywords, whose spellings with references
+// win over an identifier of the same length. `${` stays plain, because template characters read
+// its `$`.
+const decodeReferences = (angular) => {
+  const {rules} = angular.grammar;
+  const quotes = {_double_quote: '"', _single_quote: "'"};
+  const reached = new Set(['_backtick']);
+  const spell = (rule, text, aliased) => {
+    const name = (spelled) => (aliased ? spelled : alias(spelled, text));
+    return SHARED.test(text) ? choice(rule, name(spellings(text, false))) : name(spellings(text, true));
+  };
+  const decode = (rule, aliased = false) => {
+    switch (rule.type) {
+      case 'STRING':
+        if (/^[a-z]+$/.test(rule.value)) {
+          return choice(rule, aliased ? spellings(rule.value, false) : alias(spellings(rule.value, false), rule.value));
+        }
+        return /^[!-~]+$/.test(rule.value) && !/[A-Za-z0-9_$]/.test(rule.value) ? spell(rule, rule.value, aliased) : rule;
+      case 'PATTERN':
+        return {...rule, value: decodePattern(rule.value)};
+      case 'SYMBOL':
+        if (rule.name in quotes) {
+          return spell(rule, quotes[rule.name], aliased);
+        }
+        reach(rule.name);
+        return rule;
+      case 'TOKEN':
+      case 'IMMEDIATE_TOKEN':
+        return rule;
+      default: {
+        const inner = aliased || rule.type === 'ALIAS';
+        return {
+          ...rule,
+          ...(rule.content && {content: decode(rule.content, inner)}),
+          ...(rule.members && {members: rule.members.map((member) => decode(member, inner))}),
+        };
+      }
+    }
+  };
+  const reach = (name) => {
+    if (!reached.has(name)) {
+      reached.add(name);
+      rules[name] = decode(rules[name]);
+    }
+  };
+  reach('_any_expression');
+};
+
 const PREC = {
   ARROW: 0,
   CALL: 1,
@@ -40,9 +194,12 @@ module.exports = grammar(HTML, {
         original,
       ),
 
+    // Angular makes an entity only when `;` ends it (_consumeEntity), so `&amp` without one is text.
+    entity: (_) => /&(#[xX][0-9a-fA-F]+|#[0-9][0-9a-fA-F]*|[A-Za-z][A-Za-z0-9]*);/,
+
     // ---------- Overrides ----------
     attribute_name: (_) => /[^<>\*.\[\]\(\)"'=\s]+/,
-    text: (_) => /[^<>@{}&\s]([^<>@{}&]*[^<>@{}&\s])?/,
+    text: (_) => /[^<>@{}&\s]([^<>@{}&]*[^<>@{}&\s])?|&/,
 
     // ----------- Statement block --------
     statement_block: ($) => prec.right(seq('{', repeat($._node), '}')),
@@ -754,3 +911,5 @@ module.exports = grammar(HTML, {
       ),
   },
 });
+
+decodeReferences(module.exports);
