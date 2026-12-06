@@ -340,7 +340,7 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "animation_binding",
@@ -2766,6 +2766,10 @@
           "named": true
         },
         {
+          "type": "comment",
+          "named": true
+        },
+        {
           "type": "tag_name",
           "named": true
         }
@@ -2833,6 +2837,10 @@
       "types": [
         {
           "type": "attribute",
+          "named": true
+        },
+        {
+          "type": "comment",
           "named": true
         },
         {
