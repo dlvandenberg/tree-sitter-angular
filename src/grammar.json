@@ -61,6 +61,10 @@
           }
         },
         {
+          "type": "SYMBOL",
+          "name": "_after_nul"
+        },
+        {
           "type": "PREC",
           "value": 1,
           "content": {
@@ -6019,6 +6023,10 @@
     {
       "type": "SYMBOL",
       "name": "_text_run"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_after_nul"
     }
   ],
   "inline": [],

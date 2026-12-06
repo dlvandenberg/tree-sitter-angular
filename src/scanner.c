@@ -28,6 +28,7 @@ enum TokenType {
   REFERENCE_TEMPLATE_STRING,
   ESCAPABLE_RAW_TEXT,
   TEXT_RUN,
+  AFTER_NUL,
 };
 
 typedef struct {
@@ -232,7 +233,7 @@ static bool scan_comment(TSLexer *lexer) {
   advance(lexer);
 
   unsigned dashes = 0;
-  while (lexer->lookahead) {
+  while (!lexer->eof(lexer)) {
     switch (lexer->lookahead) {
     case '-':
       ++dashes;
@@ -413,7 +414,8 @@ static bool scan_implicit_end_tag(Scanner *scanner, TSLexer *lexer) {
       parent &&
       (
         !tag_can_contain(parent, &next_tag) ||
-        ((parent->type == HTML || parent->type == HEAD || parent->type == BODY) && lexer->eof(lexer))
+        // Angular closes every open element at the end of the input.
+        (parent->type != INTERPOLATION && lexer->eof(lexer))
       )
   ) {
     pop_tag(scanner);
@@ -789,6 +791,15 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     break;
 
   case '\0':
+    // Angular's lexer reads a NUL character as the end of the input and ignores what follows.
+    if (valid_symbols[AFTER_NUL] && !valid_symbols[RAW_TEXT] && !lexer->eof(lexer)) {
+      while (!lexer->eof(lexer)) {
+        advance(lexer);
+      }
+      lexer->mark_end(lexer);
+      lexer->result_symbol = AFTER_NUL;
+      return true;
+    }
     if (valid_symbols[IMPLICIT_END_TAG]) {
       return scan_implicit_end_tag(scanner, lexer);
     }

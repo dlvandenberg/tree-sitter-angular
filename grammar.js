@@ -196,6 +196,7 @@ module.exports = grammar(HTML, {
       $._reference_template_string,
       $._escapable_raw_text,
       $._text_run,
+      $._after_nul,
     ]),
 
   rules: {
@@ -204,6 +205,7 @@ module.exports = grammar(HTML, {
       choice(
         alias($._text_run, $.text),
         prec(1, $.icu_expression),
+        $._after_nul,
         prec(1, $.interpolation),
         prec(1, $._any_statement),
         alias($._escapable_raw_text, $.text),
