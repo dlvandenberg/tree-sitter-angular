@@ -194,12 +194,26 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   }
 }
 
+// Angular's tag name runs to whitespace, `>`, `<`, `/`, a quote, `=` or the end (isNameEnd in
+// ml_parser/lexer.ts). The scanner stores it in UTF-8 with ASCII letters upper-cased.
 static String scan_tag_name(TSLexer *lexer) {
   String tag_name = array_new();
 
-  while (iswalnum(lexer->lookahead) || lexer->lookahead == '-' ||
-         lexer->lookahead == ':') {
-    array_push(&tag_name, towupper(lexer->lookahead));
+  for (;;) {
+    int32_t c = lexer->lookahead;
+    if ((c >= '\t' && c <= ' ') || c == 0xA0 || c == '>' || c == '<' || c == '/' || c == '\'' ||
+        c == '"' || c == '=' || c == 0) {
+      break;
+    }
+    if (c < 0x80) {
+      array_push(&tag_name, (char)(c >= 'a' && c <= 'z' ? c - 'a' + 'A' : c));
+    } else {
+      int extra = c < 0x800 ? 1 : c < 0x10000 ? 2 : 3;
+      array_push(&tag_name, (char)(((0xFF << (7 - extra)) & 0xFF) | (c >> (6 * extra))));
+      for (int shift = 6 * (extra - 1); shift >= 0; shift -= 6) {
+        array_push(&tag_name, (char)(0x80 | ((c >> shift) & 0x3F)));
+      }
+    }
     advance(lexer);
   }
 
