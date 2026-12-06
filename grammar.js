@@ -204,6 +204,7 @@ module.exports = grammar(HTML, {
         prec(1, $.interpolation),
         prec(1, $._any_statement),
         original,
+        $.processing_instruction,
       ),
 
     // Angular makes an entity only when `;` ends it (_consumeEntity), so `&amp` without one is text.
@@ -233,6 +234,11 @@ module.exports = grammar(HTML, {
 
     // ----------- Statement block --------
     statement_block: ($) => prec.right(seq('{', repeat($._node), '}')),
+
+    // Angular reads `<?` up to the first `?` or `>` outside quotes, and that `?` must precede `>`
+    // (_consumeProcessingInstruction in ml_parser/lexer.ts).
+    processing_instruction: (_) =>
+      token(seq('<?', /([^?>"'`]|"([^"\\]|\\[\s\S])*"|'([^'\\]|\\[\s\S])*'|`([^`\\]|\\[\s\S])*`)*/, choice('?>', '>'))),
 
     // ---------- Statements ----------
     _any_statement: ($) =>
