@@ -551,58 +551,119 @@ module.exports = grammar(HTML, {
         '*',
         alias($.attribute_name, $.identifier),
         optional(
-          seq(
-            '=',
-            choice($._double_quote, $._single_quote),
-            choice($.structural_expression, $.structural_declaration),
-            choice($._double_quote, $._single_quote),
+          choice(
+            seq('=', alias($._empty_quoted_string, '""')),
+            ...[$._double_quote, $._single_quote].map((quote) =>
+              seq(
+                '=',
+                quote,
+                choice(
+                  seq(optional(':'), choice($.structural_expression, $.structural_declaration)),
+                  ':',
+                ),
+                quote,
+              ),
+            ),
           ),
         ),
       ),
 
+    // Follows parseTemplateBindings: the directive's own binding, then `let` declarations,
+    // `key as alias` variables and keyed expressions. The directive's binding is an optional `:`, an
+    // expression unless `as`, `let` or the end comes next, and an optional `as` alias. One `;` or `,`
+    // may follow it (consumeStatementTerminator), and two may follow every later binding, one from
+    // the binding and one from the loop.
     structural_expression: ($) =>
-      seq(
-        $._any_expression,
-        optional($._alias),
-        optional($._else_template_expression),
-        optional($._context_expression),
+      prec.left(
+        seq(
+          choice(seq($._any_expression, optional($._alias)), $._alias),
+          optional($._binding_separator),
+          repeat($._template_binding),
+          optional(alias($._bare_key, $.structural_assignment)),
+        ),
       ),
 
     structural_declaration: ($) =>
-      seq(
-        alias('let', $.special_keyword),
+      prec.left(
         seq(
-          $.structural_assignment,
-          repeat(seq(choice(';', ','), $.structural_assignment)),
+          alias('let', $.special_keyword),
+          alias($._let_binding, $.structural_assignment),
+          optional($._binding_separator),
+          optional($._binding_separator),
+          repeat($._template_binding),
+          optional(alias($._bare_key, $.structural_assignment)),
         ),
       ),
+
+    // A key takes no value only before `let`, `as` or the end, so a bare key comes last or before `let`.
+    _template_binding: ($) =>
+      seq(
+        choice(
+          $.structural_assignment,
+          seq(
+            alias($._bare_key, $.structural_assignment),
+            alias($._let_declaration, $.structural_assignment),
+          ),
+        ),
+        optional($._binding_separator),
+        optional($._binding_separator),
+      ),
+
+    _binding_separator: (_) => choice(';', ','),
 
     structural_assignment: ($) =>
       choice(
-        seq(field('name', $.identifier), ':', field('value', $.identifier)),
+        $._let_declaration,
+        prec(1, seq(field('name', $._binding_key), ':', field('value', $.identifier))),
+        seq(
+          field('name', $._binding_key),
+          optional(':'),
+          field('value', $._any_expression),
+          optional($._alias),
+        ),
+        seq(field('name', $._binding_key), optional(':'), $._alias),
+      ),
+
+    _bare_key: ($) => prec(1, seq(field('name', $._binding_key), optional(':'))),
+
+    _let_declaration: ($) => seq(alias('let', $.special_keyword), $._let_binding),
+
+    // parseLetBinding: a key, then `=` and a key as the value. Anything after it, `as` included, is
+    // the next binding. A key that follows instead, as in `let item of items`, starts a keyed binding,
+    // which this rule reads as an operator and its value.
+    _let_binding: ($) =>
+      choice(
         prec.left(
           PREC.ALIAS,
           seq(
-            optional(alias('let', $.special_keyword)),
-            field('name', $.identifier),
-            field('operator', choice($.identifier, '=')),
-            field('value', $.expression),
+            field('name', $._binding_key),
+            field('operator', $._structural_operator),
+            field('value', $._any_expression),
             optional($._alias),
           ),
         ),
-        seq(field('name', $.identifier), optional($._alias)),
+        seq(field('name', $._binding_key), field('operator', '='), field('value', $._binding_key)),
+        field('name', $._binding_key),
       ),
 
-    _alias: ($) => seq(alias('as', $.special_keyword), field('alias', $.identifier)),
-    _else_template_expression: ($) =>
-      seq(';', alias('else', $.special_keyword), $.identifier),
-    _context_expression: ($) =>
-      seq(
-        ';',
-        choice(alias('context', $.special_keyword), field('named', $.identifier)),
-        ':',
-        $._any_expression,
+    // expectTemplateBindingKey: identifiers, keywords and strings joined by `-`. The token covers
+    // keys made of names only, and the sequence covers keys with a string part, as in `'a'-b`.
+    // A `-` after a key part always continues the key, so `key -1` is not a key and a negative value.
+    _binding_key: ($) => prec.right(seq($._key_part, repeat(seq('-', $._key_part)))),
+    _key_part: ($) =>
+      choice(
+        $.identifier,
+        alias($._hyphenated_key, $.identifier),
+        $.string,
+        alias(choice('then', 'else', 'context'), $.special_keyword),
       ),
+    _hyphenated_key: (_) => {
+      const name = /[a-zA-Z_$][a-zA-Z0-9_$]*/.source;
+      return token(new RegExp(`${name}(\\s*-\\s*${name})+`));
+    },
+
+    _structural_operator: ($) => prec(PREC.ALIAS, $.identifier),
+    _alias: ($) => seq(alias('as', $.special_keyword), field('alias', $._binding_key)),
 
     // ---------- Bindings ----------
     property_binding: ($) =>
