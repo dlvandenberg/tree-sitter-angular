@@ -1,0 +1,181 @@
+===============================================
+Angle brackets that do not start a tag are text
+===============================================
+
+<div>1 < 2 and a < b > c</div>
+<p>x <3, a <- b, a <= b, a <1b> c</p>
+@if (x) {
+  a < b
+}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (text))))
+
+=============================================================
+A less-than sign before an interpolation, a block, or the end
+=============================================================
+
+<p>total < {{ max }}</p>
+<p>a <@if (x) {y}</p>
+a <
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (if_statement
+      (control_keyword)
+      condition: (if_condition
+        (expression
+          (identifier)))
+      consequence: (statement_block
+        (text)))
+    (end_tag
+      (tag_name)))
+  (text))
+
+=============================================================
+A less-than sign before a tag, a closing brace, a reference or another less-than sign
+=============================================================
+
+<p>a <<b>x</b></p>
+@if (c) {a <}
+<p>a <&amp; b</p>
+<p>a <<< b</p>
+<p>"a <{{ x }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (text)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (entity)
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name))))
+
+=============================================================
+A lone ampersand or at sign inside a run of text
+=============================================================
+
+<p>a & b</p>
+<p>a &amp b &lt; c</p>
+<p>user@example.com, a @ b</p>
+a @ @if (c) {y}
+<p>x &&& y <@ z</p>
+<p>a & {{ x }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (entity)
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (text)
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier)))
+    (statement_block
+      (text)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name))))

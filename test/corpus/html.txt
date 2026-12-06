@@ -125,8 +125,6 @@ Bare ampersand in text
     (start_tag
       (tag_name))
     (text)
-    (text)
-    (text)
     (entity)
     (text)
     (end_tag
@@ -137,8 +135,6 @@ Bare ampersand in text
       (expression
         (identifier)))
     consequence: (statement_block
-      (text)
-      (text)
       (text))))
 
 ==============================
@@ -218,15 +214,11 @@ At sign in text
     (start_tag
       (tag_name))
     (text)
-    (text)
-    (text)
     (end_tag
       (tag_name)))
   (element
     (start_tag
       (tag_name))
-    (text)
-    (text)
     (text)
     (end_tag
       (tag_name)))
@@ -236,5 +228,4 @@ At sign in text
       (expression
         (identifier)))
     consequence: (statement_block
-      (text)
       (text))))

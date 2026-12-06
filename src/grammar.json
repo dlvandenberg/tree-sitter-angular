@@ -44,6 +44,15 @@
       "type": "CHOICE",
       "members": [
         {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_text_run"
+          },
+          "named": true,
+          "value": "text"
+        },
+        {
           "type": "PREC",
           "value": 1,
           "content": {
@@ -538,7 +547,7 @@
     },
     "text": {
       "type": "PATTERN",
-      "value": "[^<>@{}&\\s]([^<>@{}&]*[^<>@{}&\\s])?|&|@"
+      "value": "([^<@{}&\\s]|<([^a-zA-Z\\/!?<@{}&\\s]|\\s+[^<@{}&\\s]))(\\s*([^<@{}&\\s]|<([^a-zA-Z\\/!?<@{}&\\s]|\\s+[^<@{}&\\s])))*|&|@"
     },
     "_tag_member": {
       "type": "CHOICE",
@@ -6006,6 +6015,10 @@
     {
       "type": "SYMBOL",
       "name": "_escapable_raw_text"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_text_run"
     }
   ],
   "inline": [],

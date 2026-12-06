@@ -195,12 +195,14 @@ module.exports = grammar(HTML, {
       $._reference_string,
       $._reference_template_string,
       $._escapable_raw_text,
+      $._text_run,
     ]),
 
   rules: {
     // ---------- Root ---------
     _node: ($, original) =>
       choice(
+        alias($._text_run, $.text),
         prec(1, $.icu_expression),
         prec(1, $.interpolation),
         prec(1, $._any_statement),
@@ -214,7 +216,12 @@ module.exports = grammar(HTML, {
 
     // ---------- Overrides ----------
     attribute_name: (_) => /[^<>\*\[\]\(\)"'=\/\t-\x20\xA0][^<>"'=\/\t-\x20\xA0]*/,
-    text: (_) => /[^<>@{}&\s]([^<>@{}&]*[^<>@{}&\s])?|&|@/,
+    // Angular reads `<` as text unless an ASCII letter, `/`, `!` or `?` follows it (_isTagStart),
+    // and `>` as text everywhere.
+    text: (_) => {
+      const char = /[^<@{}&\s]|<([^a-zA-Z\/!?<@{}&\s]|\s+[^<@{}&\s])/.source;
+      return new RegExp(`(${char})(\\s*(${char}))*|&|@`);
+    },
 
     start_tag: ($) => seq('<', alias($._start_tag_name, $.tag_name), repeat($._tag_member), '>'),
     script_start_tag: ($) =>

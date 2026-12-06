@@ -85,7 +85,6 @@ A character reference ends at a semicolon
     (start_tag
       (tag_name))
     (text)
-    (text)
     (entity)
     (entity)
     (entity)

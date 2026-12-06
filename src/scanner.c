@@ -27,6 +27,7 @@ enum TokenType {
   REFERENCE_STRING,
   REFERENCE_TEMPLATE_STRING,
   ESCAPABLE_RAW_TEXT,
+  TEXT_RUN,
 };
 
 typedef struct {
@@ -628,6 +629,57 @@ static bool scan_reference_string(Scanner *scanner, TSLexer *lexer, const bool *
   return true;
 }
 
+// Angular reads `<` as text unless an ASCII letter, `/`, `!` or `?` follows (_isTagStart in
+// ml_parser/lexer.ts).
+static bool less_than_starts_tag(int32_t c) {
+  return ((c | 0x20) >= 'a' && (c | 0x20) <= 'z') || c == '/' || c == '!' || c == '?';
+}
+
+// After a `<` that starts no tag, marks the end after it. The text rule reads such a `<` only with
+// a text character after the whitespace that follows it, so returns whether none follows.
+static bool lone_less_than(TSLexer *lexer) {
+  lexer->mark_end(lexer);
+  while (iswspace(lexer->lookahead) || lexer->lookahead == 0xA0) {
+    advance(lexer);
+  }
+  int32_t c = lexer->lookahead;
+  return c == '\0' || c == '<' || c == '{' || c == '}' || c == '@' || c == '&';
+}
+
+// Angular reads a run of text up to a tag start, `{`, `}`, a block start, `@let`, a character
+// reference or the end as one text node (_isTextEnd and _consumeWithInterpolation in
+// ml_parser/lexer.ts). The text rule stops before every `@` and `&`, and before a lone `<`. So a run
+// that holds a lone `<`, `@` or `&` is this token, the whole run. A run without one is left to the
+// text rule. With `lone`, the caller has read a lone character at the start of the run.
+static bool scan_text_run(TSLexer *lexer, bool lone) {
+  for (;;) {
+    int32_t c = lexer->lookahead;
+    if (c == '\0' || c == '{' || c == '}') {
+      break;
+    }
+    advance(lexer);
+    if (c == '<') {
+      if (less_than_starts_tag(lexer->lookahead)) {
+        break;
+      }
+      lone = lone_less_than(lexer) || lone;
+    } else if (c == '@' || c == '&') {
+      if (c == '@' ? block_follows(lexer) : reference_follows(lexer)) {
+        break;
+      }
+      lone = true;
+      lexer->mark_end(lexer);
+    } else if (!iswspace(c) && c != 0xA0) {
+      lexer->mark_end(lexer);
+    }
+  }
+  if (!lone) {
+    return false;
+  }
+  lexer->result_symbol = TEXT_RUN;
+  return true;
+}
+
 static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   PendingText pending = scanner->text;
   if (pending.kind != AFTER_EXPRESSION) {
@@ -694,6 +746,13 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     return scan_escapable_raw_text(scanner, lexer, false);
   }
 
+  // Text that starts with `<`, `@` or `&` comes through the switch.
+  if (valid_symbols[TEXT_RUN] && !valid_symbols[RAW_TEXT] && lexer->lookahead != '<' &&
+      lexer->lookahead != '@' && lexer->lookahead != '&' && lexer->lookahead != '\0' &&
+      lexer->lookahead != '{' && lexer->lookahead != '}') {
+    return scan_text_run(lexer, false);
+  }
+
   switch (lexer->lookahead) {
   case '<':
     lexer->mark_end(lexer);
@@ -702,6 +761,12 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     if (lexer->lookahead == '!') {
       advance(lexer);
       return scan_comment(lexer);
+    }
+
+    if (valid_symbols[TEXT_RUN] && !valid_symbols[RAW_TEXT] &&
+        !((lexer->lookahead | 0x20) >= 'a' && (lexer->lookahead | 0x20) <= 'z') &&
+        lexer->lookahead != '/' && lexer->lookahead != '?') {
+      return scan_text_run(lexer, lone_less_than(lexer));
     }
 
     if (valid_symbols[IMPLICIT_END_TAG]) {
@@ -743,12 +808,30 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     }
     break;
 
+  case '&':
+    if (valid_symbols[TEXT_RUN] && !valid_symbols[RAW_TEXT]) {
+      advance(lexer);
+      if (reference_follows(lexer)) {
+        return false;
+      }
+      lexer->mark_end(lexer);
+      return scan_text_run(lexer, true);
+    }
+    break;
+
   case '@':
     if (valid_symbols[CONTROL_FLOW_START]) {
       advance(lexer);
       lexer->mark_end(lexer);
       lexer->result_symbol = CONTROL_FLOW_START;
-      return block_name_follows(lexer);
+      if (block_name_follows(lexer)) {
+        return true;
+      }
+      if (valid_symbols[TEXT_RUN] && !valid_symbols[RAW_TEXT]) {
+        lexer->mark_end(lexer);
+        return scan_text_run(lexer, true);
+      }
+      return false;
     }
     break;
 
