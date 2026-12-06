@@ -30,6 +30,18 @@ const PREC = {
   MEMBER: 15,
 };
 
+// A character of a block parameter comment outside parentheses: anything but `;`, a parenthesis,
+// a backslash or a quote, an escaped character, or a quoted string.
+const BLOCK_PARAMETER_COMMENT_CHARACTER = [
+  /[^;()'"`\\]/,
+  /\\[\s\S]/,
+  /'([^'\\]|\\[\s\S])*'/,
+  /"([^"\\]|\\[\s\S])*"/,
+  /`([^`\\]|\\[\s\S])*`/,
+]
+  .map((pattern) => pattern.source)
+  .join('|');
+
 module.exports = grammar(HTML, {
   name: 'angular',
 
@@ -231,9 +243,11 @@ module.exports = grammar(HTML, {
         field('name', $.identifier),
         alias('of', $.special_keyword),
         field('value', $._any_expression),
+        optional(alias($._block_parameter_comment, $.comment)),
         ';',
         alias('track', $.special_keyword),
         field('track', $._any_expression),
+        optional(alias($._block_parameter_comment, $.comment)),
       ),
 
     for_reference: ($) =>
@@ -280,8 +294,35 @@ module.exports = grammar(HTML, {
         ),
       ),
 
-    if_condition: ($) => prec.right(PREC.CALL, $._any_expression),
+    if_condition: ($) =>
+      prec.right(
+        PREC.CALL,
+        seq($._any_expression, optional(alias($._block_parameter_comment, $.comment))),
+      ),
     if_reference: ($) => seq(';', alias('as', $.special_keyword), $.identifier),
+
+    // Angular ends a block parameter at a `;` or an unbalanced `)` outside quotes, and skips the
+    // character after a backslash (_consumeBlockParameters). Its expression parser drops everything
+    // after `//` (_stripComments), so a comment runs to the end of its parameter. Each parenthesis is
+    // a token of its own, so the parser balances them at any depth. The tokens are hidden, so queries
+    // for `(` and `)` don't reach inside the comment.
+    _block_parameter_comment: ($) =>
+      seq(
+        $._block_parameter_comment_start,
+        repeat(choice($._block_parameter_comment_text, $._block_parameter_comment_group)),
+      ),
+    _block_parameter_comment_group: ($) =>
+      seq(
+        $._block_parameter_comment_open,
+        repeat(choice($._block_parameter_comment_text, $._block_parameter_comment_group)),
+        $._block_parameter_comment_close,
+      ),
+    _block_parameter_comment_start: (_) =>
+      token(new RegExp(`//(${BLOCK_PARAMETER_COMMENT_CHARACTER})*`)),
+    _block_parameter_comment_open: (_) => token.immediate(/\(/),
+    _block_parameter_comment_close: (_) => token.immediate(/\)/),
+    _block_parameter_comment_text: (_) =>
+      token.immediate(new RegExp(`(${BLOCK_PARAMETER_COMMENT_CHARACTER})+`)),
 
     // -------- ICU expressions ---------
     icu_expression: ($) =>

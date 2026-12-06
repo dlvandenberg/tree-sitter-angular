@@ -1,0 +1,216 @@
+=============================================
+Comments after an if and an else if condition
+=============================================
+
+@if (x // note) {} @else if (y // see f(a)) {}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (statement_block))
+  (else_if_statement
+    (control_keyword)
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (statement_block)))
+
+=====================================================
+Comments after the for value and the track expression
+=====================================================
+
+@for (x of xs // list; track x // note) {}
+
+---
+
+(document
+  (for_statement
+    (control_keyword)
+    (for_declaration
+      (identifier)
+      (special_keyword)
+      (expression
+        (identifier))
+      (comment)
+      (special_keyword)
+      (expression
+        (identifier))
+      (comment))
+    (statement_block)))
+
+==========================================
+A comment ends at the next block parameter
+==========================================
+
+@if (a / b) {} @if (a // b; as c) {}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (identifier))))
+    (statement_block))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (if_reference
+      (special_keyword)
+      (identifier))
+    (statement_block)))
+
+==================================================
+Block parameter comments with nested parentheses
+==================================================
+
+@if (ok // a(b(c))) {} @if (ok // a(b(c(d(e))))) {}
+@for (item of items // a(b(c)); track item.id // (x(y))) {}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (statement_block))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (statement_block))
+  (for_statement
+    (control_keyword)
+    (for_declaration
+      (identifier)
+      (special_keyword)
+      (expression
+        (identifier))
+      (comment)
+      (special_keyword)
+      (expression
+        (member_expression
+          (identifier)
+          (identifier)))
+      (comment))
+    (statement_block)))
+
+=========================================================
+Block parameter comments with parentheses nested ten deep
+=========================================================
+
+@if (ok // a(b(c(d(e(f(g(h(i(j)))))))))) {} @if (ok // a(b(")"(c)))) {}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (statement_block))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (statement_block)))
+
+==============================================================
+Block parameter comments with quotes, escapes and a semicolon
+==============================================================
+
+@if (ok // a ")" b) {} @if (ok // a ';' b) {} @if (ok // `a)` b) {}
+@if (ok // a \) b) {} @if (ok // a \' b) {} @for (item of items // ")"; track item) {}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (statement_block))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (statement_block))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (statement_block))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (statement_block))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier))
+      (comment))
+    (statement_block))
+  (for_statement
+    (control_keyword)
+    (for_declaration
+      (identifier)
+      (special_keyword)
+      (expression
+        (identifier))
+      (comment)
+      (special_keyword)
+      (expression
+        (identifier)))
+    (statement_block)))
+
+=============================================
+Block parameter comment with an open quote
+:error
+=============================================
+
+@if (ok // it's) { yes }
+
+---
+
+=====================================================
+Block parameter comment with an unclosed parenthesis
+:error
+=====================================================
+
+@if (ok // a(b) {x}
+
+---
