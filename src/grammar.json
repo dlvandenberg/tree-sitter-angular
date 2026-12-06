@@ -2668,7 +2668,7 @@
       "name": "_binding_primitive"
     },
     "_binding_primitive": {
-      "type": "CHOICE",
+      "type": "SEQ",
       "members": [
         {
           "type": "ALIAS",
@@ -2680,56 +2680,38 @@
           "value": "identifier"
         },
         {
-          "type": "ALIAS",
+          "type": "REPEAT",
           "content": {
-            "type": "SYMBOL",
-            "name": "binding_member_expression"
-          },
-          "named": true,
-          "value": "member_expression"
-        }
-      ]
-    },
-    "binding_member_expression": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "FIELD",
-          "name": "object",
-          "content": {
-            "type": "SYMBOL",
-            "name": "_binding_primitive"
+            "type": "SEQ",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "."
+              },
+              {
+                "type": "CHOICE",
+                "members": [
+                  {
+                    "type": "ALIAS",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "binding_identifier"
+                    },
+                    "named": true,
+                    "value": "identifier"
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "unit",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "style_unit"
+                    }
+                  }
+                ]
+              }
+            ]
           }
-        },
-        {
-          "type": "STRING",
-          "value": "."
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "FIELD",
-              "name": "property",
-              "content": {
-                "type": "ALIAS",
-                "content": {
-                  "type": "SYMBOL",
-                  "name": "binding_identifier"
-                },
-                "named": true,
-                "value": "identifier"
-              }
-            },
-            {
-              "type": "FIELD",
-              "name": "unit",
-              "content": {
-                "type": "SYMBOL",
-                "name": "style_unit"
-              }
-            }
-          ]
         }
       ]
     },

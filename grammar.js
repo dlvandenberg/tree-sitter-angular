@@ -469,18 +469,16 @@ module.exports = grammar(HTML, {
 
     binding_identifier: () => /[-a-zA-Z_\$][-a-zA-Z0-9_\$]*/,
     binding_name: ($) => $._binding_primitive,
+    // Every segment of a dotted name is a child of binding_name, so one query pattern selects each
+    // segment of (keydown.control.alt.shift.enter) the same way.
     _binding_primitive: ($) =>
-      choice(
-        alias($.binding_identifier, $.identifier),
-        alias($.binding_member_expression, $.member_expression),
-      ),
-    binding_member_expression: ($) =>
       seq(
-        field('object', $._binding_primitive),
-        '.',
-        choice(
-          field('property', alias($.binding_identifier, $.identifier)),
-          field('unit', $.style_unit),
+        alias($.binding_identifier, $.identifier),
+        repeat(
+          seq(
+            '.',
+            choice(alias($.binding_identifier, $.identifier), field('unit', $.style_unit)),
+          ),
         ),
       ),
 
