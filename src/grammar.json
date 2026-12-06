@@ -2126,7 +2126,7 @@
           "value": ","
         },
         {
-          "type": "REPEAT1",
+          "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
             "name": "icu_case"
@@ -2163,7 +2163,7 @@
           "value": "{"
         },
         {
-          "type": "REPEAT1",
+          "type": "REPEAT",
           "content": {
             "type": "SYMBOL",
             "name": "_node"
@@ -2177,7 +2177,7 @@
     },
     "icu_category": {
       "type": "PATTERN",
-      "value": "[^{}]+",
+      "value": "[^{}\\s]([^{}]*[^{}\\s])?",
       "flags": "i"
     },
     "interpolation": {
