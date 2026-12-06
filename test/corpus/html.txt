@@ -201,3 +201,40 @@ Encoded operators in an interpolation
           (identifier))
         right: (expression
           (identifier))))))
+===============
+At sign in text
+===============
+
+<p>Price: 5 @ 10 each</p>
+<a>me@example.com</a>
+@if (show) {
+  @ sign
+}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (text)
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (text)
+    (text)
+    (end_tag
+      (tag_name)))
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (text)
+      (text))))
