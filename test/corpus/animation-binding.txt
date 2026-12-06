@@ -116,9 +116,8 @@ Animation callback
       (attribute
         (animation_binding
           (binding_name
-            (member_expression
-              object: (identifier)
-              property: (identifier)))
+            (identifier)
+            (identifier))
           (expression
             (call_expression
               function: (identifier)

@@ -47,9 +47,8 @@ Event binding with a global target and a key event
         (event_binding
           (binding_name
             target: (identifier)
-            (member_expression
-              object: (identifier)
-              property: (identifier)))
+            (identifier)
+            (identifier))
           (expression
             (call_expression
               function: (identifier)))))
@@ -57,13 +56,10 @@ Event binding with a global target and a key event
         (event_binding
           (binding_name
             target: (identifier)
-            (member_expression
-              object: (member_expression
-                object: (member_expression
-                  object: (identifier)
-                  property: (identifier))
-                property: (identifier))
-              property: (identifier)))
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier))
           (expression
             (call_expression
               function: (identifier))))))
