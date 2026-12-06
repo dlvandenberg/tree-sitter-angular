@@ -1,0 +1,46 @@
+========================================
+Processing instruction before an element
+========================================
+
+<?xml version="1.0" encoding="UTF-8"?>
+<div>a</div>
+
+---
+
+(document
+  (processing_instruction)
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==================================================
+Processing instructions skip ? and > inside quotes
+==================================================
+
+<p><?php echo 1 ?> <?x a='?>' b="\"" ?></p>
+@if (a) {
+  <?pi?>
+}
+<?>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (processing_instruction)
+    (processing_instruction)
+    (end_tag
+      (tag_name)))
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (processing_instruction)))
+  (processing_instruction))

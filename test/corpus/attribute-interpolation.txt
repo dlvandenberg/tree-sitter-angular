@@ -1,0 +1,583 @@
+=====================================
+Interpolation in quoted attribute values
+=====================================
+
+<b title="Hi {{ a }}" alt='{{ b }} and {{ c }}'></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)
+          (interpolation
+            (expression
+              (identifier)))))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (identifier)))
+          (attribute_value)
+          (interpolation
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+=========================================
+Interpolation in unquoted attribute values
+=========================================
+
+<b title={{a}} alt=x{{b}}y src= {{c}}></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (interpolation
+          (expression
+            (identifier))))
+      (attribute
+        (attribute_name)
+        (attribute_value)
+        (interpolation
+          (expression
+            (identifier)))
+        (attribute_value))
+      (attribute
+        (attribute_name)
+        (interpolation
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+==================================================
+Interpolation without an end in an attribute value
+==================================================
+
+<b title="Hi {{ a" alt='{{ "b" }} {{' src=x{{c></b>
+<b title="{{ 'a }} {{ b }}" alt="{a}"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (string)))
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (attribute_value)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+==================================================
+Character references around an attribute interpolation
+==================================================
+
+<b title="a &amp; {{ b }} &lt;c" alt=&amp;{{d}}></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)
+          (entity)
+          (attribute_value)
+          (interpolation
+            (expression
+              (identifier)))
+          (attribute_value)
+          (entity)
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (entity)
+        (interpolation
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+=================================================
+Where an attribute value and its interpolation end
+=================================================
+
+<b title={{ a }}></b>
+<input value={{a}}/>
+<b title="{{ a<b }}"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (attribute_value))
+      (attribute
+        (attribute_name))
+      (attribute
+        (attribute_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (self_closing_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (interpolation
+          (expression
+            (identifier))))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (binary_expression
+              left: (expression
+                (identifier))
+              right: (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+================================================================
+Character references in attribute values with interpolations
+================================================================
+
+<div title="{{ a &quot; }}"></div>
+<div title="{{ &quot;a&quote; }}"></div>
+<div title="&#123;&#123;name}}"></div>
+<div title="{{ &quot;a&quot; }}"></div>
+<div title="{{ a &#125;&#125;"></div>
+<div title='{{ &apos;a&apos; }}'></div>
+<b title=&#123;&#123;a&#125;&#125;></b>
+<b title="x &lbrace;&lcub;a}} y"></b>
+<b title="{{ 'a&apos; }} b"></b>
+<b title="{{ a && &quot;x&quot; }}"></b>
+<b title="{{ a }} &rbrace;"></b>
+<b title="{{ a<b }}"></b>
+<b title="a &amp; {{ b }} &lt;c"></b>
+<b title="{{ &grave;a&grave; }}"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (string))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (string))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (interpolation
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)
+          (interpolation
+            (expression
+              (identifier)))
+          (attribute_value))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (string)))
+          (attribute_value))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (identifier)))
+          (attribute_value)
+          (entity))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (binary_expression
+              (expression
+                (identifier))
+              (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)
+          (entity)
+          (attribute_value)
+          (interpolation
+            (expression
+              (identifier)))
+          (attribute_value)
+          (entity)
+          (attribute_value))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (template_string))))))
+    (end_tag
+      (tag_name))))
+
+=========================================================
+Value text after an interpolation whose token goes on
+=========================================================
+
+<div title='{{ "a&quot; }} \' b'></div>
+<div title="{{ 'a&apos; }} \" {{ b }}"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (string)))
+          (attribute_value))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (string)))
+          (attribute_value)
+          (interpolation
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+===========================================================
+String literals after a '&' that no ';' follows, in a value
+===========================================================
+
+<p title="{{ a && 'it&apos;s' }}"></p>
+<p title='{{ "&" + "b&quot;c" }}'></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (conditional_expression
+              (identifier)
+              (conditional_operator)
+              (string))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (concatenation_expression
+              (string)
+              (expression
+                (string)))))))
+    (end_tag
+      (tag_name))))
+
+=====================================
+Character references in plain attribute values
+=====================================
+
+<a title="A &amp; B" alt='&lt;&gt;' id=a&amp;b></a>
+<a title="&lbrace; a" alt="&lbrace;&lcub;a}}" id="{{ a }}&rbrace;"></a>
+<a title="a & b &amp c" alt=&#x7B;></a>
+<a style="color: red; content: &quot;x&quot;"></a>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)
+          (entity)
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (entity)
+          (entity)))
+      (attribute
+        (attribute_name)
+        (attribute_value)
+        (entity)
+        (attribute_value)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (entity)
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (identifier)))))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (identifier)))
+          (entity))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (entity)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)
+          (entity)
+          (attribute_value)
+          (entity))))
+    (end_tag
+      (tag_name))))
+
+================================================
+A brace before a character reference in a value
+================================================
+
+<a title="x{&amp;y" alt='{&lbrace; b' id=x{&lbrace;b></a>
+<a title="{&amp;{{ a }}" alt="x{&lbrace; a }}" id={&lbrace;a}}></a>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)
+          (entity)
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)
+          (entity)
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (attribute_value)
+        (entity)
+        (attribute_value)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)
+          (entity)
+          (interpolation
+            (expression
+              (identifier)))))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)
+          (interpolation
+            (expression
+              (identifier)))))
+      (attribute
+        (attribute_name)
+        (interpolation
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))

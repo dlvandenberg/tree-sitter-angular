@@ -33,3 +33,116 @@ Animation without trigger
         (animation_binding
           (binding_name
             (identifier)))))))
+
+=================
+Animate attribute
+=================
+
+<div animate.enter="fade-in" animate.leave="fade-out"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+=============================================
+Attribute names with parentheses and brackets
+=============================================
+
+<div foo(bar)=x data[id]="1"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (attribute_value))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+=========================================
+Class binding with dots in the class name
+=========================================
+
+<div [class.a.b]="active"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+==================
+Animation callback
+==================
+
+<div (@fadeIn.done)="onDone($event)"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+==================
+Disable animations
+==================
+
+<div [@.disabled]="isDisabled"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier))
+          trigger: (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))

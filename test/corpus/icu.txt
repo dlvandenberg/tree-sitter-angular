@@ -150,3 +150,54 @@ other {some minutes ago}}
     (icu_case
       (icu_category)
       (text))))
+
+==========
+Empty case
+==========
+
+{count, plural, =0 {} other {{{count}} items}}
+
+---
+
+(document
+  (icu_expression
+    (expression
+      (identifier))
+    (icu_clause)
+    (icu_case
+      (icu_category))
+    (icu_case
+      (icu_category)
+      (interpolation
+        (expression
+          (identifier)))
+      (text))))
+
+========
+No cases
+========
+
+Items: {count, plural, }
+
+---
+
+(document
+  (text)
+  (icu_expression
+    (expression
+      (identifier))
+    (icu_clause)))
+
+=====================
+No cases and no space
+=====================
+
+{gender, select,}
+
+---
+
+(document
+  (icu_expression
+    (expression
+      (identifier))
+    (icu_clause)))

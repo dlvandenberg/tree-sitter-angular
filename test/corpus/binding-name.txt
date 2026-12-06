@@ -1,0 +1,40 @@
+=====================================
+Every segment of a dotted binding name
+=====================================
+
+<div (keydown.control.alt.shift.enter)="go()" [style.width.px]="w" [attr.aria-label]="l"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))

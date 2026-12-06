@@ -1,0 +1,204 @@
+=================================
+Character references in operators
+=================================
+
+<p [hidden]="a &#38;&#x26; b" [x]="a &#60;= b &AMP;&amp; c &#X3E; d" [y]="items.map(x =&gt; x)"></p>
+{{ f(x =&#62; x) }} {{ a &amp;& b }} {{ c &#x3c; d }}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            left: (identifier)
+            (conditional_operator)
+            right: (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            left: (binary_expression
+              left: (expression
+                (identifier))
+              right: (expression
+                (identifier)))
+            (conditional_operator)
+            right: (binary_expression
+              left: (expression
+                (identifier))
+              right: (expression
+                (identifier))))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (member_expression
+              object: (identifier)
+              call: (call_expression
+                function: (identifier)
+                arguments: (arguments
+                  (arrow_function
+                    parameters: (identifier)
+                    body: (expression
+                      (identifier))))))))))
+    (end_tag
+      (tag_name)))
+  (interpolation
+    (expression
+      (call_expression
+        function: (identifier)
+        arguments: (arguments
+          (arrow_function
+            parameters: (identifier)
+            body: (expression
+              (identifier)))))))
+  (interpolation
+    (conditional_expression
+      left: (identifier)
+      (conditional_operator)
+      right: (identifier)))
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (expression
+        (identifier)))))
+
+=========================================
+A character reference ends at a semicolon
+=========================================
+
+<p>&amp &#38; &frac12; &CounterClockwiseContourIntegral;</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (entity)
+    (entity)
+    (entity)
+    (end_tag
+      (tag_name))))
+
+===============================================
+Character references for punctuation and quotes
+===============================================
+
+{{ a &equals;&equals; b }} {{ a >&#61; b }} {{ &#x22;a&#x22; === 'a' }}
+<p [x]="&#x22;a&#x22; === 'a'" (click)="f&lpar;a&comma; &lbrack;1&rbrack;&rpar;"></p>
+{{ a&quest;&period;b &verbar; json }}
+<p [y]="&quot;a&#34; + '&quot;'"></p>
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (expression
+        (identifier))))
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (expression
+        (identifier))))
+  (interpolation
+    (binary_expression
+      left: (expression
+        (string))
+      right: (expression
+        (string))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (expression
+              (string))
+            right: (expression
+              (string)))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (identifier)
+                (array
+                  (expression
+                    (number)))))))))
+    (end_tag
+      (tag_name)))
+  (interpolation
+    (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier))
+      pipes: (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          name: (identifier)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (expression
+              (string))
+            right: (expression
+              (string))))))
+    (end_tag
+      (tag_name))))
+
+=================================
+Character references in identifiers, numbers and keywords
+=================================
+
+{{ &#97;b + a&lowbar;c }}
+{{ &#49;&#50; + 1&period;5 }}
+{{ a &#105;n b }}
+{{ t&#121;peofx }}
+
+---
+
+(document
+  (interpolation
+    (concatenation_expression
+      (identifier)
+      (expression
+        (identifier))))
+  (interpolation
+    (concatenation_expression
+      (number)
+      (expression
+        (number))))
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (expression
+        (identifier))))
+  (interpolation
+    (expression
+      (identifier))))

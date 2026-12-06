@@ -9,6 +9,160 @@
 
 const HTML = require('tree-sitter-html/grammar');
 
+// The names that Angular's NAMED_ENTITIES map to each printable ASCII character. Generated from
+// @angular/compiler 22.3.2 by scripts/character-references.mjs.
+const NAMED_REFERENCES = {
+  // <character-references>
+  '!': ['excl'],
+  '"': ['QUOT', 'quot'],
+  '#': ['num'],
+  '$': ['dollar'],
+  '%': ['percnt'],
+  '&': ['AMP', 'amp'],
+  '\'': ['apos'],
+  '(': ['lpar'],
+  ')': ['rpar'],
+  '*': ['ast', 'midast'],
+  '+': ['plus'],
+  ',': ['comma'],
+  '.': ['period'],
+  '/': ['sol'],
+  ':': ['colon'],
+  ';': ['semi'],
+  '<': ['LT', 'lt'],
+  '=': ['equals'],
+  '>': ['GT', 'gt'],
+  '?': ['quest'],
+  '@': ['commat'],
+  '[': ['lbrack', 'lsqb'],
+  '\\': ['bsol'],
+  ']': ['rbrack', 'rsqb'],
+  '^': ['Hat'],
+  '_': ['UnderBar', 'lowbar'],
+  '`': ['DiacriticalGrave', 'grave'],
+  '{': ['lbrace', 'lcub'],
+  '|': ['VerticalLine', 'verbar', 'vert'],
+  '}': ['rbrace', 'rcub'],
+  // </character-references>
+};
+
+// A pattern for any character reference that Angular decodes to one of `chars`: a named one, or a
+// decimal or hex one with any number of leading zeros (_consumeEntity in Angular's ml_parser).
+const references = (chars) => {
+  const codes = [...chars].map((c) => c.charCodeAt(0));
+  const hex = codes.map((code) => code.toString(16).replace(/[a-f]/g, (d) => `[${d}${d.toUpperCase()}]`));
+  const names = [...chars].flatMap((c) => NAMED_REFERENCES[c] ?? []);
+  return [`&#0*(${codes.join('|')});`, `&#[xX]0*(${hex.join('|')});`, ...(names.length ? [`&(${names.join('|')});`] : [])].join('|');
+};
+
+const escape = (c) => c.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&');
+
+// A token for every spelling of `text`, or with `raw` false, for the spellings that hold at least
+// one reference: plain characters up to the first reference, then any spelling.
+const spellings = (text, raw) => {
+  const chars = [...text];
+  const any = (c) => `(${escape(c)}|${references(c)})`;
+  if (raw) {
+    return token(new RegExp(chars.map(any).join('')));
+  }
+  const pattern = chars.map((c, i) =>
+    chars.slice(0, i).map(escape).join('') + `(${references(c)})` + chars.slice(i + 1).map(any).join(''),
+  );
+  return token(new RegExp(pattern.join('|')));
+};
+
+// The characters a class such as `a-zA-Z_\$` matches.
+const classChars = (body) => {
+  let chars = '';
+  for (let i = 0; i < body.length; i++) {
+    const c = body[i] === '\\' ? body[++i] : body[i];
+    if (body[i + 1] === '-' && i + 2 < body.length) {
+      for (let code = c.charCodeAt(0); code <= body.charCodeAt(i + 2); code++) chars += String.fromCharCode(code);
+      i += 2;
+    } else {
+      chars += c === 'd' && body[i - 1] === '\\' ? '0123456789' : c;
+    }
+  }
+  return chars;
+};
+
+// The pattern with each character class, escaped character and plain letter, digit or `_` also
+// matching a reference to the characters it matches. Negated classes stay as they are.
+const decodePattern = (source) => {
+  let decoded = '';
+  for (let i = 0; i < source.length;) {
+    let atom = source[i];
+    let chars = /[A-Za-z0-9_]/.test(atom) ? atom : '';
+    if (atom === '[') {
+      let end = i + 1;
+      while (source[end] !== ']') end += source[end] === '\\' ? 2 : 1;
+      atom = source.slice(i, end + 1);
+      chars = source[i + 1] === '^' ? '' : classChars(source.slice(i + 1, end));
+    } else if (atom === '\\') {
+      atom = source.slice(i, i + 2);
+      chars = atom === '\\d' ? '0123456789' : /[A-Za-z]/.test(atom[1]) ? '' : atom[1];
+    }
+    decoded += chars ? `(${atom}|${references(chars)})` : atom;
+    i += atom.length;
+  }
+  return decoded;
+};
+
+// `,` and `)` also end block parameters, and quotes end attribute values, where Angular reads them
+// raw. One token for every spelling would compete with the plain token in the same parse states,
+// so their references get a token of their own.
+const SHARED = /[,)"']/;
+
+// Angular decodes references in text and attribute values before it lexes an expression, so each
+// token in a rule an expression reaches also matches its spellings with references. Punctuation
+// and string quotes keep the plain token's name, and so do keywords, whose spellings with references
+// win over an identifier of the same length. `${` stays plain, because template characters read
+// its `$`.
+const decodeReferences = (angular) => {
+  const {rules} = angular.grammar;
+  const quotes = {_double_quote: '"', _single_quote: "'"};
+  const reached = new Set(['_backtick']);
+  const spell = (rule, text, aliased) => {
+    const name = (spelled) => (aliased ? spelled : alias(spelled, text));
+    return SHARED.test(text) ? choice(rule, name(spellings(text, false))) : name(spellings(text, true));
+  };
+  const decode = (rule, aliased = false) => {
+    switch (rule.type) {
+      case 'STRING':
+        if (/^[a-z]+$/.test(rule.value)) {
+          return choice(rule, aliased ? spellings(rule.value, false) : alias(spellings(rule.value, false), rule.value));
+        }
+        return /^[!-~]+$/.test(rule.value) && !/[A-Za-z0-9_$]/.test(rule.value) ? spell(rule, rule.value, aliased) : rule;
+      case 'PATTERN':
+        return {...rule, value: decodePattern(rule.value)};
+      case 'SYMBOL':
+        if (rule.name in quotes) {
+          return spell(rule, quotes[rule.name], aliased);
+        }
+        reach(rule.name);
+        return rule;
+      case 'TOKEN':
+      case 'IMMEDIATE_TOKEN':
+        return rule;
+      default: {
+        const inner = aliased || rule.type === 'ALIAS';
+        return {
+          ...rule,
+          ...(rule.content && {content: decode(rule.content, inner)}),
+          ...(rule.members && {members: rule.members.map((member) => decode(member, inner))}),
+        };
+      }
+    }
+  };
+  const reach = (name) => {
+    if (!reached.has(name) && name in rules) {
+      reached.add(name);
+      rules[name] = decode(rules[name]);
+    }
+  };
+  reach('_any_expression');
+};
+
 const PREC = {
   ARROW: 0,
   CALL: 1,
@@ -17,6 +171,10 @@ const PREC = {
 
 module.exports = grammar(HTML, {
   name: 'angular',
+
+  // Angular's HTML lexer also skips U+00A0 and the control characters below a space between
+  // attributes (chars.isWhitespace). Text that starts with one still starts there.
+  extras: ($) => [$.comment, /[\t-\x20\xA0]+/],
 
   conflicts: ($) => [
     [$.arrow_function_parameters, $._primitive],
@@ -28,24 +186,70 @@ module.exports = grammar(HTML, {
       $._interpolation_end,
       $._control_flow_start,
       $._empty_quoted_string,
+      $._empty_attribute_value,
+      $._double_quoted_value_text,
+      $._single_quoted_value_text,
+      $._unquoted_value_text,
+      $._brace_before_entity,
+      $._unquoted_value_end,
+      $._reference_string,
+      $._reference_template_string,
+      $._escapable_raw_text,
+      $._text_run,
+      $._after_nul,
     ]),
 
   rules: {
     // ---------- Root ---------
     _node: ($, original) =>
       choice(
+        alias($._text_run, $.text),
         prec(1, $.icu_expression),
+        $._after_nul,
         prec(1, $.interpolation),
         prec(1, $._any_statement),
+        alias($._escapable_raw_text, $.text),
         original,
+        $.processing_instruction,
       ),
 
+    // Angular makes an entity only when `;` ends it (_consumeEntity), so `&amp` without one is text.
+    entity: (_) => /&(#[xX][0-9a-fA-F]+|#[0-9][0-9a-fA-F]*|[A-Za-z][A-Za-z0-9]*);/,
+
     // ---------- Overrides ----------
-    attribute_name: (_) => /[^<>\*.\[\]\(\)"'=\s]+/,
-    text: (_) => /[^<>@{}&\s]([^<>@{}&]*[^<>@{}&\s])?/,
+    attribute_name: (_) => /[^<>\*\[\]\(\)"'=\/\t-\x20\xA0][^<>"'=\/\t-\x20\xA0]*/,
+    // Angular reads `<` as text unless an ASCII letter, `/`, `!` or `?` follows it (_isTagStart),
+    // and `>` as text everywhere.
+    text: (_) => {
+      const char = /[^<@{}&\s]|<([^a-zA-Z\/!?<@{}&\s]|\s+[^<@{}&\s])/.source;
+      return new RegExp(`(${char})(\\s*(${char}))*|&|@`);
+    },
+
+    start_tag: ($) => seq('<', alias($._start_tag_name, $.tag_name), repeat($._tag_member), '>'),
+    script_start_tag: ($) =>
+      seq('<', alias($._script_start_tag_name, $.tag_name), repeat($._tag_member), '>'),
+    style_start_tag: ($) =>
+      seq('<', alias($._style_start_tag_name, $.tag_name), repeat($._tag_member), '>'),
+    self_closing_tag: ($) =>
+      seq('<', alias($._start_tag_name, $.tag_name), repeat($._tag_member), '/>'),
+    _tag_member: ($) =>
+      choice($.attribute, alias($._tag_comment, $.comment), alias($._unnamed_attribute, $.attribute)),
+    // An `=` after a name continues that attribute, so the `=` of a nameless one ranks lower.
+    _unnamed_attribute: ($) => seq(alias(token(prec(-1, '=')), '='), $._attribute_value),
+    // _consumeAttributeValue: a quoted value, or an unquoted one up to isNameEnd, which may be empty.
+    _attribute_value: ($) =>
+      choice($._unquoted_attribute_value, $.quoted_attribute_value, $._empty_attribute_value),
+    attribute_value: (_) => /[^<>"'=\/\t-\x20\xA0]+/,
+    _tag_comment: (_) =>
+      token(prec(1, choice(seq('//', /[^\r\n]*/), seq('/*', /[^*]*\*+([^/*][^*]*\*+)*/, '/')))),
 
     // ----------- Statement block --------
     statement_block: ($) => prec.right(seq('{', repeat($._node), '}')),
+
+    // Angular reads `<?` up to the first `?` or `>` outside quotes, and that `?` must precede `>`
+    // (_consumeProcessingInstruction in ml_parser/lexer.ts).
+    processing_instruction: (_) =>
+      token(seq('<?', /([^?>"'`]|"([^"\\]|\\[\s\S])*"|'([^'\\]|\\[\s\S])*'|`([^`\\]|\\[\s\S])*`)*/, choice('?>', '>'))),
 
     // ---------- Statements ----------
     _any_statement: ($) =>
@@ -353,15 +557,15 @@ module.exports = grammar(HTML, {
         ',',
         $.icu_clause,
         ',',
-        repeat1($.icu_case),
+        repeat($.icu_case),
         '}',
       ),
 
     icu_clause: () => choice('plural', 'select'),
 
-    icu_case: ($) => seq($.icu_category, '{', repeat1($._node), '}'),
+    icu_case: ($) => seq($.icu_category, '{', repeat($._node), '}'),
 
-    icu_category: () => /[^{}]+/i,
+    icu_category: () => /[^{}\s]([^{}]*[^{}\s])?/i,
 
     // ---------- Interpolation ---------
     interpolation: ($) =>
@@ -385,8 +589,81 @@ module.exports = grammar(HTML, {
         prec(1, $.animation_binding),
         prec(1, $.event_binding),
         prec(1, $.structural_directive),
+        $._canonical_binding,
         $._normal_attribute, // <-- This needs to be hidden from syntax tree
       ),
+
+    // Angular's BIND_NAME_REGEXP: bind-x is [x], on-x is (x), bindon-x is [(x)] and @x is [@x].
+    _canonical_binding: ($) =>
+      choice(
+        alias($._canonical_property_binding, $.property_binding),
+        alias($._canonical_event_binding, $.event_binding),
+        alias($._canonical_two_way_binding, $.two_way_binding),
+        alias($._canonical_animation_binding, $.animation_binding),
+      ),
+    _canonical_property_binding: ($) =>
+      seq(
+        token(prec(1, 'bind-')),
+        choice(
+          alias($._canonical_name, $.binding_name),
+          alias($._canonical_class_binding, $.class_binding),
+        ),
+        optional($._binding_assignment),
+      ),
+    _canonical_event_binding: ($) =>
+      seq(
+        token(prec(1, 'on-')),
+        alias($._canonical_event_name, $.binding_name),
+        $._binding_assignment,
+      ),
+    _canonical_two_way_binding: ($) =>
+      seq(token(prec(1, 'bindon-')), alias($._canonical_name, $.binding_name), $._binding_assignment),
+    _canonical_animation_binding: ($) =>
+      choice(
+        seq(
+          choice(token(prec(1, 'bind-@')), token(prec(1, '@'))),
+          optional(alias($._canonical_dot, '.')),
+          alias($._canonical_name, $.binding_name),
+          optional(field('trigger', $._binding_assignment)),
+        ),
+        seq(token(prec(1, 'on-@')), alias($._canonical_name, $.binding_name), $._binding_assignment),
+      ),
+
+    // The prefix and the name are one HTML attribute name, which ends at whitespace (isNameEnd), so
+    // each part follows the one before it directly and ranks above an attribute name there.
+    _canonical_name: ($) =>
+      seq(
+        alias($._canonical_identifier, $.identifier),
+        repeat(
+          seq(
+            alias($._canonical_dot, '.'),
+            choice(
+              alias($._canonical_identifier, $.identifier),
+              field('unit', alias(token.immediate(prec(1, choice('px', '%'))), $.style_unit)),
+            ),
+          ),
+        ),
+        optional(alias($._canonical_dot, '.')),
+      ),
+    _canonical_event_name: ($) =>
+      seq(
+        optional(
+          seq(
+            field('target', alias($._canonical_identifier, $.identifier)),
+            alias(token.immediate(':'), ':'),
+          ),
+        ),
+        $._canonical_name,
+      ),
+    _canonical_class_binding: ($) =>
+      seq(
+        alias(token.immediate(prec(1, 'class')), $.identifier),
+        optional(seq(alias($._canonical_dot, '.'), $.class_name)),
+      ),
+    _canonical_identifier: (_) => token.immediate(prec(1, /[-_$\p{L}\p{M}\p{N}]+/)),
+    _canonical_dot: (_) => token.immediate(prec(1, '.')),
+    // In bind-attr.x the dot continues the name, ahead of an attribute name that starts with one.
+    _binding_name_dot: (_) => token(prec(1, '.')),
 
     // ---------- Structural Directives ---------
     structural_directive: ($) =>
@@ -394,66 +671,137 @@ module.exports = grammar(HTML, {
         '*',
         alias($.attribute_name, $.identifier),
         optional(
-          seq(
-            '=',
-            choice($._double_quote, $._single_quote),
-            choice($.structural_expression, $.structural_declaration),
-            choice($._double_quote, $._single_quote),
+          choice(
+            seq('=', alias($._empty_quoted_string, '""')),
+            ...[$._double_quote, $._single_quote].map((quote) =>
+              seq(
+                '=',
+                quote,
+                choice(
+                  seq(optional(':'), choice($.structural_expression, $.structural_declaration)),
+                  ':',
+                ),
+                quote,
+              ),
+            ),
           ),
         ),
       ),
 
+    // Follows parseTemplateBindings: the directive's own binding, then `let` declarations,
+    // `key as alias` variables and keyed expressions. The directive's binding is an optional `:`, an
+    // expression unless `as`, `let` or the end comes next, and an optional `as` alias. One `;` or `,`
+    // may follow it (consumeStatementTerminator), and two may follow every later binding, one from
+    // the binding and one from the loop.
     structural_expression: ($) =>
-      seq(
-        $._any_expression,
-        optional($._alias),
-        optional($._else_template_expression),
-        optional($._context_expression),
+      prec.left(
+        seq(
+          choice(seq($._any_expression, optional($._alias)), $._alias),
+          optional($._binding_separator),
+          repeat($._template_binding),
+          optional(alias($._bare_key, $.structural_assignment)),
+        ),
       ),
 
     structural_declaration: ($) =>
-      seq(
-        alias('let', $.special_keyword),
+      prec.left(
         seq(
-          $.structural_assignment,
-          repeat(seq(choice(';', ','), $.structural_assignment)),
+          alias('let', $.special_keyword),
+          alias($._let_binding, $.structural_assignment),
+          optional($._binding_separator),
+          optional($._binding_separator),
+          repeat($._template_binding),
+          optional(alias($._bare_key, $.structural_assignment)),
         ),
       ),
+
+    // A key takes no value only before `let`, `as` or the end, so a bare key comes last or before `let`.
+    _template_binding: ($) =>
+      seq(
+        choice(
+          $.structural_assignment,
+          seq(
+            alias($._bare_key, $.structural_assignment),
+            alias($._let_declaration, $.structural_assignment),
+          ),
+        ),
+        optional($._binding_separator),
+        optional($._binding_separator),
+      ),
+
+    _binding_separator: (_) => choice(';', ','),
 
     structural_assignment: ($) =>
       choice(
-        seq(field('name', $.identifier), ':', field('value', $.identifier)),
+        $._let_declaration,
+        prec(1, seq(field('name', $._binding_key), ':', field('value', $.identifier))),
+        seq(
+          field('name', $._binding_key),
+          optional(':'),
+          field('value', $._any_expression),
+          optional($._alias),
+        ),
+        seq(field('name', $._binding_key), optional(':'), $._alias),
+      ),
+
+    _bare_key: ($) => prec(1, seq(field('name', $._binding_key), optional(':'))),
+
+    _let_declaration: ($) => seq(alias('let', $.special_keyword), $._let_binding),
+
+    // parseLetBinding: a key, then `=` and a key as the value. Anything after it, `as` included, is
+    // the next binding. A key that follows instead, as in `let item of items`, starts a keyed binding,
+    // which this rule reads as an operator and its value.
+    _let_binding: ($) =>
+      choice(
         prec.left(
           PREC.ALIAS,
           seq(
-            optional(alias('let', $.special_keyword)),
-            field('name', $.identifier),
-            field('operator', choice($.identifier, '=')),
-            field('value', $.expression),
+            field('name', $._binding_key),
+            field('operator', $._structural_operator),
+            field('value', $._any_expression),
             optional($._alias),
           ),
         ),
-        seq(field('name', $.identifier), optional($._alias)),
+        seq(field('name', $._binding_key), field('operator', '='), field('value', $._binding_key)),
+        field('name', $._binding_key),
       ),
 
-    _alias: ($) => seq(alias('as', $.special_keyword), field('alias', $.identifier)),
-    _else_template_expression: ($) =>
-      seq(';', alias('else', $.special_keyword), $.identifier),
-    _context_expression: ($) =>
-      seq(
-        ';',
-        choice(alias('context', $.special_keyword), field('named', $.identifier)),
-        ':',
-        $._any_expression,
+    // expectTemplateBindingKey: identifiers, keywords and strings joined by `-`. The token covers
+    // keys made of names only, and the sequence covers keys with a string part, as in `'a'-b`.
+    // A `-` after a key part always continues the key, so `key -1` is not a key and a negative value.
+    _binding_key: ($) => prec.right(seq($._key_part, repeat(seq('-', $._key_part)))),
+    _key_part: ($) =>
+      choice(
+        $.identifier,
+        alias($._hyphenated_key, $.identifier),
+        $.string,
+        alias(choice('then', 'else', 'context'), $.special_keyword),
       ),
+    _hyphenated_key: (_) => {
+      const name = /[a-zA-Z_$][a-zA-Z0-9_$]*/.source;
+      return token(new RegExp(`${name}(\\s*-\\s*${name})+`));
+    },
+
+    _structural_operator: ($) => prec(PREC.ALIAS, $.identifier),
+    _alias: ($) => seq(alias('as', $.special_keyword), field('alias', $._binding_key)),
 
     // ---------- Bindings ----------
     property_binding: ($) =>
       seq('[', choice($.binding_name, $.class_binding), ']', $._binding_assignment),
-    event_binding: ($) => seq('(', $.binding_name, ')', $._binding_assignment),
+    event_binding: ($) =>
+      seq('(', alias($._event_name, $.binding_name), ')', $._binding_assignment),
     two_way_binding: ($) => seq('[(', $.binding_name, ')]', $._binding_assignment),
     animation_binding: ($) =>
-      seq('[@', $.binding_name, ']', optional(field('trigger', $._binding_assignment))),
+      choice(
+        seq(
+          '[@',
+          optional('.'),
+          $.binding_name,
+          ']',
+          optional(field('trigger', $._binding_assignment)),
+        ),
+        seq('(@', $.binding_name, ')', $._binding_assignment),
+      ),
 
     _binding_assignment: ($) =>
       choice(
@@ -467,31 +815,40 @@ module.exports = grammar(HTML, {
         ),
       ),
 
-    binding_identifier: () => /[-a-zA-Z_\$][-a-zA-Z0-9_\$]*/,
+    binding_identifier: () => /[-_$\p{L}\p{M}\p{N}]+/,
     binding_name: ($) => $._binding_primitive,
+    // Every segment of a dotted name is a child of binding_name, so one query pattern selects each
+    // segment of (keydown.control.alt.shift.enter) the same way.
     _binding_primitive: ($) =>
-      choice(
-        alias($.binding_identifier, $.identifier),
-        alias($.binding_member_expression, $.member_expression),
-      ),
-    binding_member_expression: ($) =>
       seq(
-        field('object', $._binding_primitive),
-        '.',
-        choice(
-          field('property', alias($.binding_identifier, $.identifier)),
-          field('unit', $.style_unit),
+        alias($.binding_identifier, $.identifier),
+        repeat(
+          seq(
+            alias($._binding_name_dot, '.'),
+            choice(alias($.binding_identifier, $.identifier), field('unit', $.style_unit)),
+          ),
         ),
+        // [title.] names the property `title.`.
+        optional(alias($._binding_name_dot, '.')),
+      ),
+
+    _event_name: ($) =>
+      seq(
+        optional(seq(field('target', alias($.binding_identifier, $.identifier)), ':')),
+        $._binding_primitive,
       ),
 
     class_binding: ($) =>
-      seq(alias('class', $.identifier), optional(seq('.', $.class_name))),
+      seq(
+        alias('class', $.identifier),
+        optional(seq(alias($._binding_name_dot, '.'), $.class_name)),
+      ),
 
     class_name: () =>
       token(
         repeat1(
           choice(
-            /[\!a-zA-Z0-9_\-\/:'"()]+/, // regular characters (no brackets)
+            /[\!a-zA-Z0-9_\-\/:'"().]+/, // regular characters (no brackets)
             /\[[^\]]+\]/, // bracket pairs for arbitrary variants like [size='large']
           ),
         ),
@@ -500,7 +857,51 @@ module.exports = grammar(HTML, {
     _normal_attribute: ($) =>
       seq(
         $.attribute_name,
-        optional(seq('=', choice($.attribute_value, $.quoted_attribute_value))),
+        optional(seq('=', $._attribute_value)),
+      ),
+
+    // A plain attribute value with interpolations in it, which Angular turns into a property
+    // binding (_consumeAttributeValue in its lexer, then parsePropertyInterpolation). Neighboring
+    // text tokens make one attribute_value, as in Angular's lexer (scan_attribute_value).
+    quoted_attribute_value: ($) =>
+      choice(
+        seq(
+          "'",
+          repeat(
+            choice(
+              alias(prec.right(repeat1($._single_quoted_value_text)), $.attribute_value),
+              $.entity,
+              $.interpolation,
+              $._brace_before_entity,
+            ),
+          ),
+          "'",
+        ),
+        seq(
+          '"',
+          repeat(
+            choice(
+              alias(prec.right(repeat1($._double_quoted_value_text)), $.attribute_value),
+              $.entity,
+              $.interpolation,
+              $._brace_before_entity,
+            ),
+          ),
+          '"',
+        ),
+      ),
+
+    _unquoted_attribute_value: ($) =>
+      seq(
+        repeat1(
+          choice(
+            alias(prec.right(repeat1($._unquoted_value_text)), $.attribute_value),
+            $.entity,
+            $.interpolation,
+            $._brace_before_entity,
+          ),
+        ),
+        $._unquoted_value_end,
       ),
 
     // ---------- Expressions ---------
@@ -593,6 +994,7 @@ module.exports = grammar(HTML, {
         $.identifier,
         $.string,
         $.template_string,
+        alias($._reference_template_string, $.template_string),
         $.number,
         $.group,
         $.call_expression,
@@ -631,6 +1033,7 @@ module.exports = grammar(HTML, {
     // String
     string: ($) =>
       choice(
+        $._reference_string,
         seq(
           $._double_quote,
           repeat(choice(token.immediate(/[^"]/), $._escape_sequence)),
@@ -754,3 +1157,5 @@ module.exports = grammar(HTML, {
       ),
   },
 });
+
+decodeReferences(module.exports);

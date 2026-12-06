@@ -109,3 +109,123 @@ Text without tag - Interpolation
     (end_tag
       (tag_name))))
 
+======================
+Bare ampersand in text
+======================
+
+<p>Tom & Jerry &amp; friends</p>
+@if (show) {
+  Salt & pepper
+}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (entity)
+    (text)
+    (end_tag
+      (tag_name)))
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (text))))
+
+==============================
+Encoded operators in a binding
+==============================
+
+<p [x]="a &amp;&amp; b" [hidden]="count &gt;= 1"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            left: (identifier)
+            (conditional_operator)
+            right: (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (expression
+              (identifier))
+            right: (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
+
+=====================================
+Encoded operators in an interpolation
+=====================================
+
+{{ a &lt; b }} {{ c &lt;= d &amp;&amp; e &gt; f }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (expression
+        (identifier))))
+  (interpolation
+    (conditional_expression
+      left: (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (identifier)))
+      (conditional_operator)
+      right: (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (identifier))))))
+===============
+At sign in text
+===============
+
+<p>Price: 5 @ 10 each</p>
+<a>me@example.com</a>
+@if (show) {
+  @ sign
+}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (text))))

@@ -1,0 +1,162 @@
+=====================================
+Raw text ends only at its own end tag
+=====================================
+
+<script>let x = "</scripture>"; if (x) { </scriptabc> }</script >
+<style>a::after { content: "</stylesheet>"; }</ STYLE>
+<script>a</script x>b</script/>c<</script>
+
+---
+
+(document
+  (script_element
+    (start_tag
+      (tag_name))
+    (raw_text)
+    (end_tag
+      (tag_name)))
+  (style_element
+    (start_tag
+      (tag_name))
+    (raw_text)
+    (end_tag
+      (tag_name)))
+  (script_element
+    (start_tag
+      (tag_name))
+    (raw_text)
+    (end_tag
+      (tag_name))))
+
+=====================================================================
+Textarea and title content is text with references and interpolations
+=====================================================================
+
+<textarea><b>{{ value }}</b> &amp; </div> @if (x) { } {a}</textarea>
+<title>{{ page }} &mdash; Home</titles></title>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (interpolation
+      (expression
+        (identifier)))
+    (text)
+    (entity)
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (entity)
+    (text)
+    (end_tag
+      (tag_name))))
+
+============================================
+A brace that starts no interpolation is text
+============================================
+
+<textarea>{"a": 1}</textarea>
+<title>{{ page }}{ draft }</title>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (text)
+    (end_tag
+      (tag_name))))
+
+========================================================================
+A lone ampersand in textarea and title content is a text node of its own
+========================================================================
+
+<textarea>a & b & c</textarea>
+<textarea>& b</textarea>
+<textarea>a &amp b</textarea>
+<textarea>a && b &amp; c</textarea>
+<title>a @ b & {{ c }}</title>
+<svg><title>a & b</title></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (text)
+    (text)
+    (text)
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (text)
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (text)
+    (text)
+    (text)
+    (entity)
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (text)
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (text)
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
