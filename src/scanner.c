@@ -23,6 +23,10 @@ enum TokenType {
   UNCLOSED_INTERPOLATION_START,
   REFERENCE_STRING,
   REFERENCE_TEMPLATE_STRING,
+  UNQUOTED_VALUE_START,
+  UNQUOTED_VALUE_END,
+  DOUBLE_QUOTED_BINDING_START,
+  SINGLE_QUOTED_BINDING_START,
 };
 
 typedef struct {
@@ -602,6 +606,206 @@ static bool scan_reference_string(Scanner *scanner, TSLexer *lexer, const bool *
   return true;
 }
 
+// chars.isWhitespace in Angular's packages/compiler/src/chars.ts, which its HTML lexer uses.
+static bool is_html_whitespace(int32_t c) { return (c >= '\t' && c <= ' ') || c == 0xA0; }
+
+// isNameEnd in packages/compiler/src/ml_parser/lexer.ts.
+static bool is_unquoted_value_end(int32_t c) {
+  return is_html_whitespace(c) || c == '>' || c == '<' || c == '/' || c == '\'' || c == '"' ||
+         c == '=' || c == '\0';
+}
+
+// Angular's HTML lexer ends a quoted attribute value at the next quote of its kind
+// (_consumeAttributeValue in packages/compiler/src/ml_parser/lexer.ts). The expression lexer then
+// reads the decoded value (packages/compiler/src/expression_parser/lexer.ts). If that quote falls in
+// a string, a template literal or a regular expression, the expression has no end there.
+
+// Reads one character of the value, decoding a numeric character reference and a named one to a
+// quote, a backslash or a slash as _consumeEntity does. It never reads the quote that ends the value.
+static int32_t read_value_char(TSLexer *lexer) {
+  int32_t c = lexer->lookahead;
+  advance(lexer);
+  if (c != '&') {
+    return c;
+  }
+  char name[17];
+  unsigned length = 0;
+  while (length < sizeof(name) - 1 && (iswalnum(lexer->lookahead) || lexer->lookahead == '#')) {
+    name[length++] = (char)lexer->lookahead;
+    advance(lexer);
+  }
+  name[length] = '\0';
+  if (lexer->lookahead != ';') {
+    return '&';
+  }
+  advance(lexer);
+  if (name[0] == '#') {
+    bool hex = name[1] == 'x' || name[1] == 'X';
+    int32_t code = 0;
+    for (const char *digit = name + (hex ? 2 : 1); *digit && code <= 0x10FFFF; digit++) {
+      int value = *digit <= '9' ? *digit - '0' : (*digit | 0x20) - 'a' + 10;
+      code = code * (hex ? 16 : 10) + value;
+    }
+    return code;
+  }
+  static const struct {
+    const char *name;
+    int32_t c;
+  } REFERENCES[] = {{"quot", '"'}, {"QUOT", '"'},  {"apos", '\''},
+                    {"grave", '`'}, {"DiacriticalGrave", '`'}, {"bsol", '\\'}, {"sol", '/'}};
+  for (unsigned i = 0; i < sizeof(REFERENCES) / sizeof(REFERENCES[0]); i++) {
+    if (strcmp(name, REFERENCES[i].name) == 0) {
+      return REFERENCES[i].c;
+    }
+  }
+  return '&';
+}
+
+static bool is_operator_char(int32_t c) {
+  static const char OPERATORS[] = "+-*/%^?=!<>&|";
+  return c > 0 && c < 128 && memchr(OPERATORS, (int)c, sizeof(OPERATORS) - 1) != NULL;
+}
+
+static bool is_operand_end(int32_t c) {
+  return iswalnum(c) || c == '_' || c == '$' || c == ')' || c == ']';
+}
+
+// isStartOfRegex: a regular expression starts first, after an operator, '(', '[', ',' or ':', and
+// after a '!' that negates.
+static bool regex_can_start(int32_t previous, int32_t before_previous) {
+  if (previous == '!') {
+    return !is_operand_end(before_previous);
+  }
+  return previous == 0 || is_operator_char(previous) || previous == '(' || previous == '[' ||
+         previous == ',' || previous == ':';
+}
+
+enum ValueLexMode { IN_CODE, IN_STRING, IN_TEMPLATE, IN_REGEX, IN_REGEX_CLASS, IN_COMMENT };
+
+#define MAX_TEMPLATE_DEPTH 8
+
+// Whether the value from here ends at `quote` outside every string, template literal and regular
+// expression. A "//" outside quotes starts a comment up to the end (_commentStart in
+// packages/compiler/src/expression_parser/parser.ts).
+static bool value_ends_in_code(TSLexer *lexer, int32_t quote) {
+  enum ValueLexMode mode = IN_CODE;
+  int32_t string_quote = 0;
+  bool escaped = false;
+  // Open "${" substitutions, and the '{' still open in each.
+  unsigned braces[MAX_TEMPLATE_DEPTH];
+  unsigned depth = 0;
+  int32_t previous = 0;
+  int32_t before_previous = 0;
+  // _commentStart's own quote tracking.
+  int32_t comment_quote = 0;
+  bool comment_escaped = false;
+
+  while (!lexer->eof(lexer) && lexer->lookahead != quote) {
+    int32_t c = read_value_char(lexer);
+
+    if (comment_escaped) {
+      comment_escaped = false;
+    } else if (c == '\\') {
+      comment_escaped = true;
+    } else if (!comment_quote && c == '/' && lexer->lookahead == '/') {
+      mode = IN_COMMENT;
+    } else if (comment_quote == c) {
+      comment_quote = 0;
+    } else if (!comment_quote && (c == '"' || c == '\'' || c == '`')) {
+      comment_quote = c;
+    }
+
+    if (mode == IN_COMMENT) {
+      continue;
+    }
+    if (escaped) {
+      escaped = false;
+      continue;
+    }
+    switch (mode) {
+    case IN_STRING:
+      if (c == '\\') {
+        escaped = true;
+      } else if (c == string_quote) {
+        mode = IN_CODE;
+        before_previous = previous;
+        previous = c;
+      }
+      break;
+    case IN_TEMPLATE:
+      if (c == '\\') {
+        escaped = true;
+      } else if (c == '`') {
+        mode = IN_CODE;
+        before_previous = previous;
+        previous = c;
+      } else if (c == '$' && lexer->lookahead == '{') {
+        if (depth == MAX_TEMPLATE_DEPTH) {
+          return true;
+        }
+        advance(lexer);
+        braces[depth++] = 0;
+        mode = IN_CODE;
+        previous = '(';
+      }
+      break;
+    case IN_REGEX:
+    case IN_REGEX_CLASS:
+      if (c == '\\') {
+        escaped = true;
+      } else if (c == '[') {
+        mode = IN_REGEX_CLASS;
+      } else if (c == ']') {
+        mode = IN_REGEX;
+      } else if (c == '/' && mode == IN_REGEX) {
+        mode = IN_CODE;
+        before_previous = previous;
+        previous = 'a';
+      }
+      break;
+    default:
+      if (c <= ' ' || c == 0xA0) {
+        break;
+      }
+      if (c == '"' || c == '\'') {
+        mode = IN_STRING;
+        string_quote = c;
+      } else if (c == '`') {
+        mode = IN_TEMPLATE;
+      } else if (c == '/' && regex_can_start(previous, before_previous)) {
+        mode = IN_REGEX;
+      } else if (c == '{' && depth > 0) {
+        braces[depth - 1]++;
+      } else if (c == '}' && depth > 0 && braces[depth - 1] == 0) {
+        depth--;
+        mode = IN_TEMPLATE;
+      } else if (c == '}' && depth > 0) {
+        braces[depth - 1]--;
+      }
+      if (mode == IN_CODE) {
+        before_previous = previous;
+        previous = c;
+      }
+    }
+  }
+  return lexer->lookahead == quote && ((mode == IN_CODE && depth == 0) || mode == IN_COMMENT);
+}
+
+// The opening quote of a binding value. A value with nothing in it is an empty quoted string.
+static bool scan_quoted_binding_start(TSLexer *lexer, const bool *valid_symbols) {
+  int32_t quote = lexer->lookahead;
+  advance(lexer);
+  lexer->mark_end(lexer);
+  if (lexer->lookahead == quote && valid_symbols[EMPTY_QUOTED_STRING]) {
+    advance(lexer);
+    lexer->mark_end(lexer);
+    lexer->result_symbol = EMPTY_QUOTED_STRING;
+    return true;
+  }
+  lexer->result_symbol = quote == '"' ? DOUBLE_QUOTED_BINDING_START : SINGLE_QUOTED_BINDING_START;
+  return value_ends_in_code(lexer, quote);
+}
+
 static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   PendingText pending = scanner->text;
   if (pending.kind != AFTER_EXPRESSION) {
@@ -611,6 +815,12 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   if (valid_symbols[RAW_TEXT] && !valid_symbols[START_TAG_NAME] &&
       !valid_symbols[END_TAG_NAME]) {
     return scan_raw_text(scanner, lexer);
+  }
+
+  if (valid_symbols[UNQUOTED_VALUE_END] && !valid_symbols[RAW_TEXT] &&
+      is_unquoted_value_end(lexer->lookahead)) {
+    lexer->result_symbol = UNQUOTED_VALUE_END;
+    return true;
   }
 
   while (iswspace(lexer->lookahead)) {
@@ -633,6 +843,18 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   if (valid_symbols[INTERPOLATION_START] && valid_symbols[UNCLOSED_INTERPOLATION_START] &&
       !valid_symbols[RAW_TEXT] && starts_plain_text(lexer->lookahead)) {
     return scan_text_before_unclosed_start(scanner, lexer, valid_symbols);
+  }
+
+  if (valid_symbols[UNQUOTED_VALUE_START] && !valid_symbols[RAW_TEXT] &&
+      !is_unquoted_value_end(lexer->lookahead)) {
+    lexer->result_symbol = UNQUOTED_VALUE_START;
+    return true;
+  }
+
+  if (((lexer->lookahead == '"' && valid_symbols[DOUBLE_QUOTED_BINDING_START]) ||
+       (lexer->lookahead == '\'' && valid_symbols[SINGLE_QUOTED_BINDING_START])) &&
+      !valid_symbols[RAW_TEXT]) {
+    return scan_quoted_binding_start(lexer, valid_symbols);
   }
 
   switch (lexer->lookahead) {
@@ -707,10 +929,12 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
 
 
   case '"':
+  case '\'':
     if (valid_symbols[EMPTY_QUOTED_STRING]) {
+      int32_t quote = lexer->lookahead;
       lexer->mark_end(lexer);
       advance(lexer);
-      if (lexer->lookahead == '"') {
+      if (lexer->lookahead == quote) {
         advance(lexer);
         lexer->mark_end(lexer);
         lexer->result_symbol = EMPTY_QUOTED_STRING;
