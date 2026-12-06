@@ -3830,6 +3830,11 @@
     }
   },
   {
+    "type": "text",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "timed_expression",
     "named": true,
     "fields": {
@@ -4402,10 +4407,6 @@
   },
   {
     "type": "ternary_operator",
-    "named": true
-  },
-  {
-    "type": "text",
     "named": true
   },
   {
