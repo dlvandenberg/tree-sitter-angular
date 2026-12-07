@@ -865,7 +865,7 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "_let_comment"
+                  "name": "_expression_comment"
                 },
                 "named": true,
                 "value": "comment"
@@ -1076,7 +1076,7 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "_block_parameter_comment"
+                  "name": "_expression_comment"
                 },
                 "named": true,
                 "value": "comment"
@@ -1189,7 +1189,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "SYMBOL",
-                "name": "_block_parameter_comment"
+                "name": "_expression_comment"
               },
               "named": true,
               "value": "comment"
@@ -1411,7 +1411,7 @@
                   "type": "ALIAS",
                   "content": {
                     "type": "SYMBOL",
-                    "name": "_block_parameter_comment"
+                    "name": "_expression_comment"
                   },
                   "named": true,
                   "value": "comment"
@@ -1427,7 +1427,7 @@
           "type": "ALIAS",
           "content": {
             "type": "SYMBOL",
-            "name": "_block_parameter_comment"
+            "name": "_expression_comment"
           },
           "named": true,
           "value": "comment"
@@ -1925,7 +1925,7 @@
                           "type": "ALIAS",
                           "content": {
                             "type": "SYMBOL",
-                            "name": "_block_parameter_comment"
+                            "name": "_expression_comment"
                           },
                           "named": true,
                           "value": "comment"
@@ -2166,7 +2166,7 @@
                   "type": "ALIAS",
                   "content": {
                     "type": "SYMBOL",
-                    "name": "_block_parameter_comment"
+                    "name": "_expression_comment"
                   },
                   "named": true,
                   "value": "comment"
@@ -2378,7 +2378,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "SYMBOL",
-                "name": "_block_parameter_comment"
+                "name": "_expression_comment"
               },
               "named": true,
               "value": "comment"
@@ -2436,7 +2436,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "SYMBOL",
-                "name": "_block_parameter_comment"
+                "name": "_expression_comment"
               },
               "named": true,
               "value": "comment"
@@ -2773,7 +2773,7 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "_block_parameter_comment"
+                  "name": "_expression_comment"
                 },
                 "named": true,
                 "value": "comment"
@@ -2808,102 +2808,6 @@
         }
       ]
     },
-    "_block_parameter_comment": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_block_parameter_comment_start"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_block_parameter_comment_text"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_block_parameter_comment_group"
-              }
-            ]
-          }
-        }
-      ]
-    },
-    "_block_parameter_comment_group": {
-      "type": "SEQ",
-      "members": [
-        {
-          "type": "SYMBOL",
-          "name": "_block_parameter_comment_open"
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "SYMBOL",
-                "name": "_block_parameter_comment_text"
-              },
-              {
-                "type": "SYMBOL",
-                "name": "_block_parameter_comment_group"
-              }
-            ]
-          }
-        },
-        {
-          "type": "SYMBOL",
-          "name": "_block_parameter_comment_close"
-        }
-      ]
-    },
-    "_block_parameter_comment_start": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PATTERN",
-        "value": "\\/\\/([^;()'\"`\\\\]|\\\\[\\s\\S]|'([^'\\\\]|\\\\[\\s\\S])*'|\"([^\"\\\\]|\\\\[\\s\\S])*\"|`([^`\\\\]|\\\\[\\s\\S])*`)*"
-      }
-    },
-    "_block_parameter_comment_open": {
-      "type": "IMMEDIATE_TOKEN",
-      "content": {
-        "type": "PATTERN",
-        "value": "\\("
-      }
-    },
-    "_block_parameter_comment_close": {
-      "type": "IMMEDIATE_TOKEN",
-      "content": {
-        "type": "PATTERN",
-        "value": "\\)"
-      }
-    },
-    "_block_parameter_comment_text": {
-      "type": "IMMEDIATE_TOKEN",
-      "content": {
-        "type": "PATTERN",
-        "value": "([^;()'\"`\\\\]|\\\\[\\s\\S]|'([^'\\\\]|\\\\[\\s\\S])*'|\"([^\"\\\\]|\\\\[\\s\\S])*\"|`([^`\\\\]|\\\\[\\s\\S])*`)+"
-      }
-    },
-    "_let_comment": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PATTERN",
-        "value": "\\/\\/([^;'\"`]|'([^'\\\\]|\\\\[\\s\\S])*'|\"([^\"\\\\]|\\\\[\\s\\S])*\"|`([^`\\\\]|\\\\[\\s\\S])*`)*"
-      }
-    },
-    "_icu_comment": {
-      "type": "TOKEN",
-      "content": {
-        "type": "PATTERN",
-        "value": "\\/\\/[^,]*"
-      }
-    },
     "icu_expression": {
       "type": "SEQ",
       "members": [
@@ -2922,7 +2826,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "SYMBOL",
-                "name": "_icu_comment"
+                "name": "_expression_comment"
               },
               "named": true,
               "value": "comment"
@@ -3031,7 +2935,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "SYMBOL",
-                "name": "_interpolation_comment"
+                "name": "_expression_comment"
               },
               "named": true,
               "value": "comment"
@@ -3084,7 +2988,7 @@
               "type": "ALIAS",
               "content": {
                 "type": "SYMBOL",
-                "name": "_interpolation_comment"
+                "name": "_expression_comment"
               },
               "named": true,
               "value": "comment"
@@ -5070,7 +4974,7 @@
                   "type": "ALIAS",
                   "content": {
                     "type": "SYMBOL",
-                    "name": "_binding_comment_dq"
+                    "name": "_expression_comment"
                   },
                   "named": true,
                   "value": "comment"
@@ -5145,7 +5049,7 @@
                   "type": "ALIAS",
                   "content": {
                     "type": "SYMBOL",
-                    "name": "_binding_comment_sq"
+                    "name": "_expression_comment"
                   },
                   "named": true,
                   "value": "comment"
@@ -8294,7 +8198,7 @@
     },
     {
       "type": "SYMBOL",
-      "name": "_interpolation_comment"
+      "name": "_expression_comment"
     },
     {
       "type": "SYMBOL",
@@ -8423,14 +8327,6 @@
     {
       "type": "SYMBOL",
       "name": "_single_quoted_structural_start"
-    },
-    {
-      "type": "SYMBOL",
-      "name": "_binding_comment_dq"
-    },
-    {
-      "type": "SYMBOL",
-      "name": "_binding_comment_sq"
     },
     {
       "type": "SYMBOL",

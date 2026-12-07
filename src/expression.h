@@ -20,7 +20,7 @@ static inline bool is_regex_flag(int32_t c) {
 }
 
 static inline bool in_decoded_expr(const Scanner *scanner) {
-  return scanner->attr_mode != 0 ||
+  return (scanner->attr_mode >= ATTR_UNQUOTED && scanner->attr_mode <= ATTR_SINGLE_QUOTED) ||
          (in_interpolation((Scanner *)scanner) && !in_verbatim_interpolation((Scanner *)scanner));
 }
 
@@ -60,10 +60,9 @@ static bool any_expr_token_valid(const bool *valid_symbols) {
       return true;
     }
   }
-  return valid_symbols[BINDING_COMMENT_DQ] || valid_symbols[BINDING_COMMENT_SQ] ||
-         valid_symbols[STRING_START_DQ] || valid_symbols[STRING_START_SQ] ||
-         valid_symbols[REFERENCE_STRING_START] || valid_symbols[INTERPOLATION_END] ||
-         valid_symbols[INTERPOLATION_COMMENT];
+  return valid_symbols[EXPRESSION_COMMENT] || valid_symbols[STRING_START_DQ] ||
+         valid_symbols[STRING_START_SQ] || valid_symbols[REFERENCE_STRING_START] ||
+         valid_symbols[INTERPOLATION_END];
 }
 
 // Scans a number matching:
@@ -303,6 +302,122 @@ static bool scan_binding_comment_rest(TSLexer *lexer, int32_t quote, enum TokenT
       }
       continue;
     }
+    advance(lexer);
+    lexer->mark_end(lexer);
+  }
+  lexer->result_symbol = sym;
+  return true;
+}
+
+static bool scan_let_comment_rest(TSLexer *lexer, enum TokenType sym) {
+  lexer->mark_end(lexer);
+  while (!lexer->eof(lexer) && lexer->lookahead != 0) {
+    int32_t c = lexer->lookahead;
+    if (c == ';') {
+      break;
+    }
+    if (c == '\'' || c == '"' || c == '`') {
+      int32_t q = c;
+      advance(lexer);
+      bool closed = false;
+      while (!lexer->eof(lexer) && lexer->lookahead != 0) {
+        int32_t qc = lexer->lookahead;
+        advance(lexer);
+        if (qc == '\\') {
+          if (lexer->eof(lexer) || lexer->lookahead == 0) {
+            break;
+          }
+          advance(lexer);
+        } else if (qc == q) {
+          closed = true;
+          break;
+        }
+      }
+      if (!closed) {
+        break;
+      }
+      lexer->mark_end(lexer);
+      continue;
+    }
+    advance(lexer);
+    lexer->mark_end(lexer);
+  }
+  lexer->result_symbol = sym;
+  return true;
+}
+
+static bool scan_block_param_comment_rest(TSLexer *lexer, enum TokenType sym) {
+  lexer->mark_end(lexer);
+  unsigned depth = 0;
+  while (!lexer->eof(lexer) && lexer->lookahead != 0) {
+    int32_t c = lexer->lookahead;
+    if (c == ';') {
+      break;
+    }
+    if (c == ')') {
+      if (depth == 0) {
+        break;
+      }
+      advance(lexer);
+      depth--;
+      if (depth == 0) {
+        lexer->mark_end(lexer);
+      }
+      continue;
+    }
+    if (c == '(') {
+      advance(lexer);
+      depth++;
+      continue;
+    }
+    if (c == '\\') {
+      advance(lexer);
+      if (lexer->eof(lexer) || lexer->lookahead == 0) {
+        break;
+      }
+      advance(lexer);
+      if (depth == 0) {
+        lexer->mark_end(lexer);
+      }
+      continue;
+    }
+    if (c == '\'' || c == '"' || c == '`') {
+      int32_t q = c;
+      advance(lexer);
+      bool closed = false;
+      while (!lexer->eof(lexer) && lexer->lookahead != 0) {
+        int32_t qc = lexer->lookahead;
+        advance(lexer);
+        if (qc == '\\') {
+          if (lexer->eof(lexer) || lexer->lookahead == 0) {
+            break;
+          }
+          advance(lexer);
+        } else if (qc == q) {
+          closed = true;
+          break;
+        }
+      }
+      if (!closed) {
+        break;
+      }
+      if (depth == 0) {
+        lexer->mark_end(lexer);
+      }
+      continue;
+    }
+    advance(lexer);
+    if (depth == 0) {
+      lexer->mark_end(lexer);
+    }
+  }
+  lexer->result_symbol = sym;
+  return true;
+}
+
+static bool scan_icu_comment_rest(TSLexer *lexer, enum TokenType sym) {
+  lexer->mark_end(lexer);
+  while (!lexer->eof(lexer) && lexer->lookahead != 0 && lexer->lookahead != ',') {
     advance(lexer);
     lexer->mark_end(lexer);
   }
@@ -619,14 +734,13 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     }
     // Peek second decoded char for "//" or "/=".
     int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '/') {
-      if (valid_symbols[INTERPOLATION_COMMENT] && !valid_symbols[INTERPOLATION_START] &&
-          in_interpolation(scanner)) {
+    if (c2 == '/' && valid_symbols[EXPRESSION_COMMENT]) {
+      if (in_interpolation(scanner) && !valid_symbols[INTERPOLATION_START]) {
         // Consume rest of interpolation comment up to "}}".
         TemplateLexer raw = {.interpolation = true,
                              .literal = scanner->literal_strings & 1,
                              .verbatim = in_verbatim_interpolation(scanner)};
-        lexer->result_symbol = INTERPOLATION_COMMENT;
+        lexer->result_symbol = EXPRESSION_COMMENT;
         bool brace = false;
         while (!lexer->eof(lexer)) {
           if (!brace) {
@@ -641,15 +755,20 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
         }
         return false;
       }
-      if (valid_symbols[BINDING_COMMENT_DQ]) {
-        return scan_binding_comment_rest(lexer, '"', BINDING_COMMENT_DQ);
+      if (scanner->attr_mode == ATTR_DOUBLE_QUOTED) {
+        return scan_binding_comment_rest(lexer, '"', EXPRESSION_COMMENT);
       }
-      if (valid_symbols[BINDING_COMMENT_SQ]) {
-        return scan_binding_comment_rest(lexer, '\'', BINDING_COMMENT_SQ);
+      if (scanner->attr_mode == ATTR_SINGLE_QUOTED) {
+        return scan_binding_comment_rest(lexer, '\'', EXPRESSION_COMMENT);
       }
-      // In raw contexts (block/let/icu), yield to internal comment tokens when not decoded!
-      if (!decode && !in_verbatim_interpolation(scanner)) {
-        return false;
+      if (scanner->attr_mode == EXPR_RAW_LET) {
+        return scan_let_comment_rest(lexer, EXPRESSION_COMMENT);
+      }
+      if (scanner->attr_mode == EXPR_RAW_BLOCK) {
+        return scan_block_param_comment_rest(lexer, EXPRESSION_COMMENT);
+      }
+      if (scanner->attr_mode == ATTR_NONE) {
+        return scan_icu_comment_rest(lexer, EXPRESSION_COMMENT);
       }
     }
     if (c2 == '=' && valid_symbols[EXPR_COMP_ASSIGN_OP]) {

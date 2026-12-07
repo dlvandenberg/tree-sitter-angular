@@ -18,7 +18,7 @@ enum TokenType {
   INTERPOLATION_END,
   CONTROL_FLOW_START,
   EMPTY_QUOTED_STRING,
-  INTERPOLATION_COMMENT,
+  EXPRESSION_COMMENT,
   INTERPOLATION_TEXT,
   UNCLOSED_INTERPOLATION_START,
   REFERENCE_STRING_START,
@@ -51,8 +51,6 @@ enum TokenType {
   RAW_EMPTY_EXPRESSION,
   DOUBLE_QUOTED_STRUCTURAL_START,
   SINGLE_QUOTED_STRUCTURAL_START,
-  BINDING_COMMENT_DQ,
-  BINDING_COMMENT_SQ,
   STRING_START_DQ,
   STRING_START_SQ,
   STRING_CHARS,
@@ -117,6 +115,8 @@ enum AttrMode {
   ATTR_UNQUOTED = 1,
   ATTR_DOUBLE_QUOTED = 2,
   ATTR_SINGLE_QUOTED = 3,
+  EXPR_RAW_LET = 4,
+  EXPR_RAW_BLOCK = 5,
 };
 
 typedef struct {
@@ -227,22 +227,19 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
   bool interpolation = in_interpolation(scanner);
   bool literal_strings = scanner->literal_strings != 0;
   unsigned tag_count = scanner->tags.size - interpolation;
-  uint16_t text = pack_text(scanner->text);
+  uint16_t text = pack_text(scanner->text) | ((uint16_t)(scanner->attr_mode & 7) << 11) |
+                  ((uint16_t)(scanner->after_word_op ? 1 : 0) << 14);
   bytes[0] = (unsigned char)text;
   bytes[1] = (unsigned char)(text >> 8);
   unsigned piece = 0;
   while (PIECES[piece] != scanner->piece) {
     piece++;
   }
-  bool bit6 = interpolation ? in_verbatim_interpolation(scanner) : (scanner->attr_mode != 0);
-  bool bit5 = (!interpolation && bit6) ? (scanner->attr_mode == ATTR_DOUBLE_QUOTED)
-                                       : scanner->closed_before_tag;
-  bool bit7 = (!interpolation && bit6) ? (scanner->attr_mode == ATTR_SINGLE_QUOTED)
-                                       : scanner->no_namespace_start;
-  bool bit2 = piece != 0 ? scanner->piece_literal : scanner->after_word_op;
-  unsigned size = write_varint(bytes, 2,
-                               tag_count << 8 | bit7 << 7 | bit6 << 6 | bit5 << 5 | piece << 3 |
-                                   bit2 << 2 | interpolation << 1 | literal_strings);
+  unsigned size = write_varint(
+      bytes, 2,
+      tag_count << 8 | scanner->no_namespace_start << 7 | in_verbatim_interpolation(scanner) << 6 |
+          scanner->closed_before_tag << 5 | piece << 3 | scanner->piece_literal << 2 |
+          interpolation << 1 | literal_strings);
   if (literal_strings) {
     memcpy(&bytes[size], &scanner->literal_strings, sizeof(scanner->literal_strings));
     size += sizeof(scanner->literal_strings);
@@ -299,7 +296,10 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   }
 
   const unsigned char *bytes = (const unsigned char *)buffer;
-  scanner->text = unpack_text(bytes[0] | bytes[1] << 8);
+  uint16_t text_bits = (uint16_t)(bytes[0] | (bytes[1] << 8));
+  scanner->text = unpack_text(text_bits);
+  scanner->attr_mode = (text_bits >> 11) & 7;
+  scanner->after_word_op = (text_bits >> 14) & 1;
   unsigned size = 2;
   uint32_t header = read_varint(bytes, &size);
   if (header & 1) {
@@ -307,20 +307,11 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
     size += sizeof(scanner->literal_strings);
   }
   bool interpolation = header >> 1 & 1;
-  bool bit2 = header >> 2 & 1;
+  scanner->piece_literal = header >> 2 & 1;
   scanner->piece = PIECES[header >> 3 & 3];
-  scanner->piece_literal = scanner->piece != 0 && bit2;
-  scanner->after_word_op = scanner->piece == 0 && bit2;
-  bool bit5 = header >> 5 & 1;
-  bool bit6 = header >> 6 & 1;
-  bool bit7 = header >> 7 & 1;
-  TagType interpolation_type = bit6 ? RAW_INTERPOLATION : INTERPOLATION;
-  if (!interpolation && bit6) {
-    scanner->attr_mode = bit5 ? ATTR_DOUBLE_QUOTED : bit7 ? ATTR_SINGLE_QUOTED : ATTR_UNQUOTED;
-  } else {
-    scanner->closed_before_tag = bit5;
-    scanner->no_namespace_start = bit7;
-  }
+  scanner->closed_before_tag = header >> 5 & 1;
+  TagType interpolation_type = header >> 6 & 1 ? RAW_INTERPOLATION : INTERPOLATION;
+  scanner->no_namespace_start = header >> 7 & 1;
   unsigned tag_count = header >> 8;
   array_reserve(&scanner->tags, tag_count + interpolation);
 
@@ -1034,35 +1025,6 @@ static bool scan_pending_text(Scanner *scanner, TSLexer *lexer, PendingText pend
              : scan_interpolation_token_text(scanner, lexer, pending.lexer, valid_symbols, text);
 }
 
-// The rest of a comment in an interpolation after its first '/': the second one, then everything up
-// to the "}}" where the parser ends the expression. A reference can write either '/' and either
-// brace, and decodes where the parser decodes, which takes the comment's start state from
-// literal_strings. The comment is the last piece, so the queue is empty after it.
-static bool scan_interpolation_comment(Scanner *scanner, TSLexer *lexer) {
-  TemplateLexer raw = {.interpolation = true,
-                       .literal = scanner->literal_strings & 1,
-                       .verbatim = in_verbatim_interpolation(scanner)};
-  if (lexer->eof(lexer) || decode_character(&raw, lexer) != '/') {
-    return false;
-  }
-
-  lexer->result_symbol = INTERPOLATION_COMMENT;
-  // After a '}', the token's end stays before it.
-  bool brace = false;
-  while (!lexer->eof(lexer)) {
-    if (!brace) {
-      lexer->mark_end(lexer);
-    }
-    bool closing = decode_character(&raw, lexer) == '}';
-    if (brace && closing) {
-      scanner->literal_strings = 0;
-      return true;
-    }
-    brace = closing;
-  }
-  return false;
-}
-
 // The rest of the "}}" that ends an interpolation after its first '}'. A reference can write
 // either brace, unless the interpolation reads references as written.
 static bool scan_interpolation_end(Scanner *scanner, TSLexer *lexer, PendingText pending,
@@ -1134,7 +1096,8 @@ static bool scan_reference_string_piece(Scanner *scanner, TSLexer *lexer) {
 // Otherwise the grammar's own pattern, which a block parameter uses, would read on past it.
 static bool scan_regular_expression_pattern(Scanner *scanner, TSLexer *lexer) {
   bool interpolation = in_interpolation(scanner);
-  bool verbatim = scanner->attr_mode == ATTR_NONE && (!interpolation || in_verbatim_interpolation(scanner));
+  bool decoded_attr = scanner->attr_mode >= ATTR_UNQUOTED && scanner->attr_mode <= ATTR_SINGLE_QUOTED;
+  bool verbatim = !decoded_attr && (!interpolation || in_verbatim_interpolation(scanner));
   bool stop_at_semi = verbatim && !interpolation;
   TemplateLexer raw = {.interpolation = interpolation,
                        .literal = interpolation && !verbatim && (scanner->literal_strings & 1),
@@ -1797,8 +1760,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   // Clear decoded attribute mode / after_word_op as soon as the parser returns to tag attributes or HTML content.
   if ((scanner->attr_mode != ATTR_NONE || scanner->after_word_op) && !valid_symbols[RAW_TEXT] &&
       (valid_symbols[TEXT_RUN] || valid_symbols[START_TAG_NAME] || valid_symbols[END_TAG_NAME] ||
-       valid_symbols[UNBOUND_ATTRIBUTE_NAME] || valid_symbols[SELF_CLOSING_TAG_DELIMITER] ||
-       valid_symbols[CONTROL_FLOW_START])) {
+       valid_symbols[UNBOUND_ATTRIBUTE_NAME] || valid_symbols[SELF_CLOSING_TAG_DELIMITER])) {
     scanner->attr_mode = ATTR_NONE;
     scanner->after_word_op = false;
     lexer->mark_end(lexer);
@@ -2059,7 +2021,9 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
       advance(lexer);
       lexer->mark_end(lexer);
       lexer->result_symbol = CONTROL_FLOW_START;
-      if (block_follows(lexer)) {
+      int kind = block_follows_kind(lexer);
+      if (kind != 0) {
+        scanner->attr_mode = kind == 2 ? EXPR_RAW_LET : EXPR_RAW_BLOCK;
         return true;
       }
       if (valid_symbols[TEXT_RUN] && !valid_symbols[RAW_TEXT]) {

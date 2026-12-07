@@ -74,28 +74,6 @@ const PREC = {
   MEMBER: 15,
 };
 
-// A character of a block parameter comment outside parentheses: anything but `;`, a parenthesis,
-// a backslash or a quote, an escaped character, or a quoted string.
-const BLOCK_PARAMETER_COMMENT_CHARACTER = [
-  /[^;()'"`\\]/,
-  /\\[\s\S]/,
-  /'([^'\\]|\\[\s\S])*'/,
-  /"([^"\\]|\\[\s\S])*"/,
-  /`([^`\\]|\\[\s\S])*`/,
-]
-  .map((pattern) => pattern.source)
-  .join('|');
-
-// A character of a `@let` comment: anything but `;` or a quote, or a quoted string.
-const LET_COMMENT_CHARACTER = [
-  /[^;'"`]/,
-  /'([^'\\]|\\[\s\S])*'/,
-  /"([^"\\]|\\[\s\S])*"/,
-  /`([^`\\]|\\[\s\S])*`/,
-]
-  .map((pattern) => pattern.source)
-  .join('|');
-
 module.exports = grammar(HTML, {
   name: 'angular',
 
@@ -113,7 +91,7 @@ module.exports = grammar(HTML, {
       $._interpolation_end,
       $._control_flow_start,
       $._empty_quoted_string,
-      $._interpolation_comment,
+      $._expression_comment,
       $._interpolation_text,
       $._unclosed_interpolation_start,
       $._reference_string_start,
@@ -146,8 +124,6 @@ module.exports = grammar(HTML, {
       $._raw_empty_expression,
       $._double_quoted_structural_start,
       $._single_quoted_structural_start,
-      $._binding_comment_dq,
-      $._binding_comment_sq,
       $._string_start_dq,
       $._string_start_sq,
       $._string_chars,
@@ -291,7 +267,7 @@ module.exports = grammar(HTML, {
           alias($._control_flow_start, '@'),
           alias('let', $.control_keyword),
           alias($._let_assignment, $.assignment_expression),
-          optional(alias($._let_comment, $.comment)),
+          optional(alias($._expression_comment, $.comment)),
           ';',
         ),
       ),
@@ -332,7 +308,7 @@ module.exports = grammar(HTML, {
           LPAREN($),
           repeat(';'),
           field('value', $._any_expression),
-          optional(alias($._block_parameter_comment, $.comment)),
+          optional(alias($._expression_comment, $.comment)),
           repeat(';'),
           ')',
           field('body', $.switch_body),
@@ -349,7 +325,7 @@ module.exports = grammar(HTML, {
         LPAREN($),
         repeat(';'),
         field('value', $._any_expression),
-        optional(alias($._block_parameter_comment, $.comment)),
+        optional(alias($._expression_comment, $.comment)),
         repeat(';'),
         ')',
         optional(field('body', $.statement_block)),
@@ -379,8 +355,8 @@ module.exports = grammar(HTML, {
 
     _default_never_parameter: ($) =>
       choice(
-        seq(field('value', $._any_expression), optional(alias($._block_parameter_comment, $.comment))),
-        alias($._block_parameter_comment, $.comment),
+        seq(field('value', $._any_expression), optional(alias($._expression_comment, $.comment))),
+        alias($._expression_comment, $.comment),
       ),
 
     // ---------- Defer Statement ----------
@@ -454,7 +430,7 @@ module.exports = grammar(HTML, {
             seq(
               alias($._expr_when, $.special_keyword),
               field('trigger', $._any_expression),
-              optional(alias($._block_parameter_comment, $.comment)),
+              optional(alias($._expression_comment, $.comment)),
             ),
             seq(
               alias('on', $.special_keyword),
@@ -495,7 +471,7 @@ module.exports = grammar(HTML, {
         seq(
           alias($._expr_when, $.special_keyword),
           field('condition', $._any_expression),
-          optional(alias($._block_parameter_comment, $.comment)),
+          optional(alias($._expression_comment, $.comment)),
         ),
         seq(
           optional(alias($._expr_let, $.special_keyword)),
@@ -532,12 +508,12 @@ module.exports = grammar(HTML, {
     for_declaration: ($) =>
       seq(
         $._for_of,
-        optional(alias($._block_parameter_comment, $.comment)),
+        optional(alias($._expression_comment, $.comment)),
         repeat(choice(';', field('reference', $.for_reference))),
         ';',
         alias('track', $.special_keyword),
         field('track', $._any_expression),
-        optional(alias($._block_parameter_comment, $.comment)),
+        optional(alias($._expression_comment, $.comment)),
         repeat(choice(';', field('reference', $.for_reference))),
       ),
 
@@ -599,47 +575,16 @@ module.exports = grammar(HTML, {
     if_condition: ($) =>
       prec.right(
         PREC.CALL,
-        seq($._any_expression, optional(alias($._block_parameter_comment, $.comment))),
+        seq($._any_expression, optional(alias($._expression_comment, $.comment))),
       ),
     if_reference: ($) => seq(';', alias($._expr_as, $.special_keyword), $.identifier),
-
-    // Angular ends a block parameter at a `;` or an unbalanced `)` outside quotes, and skips the
-    // character after a backslash (_consumeBlockParameters). Its expression parser drops everything
-    // after `//` (_stripComments), so a comment runs to the end of its parameter. Each parenthesis is
-    // a token of its own, so the parser balances them at any depth. The tokens are hidden, so queries
-    // for `(` and `)` don't reach inside the comment.
-    _block_parameter_comment: ($) =>
-      seq(
-        $._block_parameter_comment_start,
-        repeat(choice($._block_parameter_comment_text, $._block_parameter_comment_group)),
-      ),
-    _block_parameter_comment_group: ($) =>
-      seq(
-        $._block_parameter_comment_open,
-        repeat(choice($._block_parameter_comment_text, $._block_parameter_comment_group)),
-        $._block_parameter_comment_close,
-      ),
-    _block_parameter_comment_start: (_) =>
-      token(new RegExp(`//(${BLOCK_PARAMETER_COMMENT_CHARACTER})*`)),
-    _block_parameter_comment_open: (_) => token.immediate(/\(/),
-    _block_parameter_comment_close: (_) => token.immediate(/\)/),
-    _block_parameter_comment_text: (_) =>
-      token.immediate(new RegExp(`(${BLOCK_PARAMETER_COMMENT_CHARACTER})+`)),
-
-    // A `@let` value ends at the first `;` outside quotes, where a backslash in quotes skips the
-    // character after it (_attemptUntilIgnoreQuotes in packages/compiler/src/ml_parser/lexer.ts),
-    // so a comment runs to that `;`.
-    _let_comment: (_) => token(new RegExp(`//(${LET_COMMENT_CHARACTER})*`)),
-    // The switch value of an ICU ends at the first `,` (_consumeExpansionFormStart), so a comment
-    // runs to that `,`.
-    _icu_comment: (_) => token(/\/\/[^,]*/),
 
     // -------- ICU expressions ---------
     icu_expression: ($) =>
       seq(
         '{',
         $._any_expression,
-        optional(alias($._icu_comment, $.comment)),
+        optional(alias($._expression_comment, $.comment)),
         ',',
         optional($.icu_clause),
         ',',
@@ -668,7 +613,7 @@ module.exports = grammar(HTML, {
       seq(
         alias($._interpolation_start, '{{'),
         $._any_expression,
-        optional(alias($._interpolation_comment, $.comment)),
+        optional(alias($._expression_comment, $.comment)),
         alias($._interpolation_end, '}}'),
       ),
 
@@ -682,7 +627,7 @@ module.exports = grammar(HTML, {
       seq(
         alias($._raw_interpolation_start, '{{'),
         choice($._any_expression, $._raw_empty_expression),
-        optional(alias($._interpolation_comment, $.comment)),
+        optional(alias($._expression_comment, $.comment)),
         alias($._interpolation_end, '}}'),
       ),
 
@@ -997,15 +942,15 @@ module.exports = grammar(HTML, {
         '=',
         seq('=', alias($._empty_quoted_string, '""')),
         ...[
-          [$._double_quoted_binding_start, '"', $._binding_comment_dq],
-          [$._single_quoted_binding_start, "'", $._binding_comment_sq],
-        ].map(([start, quote_text, comment]) =>
+          [$._double_quoted_binding_start, '"'],
+          [$._single_quoted_binding_start, "'"],
+        ].map(([start, quote_text]) =>
           seq(
             '=',
             alias(start, quote_text),
             optional($._any_expression),
             repeat(seq($._chain_separator, optional($._any_expression))),
-            optional(alias(comment, $.comment)),
+            optional(alias($._expression_comment, $.comment)),
             quote_text,
           ),
         ),

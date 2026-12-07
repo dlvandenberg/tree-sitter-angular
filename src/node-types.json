@@ -946,12 +946,6 @@
     }
   },
   {
-    "type": "comment",
-    "named": true,
-    "extra": true,
-    "fields": {}
-  },
-  {
     "type": "conditional_expression",
     "named": true,
     "fields": {
@@ -4682,6 +4676,11 @@
   {
     "type": "coalescing_operator",
     "named": true
+  },
+  {
+    "type": "comment",
+    "named": true,
+    "extra": true
   },
   {
     "type": "conditional_operator",
