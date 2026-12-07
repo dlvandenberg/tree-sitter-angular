@@ -780,21 +780,20 @@ static bool closed_by_child(const Scanner *scanner, Tag *parent, const Tag *chil
   return !in_namespace(scanner, scanner->tags.size - 1) && !tag_can_contain(parent, child);
 }
 
-static bool has_icu_case(const Scanner *scanner) {
-  for (unsigned i = 0; i < scanner->tags.size; i++) {
-    if (scanner->tags.contents[i].type == ICU_CASE) {
-      return true;
-    }
+static bool can_implicit_end(const Scanner *scanner) {
+  if (scanner->tags.size == 0) {
+    return false;
   }
-  return false;
+  TagType t = array_back(&scanner->tags)->type;
+  return t != ICU_CASE && t != CONTROL_FLOW;
 }
 
 static bool scan_implicit_end_tag(Scanner *scanner, TSLexer *lexer, bool closed_before_tag) {
-  // A tag in an ICU case closes no element outside it (_parseExpansionCase in ml_parser/parser.ts).
-  Tag *parent = scanner->tags.size == 0 || array_back(&scanner->tags)->type == ICU_CASE ||
-                        array_back(&scanner->tags)->type == CONTROL_FLOW
-                    ? NULL
-                    : array_back(&scanner->tags);
+  if (!can_implicit_end(scanner)) {
+    return false;
+  }
+  // A tag in an ICU case or statement block closes no element outside it.
+  Tag *parent = array_back(&scanner->tags);
 
   bool is_closing_tag = false;
   if (lexer->lookahead == '/') {
@@ -904,6 +903,11 @@ static bool scan_end_tag_name(Scanner *scanner, TSLexer *lexer) {
 }
 
 static bool scan_self_closing_tag_delimiter(Scanner *scanner, TSLexer *lexer) {
+  if (scanner->tags.size > 0 &&
+      (array_back(&scanner->tags)->type == SCRIPT || array_back(&scanner->tags)->type == STYLE) &&
+      !in_namespace(scanner, scanner->tags.size - 1)) {
+    return false;
+  }
   advance(lexer);
   if (lexer->lookahead == '>') {
     advance(lexer);
@@ -1967,7 +1971,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
 
   if (valid_symbols[BLOCK_START] && !valid_symbols[RAW_TEXT] && lexer->lookahead == '{') {
     advance(lexer);
-    if (has_icu_case(scanner)) {
+    if (scanner->tags.size > 0) {
       array_push(&scanner->tags, ((Tag){.type = CONTROL_FLOW}));
     }
     lexer->result_symbol = BLOCK_START;
@@ -2059,7 +2063,8 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     return true;
   }
 
-  if (in_escapable_raw_text(scanner, valid_symbols)) {
+  if (in_escapable_raw_text(scanner, valid_symbols) &&
+      (!lexer->eof(lexer) || scanner->tags.size > 1)) {
     return scan_escapable_raw_text(scanner, lexer, valid_symbols, false);
   }
 
@@ -2154,7 +2159,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
       lexer->result_symbol = AFTER_NUL;
       return true;
     }
-    if (valid_symbols[IMPLICIT_END_TAG]) {
+    if (valid_symbols[IMPLICIT_END_TAG] && can_implicit_end(scanner)) {
       return scan_implicit_end_tag(scanner, lexer, closed_before_tag);
     }
     break;
@@ -2173,20 +2178,11 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
 
   case '}':
     if (valid_symbols[IMPLICIT_END_TAG] && !valid_symbols[RAW_TEXT] && scanner->tags.size > 0) {
-      // Outside an interpolation, a `}` ends a block or an ICU case. Angular closes the elements
-      // still open in a block at its end (_consumeBlockClose and _popContainer in
-      // ml_parser/parser.ts), and builds a case's nodes apart, so its end closes them too
-      // (_parseExpansionCase).
+      // Outside an interpolation, a `}` closes open elements inside a block/ICU case via
+      // IMPLICIT_END_TAG, and finally pops the block's CONTROL_FLOW or ICU_CASE barrier via the
+      // trailing optional($._implicit_end_tag) right before '}'.
       pop_tag(scanner);
       lexer->result_symbol = IMPLICIT_END_TAG;
-      return true;
-    }
-    if (!valid_symbols[RAW_TEXT] && valid_symbols[TEXT_RUN] && scanner->tags.size > 0 &&
-        (array_back(&scanner->tags)->type == ICU_CASE ||
-         array_back(&scanner->tags)->type == CONTROL_FLOW)) {
-      pop_tag(scanner);
-      lexer->mark_end(lexer);
-      lexer->result_symbol = PENDING_END;
       return true;
     }
     break;

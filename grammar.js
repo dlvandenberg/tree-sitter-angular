@@ -186,6 +186,8 @@ module.exports = grammar(HTML, {
 
   rules: {
     // ---------- Root ---------
+    document: ($) => seq(repeat($._node), optional($._implicit_end_tag)),
+
     _node: ($, original) =>
       choice(
         alias($._text_run, $.text),
@@ -220,9 +222,9 @@ module.exports = grammar(HTML, {
 
     start_tag: ($) => seq('<', alias($._start_tag_name, $.tag_name), repeat($._tag_member), '>'),
     script_start_tag: ($) =>
-      seq('<', alias($._script_start_tag_name, $.tag_name), repeat($._tag_member), '>'),
+      seq('<', alias($._script_start_tag_name, $.tag_name), repeat($._tag_member), choice('>', '/>')),
     style_start_tag: ($) =>
-      seq('<', alias($._style_start_tag_name, $.tag_name), repeat($._tag_member), '>'),
+      seq('<', alias($._style_start_tag_name, $.tag_name), repeat($._tag_member), choice('>', '/>')),
     self_closing_tag: ($) =>
       seq('<', alias($._start_tag_name, $.tag_name), repeat($._tag_member), '/>'),
     _tag_member: ($) =>
@@ -237,7 +239,8 @@ module.exports = grammar(HTML, {
       token(prec(1, choice(seq('//', /[^\r\n]*/), seq('/*', /[^*]*\*+([^/*][^*]*\*+)*/, '/')))),
 
     // ----------- Statement block --------
-    statement_block: ($) => prec.right(seq(alias($._block_start, '{'), repeat($._node), '}')),
+    statement_block: ($) =>
+      prec.right(seq(alias($._block_start, '{'), repeat($._node), optional($._implicit_end_tag), '}')),
     _semis: () => repeat1(';'),
 
     // ---------- Statements ----------
@@ -609,6 +612,7 @@ module.exports = grammar(HTML, {
         $.icu_category,
         alias($._icu_case_start, '{'),
         repeat($._node),
+        optional($._implicit_end_tag),
         '}',
       ),
 
