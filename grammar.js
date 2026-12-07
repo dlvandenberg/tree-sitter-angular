@@ -777,18 +777,7 @@ module.exports = grammar(HTML, {
               [$._double_quoted_structural_start, '"'],
               [$._single_quoted_structural_start, "'"],
             ].map(([start, quote_text]) =>
-              seq(
-                '=',
-                alias(start, quote_text),
-                choice(
-                  seq(
-                    optional($._structural_colon),
-                    choice($.structural_expression, $.structural_declaration),
-                  ),
-                  $._structural_colon,
-                ),
-                alias($._expr_end, quote_text),
-              ),
+              seq('=', alias(start, quote_text), $._quoted_structural_body, alias($._expr_end, quote_text)),
             ),
             seq(
               '=',
@@ -798,6 +787,12 @@ module.exports = grammar(HTML, {
             ),
           ),
         ),
+      ),
+
+    _quoted_structural_body: ($) =>
+      choice(
+        seq(optional($._structural_colon), choice($.structural_expression, $.structural_declaration)),
+        $._structural_colon,
       ),
 
     // Angular decodes the quoted value before parseTemplateBindings reads it, so a reference can
@@ -942,14 +937,7 @@ module.exports = grammar(HTML, {
           [$._double_quoted_binding_start, '"'],
           [$._single_quoted_binding_start, "'"],
         ].map(([start, quote_text]) =>
-          seq(
-            '=',
-            alias(start, quote_text),
-            optional($._any_expression),
-            repeat(seq($._chain_separator, optional($._any_expression))),
-            optional(alias($._expression_comment, $.comment)),
-            alias($._expr_end, quote_text),
-          ),
+          seq('=', alias(start, quote_text), optional($._quoted_binding_body), alias($._expr_end, quote_text)),
         ),
         // An unquoted value holds actions between `;` too, as in `(click)=a();b()`. Angular rejects
         // a leading `;`, so the first action is required.
@@ -961,6 +949,19 @@ module.exports = grammar(HTML, {
           optional(alias($._expression_comment, $.comment)),
           $._expr_end,
         ),
+      ),
+    _quoted_binding_body: ($) =>
+      choice(
+        seq(
+          $._any_expression,
+          repeat(seq($._chain_separator, optional($._any_expression))),
+          optional(alias($._expression_comment, $.comment)),
+        ),
+        seq(
+          repeat1(seq($._chain_separator, optional($._any_expression))),
+          optional(alias($._expression_comment, $.comment)),
+        ),
+        alias($._expression_comment, $.comment),
       ),
     // parseChain reads the decoded value, so a reference can write the `;` between actions.
     _chain_separator: ($) => SEMI($),
@@ -1386,7 +1387,5 @@ module.exports = grammar(HTML, {
 
     // ---------- Base ----------
     unit: () => choice('ms', 's'),
-
-    _closing_bracket: (_) => token(prec(-1, '}')),
   },
 });

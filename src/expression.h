@@ -279,6 +279,23 @@ static bool scan_binding_comment_rest(TSLexer *lexer, int32_t quote, enum TokenT
   return true;
 }
 
+static bool skip_comment_quoted(TSLexer *lexer, int32_t q) {
+  advance(lexer);
+  while (!lexer->eof(lexer) && lexer->lookahead != 0) {
+    int32_t qc = lexer->lookahead;
+    advance(lexer);
+    if (qc == '\\') {
+      if (lexer->eof(lexer) || lexer->lookahead == 0) {
+        return false;
+      }
+      advance(lexer);
+    } else if (qc == q) {
+      return true;
+    }
+  }
+  return false;
+}
+
 static bool scan_let_comment_rest(TSLexer *lexer, enum TokenType sym) {
   lexer->mark_end(lexer);
   while (!lexer->eof(lexer) && lexer->lookahead != 0) {
@@ -287,23 +304,7 @@ static bool scan_let_comment_rest(TSLexer *lexer, enum TokenType sym) {
       break;
     }
     if (c == '\'' || c == '"' || c == '`') {
-      int32_t q = c;
-      advance(lexer);
-      bool closed = false;
-      while (!lexer->eof(lexer) && lexer->lookahead != 0) {
-        int32_t qc = lexer->lookahead;
-        advance(lexer);
-        if (qc == '\\') {
-          if (lexer->eof(lexer) || lexer->lookahead == 0) {
-            break;
-          }
-          advance(lexer);
-        } else if (qc == q) {
-          closed = true;
-          break;
-        }
-      }
-      if (!closed) {
+      if (!skip_comment_quoted(lexer, c)) {
         break;
       }
       lexer->mark_end(lexer);
@@ -352,23 +353,7 @@ static bool scan_block_param_comment_rest(TSLexer *lexer, enum TokenType sym) {
       continue;
     }
     if (c == '\'' || c == '"' || c == '`') {
-      int32_t q = c;
-      advance(lexer);
-      bool closed = false;
-      while (!lexer->eof(lexer) && lexer->lookahead != 0) {
-        int32_t qc = lexer->lookahead;
-        advance(lexer);
-        if (qc == '\\') {
-          if (lexer->eof(lexer) || lexer->lookahead == 0) {
-            break;
-          }
-          advance(lexer);
-        } else if (qc == q) {
-          closed = true;
-          break;
-        }
-      }
-      if (!closed) {
+      if (!skip_comment_quoted(lexer, c)) {
         break;
       }
       if (depth == 0) {
@@ -766,277 +751,6 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     break;
   }
 
-  case '=': {
-    bool have_assign = valid_symbols[EXPR_ASSIGN];
-    if (have_assign) {
-      lexer->mark_end(lexer);
-    }
-    int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '>' && valid_symbols[EXPR_ARROW]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_ARROW;
-      return true;
-    }
-    if (c2 == '=') {
-      bool have_eq2 = valid_symbols[EXPR_EQ2];
-      if (have_eq2) {
-        lexer->mark_end(lexer);
-      }
-      int32_t c3 = read_expr_char(lexer, decode, &is_ref);
-      if (c3 == '=' && valid_symbols[EXPR_EQ3]) {
-        lexer->mark_end(lexer);
-        lexer->result_symbol = EXPR_EQ3;
-        return true;
-      }
-      if (have_eq2) {
-        lexer->result_symbol = EXPR_EQ2;
-        return true;
-      }
-    }
-    if (have_assign) {
-      lexer->result_symbol = EXPR_ASSIGN;
-      return true;
-    }
-    break;
-  }
-
-  case '!': {
-    bool have_bang = valid_symbols[EXPR_BANG];
-    if (have_bang) {
-      lexer->mark_end(lexer);
-    }
-    int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '=') {
-      bool have_neq = valid_symbols[EXPR_NEQ];
-      if (have_neq) {
-        lexer->mark_end(lexer);
-      }
-      int32_t c3 = read_expr_char(lexer, decode, &is_ref);
-      if (c3 == '=' && valid_symbols[EXPR_NEQ2]) {
-        lexer->mark_end(lexer);
-        lexer->result_symbol = EXPR_NEQ2;
-        return true;
-      }
-      if (have_neq) {
-        lexer->result_symbol = EXPR_NEQ;
-        return true;
-      }
-    }
-    if (have_bang) {
-      lexer->result_symbol = EXPR_BANG;
-      return true;
-    }
-    break;
-  }
-
-  case '+': {
-    bool have_plus = valid_symbols[EXPR_PLUS];
-    if (have_plus) {
-      lexer->mark_end(lexer);
-    }
-    int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '+' && valid_symbols[EXPR_UPDATE_OP]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_UPDATE_OP;
-      return true;
-    }
-    if (c2 == '=' && valid_symbols[EXPR_COMP_ASSIGN_OP]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_COMP_ASSIGN_OP;
-      return true;
-    }
-    if (have_plus) {
-      lexer->result_symbol = EXPR_PLUS;
-      return true;
-    }
-    break;
-  }
-
-  case '-': {
-    bool have_minus = valid_symbols[EXPR_MINUS];
-    if (have_minus) {
-      lexer->mark_end(lexer);
-    }
-    int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '-' && valid_symbols[EXPR_UPDATE_OP]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_UPDATE_OP;
-      return true;
-    }
-    if (c2 == '=' && valid_symbols[EXPR_COMP_ASSIGN_OP]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_COMP_ASSIGN_OP;
-      return true;
-    }
-    if (have_minus) {
-      lexer->result_symbol = EXPR_MINUS;
-      return true;
-    }
-    break;
-  }
-
-  case '*': {
-    bool have_star = valid_symbols[EXPR_STAR];
-    if (have_star) {
-      lexer->mark_end(lexer);
-    }
-    int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '*') {
-      bool have_exp = valid_symbols[EXPR_EXP_OP];
-      if (have_exp) {
-        lexer->mark_end(lexer);
-      }
-      int32_t c3 = read_expr_char(lexer, decode, &is_ref);
-      if (c3 == '=' && valid_symbols[EXPR_COMP_ASSIGN_OP]) {
-        lexer->mark_end(lexer);
-        lexer->result_symbol = EXPR_COMP_ASSIGN_OP;
-        return true;
-      }
-      if (have_exp) {
-        lexer->result_symbol = EXPR_EXP_OP;
-        return true;
-      }
-    }
-    if (c2 == '=' && valid_symbols[EXPR_COMP_ASSIGN_OP]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_COMP_ASSIGN_OP;
-      return true;
-    }
-    if (have_star) {
-      lexer->result_symbol = EXPR_STAR;
-      return true;
-    }
-    break;
-  }
-
-  case '%': {
-    bool have_pct = valid_symbols[EXPR_PERCENT];
-    if (have_pct) {
-      lexer->mark_end(lexer);
-    }
-    int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '=' && valid_symbols[EXPR_COMP_ASSIGN_OP]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_COMP_ASSIGN_OP;
-      return true;
-    }
-    if (have_pct) {
-      lexer->result_symbol = EXPR_PERCENT;
-      return true;
-    }
-    break;
-  }
-
-  case '<': {
-    bool have_lt = valid_symbols[EXPR_LT];
-    if (have_lt) {
-      lexer->mark_end(lexer);
-    }
-    if (!first_is_ref && !had_ws_prefix && lexer->lookahead == '!' && valid_symbols[COMMENT]) {
-      advance(lexer);
-      if (scan_comment(lexer)) {
-        return true;
-      }
-      if (have_lt) {
-        lexer->result_symbol = EXPR_LT;
-        return true;
-      }
-      break;
-    }
-    int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '=' && valid_symbols[EXPR_LE]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_LE;
-      return true;
-    }
-    if (have_lt) {
-      lexer->result_symbol = EXPR_LT;
-      return true;
-    }
-    break;
-  }
-
-  case '>': {
-    bool have_gt = valid_symbols[EXPR_GT];
-    if (have_gt) {
-      lexer->mark_end(lexer);
-    }
-    int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '=' && valid_symbols[EXPR_GE]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_GE;
-      return true;
-    }
-    if (have_gt) {
-      lexer->result_symbol = EXPR_GT;
-      return true;
-    }
-    break;
-  }
-
-  case '?': {
-    bool have_q = valid_symbols[EXPR_QMARK];
-    if (have_q) {
-      lexer->mark_end(lexer);
-    }
-    int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '.' && valid_symbols[EXPR_QDOT]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_QDOT;
-      return true;
-    }
-    if (c2 == '?') {
-      bool have_qq = valid_symbols[EXPR_QQ];
-      if (have_qq) {
-        lexer->mark_end(lexer);
-      }
-      int32_t c3 = read_expr_char(lexer, decode, &is_ref);
-      if (c3 == '=' && valid_symbols[EXPR_COMP_ASSIGN_OP]) {
-        lexer->mark_end(lexer);
-        lexer->result_symbol = EXPR_COMP_ASSIGN_OP;
-        return true;
-      }
-      if (have_qq) {
-        lexer->result_symbol = EXPR_QQ;
-        return true;
-      }
-    }
-    if (have_q) {
-      lexer->result_symbol = EXPR_QMARK;
-      return true;
-    }
-    break;
-  }
-
-  case '|': {
-    bool have_pipe = valid_symbols[EXPR_PIPE];
-    if (have_pipe) {
-      lexer->mark_end(lexer);
-    }
-    int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '|') {
-      bool have_or = valid_symbols[EXPR_OR];
-      if (have_or) {
-        lexer->mark_end(lexer);
-      }
-      int32_t c3 = read_expr_char(lexer, decode, &is_ref);
-      if (c3 == '=' && valid_symbols[EXPR_COMP_ASSIGN_OP]) {
-        lexer->mark_end(lexer);
-        lexer->result_symbol = EXPR_COMP_ASSIGN_OP;
-        return true;
-      }
-      if (have_or) {
-        lexer->result_symbol = EXPR_OR;
-        return true;
-      }
-    }
-    if (have_pipe) {
-      lexer->result_symbol = EXPR_PIPE;
-      return true;
-    }
-    break;
-  }
-
   case '&': {
     // Handle &&, &&=, &amp;&amp;, &&b (second '&' may be literal '&' before identifier 'b'!).
     if (!lexer->eof(lexer) && lexer->lookahead == '&') {
@@ -1045,7 +759,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
       if (have_and) {
         lexer->mark_end(lexer);
       }
-      // Check if this second '&' is actually a reference to '&' (e.g. "&&amp;"), or if '=' follows.
+      bool skip_c3 = false;
       if (decode && (lexer->lookahead == '#' || ((lexer->lookahead | 0x20) >= 'a' &&
                                                  (lexer->lookahead | 0x20) <= 'z'))) {
         Reference ref = read_reference(lexer, false);
@@ -1053,27 +767,12 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
           if (have_and) {
             lexer->mark_end(lexer);
           }
-          int32_t c3 = read_expr_char(lexer, decode, &is_ref);
-          if (c3 == '=' && valid_symbols[EXPR_COMP_ASSIGN_OP]) {
-            lexer->mark_end(lexer);
-            lexer->result_symbol = EXPR_COMP_ASSIGN_OP;
-            return true;
-          }
-          if (have_and) {
-            lexer->result_symbol = EXPR_AND;
-            return true;
-          }
-          break;
+        } else {
+          skip_c3 = true;
         }
-        // Not a reference to '&'; mark_end is already right after the second '&'!
-        if (have_and) {
-          lexer->result_symbol = EXPR_AND;
-          return true;
-        }
-        break;
       }
-      int32_t c3 = read_expr_char(lexer, decode, &is_ref);
-      if (c3 == '=' && valid_symbols[EXPR_COMP_ASSIGN_OP]) {
+      if (!skip_c3 && read_expr_char(lexer, decode, &is_ref) == '=' &&
+          valid_symbols[EXPR_COMP_ASSIGN_OP]) {
         lexer->mark_end(lexer);
         lexer->result_symbol = EXPR_COMP_ASSIGN_OP;
         return true;
@@ -1086,36 +785,93 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     break;
   }
 
-  case '(':
-    if (valid_symbols[EXPR_LPAREN]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_LPAREN;
-      return true;
+  default: {
+    if (first == '<' && !first_is_ref && !had_ws_prefix && lexer->lookahead == '!' &&
+        valid_symbols[COMMENT]) {
+      if (valid_symbols[EXPR_LT]) {
+        lexer->mark_end(lexer);
+      }
+      advance(lexer);
+      if (scan_comment(lexer)) {
+        return true;
+      }
+      if (valid_symbols[EXPR_LT]) {
+        lexer->result_symbol = EXPR_LT;
+        return true;
+      }
+      break;
+    }
+    // Single-char openers with no multi-char continuations.
+    static const struct {
+      uint8_t ch, sym;
+    } SINGLE_OPS[] = {
+        {'(', EXPR_LPAREN},
+        {'[', EXPR_LBRACK},
+        {'{', EXPR_LBRACE},
+        {'`', EXPR_BACKTICK},
+    };
+    for (unsigned i = 0; i < sizeof(SINGLE_OPS) / sizeof(SINGLE_OPS[0]); i++) {
+      if (first == SINGLE_OPS[i].ch) {
+        if (valid_symbols[SINGLE_OPS[i].sym]) {
+          lexer->mark_end(lexer);
+          lexer->result_symbol = SINGLE_OPS[i].sym;
+          return true;
+        }
+        goto fallback_ws;
+      }
+    }
+    // Maximal-munch table for 1-to-3 char operators: (c1, s1, c2a, s2a, c3a, s3a, c2b, s2b).
+    static const struct {
+      uint8_t c1, s1, c2a, s2a, c3a, s3a, c2b, s2b;
+    } MULTI_OPS[] = {
+        {'=', EXPR_ASSIGN, '=', EXPR_EQ2, '=', EXPR_EQ3, '>', EXPR_ARROW},
+        {'!', EXPR_BANG, '=', EXPR_NEQ, '=', EXPR_NEQ2, 0, 0},
+        {'+', EXPR_PLUS, '+', EXPR_UPDATE_OP, 0, 0, '=', EXPR_COMP_ASSIGN_OP},
+        {'-', EXPR_MINUS, '-', EXPR_UPDATE_OP, 0, 0, '=', EXPR_COMP_ASSIGN_OP},
+        {'*', EXPR_STAR, '*', EXPR_EXP_OP, '=', EXPR_COMP_ASSIGN_OP, '=', EXPR_COMP_ASSIGN_OP},
+        {'%', EXPR_PERCENT, '=', EXPR_COMP_ASSIGN_OP, 0, 0, 0, 0},
+        {'<', EXPR_LT, '=', EXPR_LE, 0, 0, 0, 0},
+        {'>', EXPR_GT, '=', EXPR_GE, 0, 0, 0, 0},
+        {'?', EXPR_QMARK, '?', EXPR_QQ, '=', EXPR_COMP_ASSIGN_OP, '.', EXPR_QDOT},
+        {'|', EXPR_PIPE, '|', EXPR_OR, '=', EXPR_COMP_ASSIGN_OP, 0, 0},
+    };
+    for (unsigned i = 0; i < sizeof(MULTI_OPS) / sizeof(MULTI_OPS[0]); i++) {
+      if (first != MULTI_OPS[i].c1) {
+        continue;
+      }
+      bool have1 = valid_symbols[MULTI_OPS[i].s1];
+      if (have1) {
+        lexer->mark_end(lexer);
+      }
+      int32_t c2 = read_expr_char(lexer, decode, &is_ref);
+      if (c2 == MULTI_OPS[i].c2a) {
+        bool have2 = valid_symbols[MULTI_OPS[i].s2a];
+        if (have2) {
+          lexer->mark_end(lexer);
+        }
+        if (MULTI_OPS[i].c3a && read_expr_char(lexer, decode, &is_ref) == MULTI_OPS[i].c3a &&
+            valid_symbols[MULTI_OPS[i].s3a]) {
+          lexer->mark_end(lexer);
+          lexer->result_symbol = MULTI_OPS[i].s3a;
+          return true;
+        }
+        if (have2) {
+          lexer->result_symbol = MULTI_OPS[i].s2a;
+          return true;
+        }
+      } else if (MULTI_OPS[i].c2b && c2 == MULTI_OPS[i].c2b && valid_symbols[MULTI_OPS[i].s2b]) {
+        lexer->mark_end(lexer);
+        lexer->result_symbol = MULTI_OPS[i].s2b;
+        return true;
+      }
+      if (have1) {
+        lexer->result_symbol = MULTI_OPS[i].s1;
+        return true;
+      }
+      break;
     }
     break;
-  case '[':
-    if (valid_symbols[EXPR_LBRACK]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_LBRACK;
-      return true;
-    }
-    break;
-  case '{':
-    if (valid_symbols[EXPR_LBRACE]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_LBRACE;
-      return true;
-    }
-    break;
-  case '`':
-    if (valid_symbols[EXPR_BACKTICK]) {
-      lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_BACKTICK;
-      return true;
-    }
-    break;
-  default:
-    break;
+  }
   }
 
 fallback_ws:
