@@ -178,6 +178,16 @@ module.exports = grammar(HTML, {
       $.number,
       $._expr_hyphenated_key,
       $._expr_template_binding_key,
+      $.binding_identifier,
+      $.style_unit,
+      $.class_name,
+      $._binding_style,
+      $._binding_class,
+      $._canonical_identifier,
+      $._canonical_style_unit,
+      $._canonical_class_name,
+      $._canonical_dot,
+      $._canonical_colon,
     ]),
 
   rules: {
@@ -693,17 +703,16 @@ module.exports = grammar(HTML, {
     // The prefix and the name are one HTML attribute name, which ends only where isNameEnd says, so
     // each part follows the one before it directly and ranks above an attribute name there. The
     // binding parser splits a name only at dots, so a colon stays in it (binding_parser.ts).
-    _canonical_name: ($) =>
-      seq(
-        alias($._canonical_identifier, $.identifier),
-        repeat(
-          choice(
-            alias($._canonical_dot, '.'),
-            alias($._canonical_colon, ':'),
-            alias($._canonical_identifier, $.identifier),
-          ),
+    _canonical_parts: ($) =>
+      repeat1(
+        choice(
+          alias($._canonical_dot, '.'),
+          alias($._canonical_colon, ':'),
+          alias($._canonical_identifier, $.identifier),
         ),
       ),
+    _canonical_name: ($) =>
+      seq(alias($._canonical_identifier, $.identifier), optional($._canonical_parts)),
     _canonical_property_name: ($) => choice($._canonical_name, $._canonical_style_name),
     // In style.<name>.<unit>, the second part is the property and the third its unit, whatever it
     // is (createBoundElementProperty in binding_parser.ts).
@@ -711,12 +720,11 @@ module.exports = grammar(HTML, {
       const dot = alias($._canonical_dot, '.');
       const colon = alias($._canonical_colon, ':');
       const identifier = alias($._canonical_identifier, $.identifier);
-      const parts = repeat(choice(dot, colon, identifier));
       return seq(
-        alias(token.immediate(prec(1, 'style')), $.identifier),
+        alias($._binding_style, $.identifier),
         optional(
           choice(
-            seq(colon, parts),
+            seq(colon, optional($._canonical_parts)),
             seq(
               dot,
               repeat(choice(colon, identifier)),
@@ -724,7 +732,7 @@ module.exports = grammar(HTML, {
                 seq(
                   dot,
                   optional(field('unit', alias($._canonical_style_unit, $.style_unit))),
-                  optional(seq(choice(dot, colon), parts)),
+                  optional(seq(choice(dot, colon), optional($._canonical_parts))),
                 ),
               ),
             ),
@@ -753,7 +761,7 @@ module.exports = grammar(HTML, {
     // lexer.ts), and the binding parser keeps everything after `class.` (binding_parser.ts).
     _canonical_class_binding: ($) =>
       seq(
-        alias(token.immediate(prec(1, 'class')), $.identifier),
+        alias($._binding_class, $.identifier),
         optional(
           seq(
             alias($._canonical_dot, '.'),
@@ -764,21 +772,10 @@ module.exports = grammar(HTML, {
     // In bind-class:x the first part is class:x, so it is a property name and no class binding.
     _canonical_class_colon_name: ($) =>
       seq(
-        alias(token.immediate(prec(1, 'class')), $.identifier),
+        alias($._binding_class, $.identifier),
         alias($._canonical_colon, ':'),
-        repeat(
-          choice(
-            alias($._canonical_dot, '.'),
-            alias($._canonical_colon, ':'),
-            alias($._canonical_identifier, $.identifier),
-          ),
-        ),
+        optional($._canonical_parts),
       ),
-    _canonical_class_name: (_) => token.immediate(prec(1, /[^<>"'=\/\t-\x20\xA0]+/)),
-    _canonical_style_unit: (_) => token.immediate(prec(1, /[^<>"'=\/\t-\x20\xA0.]+/)),
-    _canonical_identifier: (_) => token.immediate(prec(1, /[^<>"'=\/\t-\x20\xA0.:]+/)),
-    _canonical_dot: (_) => token.immediate(prec(1, '.')),
-    _canonical_colon: (_) => token.immediate(prec(1, ':')),
     // In bind-attr.x the dot continues the name, ahead of an attribute name that starts with one.
     _binding_name_dot: (_) => token(prec(1, '.')),
 
@@ -1072,7 +1069,6 @@ module.exports = grammar(HTML, {
         alias($._expr_template_binding_key, $.identifier),
       ),
 
-    binding_identifier: () => /[-_$\p{L}\p{M}\p{N}]+/,
     // The binding parser splits a name only at dots, so a colon stays in it, as in
     // [attr.xlink:href] (createBoundElementProperty in binding_parser.ts).
     binding_name: ($) =>
@@ -1090,24 +1086,25 @@ module.exports = grammar(HTML, {
     // In [class:x] the first part is class:x, so it is a property name and no class binding
     // (createBoundElementProperty in binding_parser.ts).
     _class_colon_name: ($) =>
-      seq(alias('class', $.identifier), repeat1(seq(':', optional($._binding_primitive)))),
+      seq(alias($._binding_class, $.identifier), repeat1(seq(':', optional($._binding_primitive)))),
     // In style.<name>.<unit>, the second part is the property and the third its unit, whatever
     // either is (createBoundElementProperty in binding_parser.ts).
+    _binding_parts: ($) =>
+      repeat1(seq(choice(alias($._binding_name_dot, '.'), ':'), optional(alias($.binding_identifier, $.identifier)))),
     _style_binding_name: ($) => {
       const dot = alias($._binding_name_dot, '.');
       const identifier = alias($.binding_identifier, $.identifier);
       const property = alias($.style_unit, $.identifier);
-      const parts = repeat(seq(choice(dot, ':'), optional(identifier)));
       return seq(
-        alias('style', $.identifier),
+        alias($._binding_style, $.identifier),
         optional(
           choice(
-            seq(':', optional(identifier), parts),
+            seq(':', optional(identifier), optional($._binding_parts)),
             seq(
               dot,
               optional(property),
               repeat(seq(':', optional(property))),
-              optional(seq(dot, optional(field('unit', $.style_unit)), parts)),
+              optional(seq(dot, optional(field('unit', $.style_unit)), optional($._binding_parts))),
             ),
           ),
         ),
@@ -1129,18 +1126,9 @@ module.exports = grammar(HTML, {
 
     class_binding: ($) =>
       seq(
-        alias('class', $.identifier),
+        alias($._binding_class, $.identifier),
         optional(seq(alias($._binding_name_dot, '.'), optional($.class_name))),
       ),
-
-    // Inside square brackets the attribute name ends only at the `]` that balances the first `[`, or
-    // at a newline (_consumeAttributeName in lexer.ts), and the binding parser keeps everything after
-    // `class.` (binding_parser.ts). Brackets nest up to five levels here.
-    class_name: () => {
-      let part = '[^\\[\\]\\r\\n]';
-      for (let depth = 0; depth < 5; depth++) part = `(?:[^\\[\\]\\r\\n]|\\[${part}*\\])`;
-      return token(new RegExp(`${part}+`));
-    },
 
     _normal_attribute: ($) =>
       seq(
@@ -1467,8 +1455,6 @@ module.exports = grammar(HTML, {
       ),
 
     group: ($) => seq(LPAREN($), $._any_expression, RPAREN($)),
-
-    style_unit: () => /[-_$%\p{L}\p{M}\p{N}]+/,
 
     // ---------- Base ----------
     unit: () => choice('ms', 's'),

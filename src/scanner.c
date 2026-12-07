@@ -1,5 +1,6 @@
 #include "interpolation.h"
 #include "tag.h"
+#include "unicode_word.h"
 #include "tree_sitter/parser.h"
 
 #include <wctype.h>
@@ -105,6 +106,16 @@ enum TokenType {
   EXPR_NUMBER,
   EXPR_HYPHENATED_KEY,
   EXPR_TEMPLATE_BINDING_KEY,
+  BINDING_IDENTIFIER,
+  STYLE_UNIT,
+  CLASS_NAME,
+  BINDING_STYLE,
+  BINDING_CLASS,
+  CANONICAL_IDENTIFIER,
+  CANONICAL_STYLE_UNIT,
+  CANONICAL_CLASS_NAME,
+  CANONICAL_DOT,
+  CANONICAL_COLON,
 };
 
 #define EXPR_TOKEN_FIRST EXPR_EQ2
@@ -1804,6 +1815,77 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     return scan_immediate_regex_close(scanner, lexer);
   }
 
+  // Immediate canonical binding name tokens (no leading whitespace allowed).
+  bool in_error_recovery =
+      valid_symbols[RAW_TEXT] && valid_symbols[START_TAG_NAME] && valid_symbols[END_TAG_NAME];
+  if ((!valid_symbols[RAW_TEXT] || in_error_recovery) && !lexer->eof(lexer) &&
+      lexer->lookahead != 0) {
+    if (!in_error_recovery && valid_symbols[CANONICAL_DOT] && lexer->lookahead == '.') {
+      advance(lexer);
+      lexer->mark_end(lexer);
+      lexer->result_symbol = CANONICAL_DOT;
+      return true;
+    }
+    if (!in_error_recovery && valid_symbols[CANONICAL_CLASS_NAME] &&
+        !is_name_end(lexer->lookahead)) {
+      while (!lexer->eof(lexer) && lexer->lookahead != 0 && !is_name_end(lexer->lookahead)) {
+        advance(lexer);
+      }
+      lexer->mark_end(lexer);
+      lexer->result_symbol = CANONICAL_CLASS_NAME;
+      return true;
+    }
+    if (!in_error_recovery && valid_symbols[CANONICAL_STYLE_UNIT] &&
+        !is_name_end(lexer->lookahead) && lexer->lookahead != '.') {
+      int32_t first = lexer->lookahead;
+      unsigned len = 0;
+      while (!lexer->eof(lexer) && lexer->lookahead != 0 && !is_name_end(lexer->lookahead) &&
+             lexer->lookahead != '.') {
+        advance(lexer);
+        len++;
+      }
+      lexer->mark_end(lexer);
+      lexer->result_symbol =
+          (len == 1 && first == ':' && valid_symbols[CANONICAL_COLON]) ? CANONICAL_COLON
+                                                                       : CANONICAL_STYLE_UNIT;
+      return true;
+    }
+    if (!in_error_recovery && valid_symbols[CANONICAL_COLON] && lexer->lookahead == ':') {
+      advance(lexer);
+      lexer->mark_end(lexer);
+      lexer->result_symbol = CANONICAL_COLON;
+      return true;
+    }
+    if (valid_symbols[CANONICAL_IDENTIFIER] && !is_name_end(lexer->lookahead) &&
+        lexer->lookahead != '.' && lexer->lookahead != ':' &&
+        (!in_error_recovery ||
+         (lexer->lookahead != '[' && lexer->lookahead != ']' && lexer->lookahead != '{' &&
+          lexer->lookahead != '}' && lexer->lookahead != '(' && lexer->lookahead != ')' &&
+          lexer->lookahead != ',' && lexer->lookahead != ';'))) {
+      char buf[6];
+      unsigned len = 0;
+      while (!lexer->eof(lexer) && lexer->lookahead != 0 && !is_name_end(lexer->lookahead) &&
+             lexer->lookahead != '.' && lexer->lookahead != ':') {
+        if (len < 6) {
+          buf[len] = (char)lexer->lookahead;
+        }
+        advance(lexer);
+        len++;
+      }
+      lexer->mark_end(lexer);
+      if (!in_error_recovery && len == 5 && memcmp(buf, "style", 5) == 0 &&
+          valid_symbols[BINDING_STYLE]) {
+        lexer->result_symbol = BINDING_STYLE;
+      } else if (!in_error_recovery && len == 5 && memcmp(buf, "class", 5) == 0 &&
+                 valid_symbols[BINDING_CLASS]) {
+        lexer->result_symbol = BINDING_CLASS;
+      } else {
+        lexer->result_symbol = CANONICAL_IDENTIFIER;
+      }
+      return true;
+    }
+  }
+
   if (valid_symbols[UNQUOTED_VALUE_END] && !valid_symbols[RAW_TEXT] &&
       is_unquoted_value_end(lexer->lookahead)) {
     return scan_unquoted_value_end(scanner, lexer);
@@ -1870,6 +1952,74 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     pop_tag(scanner);
     lexer->result_symbol = ICU_CASE_END;
     return true;
+  }
+
+  // Bracketed binding name tokens (whitespace already skipped above).
+  if (!valid_symbols[RAW_TEXT] && !lexer->eof(lexer) && lexer->lookahead != 0) {
+    if (valid_symbols[CLASS_NAME]) {
+      unsigned depth = 0;
+      bool has_any = false;
+      while (!lexer->eof(lexer) && lexer->lookahead != 0 && lexer->lookahead != '\r' &&
+             lexer->lookahead != '\n') {
+        int32_t c = lexer->lookahead;
+        if (c == '[') {
+          if (depth == 5) {
+            break;
+          }
+          advance(lexer);
+          depth++;
+        } else if (c == ']') {
+          if (depth == 0) {
+            break;
+          }
+          advance(lexer);
+          depth--;
+          if (depth == 0) {
+            lexer->mark_end(lexer);
+            has_any = true;
+          }
+        } else {
+          advance(lexer);
+          if (depth == 0) {
+            lexer->mark_end(lexer);
+            has_any = true;
+          }
+        }
+      }
+      if (has_any) {
+        lexer->result_symbol = CLASS_NAME;
+        return true;
+      }
+      return false;
+    }
+    if (valid_symbols[STYLE_UNIT] && is_binding_word_char(lexer->lookahead, true)) {
+      while (!lexer->eof(lexer) && is_binding_word_char(lexer->lookahead, true)) {
+        advance(lexer);
+      }
+      lexer->mark_end(lexer);
+      lexer->result_symbol = STYLE_UNIT;
+      return true;
+    }
+    if (valid_symbols[BINDING_IDENTIFIER] && is_binding_word_char(lexer->lookahead, false)) {
+      char buf[6];
+      unsigned len = 0;
+      while (!lexer->eof(lexer) && is_binding_word_char(lexer->lookahead, false)) {
+        if (len < 6) {
+          buf[len] = (char)lexer->lookahead;
+        }
+        advance(lexer);
+        len++;
+      }
+      lexer->mark_end(lexer);
+      if (len == 5 && memcmp(buf, "style", 5) == 0 && valid_symbols[BINDING_STYLE]) {
+        lexer->result_symbol = BINDING_STYLE;
+      } else if (len == 5 && memcmp(buf, "class", 5) == 0 && valid_symbols[BINDING_CLASS]) {
+        lexer->result_symbol = BINDING_CLASS;
+      } else {
+        lexer->result_symbol = BINDING_IDENTIFIER;
+      }
+      return true;
+    }
   }
 
   // Right after a binding's closing bracket, a `)` or `]` would go on with that binding's name, so
