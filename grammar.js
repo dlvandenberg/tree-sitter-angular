@@ -120,11 +120,9 @@ module.exports = grammar(HTML, {
       $._raw_empty_expression,
       $._double_quoted_structural_start,
       $._single_quoted_structural_start,
-      $._string_start_dq,
-      $._string_start_sq,
+      $._string_start,
       $._string_chars,
-      $._string_end_dq,
-      $._string_end_sq,
+      $._string_end,
       $._expr_eq2,
       $._expr_eq3,
       $._expr_neq,
@@ -170,10 +168,10 @@ module.exports = grammar(HTML, {
       $._expr_else,
       $._expr_context,
       $._expr_when,
+      $._expr_track,
       $.identifier,
       $.number,
       $._expr_hyphenated_key,
-      $._expr_template_binding_key,
       $.binding_identifier,
       $.style_unit,
       $.class_name,
@@ -483,6 +481,7 @@ module.exports = grammar(HTML, {
           optional(alias($._expr_let, $.special_keyword)),
           field('alias', choice($.assignment_expression, $.identifier)),
           repeat(seq(',', field('alias', choice($.assignment_expression, $.identifier)))),
+          optional(alias($._expression_comment, $.comment)),
         ),
       ),
 
@@ -517,7 +516,7 @@ module.exports = grammar(HTML, {
         optional(alias($._expression_comment, $.comment)),
         repeat(choice(';', field('reference', $.for_reference))),
         ';',
-        alias('track', $.special_keyword),
+        alias($._expr_track, $.special_keyword),
         field('track', $._any_expression),
         optional(alias($._expression_comment, $.comment)),
         repeat(choice(';', field('reference', $.for_reference))),
@@ -529,6 +528,7 @@ module.exports = grammar(HTML, {
         alias($._expr_let, $.special_keyword),
         field('alias', $.assignment_expression),
         repeat(seq(',', field('alias', $.assignment_expression))),
+        optional(alias($._expression_comment, $.comment)),
       ),
 
     _for_of: ($) =>
@@ -538,7 +538,7 @@ module.exports = grammar(HTML, {
           alias('of', $.special_keyword),
           field('value', $._any_expression),
         ),
-        seq(LPAREN($), $._for_of, ')'),
+        seq(LPAREN($), $._for_of, RPAREN()),
       ),
 
     // ---------- If Statement ----------
@@ -789,7 +789,7 @@ module.exports = grammar(HTML, {
             seq(
               '=',
               $._unquoted_value_start,
-              alias($._unquoted_template_bindings, $.structural_expression),
+              alias($._unquoted_structural_expression, $.structural_expression),
               $._expr_end,
             ),
           ),
@@ -805,7 +805,7 @@ module.exports = grammar(HTML, {
     // expression unless `as`, `let` or the end comes next, and an optional `as` alias. One `;` or `,`
     // may follow it (consumeStatementTerminator), and two may follow every later binding, one from
     // the binding and one from the loop.
-    structural_expression: ($) =>
+    _structural_body: ($) =>
       prec.left(
         seq(
           choice(seq($._any_expression, optional($._alias)), $._alias),
@@ -813,6 +813,14 @@ module.exports = grammar(HTML, {
           repeat($._template_binding),
           optional(alias($._bare_key, $.structural_assignment)),
         ),
+      ),
+
+    structural_expression: ($) => $._structural_body,
+
+    _unquoted_structural_expression: ($) =>
+      choice(
+        $._structural_colon,
+        seq(optional($._structural_colon), $._structural_body),
       ),
 
     structural_declaration: ($) =>
@@ -953,45 +961,6 @@ module.exports = grammar(HTML, {
     // parseChain reads the decoded value, so a reference can write the `;` between actions.
     _chain_separator: ($) => SEMI($),
 
-    // parseTemplateBindings without `let`, `as` or a key followed by whitespace, which an unquoted
-    // value cannot hold: a first expression, then keys, each after an optional `;` or `,` and with
-    // an optional `:` and value.
-    _unquoted_template_bindings: ($) =>
-      choice(
-        COLON($),
-        seq(
-          optional(COLON($)),
-          $._any_expression,
-          repeat(
-            seq(
-              optional(choice(SEMI($), COMMA($))),
-              alias($._unquoted_keyed_binding, $.structural_assignment),
-            ),
-          ),
-          optional(
-            choice(
-              SEMI($),
-              COMMA($),
-              seq(
-                optional(choice(SEMI($), COMMA($))),
-                alias($._unquoted_key_without_value, $.structural_assignment),
-              ),
-            ),
-          ),
-        ),
-      ),
-    // Keys and values take the shapes the quoted microsyntax gives them.
-    _unquoted_keyed_binding: ($) =>
-      prec.right(
-        choice(
-          prec(1, seq(field('name', $._unquoted_binding_key), COLON($), field('value', $.identifier))),
-          seq(
-            field('name', $._unquoted_binding_key),
-            optional(seq(optional(COLON($)), field('value', $._any_expression))),
-          ),
-        ),
-      ),
-
     // A plain attribute value with interpolations in it, which Angular turns into a property
     // binding (_consumeAttributeValue in its lexer, then parsePropertyInterpolation). Neighboring
     // text tokens make one attribute_value, as in Angular's lexer (scan_attribute_value).
@@ -1034,14 +1003,6 @@ module.exports = grammar(HTML, {
           ),
         ),
         $._unquoted_value_end,
-      ),
-    // getDirectiveBoundTarget gives no value at the end of the input, even after a `:`.
-    _unquoted_key_without_value: ($) =>
-      seq(field('name', $._unquoted_binding_key), COLON($)),
-    _unquoted_binding_key: ($) =>
-      choice(
-        alias(choice($._expr_then, $._expr_else, $._expr_context), $.special_keyword),
-        alias($._expr_template_binding_key, $.identifier),
       ),
 
     // The binding parser splits a name only at dots, so a colon stays in it, as in
@@ -1411,17 +1372,10 @@ module.exports = grammar(HTML, {
     _array_element: ($) => choice($._any_expression, $.spread),
 
     string: ($) =>
-      choice(
-        seq(
-          alias($._string_start_dq, '"'),
-          repeat(choice($._string_chars, alias($._escape, $.escape_sequence))),
-          alias($._string_end_dq, '"'),
-        ),
-        seq(
-          alias($._string_start_sq, "'"),
-          repeat(choice($._string_chars, alias($._escape, $.escape_sequence))),
-          alias($._string_end_sq, "'"),
-        ),
+      seq(
+        $._string_start,
+        repeat(choice($._string_chars, alias($._escape, $.escape_sequence))),
+        $._string_end,
       ),
 
     group: ($) => seq(LPAREN($), $._any_expression, RPAREN($)),

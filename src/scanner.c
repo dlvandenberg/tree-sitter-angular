@@ -48,11 +48,9 @@ enum TokenType {
   RAW_EMPTY_EXPRESSION,
   DOUBLE_QUOTED_STRUCTURAL_START,
   SINGLE_QUOTED_STRUCTURAL_START,
-  STRING_START_DQ,
-  STRING_START_SQ,
+  STRING_START,
   STRING_CHARS,
-  STRING_END_DQ,
-  STRING_END_SQ,
+  STRING_END,
   EXPR_EQ2,
   EXPR_EQ3,
   EXPR_NEQ,
@@ -98,10 +96,10 @@ enum TokenType {
   EXPR_ELSE,
   EXPR_CONTEXT,
   EXPR_WHEN,
+  EXPR_TRACK,
   EXPR_IDENTIFIER,
   EXPR_NUMBER,
   EXPR_HYPHENATED_KEY,
-  EXPR_TEMPLATE_BINDING_KEY,
   BINDING_IDENTIFIER,
   STYLE_UNIT,
   CLASS_NAME,
@@ -115,7 +113,7 @@ enum TokenType {
 };
 
 #define EXPR_TOKEN_FIRST EXPR_EQ2
-#define EXPR_TOKEN_LAST EXPR_TEMPLATE_BINDING_KEY
+#define EXPR_TOKEN_LAST EXPR_HYPHENATED_KEY
 
 enum AttrMode {
   ATTR_NONE = 0,
@@ -124,6 +122,7 @@ enum AttrMode {
   ATTR_SINGLE_QUOTED = 3,
   EXPR_RAW_LET = 4,
   EXPR_RAW_BLOCK = 5,
+  EXPR_RAW_NO_COMMENT = 6,
 };
 
 typedef struct {
@@ -151,6 +150,8 @@ typedef struct {
   // `typeof`, `void`), after which Angular reads `/` as division rather than a regex literal.
   // Packed into bit 2 of the header varint when `piece == 0`.
   bool after_word_op;
+  // Whether `piece` ('"' or '\'') is a reference-containing interpolation string (bit 15 of bytes[0..1]).
+  bool piece_is_ref;
 } Scanner;
 
 // The pieces in the serialized state, by their number there.
@@ -235,7 +236,8 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
   bool literal_strings = scanner->literal_strings != 0;
   unsigned tag_count = scanner->tags.size - interpolation;
   uint16_t text = pack_text(scanner->text) | ((uint16_t)(scanner->attr_mode & 7) << 11) |
-                  ((uint16_t)(scanner->after_word_op ? 1 : 0) << 14);
+                  ((uint16_t)(scanner->after_word_op ? 1 : 0) << 14) |
+                  ((uint16_t)(scanner->piece_is_ref ? 1 : 0) << 15);
   bytes[0] = (unsigned char)text;
   bytes[1] = (unsigned char)(text >> 8);
   unsigned piece = 0;
@@ -298,6 +300,7 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   scanner->piece = 0;
   scanner->piece_literal = false;
   scanner->after_word_op = false;
+  scanner->piece_is_ref = false;
   if (length == 0) {
     return;
   }
@@ -307,6 +310,7 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   scanner->text = unpack_text(text_bits);
   scanner->attr_mode = (text_bits >> 11) & 7;
   scanner->after_word_op = (text_bits >> 14) & 1;
+  scanner->piece_is_ref = (text_bits >> 15) & 1;
   unsigned size = 2;
   uint32_t header = read_varint(bytes, &size);
   if (header & 1) {
@@ -1074,7 +1078,8 @@ static bool scan_reference_string_piece(Scanner *scanner, TSLexer *lexer) {
   if (c == quote) {
     lexer->mark_end(lexer);
     scanner->piece = 0;
-    lexer->result_symbol = quote == '"' ? STRING_END_DQ : STRING_END_SQ;
+    scanner->piece_is_ref = false;
+    lexer->result_symbol = STRING_END;
     return true;
   }
   if (c == '\\') {
@@ -1780,6 +1785,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
        valid_symbols[UNBOUND_ATTRIBUTE_NAME] || valid_symbols[SELF_CLOSING_TAG_DELIMITER])) {
     scanner->attr_mode = ATTR_NONE;
     scanner->after_word_op = false;
+  scanner->piece_is_ref = false;
     lexer->mark_end(lexer);
     lexer->result_symbol = PENDING_END;
     return true;
@@ -1799,10 +1805,10 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   }
 
   if (valid_symbols[STRING_CHARS] && !valid_symbols[RAW_TEXT]) {
-    if (scanner->piece == '"' || scanner->piece == '\'') {
+    if (scanner->piece_is_ref) {
       return scan_reference_string_piece(scanner, lexer);
     }
-    return scan_plain_string_piece(scanner, lexer, valid_symbols);
+    return scan_plain_string_piece(scanner, lexer);
   }
 
   if (valid_symbols[DECODED_REGULAR_EXPRESSION_PATTERN] && !valid_symbols[RAW_TEXT]) {
@@ -2096,6 +2102,12 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
       TSSymbol s = lexer->result_symbol;
       scanner->after_word_op =
           (s == EXPR_IN || s == EXPR_INSTANCEOF || s == EXPR_TYPEOF || s == EXPR_VOID);
+      if (s == EXPR_LET && scanner->attr_mode == EXPR_RAW_BLOCK) {
+        scanner->attr_mode = EXPR_RAW_NO_COMMENT;
+      } else if ((s == EXPR_WHEN || s == EXPR_TRACK) &&
+                 scanner->attr_mode == EXPR_RAW_NO_COMMENT) {
+        scanner->attr_mode = EXPR_RAW_BLOCK;
+      }
     }
     return ok;
   }
@@ -2195,7 +2207,8 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
       lexer->result_symbol = CONTROL_FLOW_START;
       int kind = block_follows_kind(lexer);
       if (kind != 0) {
-        scanner->attr_mode = kind == 2 ? EXPR_RAW_LET : EXPR_RAW_BLOCK;
+        scanner->attr_mode =
+            kind == 2 ? EXPR_RAW_LET : kind == 3 ? EXPR_RAW_NO_COMMENT : EXPR_RAW_BLOCK;
         return true;
       }
       if (valid_symbols[TEXT_RUN] && !valid_symbols[RAW_TEXT]) {

@@ -33,7 +33,7 @@ static bool is_name_end(int32_t c) {
 
 // "@" and the name of a block or "@let" end text (_isBlockStart and _isLetStart compare a prefix).
 // Called after the "@".
-// Returns 0 if no block follows, 2 for "@let", 1 for any other block keyword.
+// Returns 0 if no block follows, 2 for "@let", 3 for "@error", 1 for any other block keyword.
 // Called after the "@".
 static int block_follows_kind(TSLexer *lexer) {
   static const char *const names[] = {
@@ -49,7 +49,7 @@ static int block_follows_kind(TSLexer *lexer) {
   for (unsigned i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
     size_t name_length = strlen(names[i]);
     if (name_length <= length && strncmp(name, names[i], name_length) == 0) {
-      return i == 13 ? 2 : 1;
+      return i == 13 ? 2 : i == 11 ? 3 : 1;
     }
   }
   return 0;

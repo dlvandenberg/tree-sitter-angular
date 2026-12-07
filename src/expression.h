@@ -60,8 +60,8 @@ static bool any_expr_token_valid(const bool *valid_symbols) {
       return true;
     }
   }
-  return valid_symbols[EXPRESSION_COMMENT] || valid_symbols[STRING_START_DQ] ||
-         valid_symbols[STRING_START_SQ] || valid_symbols[EXPR_END];
+  return valid_symbols[EXPRESSION_COMMENT] || valid_symbols[STRING_START] ||
+         valid_symbols[EXPR_END];
 }
 
 // Scans a number matching:
@@ -147,7 +147,7 @@ static bool scan_expr_number(TSLexer *lexer, bool decode, int32_t first) {
   return true;
 }
 
-static enum TokenType match_expr_keyword(const char *word, unsigned len,
+static enum TokenType match_expr_keyword(const Scanner *scanner, const char *word, unsigned len,
                                          const bool *valid_symbols) {
   static const struct {
     const char *text;
@@ -161,20 +161,26 @@ static enum TokenType match_expr_keyword(const char *word, unsigned len,
       {"then", 4, EXPR_THEN},
       {"void", 4, EXPR_VOID},
       {"when", 4, EXPR_WHEN},
+      {"track", 5, EXPR_TRACK},
       {"typeof", 6, EXPR_TYPEOF},
       {"context", 7, EXPR_CONTEXT},
       {"instanceof", 10, EXPR_INSTANCEOF},
   };
   for (unsigned i = 0; i < sizeof(KW) / sizeof(KW[0]); i++) {
     if (KW[i].len == len && memcmp(KW[i].text, word, len) == 0 && valid_symbols[KW[i].sym]) {
+      if (scanner->attr_mode == ATTR_UNQUOTED &&
+          (KW[i].sym == EXPR_LET || KW[i].sym == EXPR_AS)) {
+        continue;
+      }
       return KW[i].sym;
     }
   }
   return (enum TokenType)0;
 }
 
-// Scans identifier, keyword, _hyphenated_key, or _template_binding_key after consuming `first`.
-static bool scan_expr_word(TSLexer *lexer, bool decode, int32_t first, const bool *valid_symbols) {
+// Scans identifier, keyword, or _hyphenated_key after consuming `first`.
+static bool scan_expr_word(const Scanner *scanner, TSLexer *lexer, bool decode, int32_t first,
+                           const bool *valid_symbols) {
   char word[12];
   unsigned len = 0;
   word[len++] = (char)first;
@@ -196,20 +202,21 @@ static bool scan_expr_word(TSLexer *lexer, bool decode, int32_t first, const boo
     lexer->mark_end(lexer);
   }
 
-  // Check _hyphenated_key: name (\s*-\s* name)+
+  // Check _hyphenated_key: name (\s*-\s* name)+ (no raw spaces in unquoted structural directives)
   if (valid_symbols[EXPR_HYPHENATED_KEY]) {
     bool hyphenated = false;
     int32_t cur = c;
     bool cur_is_ref = is_ref;
+    bool allow_ws = scanner->attr_mode != ATTR_UNQUOTED;
     for (;;) {
-      while (!cur_is_ref && iswspace(cur)) {
+      while (allow_ws && !cur_is_ref && iswspace(cur)) {
         cur = read_expr_char(lexer, decode, &cur_is_ref);
       }
       if (cur != '-') {
         break;
       }
       cur = read_expr_char(lexer, decode, &cur_is_ref);
-      while (!cur_is_ref && iswspace(cur)) {
+      while (allow_ws && !cur_is_ref && iswspace(cur)) {
         cur = read_expr_char(lexer, decode, &cur_is_ref);
       }
       if (!is_id_start(cur)) {
@@ -231,43 +238,7 @@ static bool scan_expr_word(TSLexer *lexer, bool decode, int32_t first, const boo
     }
   }
 
-  // Check _template_binding_key: name (- name)* (unquoted structural directive)
-  if (valid_symbols[EXPR_TEMPLATE_BINDING_KEY]) {
-    bool hyphenated = false;
-    int32_t cur = c;
-    for (;;) {
-      if (cur != '-') {
-        break;
-      }
-      cur = read_expr_char(lexer, decode, &is_ref);
-      if (!is_id_start(cur)) {
-        break;
-      }
-      lexer->mark_end(lexer);
-      hyphenated = true;
-      for (;;) {
-        cur = read_expr_char(lexer, decode, &is_ref);
-        if (!is_identifier_part(cur)) {
-          break;
-        }
-        lexer->mark_end(lexer);
-      }
-    }
-    if (hyphenated) {
-      lexer->result_symbol = EXPR_TEMPLATE_BINDING_KEY;
-      return true;
-    }
-    // Single word: then/else/context win over _template_binding_key
-    enum TokenType kw = match_expr_keyword(word, len, valid_symbols);
-    if (kw) {
-      lexer->result_symbol = kw;
-      return true;
-    }
-    lexer->result_symbol = EXPR_TEMPLATE_BINDING_KEY;
-    return true;
-  }
-
-  enum TokenType kw = match_expr_keyword(word, len, valid_symbols);
+  enum TokenType kw = match_expr_keyword(scanner, word, len, valid_symbols);
   if (kw) {
     lexer->result_symbol = kw;
     return true;
@@ -426,10 +397,11 @@ static bool scan_icu_comment_rest(TSLexer *lexer, enum TokenType sym) {
 
 // Scans string contents, escape, or closing quote inside a plain/decoded string literal
 // (not an interpolation string containing '&', which scan_reference_string_piece handles).
-static bool scan_plain_string_piece(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
-  bool dq = valid_symbols[STRING_END_DQ];
-  int32_t quote = dq ? '"' : '\'';
-  enum TokenType end_sym = dq ? STRING_END_DQ : STRING_END_SQ;
+static bool scan_plain_string_piece(Scanner *scanner, TSLexer *lexer) {
+  int32_t quote = scanner->piece;
+  if (quote != '"' && quote != '\'') {
+    return false;
+  }
   bool decode = in_decoded_expr(scanner);
 
   if (lexer->eof(lexer) || lexer->lookahead == 0) {
@@ -453,7 +425,9 @@ static bool scan_plain_string_piece(Scanner *scanner, TSLexer *lexer, const bool
       }
       advance(lexer);
       lexer->mark_end(lexer);
-      lexer->result_symbol = end_sym;
+      scanner->piece = 0;
+      scanner->piece_is_ref = false;
+      lexer->result_symbol = STRING_END;
       return true;
     }
     if (raw_c == '\\') {
@@ -483,7 +457,9 @@ static bool scan_plain_string_piece(Scanner *scanner, TSLexer *lexer, const bool
             return true;
           }
           lexer->mark_end(lexer);
-          lexer->result_symbol = end_sym;
+          scanner->piece = 0;
+          scanner->piece_is_ref = false;
+          lexer->result_symbol = STRING_END;
           return true;
         }
         if (dc == '\\') {
@@ -643,25 +619,25 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
   }
 
   // Step 3: Check string start (including interpolation reference strings that contain '&').
-  if (first == '"' || first == '\'') {
-    enum TokenType ssym = first == '"' ? STRING_START_DQ : STRING_START_SQ;
-    if (valid_symbols[ssym]) {
-      lexer->mark_end(lexer);
-      if (!valid_symbols[EXPR_END] && in_interpolation(scanner) &&
-          !in_verbatim_interpolation(scanner)) {
-        // Check if this interpolation string contains any '&' (or started with a reference quote).
-        TemplateLexer raw = {.interpolation = true, .literal = scanner->literal_strings & 1};
-        bool literal = raw.literal;
-        StringLiteral sl = read_string_literal(&raw, lexer, first, first_is_ref);
-        if (sl.quote && sl.ampersand) {
-          scanner->literal_strings >>= 1;
-          scanner->piece = first;
-          scanner->piece_literal = literal;
-        }
+  if ((first == '"' || first == '\'') && valid_symbols[STRING_START]) {
+    lexer->mark_end(lexer);
+    bool is_ref_str = false;
+    if (!valid_symbols[EXPR_END] && in_interpolation(scanner) &&
+        !in_verbatim_interpolation(scanner)) {
+      // Check if this interpolation string contains any '&' (or started with a reference quote).
+      TemplateLexer raw = {.interpolation = true, .literal = scanner->literal_strings & 1};
+      bool literal = raw.literal;
+      StringLiteral sl = read_string_literal(&raw, lexer, first, first_is_ref);
+      if (sl.quote && sl.ampersand) {
+        scanner->literal_strings >>= 1;
+        scanner->piece_literal = literal;
+        is_ref_str = true;
       }
-      lexer->result_symbol = ssym;
-      return true;
     }
+    scanner->piece = first;
+    scanner->piece_is_ref = is_ref_str;
+    lexer->result_symbol = STRING_START;
+    return true;
   }
 
   // Step 4: Check interpolation close "}}" (only without leading whitespace prefix!).
@@ -687,9 +663,9 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     return true;
   }
 
-  // Step 5: Identifier / keyword / hyphenated key / template binding key.
+  // Step 5: Identifier / keyword / hyphenated key.
   if (is_id_start(first)) {
-    return scan_expr_word(lexer, decode, first, valid_symbols);
+    return scan_expr_word(scanner, lexer, decode, first, valid_symbols);
   }
 
   // Step 6: Number starting with digit.
