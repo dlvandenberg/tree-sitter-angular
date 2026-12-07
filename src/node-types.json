@@ -515,27 +515,7 @@
             "named": false
           },
           {
-            "type": "%=",
-            "named": false
-          },
-          {
-            "type": "&&=",
-            "named": false
-          },
-          {
             "type": "*",
-            "named": false
-          },
-          {
-            "type": "**",
-            "named": false
-          },
-          {
-            "type": "**=",
-            "named": false
-          },
-          {
-            "type": "*=",
             "named": false
           },
           {
@@ -543,23 +523,11 @@
             "named": false
           },
           {
-            "type": "+=",
-            "named": false
-          },
-          {
             "type": "-",
             "named": false
           },
           {
-            "type": "-=",
-            "named": false
-          },
-          {
             "type": "/",
-            "named": false
-          },
-          {
-            "type": "/=",
             "named": false
           },
           {
@@ -587,19 +555,11 @@
             "named": false
           },
           {
-            "type": "??=",
-            "named": false
-          },
-          {
             "type": "in",
             "named": false
           },
           {
             "type": "instanceof",
-            "named": false
-          },
-          {
-            "type": "||=",
             "named": false
           }
         ]
@@ -4544,20 +4504,6 @@
             "named": true
           }
         ]
-      },
-      "operator": {
-        "multiple": false,
-        "required": true,
-        "types": [
-          {
-            "type": "++",
-            "named": false
-          },
-          {
-            "type": "--",
-            "named": false
-          }
-        ]
       }
     }
   },
@@ -4590,14 +4536,6 @@
     "named": false
   },
   {
-    "type": "%=",
-    "named": false
-  },
-  {
-    "type": "&&=",
-    "named": false
-  },
-  {
     "type": "'",
     "named": false
   },
@@ -4622,27 +4560,7 @@
     "named": false
   },
   {
-    "type": "**",
-    "named": false
-  },
-  {
-    "type": "**=",
-    "named": false
-  },
-  {
-    "type": "*=",
-    "named": false
-  },
-  {
     "type": "+",
-    "named": false
-  },
-  {
-    "type": "++",
-    "named": false
-  },
-  {
-    "type": "+=",
     "named": false
   },
   {
@@ -4654,23 +4572,11 @@
     "named": false
   },
   {
-    "type": "--",
-    "named": false
-  },
-  {
-    "type": "-=",
-    "named": false
-  },
-  {
     "type": "...",
     "named": false
   },
   {
     "type": "/",
-    "named": false
-  },
-  {
-    "type": "/=",
     "named": false
   },
   {
@@ -4723,10 +4629,6 @@
   },
   {
     "type": "?.",
-    "named": false
-  },
-  {
-    "type": "??=",
     "named": false
   },
   {
@@ -4903,10 +4805,6 @@
   },
   {
     "type": "{{",
-    "named": false
-  },
-  {
-    "type": "||=",
     "named": false
   },
   {

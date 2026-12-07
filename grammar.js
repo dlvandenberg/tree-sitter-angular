@@ -9,335 +9,49 @@
 
 const HTML = require('tree-sitter-html/grammar');
 
-// The names that Angular's NAMED_ENTITIES map to each printable ASCII character. Generated from
-// @angular/compiler 22.3.2 by scripts/character-references.mjs.
-const NAMED_REFERENCES = {
-  // <character-references>
-  '!': ['excl'],
-  '"': ['QUOT', 'quot'],
-  '#': ['num'],
-  '$': ['dollar'],
-  '%': ['percnt'],
-  '&': ['AMP', 'amp'],
-  '\'': ['apos'],
-  '(': ['lpar'],
-  ')': ['rpar'],
-  '*': ['ast', 'midast'],
-  '+': ['plus'],
-  ',': ['comma'],
-  '.': ['period'],
-  '/': ['sol'],
-  ':': ['colon'],
-  ';': ['semi'],
-  '<': ['LT', 'lt'],
-  '=': ['equals'],
-  '>': ['GT', 'gt'],
-  '?': ['quest'],
-  '@': ['commat'],
-  '[': ['lbrack', 'lsqb'],
-  '\\': ['bsol'],
-  ']': ['rbrack', 'rsqb'],
-  '^': ['Hat'],
-  '_': ['UnderBar', 'lowbar'],
-  '`': ['DiacriticalGrave', 'grave'],
-  '{': ['lbrace', 'lcub'],
-  '|': ['VerticalLine', 'verbar', 'vert'],
-  '}': ['rbrace', 'rcub'],
-  // </character-references>
-};
-
-// The names that Angular's NAMED_ENTITIES map to whitespace that the expression lexer skips.
-const WHITESPACE_REFERENCES = {'\t': ['Tab'], '\n': ['NewLine'], '\u00a0': ['NonBreakingSpace', 'nbsp']};
-
-// A pattern for any character reference that Angular decodes to one of `chars`: a named one, or a
-// decimal or hex one with any number of leading zeros. After "&#" the template lexer reads hex
-// digits, and parseInt stops at the first one that is not decimal, so `&#39a;` is `'`
-// (_consumeEntity in Angular's ml_parser). An interpolation leaves `&#39a;` as written
-// (decodeEntity). The scanner reads strings and template literals there, and anywhere else the
-// written form is an error, which these patterns accept.
-const references = (chars) => {
-  const codes = [...chars].map((c) => c.charCodeAt(0));
-  const hex = codes.map((code) => code.toString(16).replace(/[a-f]/g, (d) => `[${d}${d.toUpperCase()}]`));
-  const names = [...chars].flatMap((c) => NAMED_REFERENCES[c] ?? WHITESPACE_REFERENCES[c] ?? []);
-  return [
-    `&#0*(${codes.join('|')})([a-fA-F][0-9a-fA-F]*)?;`,
-    `&#[xX]0*(${hex.join('|')});`,
-    ...(names.length ? [`&(${names.join('|')});`] : []),
-  ].join('|');
-};
-
-const escape = (c) => c.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&');
-
-// A pattern for every spelling of `text`, or with `raw` false, for the spellings that hold at least
-// one reference: plain characters up to the first reference, then any spelling.
-const spellingPattern = (text, raw) => {
-  const chars = [...text];
-  const any = (c) => `(${escape(c)}|${references(c)})`;
-  if (raw) {
-    return chars.map(any).join('');
-  }
-  return chars
-    .map((c, i) => chars.slice(0, i).map(escape).join('') + `(${references(c)})` + chars.slice(i + 1).map(any).join(''))
-    .join('|');
-};
-
-// The expression lexer skips any character up to a space and U+00A0 (scanToken in
-// packages/compiler/src/expression_parser/lexer.ts), so where Angular decodes references, a token
-// can follow whitespace that references write. Such whitespace, with any whitespace between, starts
-// the token, because the extras can't tell where Angular decodes references. The same holds for
-// U+0000 to U+0008: the expression lexer skips them, but the template lexer doesn't.
-const WHITESPACE = String.fromCharCode(...Array.from({length: 33}, (_, code) => code), 0xa0);
-const WHITESPACE_PREFIX = `(${references(WHITESPACE)}|[\\x00-\\x08])([\\x00-\\x20\\xA0]|${references(WHITESPACE)})*`;
-
-// A token for every spelling of `text` after whitespace that references write.
-const prefixed = (text) => token(new RegExp(`${WHITESPACE_PREFIX}(${spellingPattern(text, true)})`));
-
-// The characters a class such as `a-zA-Z_\$` matches.
-const classChars = (body) => {
-  let chars = '';
-  for (let i = 0; i < body.length; i++) {
-    const c = body[i] === '\\' ? body[++i] : body[i];
-    if (body[i + 1] === '-' && i + 2 < body.length) {
-      for (let code = c.charCodeAt(0); code <= body.charCodeAt(i + 2); code++) chars += String.fromCharCode(code);
-      i += 2;
-    } else {
-      chars += c === 'd' && body[i - 1] === '\\' ? '0123456789' : c;
-    }
-  }
-  return chars;
-};
-
-// The pattern with each character class, escaped character and plain letter, digit, `_` or `-`
-// also matching a reference to the characters it matches. Negated classes and counts such as
-// `{4}` stay as they are.
-const decodePattern = (source) => {
-  let decoded = '';
-  for (let i = 0; i < source.length;) {
-    let atom = source[i];
-    let chars = /[A-Za-z0-9_-]/.test(atom) ? atom : '';
-    const count = /^\{\d+(,\d*)?\}/.exec(source.slice(i));
-    if (atom === '[') {
-      let end = i + 1;
-      while (source[end] !== ']') end += source[end] === '\\' ? 2 : 1;
-      atom = source.slice(i, end + 1);
-      chars = source[i + 1] === '^' ? '' : classChars(source.slice(i + 1, end));
-    } else if (count) {
-      atom = count[0];
-      chars = '';
-    } else if (atom === '\\') {
-      atom = source.slice(i, i + 2);
-      chars = atom === '\\d' ? '0123456789' : /[A-Za-z]/.test(atom[1]) ? '' : atom[1];
-    }
-    decoded += chars ? `(${atom}|${references(chars)})` : atom;
-    i += atom.length;
-  }
-  return decoded;
-};
-
-// `,` and `)` also end block parameters, and quotes end attribute values, where Angular reads them
-// raw. One token for every spelling would compete with the plain token in the same parse states,
-// so their references get a token of their own.
-const SHARED = /[,()"']/;
-
-// Printable ASCII other than letters, digits and `_`.
-const PUNCTUATION = /^[!-/:-@[-^`{-~]+$/;
-
-// Angular decodes references in text and attribute values before it lexes an expression, the `;`
-// between actions or the microsyntax of a structural directive. It reads block parameters, `@let`
-// values and the switch value of an ICU as written (_consumeBlockParameters,
-// _consumeLetDeclarationValue and _consumeExpansionFormStart in
-// packages/compiler/src/ml_parser/lexer.ts). So in the rules that interpolations and bindings
-// reach, each token also matches its spellings with references. A rule that a block, a `@let` or
-// an ICU also reaches keeps its raw form and gets a decoded copy, aliased to the same name.
-// Punctuation and string quotes keep the plain token's name, and so do keywords, whose spellings
-// with references win over an identifier of the same length.
-const decodeReferences = (angular) => {
-  const {rules} = angular.grammar;
-  const quotes = {_double_quote: '"', _single_quote: "'"};
-  const delimiters = {...quotes, _backtick: '`'};
-  // What the copies read instead: the scanner decodes the characters of a template literal, an
-  // escape and the pattern of a regular expression.
-  const scanned = {
-    _raw_template_chars: 'template_chars',
-    _raw_escape: '_escape',
-    regular_expression_pattern: '_decoded_regular_expression_pattern',
-  };
-  // Where the binding parser reads the decoded text: interpolations, binding values and
-  // structural directives.
-  const contexts = [
-    'interpolation',
-    '_binding_assignment',
-    'structural_directive',
-    '_unquoted_structural_directive',
-  ];
-  const roots = [
-    '_any_expression',
-    '_chain_separator',
-    '_structural_colon',
-    'structural_expression',
-    'structural_declaration',
-    '_unquoted_template_bindings',
-  ];
-
-  const symbols = (rule, found) => {
-    if (rule.type === 'SYMBOL') found.add(rule.name);
-    if (rule.content) symbols(rule.content, found);
-    (rule.members ?? []).forEach((member) => symbols(member, found));
-    return found;
-  };
-  // The rules that `names` reach, without passing through a context.
-  const closure = (names) => {
-    const found = new Set();
-    const visit = (name) => {
-      if (found.has(name) || !(name in rules) || name in quotes || contexts.includes(name)) return;
-      found.add(name);
-      symbols(rules[name], new Set()).forEach(visit);
-    };
-    names.forEach(visit);
-    return found;
-  };
-  const decoded = closure(roots);
-  const raw = closure(Object.keys(rules).filter((name) => !decoded.has(name)));
-  const shared = new Set([...decoded].filter((name) => raw.has(name)));
-
-  const reached = new Set();
-  const copies = new Map();
-  const spell = (rule, text, aliased) => {
-    const name = (spelled) => (aliased ? spelled : alias(spelled, text));
-    // A keyword stays a keyword of the word token, and a shared token keeps its plain spelling.
-    if (/^[a-z]+$/.test(text) || SHARED.test(text)) {
-      return choice(rule, name(token(new RegExp(spellingPattern(text, false)))), name(prefixed(text)));
-    }
-    return name(token(new RegExp(`(${WHITESPACE_PREFIX})?(${spellingPattern(text, true)})`)));
-  };
-  // A reference to a rule from decoded code. `direct` means an alias already names it.
-  const symbol = (rule, aliased, direct) => {
-    const {name} = rule;
-    if (name in quotes) return spell(rule, quotes[name], aliased);
-    if (name in scanned) {
-      const target = {...rule, name: scanned[name]};
-      return direct || name.startsWith('_') ? target : {type: 'ALIAS', content: target, named: true, value: name};
-    }
-    if (shared.has(name)) {
-      const copy = {...rule, name: copyOf(name)};
-      return direct || name.startsWith('_') ? copy : {type: 'ALIAS', content: copy, named: true, value: name};
-    }
-    if (decoded.has(name)) reach(name);
-    return rule;
-  };
-  const decode = (rule, aliased = false) => {
-    switch (rule.type) {
-      case 'STRING':
-        return /^[a-z]+$/.test(rule.value) || PUNCTUATION.test(rule.value) ? spell(rule, rule.value, aliased) : rule;
-      case 'PATTERN':
-        return {...rule, value: `(${WHITESPACE_PREFIX})?(${decodePattern(rule.value)})`};
-      case 'SYMBOL':
-        return symbol(rule, aliased, false);
-      case 'ALIAS':
-        if (rule.content.type === 'SYMBOL') {
-          const content = symbol(rule.content, true, true);
-          return content.type === 'SYMBOL' && rule.named && content.name === rule.value ? content : {...rule, content};
-        }
-        return {...rule, content: decode(rule.content, true)};
-      case 'TOKEN':
-        return rule.content.type === 'PATTERN' ? {...rule, content: decode(rule.content)} : rule;
-      case 'IMMEDIATE_TOKEN': {
-        // No whitespace comes before an immediate token.
-        const {content} = rule;
-        if (content.type === 'PATTERN') return {...rule, content: {...content, value: decodePattern(content.value)}};
-        const string = content.type === 'PREC' ? content.content : content;
-        if (string.type !== 'STRING' || !PUNCTUATION.test(string.value)) return rule;
-        const pattern = {type: 'PATTERN', value: spellingPattern(string.value, false)};
-        const spelled = {...rule, content: content.type === 'PREC' ? {...content, content: pattern} : pattern};
-        return choice(rule, aliased ? spelled : alias(spelled, string.value));
-      }
-      case 'SEQ': {
-        // The quote or backtick that closes a string or a template literal follows characters that
-        // take any whitespace, so it has no whitespace prefix. A NUL inside one stays an error, as
-        // the expression lexer reads it as the end of the input (scanString, scanTemplateLiteralPart).
-        // The closing one may be the first of a choice, as in template_string, where the scanner
-        // reads a closing backtick that a reference writes.
-        const members = rule.members.map((member) => decode(member, aliased));
-        const [first, last] = [rule.members[0], rule.members.at(-1)];
-        const text = first.type === 'SYMBOL' ? delimiters[first.name] : undefined;
-        const closing = last.type === 'CHOICE' ? last.members[0] : last;
-        if (text && rule.members.length > 2 && closing.type === 'SYMBOL' && closing.name === first.name) {
-          const spelled = choice(closing, alias(token(new RegExp(spellingPattern(text, false))), text));
-          members[members.length - 1] = last.type === 'CHOICE' ? choice(spelled, ...last.members.slice(1)) : spelled;
-        }
-        return {...rule, members};
-      }
-      default:
-        return {
-          ...rule,
-          ...(rule.content && {content: decode(rule.content, aliased)}),
-          ...(rule.members && {members: rule.members.map((member) => decode(member, aliased))}),
-        };
-    }
-  };
-  const reach = (name) => {
-    if (!reached.has(name)) {
-      reached.add(name);
-      rules[name] = decode(rules[name]);
-    }
-  };
-  const copyOf = (name) => {
-    if (!copies.has(name)) {
-      const copy = `_decoded_${name}`;
-      if (copy in rules) throw new Error(`${copy} is already a rule`);
-      copies.set(name, copy);
-      rules[copy] = decode(rules[name]);
-    }
-    return copies.get(name);
-  };
-  // A context's own tokens stay raw. Only its references to the expression rules change.
-  const refer = (rule, direct = false) => {
-    if (rule.type === 'SYMBOL') return decoded.has(rule.name) ? symbol(rule, false, direct) : rule;
-    return {
-      ...rule,
-      ...(rule.content && {content: refer(rule.content, rule.type === 'ALIAS')}),
-      ...(rule.members && {members: rule.members.map((member) => refer(member))}),
-    };
-  };
-  contexts.forEach((name) => {
-    rules[name] = refer(rules[name]);
-  });
-  // A conflict between rules that have copies holds between the copies too.
-  const name = (member) => (typeof member === 'string' ? member : member.name);
-  angular.grammar.conflicts.forEach((conflict) => {
-    if (conflict.every((member) => decoded.has(name(member))) && conflict.some((member) => shared.has(name(member)))) {
-      const copy = conflict.map((member) => (shared.has(name(member)) ? copyOf(name(member)) : name(member)));
-      angular.grammar.conflicts.push(typeof conflict[0] === 'string' ? copy : copy.map((n) => ({type: 'SYMBOL', name: n})));
-    }
-  });
-  // Each copy follows its rule, so the copies' tokens keep the rules' order, which settles a tie
-  // between a keyword's spelling and an identifier of the same length.
-  const copied = new Map([...copies.values()].map((copy) => [copy, rules[copy]]));
-  const entries = Object.entries(rules).filter(([name]) => !copied.has(name));
-  Object.keys(rules).forEach((name) => delete rules[name]);
-  entries.forEach(([name, rule]) => {
-    rules[name] = rule;
-    if (copies.has(name)) rules[copies.get(name)] = copied.get(copies.get(name));
-  });
-};
-
-// The pattern of a regular expression, without the characters in `stop`. A line break doesn't end
-// it (scanRegex in packages/compiler/src/expression_parser/lexer.ts).
-const regexPattern = (stop) =>
-  token.immediate(
-    prec(
-      -1,
-      repeat1(
-        choice(
-          // A class: escaped characters and any character besides ']' or '\'.
-          seq('[', repeat(choice(/\\[\s\S]/, new RegExp(`[^\\]\\\\${stop}]`))), ']'),
-          /\\[\s\S]/,
-          // Any character besides '[', '\' or '/'.
-          new RegExp(`[^/\\\\\\[${stop}]`),
-        ),
-      ),
-    ),
-  );
+// Helpers for external tokens aliased to their anonymous spellings.
+const LPAREN = ($) => alias($._expr_lparen, '(');
+const LBRACK = ($) => alias($._expr_lbrack, '[');
+const LBRACE = ($) => alias($._expr_lbrace, '{');
+// Closing/separator delimiters stay internal so LR(1) states across expression contexts merge;
+// expressions accept their single-character reference forms, while raw block/let/ICU headers use
+// plain literals directly.
+const RPAREN_TOK = token(/\)|&#0*41([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*29;|&rpar;/);
+const RBRACK_TOK = token(/\]|&#0*93([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*5[dD];|&(rbrack|rsqb);/);
+const RBRACE_TOK = token(/\}|&#0*125([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*7[dD];|&(rbrace|rcub);/);
+const COMMA_TOK = token(/,|&#0*44([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*2[cC];|&comma;/);
+const COLON_WS_REF =
+  '&#0*(0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|160)([a-fA-F][0-9a-fA-F]*)?;|' +
+  '&#[xX]0*(0|1|2|3|4|5|6|7|8|9|[aA]|[bB]|[cC]|[dD]|[eE]|[fF]|1[0-9a-fA-F]|20|[aA]0);|' +
+  '&(Tab|NewLine|NonBreakingSpace|nbsp);';
+const COLON_WS_PREFIX = `(${COLON_WS_REF}|[\\x00-\\x08])([\\x00-\\x20\\xA0]|${COLON_WS_REF})*`;
+const COLON_TOK = token(
+  new RegExp(`(${COLON_WS_PREFIX})?(:|&#0*58([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*3[aA];|&colon;)`),
+);
+const SEMI_TOK = token(/;|&#0*59([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*3[bB];|&semi;/);
+const RPAREN = () => alias(RPAREN_TOK, ')');
+const RBRACK = () => alias(RBRACK_TOK, ']');
+const RBRACE = () => alias(RBRACE_TOK, '}');
+const COMMA = () => alias(COMMA_TOK, ',');
+const COLON = () => alias(COLON_TOK, ':');
+const SEMI = () => alias(SEMI_TOK, ';');
+const ASSIGN = ($) => alias($._expr_assign, '=');
+const DOT = ($) => alias($._expr_dot, '.');
+const PLUS = ($) => alias($._expr_plus, '+');
+const MINUS = ($) => alias($._expr_minus, '-');
+const SLASH = ($) => alias($._expr_slash, '/');
+const BANG = ($) => alias($._expr_bang, '!');
+const QMARK = ($) => alias($._expr_qmark, '?');
+const QDOT = ($) => alias($._expr_qdot, '?.');
+const QQ = ($) => alias($._expr_qq, '??');
+const OR = ($) => alias($._expr_or, '||');
+const AND = ($) => alias($._expr_and, '&&');
+const PIPE = ($) => alias($._expr_pipe, '|');
+const ARROW = ($) => alias($._expr_arrow, '=>');
+const SPREAD = ($) => alias($._expr_spread, '...');
+const BACKTICK = ($) => alias($._expr_backtick, '`');
+const TPL_SUB = ($) => alias($._expr_template_sub, '${');
+const RE_CLOSE = ($) => alias($._expr_regex_close, '/');
 
 const PREC = {
   PIPE_ARGUMENT: -2,
@@ -419,10 +133,6 @@ module.exports = grammar(HTML, {
       $._reference_string_chars,
       $._reference_string_end,
       $._escape,
-      $._raw_template_chars,
-      $._raw_escape,
-      $._template_substitution_start,
-      $._reference_template_end,
       $._decoded_regular_expression_pattern,
       $._unbound_attribute_name,
       $._pending_end,
@@ -432,9 +142,65 @@ module.exports = grammar(HTML, {
       $._declaration_text,
       $.processing_instruction,
       $._raw_interpolation_start,
-      $._raw_regular_expression_pattern,
       $._raw_expression_space,
       $._raw_empty_expression,
+      $._double_quoted_structural_start,
+      $._single_quoted_structural_start,
+      $._binding_comment_dq,
+      $._binding_comment_sq,
+      $._string_start_dq,
+      $._string_start_sq,
+      $._string_chars,
+      $._string_end_dq,
+      $._string_end_sq,
+      $._expr_eq2,
+      $._expr_eq3,
+      $._expr_neq,
+      $._expr_neq2,
+      $._expr_lt,
+      $._expr_le,
+      $._expr_gt,
+      $._expr_ge,
+      $._expr_star,
+      $._expr_percent,
+      $._expr_exp_op,
+      $._expr_comp_assign_op,
+      $._expr_update_op,
+      $._expr_plus,
+      $._expr_minus,
+      $._expr_slash,
+      $._expr_bang,
+      $._expr_qmark,
+      $._expr_qdot,
+      $._expr_qq,
+      $._expr_or,
+      $._expr_and,
+      $._expr_pipe,
+      $._expr_assign,
+      $._expr_arrow,
+      $._expr_dot,
+      $._expr_spread,
+      $._expr_lparen,
+      $._expr_lbrack,
+      $._expr_lbrace,
+      $._expr_backtick,
+      $._expr_template_sub,
+      $._expr_regex_close,
+      $.regular_expression_flags,
+      $._expr_in,
+      $._expr_instanceof,
+      $._expr_typeof,
+      $._expr_void,
+      $._expr_as,
+      $._expr_let,
+      $._expr_then,
+      $._expr_else,
+      $._expr_context,
+      $._expr_when,
+      $.identifier,
+      $.number,
+      $._expr_hyphenated_key,
+      $._expr_template_binding_key,
     ]),
 
   rules: {
@@ -535,7 +301,7 @@ module.exports = grammar(HTML, {
       seq(
         alias($._control_flow_start, '@'),
         alias('content', $.control_keyword),
-        '(',
+        LPAREN($),
         repeat(';'),
         field('name', $.identifier),
         repeat(choice(';', field('reference', $.content_reference))),
@@ -544,7 +310,12 @@ module.exports = grammar(HTML, {
       ),
 
     content_reference: ($) =>
-      seq(';', alias('let', $.special_keyword), $.identifier, repeat(seq(',', $.identifier))),
+      seq(
+        ';',
+        alias($._expr_let, $.special_keyword),
+        $.identifier,
+        repeat(seq(',', $.identifier)),
+      ),
 
     // ---------- Switch Statement ----------
     //
@@ -557,7 +328,7 @@ module.exports = grammar(HTML, {
     _switch_body_expression: ($) =>
       prec.left(
         seq(
-          '(',
+          LPAREN($),
           repeat(';'),
           field('value', $._any_expression),
           optional(alias($._block_parameter_comment, $.comment)),
@@ -574,7 +345,7 @@ module.exports = grammar(HTML, {
       seq(
         alias($._control_flow_start, '@'),
         alias('case', $.control_keyword),
-        '(',
+        LPAREN($),
         repeat(';'),
         field('value', $._any_expression),
         optional(alias($._block_parameter_comment, $.comment)),
@@ -589,12 +360,12 @@ module.exports = grammar(HTML, {
         alias('default', $.control_keyword),
         choice(
           // A header without a body shares the next case's body (_consumeBlockStart in lexer.ts).
-          seq(optional(seq('(', repeat(';'), ')')), optional(field('body', $.statement_block))),
+          seq(optional(seq(LPAREN($), repeat(';'), ')')), optional(field('body', $.statement_block))),
           seq(
             alias('never', $.special_keyword),
             optional(
               seq(
-                '(',
+                LPAREN($),
                 optional($._default_never_parameter),
                 repeat(seq(';', optional($._default_never_parameter))),
                 ')',
@@ -656,17 +427,17 @@ module.exports = grammar(HTML, {
         field('condition', $.defer_trigger_condition),
         seq(alias('name', $.special_keyword), field('name', $.identifier)),
       );
-      return seq('(', optional(parameter), repeat(seq(';', optional(parameter))), ')');
+      return seq(LPAREN($), optional(parameter), repeat(seq(';', optional(parameter))), ')');
     },
 
     placeholder_minimum: ($) => {
       const parameter = field('minimum', $.timed_expression);
-      return seq('(', optional(parameter), repeat(seq(';', optional(parameter))), ')');
+      return seq(LPAREN($), optional(parameter), repeat(seq(';', optional(parameter))), ')');
     },
 
     loading_condition: ($) => {
       const parameter = field('condition', $.timed_expression);
-      return seq('(', optional(parameter), repeat(seq(';', optional(parameter))), ')');
+      return seq(LPAREN($), optional(parameter), repeat(seq(';', optional(parameter))), ')');
     },
 
     defer_trigger_condition: ($) =>
@@ -680,7 +451,7 @@ module.exports = grammar(HTML, {
           ),
           choice(
             seq(
-              alias('when', $.special_keyword),
+              alias($._expr_when, $.special_keyword),
               field('trigger', $._any_expression),
               optional(alias($._block_parameter_comment, $.comment)),
             ),
@@ -712,7 +483,7 @@ module.exports = grammar(HTML, {
 
     error_parameters: ($) =>
       seq(
-        '(',
+        LPAREN($),
         optional($._error_parameter),
         repeat(seq(';', optional($._error_parameter))),
         ')',
@@ -721,12 +492,12 @@ module.exports = grammar(HTML, {
     _error_parameter: ($) =>
       choice(
         seq(
-          alias('when', $.special_keyword),
+          alias($._expr_when, $.special_keyword),
           field('condition', $._any_expression),
           optional(alias($._block_parameter_comment, $.comment)),
         ),
         seq(
-          optional(alias('let', $.special_keyword)),
+          optional(alias($._expr_let, $.special_keyword)),
           field('alias', choice($.assignment_expression, $.identifier)),
           repeat(seq(',', field('alias', choice($.assignment_expression, $.identifier)))),
         ),
@@ -742,7 +513,7 @@ module.exports = grammar(HTML, {
     _for_body_expression: ($) =>
       prec.left(
         seq(
-          '(',
+          LPAREN($),
           repeat(';'),
           field('declaration', $.for_declaration),
           ')',
@@ -772,7 +543,7 @@ module.exports = grammar(HTML, {
     for_reference: ($) =>
       seq(
         ';',
-        alias('let', $.special_keyword),
+        alias($._expr_let, $.special_keyword),
         field('alias', $.assignment_expression),
         repeat(seq(',', field('alias', $.assignment_expression))),
       ),
@@ -784,7 +555,7 @@ module.exports = grammar(HTML, {
           alias('of', $.special_keyword),
           field('value', $._any_expression),
         ),
-        seq('(', $._for_of, ')'),
+        seq(LPAREN($), $._for_of, ')'),
       ),
 
     // ---------- If Statement ----------
@@ -815,7 +586,7 @@ module.exports = grammar(HTML, {
     _if_body_expression: ($) =>
       prec.left(
         seq(
-          '(',
+          LPAREN($),
           repeat(';'),
           field('condition', $.if_condition),
           repeat(choice(';', field('reference', $.if_reference))),
@@ -829,7 +600,7 @@ module.exports = grammar(HTML, {
         PREC.CALL,
         seq($._any_expression, optional(alias($._block_parameter_comment, $.comment))),
       ),
-    if_reference: ($) => seq(';', alias('as', $.special_keyword), $.identifier),
+    if_reference: ($) => seq(';', alias($._expr_as, $.special_keyword), $.identifier),
 
     // Angular ends a block parameter at a `;` or an unbalanced `)` outside quotes, and skips the
     // character after a backslash (_consumeBlockParameters). Its expression parser drops everything
@@ -896,7 +667,6 @@ module.exports = grammar(HTML, {
       seq(
         alias($._interpolation_start, '{{'),
         $._any_expression,
-        optional($._whitespace_references),
         optional(alias($._interpolation_comment, $.comment)),
         alias($._interpolation_end, '}}'),
       ),
@@ -919,24 +689,6 @@ module.exports = grammar(HTML, {
     // as text (splitInterpolation in packages/compiler/src/expression_parser/parser.ts).
     _unclosed_interpolation: ($) =>
       prec.right(seq($._unclosed_interpolation_start, optional($._interpolation_text))),
-
-    // A reference can write either '/' of a comment, and whitespace before a comment or the end of
-    // an expression (WHITESPACE_PREFIX). An unquoted value's end takes such whitespace itself.
-    _binding_comment: (_) => token(new RegExp(`(${WHITESPACE_PREFIX})?${spellingPattern('//', true)}[^"]*`)),
-    _single_quoted_binding_comment: (_) =>
-      token(new RegExp(`(${WHITESPACE_PREFIX})?${spellingPattern('//', true)}[^']*`)),
-    // A comment holds any character up to the value's closing quote. The generated lexer reads a
-    // NUL as the end of the input in a negated class such as [^"], so each NUL starts a token.
-    _double_quoted_comment: ($) => seq($._binding_comment, repeat($._binding_comment_nul)),
-    _single_quoted_comment: ($) => seq($._single_quoted_binding_comment, repeat($._single_quoted_binding_comment_nul)),
-    _binding_comment_nul: (_) => token.immediate(/[\x00-\x08][^"]*/),
-    _single_quoted_binding_comment_nul: (_) => token.immediate(/[\x00-\x08][^']*/),
-    _whitespace_references: (_) => token(new RegExp(WHITESPACE_PREFIX)),
-    // The quote that ends a binding value or a structural directive after such whitespace. A quote
-    // of the value's own kind always ends it, so this wins over a string's opening quote after the
-    // same whitespace, which a keyed binding or a new action could start.
-    _spaced_double_quote: (_) => token(prec(1, new RegExp(`${WHITESPACE_PREFIX}"`))),
-    _spaced_single_quote: (_) => token(prec(1, new RegExp(`${WHITESPACE_PREFIX}'`))),
 
     // ---------- Property Binding ---------
     attribute: ($) =>
@@ -1093,12 +845,12 @@ module.exports = grammar(HTML, {
           choice(
             seq('=', alias($._empty_quoted_string, '""')),
             ...[
-              [$._double_quote, $._spaced_double_quote],
-              [$._single_quote, $._spaced_single_quote],
-            ].map(([quote, spaced_quote]) =>
+              [$._double_quoted_structural_start, '"'],
+              [$._single_quoted_structural_start, "'"],
+            ].map(([start, quote_text]) =>
               seq(
                 '=',
-                quote,
+                alias(start, quote_text),
                 choice(
                   seq(
                     optional($._structural_colon),
@@ -1106,7 +858,7 @@ module.exports = grammar(HTML, {
                   ),
                   $._structural_colon,
                 ),
-                choice(quote, spaced_quote),
+                quote_text,
               ),
             ),
           ),
@@ -1115,7 +867,7 @@ module.exports = grammar(HTML, {
 
     // Angular decodes the quoted value before parseTemplateBindings reads it, so a reference can
     // write this `:` too.
-    _structural_colon: (_) => ':',
+    _structural_colon: ($) => COLON($),
 
     // Follows parseTemplateBindings: the directive's own binding, then `let` declarations,
     // `key as alias` variables and keyed expressions. The directive's binding is an optional `:`, an
@@ -1135,7 +887,7 @@ module.exports = grammar(HTML, {
     structural_declaration: ($) =>
       prec.left(
         seq(
-          alias('let', $.special_keyword),
+          alias($._expr_let, $.special_keyword),
           alias($._let_binding, $.structural_assignment),
           optional($._binding_separator),
           optional($._binding_separator),
@@ -1158,24 +910,24 @@ module.exports = grammar(HTML, {
         optional($._binding_separator),
       ),
 
-    _binding_separator: (_) => choice(';', ','),
+    _binding_separator: ($) => choice(SEMI($), COMMA($)),
 
     structural_assignment: ($) =>
       choice(
         $._let_declaration,
-        prec(1, seq(field('name', $._binding_key), ':', field('value', $.identifier))),
+        prec(1, seq(field('name', $._binding_key), COLON($), field('value', $.identifier))),
         seq(
           field('name', $._binding_key),
-          optional(':'),
+          optional(COLON($)),
           field('value', $._any_expression),
           optional($._alias),
         ),
-        seq(field('name', $._binding_key), optional(':'), $._alias),
+        seq(field('name', $._binding_key), optional(COLON($)), $._alias),
       ),
 
-    _bare_key: ($) => prec(1, seq(field('name', $._binding_key), optional(':'))),
+    _bare_key: ($) => prec(1, seq(field('name', $._binding_key), optional(COLON($)))),
 
-    _let_declaration: ($) => seq(alias('let', $.special_keyword), $._let_binding),
+    _let_declaration: ($) => seq(alias($._expr_let, $.special_keyword), $._let_binding),
 
     // parseLetBinding: a key, then `=` and a key as the value. Anything after it, `as` included, is
     // the next binding. A key that follows instead, as in `let item of items`, starts a keyed binding,
@@ -1191,28 +943,28 @@ module.exports = grammar(HTML, {
             optional($._alias),
           ),
         ),
-        seq(field('name', $._binding_key), field('operator', '='), field('value', $._binding_key)),
+        seq(
+          field('name', $._binding_key),
+          field('operator', ASSIGN($)),
+          field('value', $._binding_key),
+        ),
         field('name', $._binding_key),
       ),
 
     // expectTemplateBindingKey: identifiers, keywords and strings joined by `-`. The token covers
     // keys made of names only, and the sequence covers keys with a string part, as in `'a'-b`.
     // A `-` after a key part always continues the key, so `key -1` is not a key and a negative value.
-    _binding_key: ($) => prec.right(seq($._key_part, repeat(seq('-', $._key_part)))),
+    _binding_key: ($) => prec.right(seq($._key_part, repeat(seq(MINUS($), $._key_part)))),
     _key_part: ($) =>
       choice(
         $.identifier,
-        alias($._hyphenated_key, $.identifier),
+        alias($._expr_hyphenated_key, $.identifier),
         $.string,
-        alias(choice('then', 'else', 'context'), $.special_keyword),
+        alias(choice($._expr_then, $._expr_else, $._expr_context), $.special_keyword),
       ),
-    _hyphenated_key: (_) => {
-      const name = /[a-zA-Z_$][a-zA-Z0-9_$]*/.source;
-      return token(new RegExp(`${name}(\\s*-\\s*${name})+`));
-    },
 
     _structural_operator: ($) => prec(PREC.ALIAS, $.identifier),
-    _alias: ($) => seq(alias('as', $.special_keyword), field('alias', $._binding_key)),
+    _alias: ($) => seq(alias($._expr_as, $.special_keyword), field('alias', $._binding_key)),
 
     // ---------- Bindings ----------
     property_binding: ($) =>
@@ -1244,16 +996,16 @@ module.exports = grammar(HTML, {
         '=',
         seq('=', alias($._empty_quoted_string, '""')),
         ...[
-          [$._double_quoted_binding_start, '"', $._double_quote, $._double_quoted_comment, $._spaced_double_quote],
-          [$._single_quoted_binding_start, "'", $._single_quote, $._single_quoted_comment, $._spaced_single_quote],
-        ].map(([start, quote_text, quote, comment, spaced_quote]) =>
+          [$._double_quoted_binding_start, '"', $._binding_comment_dq],
+          [$._single_quoted_binding_start, "'", $._binding_comment_sq],
+        ].map(([start, quote_text, comment]) =>
           seq(
             '=',
             alias(start, quote_text),
             optional($._any_expression),
             repeat(seq($._chain_separator, optional($._any_expression))),
             optional(alias(comment, $.comment)),
-            choice(quote, spaced_quote),
+            quote_text,
           ),
         ),
         // An unquoted value holds actions between `;` too, as in `(click)=a();b()`. Angular rejects
@@ -1267,7 +1019,7 @@ module.exports = grammar(HTML, {
         ),
       ),
     // parseChain reads the decoded value, so a reference can write the `;` between actions.
-    _chain_separator: (_) => ';',
+    _chain_separator: ($) => SEMI($),
 
     _unquoted_structural_directive: ($) =>
       seq(
@@ -1288,22 +1040,22 @@ module.exports = grammar(HTML, {
     // an optional `:` and value.
     _unquoted_template_bindings: ($) =>
       choice(
-        ':',
+        COLON($),
         seq(
-          optional(':'),
+          optional(COLON($)),
           $._any_expression,
           repeat(
             seq(
-              optional(choice(';', ',')),
+              optional(choice(SEMI($), COMMA($))),
               alias($._unquoted_keyed_binding, $.structural_assignment),
             ),
           ),
           optional(
             choice(
-              ';',
-              ',',
+              SEMI($),
+              COMMA($),
               seq(
-                optional(choice(';', ',')),
+                optional(choice(SEMI($), COMMA($))),
                 alias($._unquoted_key_without_value, $.structural_assignment),
               ),
             ),
@@ -1314,10 +1066,10 @@ module.exports = grammar(HTML, {
     _unquoted_keyed_binding: ($) =>
       prec.right(
         choice(
-          prec(1, seq(field('name', $._unquoted_binding_key), ':', field('value', $.identifier))),
+          prec(1, seq(field('name', $._unquoted_binding_key), COLON($), field('value', $.identifier))),
           seq(
             field('name', $._unquoted_binding_key),
-            optional(seq(optional(':'), field('value', $._any_expression))),
+            optional(seq(optional(COLON($)), field('value', $._any_expression))),
           ),
         ),
       ),
@@ -1367,15 +1119,12 @@ module.exports = grammar(HTML, {
       ),
     // getDirectiveBoundTarget gives no value at the end of the input, even after a `:`.
     _unquoted_key_without_value: ($) =>
-      seq(field('name', $._unquoted_binding_key), ':'),
+      seq(field('name', $._unquoted_binding_key), COLON($)),
     _unquoted_binding_key: ($) =>
       choice(
-        alias(choice('then', 'else', 'context'), $.special_keyword),
-        alias($._template_binding_key, $.identifier),
+        alias(choice($._expr_then, $._expr_else, $._expr_context), $.special_keyword),
+        alias($._expr_template_binding_key, $.identifier),
       ),
-    // expectTemplateBindingKey: identifiers joined by `-`.
-    _template_binding_key: (_) =>
-      token(/[a-zA-Z_$][a-zA-Z0-9_$]*(-[a-zA-Z_$][a-zA-Z0-9_$]*)*/),
 
     binding_identifier: () => /[-_$\p{L}\p{M}\p{N}]+/,
     // The binding parser splits a name only at dots, so a colon stays in it, as in
@@ -1497,7 +1246,7 @@ module.exports = grammar(HTML, {
     assignment_expression: ($) =>
       prec.right(
         PREC.ASSIGN,
-        seq(field('name', $._assignment_target), '=', field('value', $._any_expression)),
+        seq(field('name', $._assignment_target), ASSIGN($), field('value', $._any_expression)),
       ),
 
     // Only a property or key read takes an assignment (parseAccessMember, parseKeyedReadOrWrite).
@@ -1505,29 +1254,29 @@ module.exports = grammar(HTML, {
 
     // A `@let` name is an identifier (_getLetDeclarationName in Angular's lexer).
     _let_assignment: ($) =>
-      seq(field('name', $.identifier), '=', field('value', $._any_expression)),
+      seq(field('name', $.identifier), ASSIGN($), field('value', $._any_expression)),
 
     arrow_function: ($) =>
       prec.right(
         PREC.ARROW,
         seq(
           field('parameters', choice($.identifier, $.arrow_function_parameters)),
-          '=>',
+          ARROW($),
           field('body', $._expression),
         ),
       ),
 
     arrow_function_parameters: ($) =>
-      seq('(', optional(seq($.identifier, repeat(seq(',', $.identifier)))), ')'),
+      seq(LPAREN($), optional(seq($.identifier, repeat(seq(COMMA($), $.identifier)))), RPAREN($)),
 
     ternary_expression: ($) =>
       prec.right(
         PREC.TERNARY,
         seq(
           field('condition', $._expression),
-          alias('?', $.ternary_operator),
+          alias($._expr_qmark, $.ternary_operator),
           field('consequence', $._any_expression),
-          alias(':', $.ternary_operator),
+          alias(COLON_TOK, $.ternary_operator),
           field('alternative', $._any_expression),
         ),
       ),
@@ -1535,8 +1284,8 @@ module.exports = grammar(HTML, {
     conditional_expression: ($) =>
       choice(
         ...[
-          [PREC.OR, '||'],
-          [PREC.AND, '&&'],
+          [PREC.OR, $._expr_or],
+          [PREC.AND, $._expr_and],
         ].map(([precedence, operator]) =>
           prec.left(
             precedence,
@@ -1554,7 +1303,7 @@ module.exports = grammar(HTML, {
         PREC.NULLISH,
         seq(
           field('condition', $._expression),
-          alias('??', $.coalescing_operator),
+          alias($._expr_qq, $.coalescing_operator),
           field('default', $._expression),
         ),
       ),
@@ -1562,11 +1311,33 @@ module.exports = grammar(HTML, {
     binary_expression: ($) =>
       choice(
         ...[
-          [prec.left, PREC.EQUALITY, choice('==', '===', '!=', '!==')],
-          [prec.left, PREC.RELATIONAL, choice('<', '<=', '>', '>=')],
-          [prec.left, PREC.ADDITIVE, choice('+', '-')],
-          [prec.left, PREC.MULTIPLICATIVE, choice('*', '/', '%')],
-          [prec.right, PREC.EXPONENT, '**'],
+          [
+            prec.left,
+            PREC.EQUALITY,
+            choice(
+              alias($._expr_eq2, '=='),
+              alias($._expr_eq3, '==='),
+              alias($._expr_neq, '!='),
+              alias($._expr_neq2, '!=='),
+            ),
+          ],
+          [
+            prec.left,
+            PREC.RELATIONAL,
+            choice(
+              alias($._expr_lt, '<'),
+              alias($._expr_le, '<='),
+              alias($._expr_gt, '>'),
+              alias($._expr_ge, '>='),
+            ),
+          ],
+          [prec.left, PREC.ADDITIVE, choice(PLUS($), MINUS($))],
+          [
+            prec.left,
+            PREC.MULTIPLICATIVE,
+            choice(alias($._expr_star, '*'), SLASH($), alias($._expr_percent, '%')),
+          ],
+          [prec.right, PREC.EXPONENT, $._expr_exp_op],
         ].map(([associativity, precedence, operator]) =>
           associativity(
             precedence,
@@ -1581,7 +1352,7 @@ module.exports = grammar(HTML, {
           PREC.ASSIGN,
           seq(
             field('left', $._assignment_target),
-            field('operator', $._compound_assignment_operator),
+            field('operator', $._expr_comp_assign_op),
             field('right', $._expression),
           ),
         ),
@@ -1589,14 +1360,11 @@ module.exports = grammar(HTML, {
           PREC.RELATIONAL,
           seq(
             field('left', $._expression),
-            field('operator', choice('in', 'instanceof')),
+            field('operator', choice(alias($._expr_in, 'in'), alias($._expr_instanceof, 'instanceof'))),
             field('right', $._word_operand),
           ),
         ),
       ),
-
-    _compound_assignment_operator: () =>
-      choice('+=', '-=', '*=', '/=', '%=', '**=', '&&=', '||=', '??='),
 
     unary_expression: ($) =>
       choice(
@@ -1610,11 +1378,11 @@ module.exports = grammar(HTML, {
         ),
       ),
 
-    unary_operator: () => choice('!', '+', '-'),
-    _word_unary_operator: () => choice('typeof', 'void'),
+    unary_operator: ($) => choice(BANG($), PLUS($), MINUS($)),
+    _word_unary_operator: ($) => choice(alias($._expr_typeof, 'typeof'), alias($._expr_void, 'void')),
 
     update_expression: ($) => {
-      const operator = field('operator', choice('++', '--'));
+      const operator = field('operator', $._expr_update_op);
       return choice(
         prec.left(PREC.POSTFIX, seq(field('argument', $._primitive), operator)),
         prec(PREC.UNARY, seq(operator, field('argument', $._expression))),
@@ -1662,15 +1430,19 @@ module.exports = grammar(HTML, {
     _word_operand_assignment: ($) =>
       prec.right(
         PREC.ASSIGN,
-        seq(field('name', $._word_operand_target), '=', field('value', $._any_expression)),
+        seq(field('name', $._word_operand_target), ASSIGN($), field('value', $._any_expression)),
       ),
 
     _word_operand_binary: ($) =>
       choice(
         ...[
-          [prec.left, PREC.ADDITIVE, choice('+', '-')],
-          [prec.left, PREC.MULTIPLICATIVE, choice('*', '/', '%')],
-          [prec.right, PREC.EXPONENT, '**'],
+          [prec.left, PREC.ADDITIVE, choice(PLUS($), MINUS($))],
+          [
+            prec.left,
+            PREC.MULTIPLICATIVE,
+            choice(alias($._expr_star, '*'), SLASH($), alias($._expr_percent, '%')),
+          ],
+          [prec.right, PREC.EXPONENT, $._expr_exp_op],
         ].map(([associativity, precedence, operator]) =>
           associativity(
             precedence,
@@ -1685,14 +1457,14 @@ module.exports = grammar(HTML, {
           PREC.ASSIGN,
           seq(
             field('left', $._word_operand_target),
-            field('operator', $._compound_assignment_operator),
+            field('operator', $._expr_comp_assign_op),
             field('right', $._expression),
           ),
         ),
       ),
 
     _word_operand_update: ($) => {
-      const operator = field('operator', choice('++', '--'));
+      const operator = field('operator', $._expr_update_op);
       return choice(
         prec.left(PREC.POSTFIX, seq(field('argument', $._word_operand_primitive), operator)),
         prec(PREC.UNARY, seq(operator, field('argument', $._expression))),
@@ -1704,7 +1476,7 @@ module.exports = grammar(HTML, {
         PREC.MEMBER,
         seq(
           field('object', $._word_operand_primitive),
-          choice('.', '?.'),
+          choice(DOT($), QDOT($)),
           field('property', $.identifier),
         ),
       ),
@@ -1714,10 +1486,10 @@ module.exports = grammar(HTML, {
         PREC.MEMBER,
         seq(
           field('object', $._word_operand_primitive),
-          optional('?.'),
-          '[',
+          optional(QDOT($)),
+          LBRACK($),
           field('property', $._any_expression),
-          ']',
+          RBRACK($),
         ),
       ),
 
@@ -1726,10 +1498,10 @@ module.exports = grammar(HTML, {
         PREC.MEMBER,
         seq(
           field('function', $._word_operand_primitive),
-          optional('?.'),
-          '(',
+          optional(QDOT($)),
+          LPAREN($),
           optional(field('arguments', $.arguments)),
-          ')',
+          RPAREN($),
         ),
       ),
 
@@ -1739,7 +1511,7 @@ module.exports = grammar(HTML, {
         seq(field('tag', $._word_operand_primitive), field('template', $.template_string)),
       ),
 
-    _word_operand_non_null: ($) => prec(PREC.MEMBER, seq($._word_operand_primitive, '!')),
+    _word_operand_non_null: ($) => prec(PREC.MEMBER, seq($._word_operand_primitive, BANG($))),
 
     // ---------- Call chain ----------
     member_expression: ($) =>
@@ -1747,7 +1519,7 @@ module.exports = grammar(HTML, {
         PREC.MEMBER,
         seq(
           field('object', $._primitive),
-          choice('.', '?.'),
+          choice(DOT($), QDOT($)),
           field('property', $.identifier),
         ),
       ),
@@ -1757,10 +1529,10 @@ module.exports = grammar(HTML, {
         PREC.MEMBER,
         seq(
           field('object', $._primitive),
-          optional('?.'),
-          '[',
+          optional(QDOT($)),
+          LBRACK($),
           field('property', $._any_expression),
-          ']',
+          RBRACK($),
         ),
       ),
 
@@ -1769,10 +1541,10 @@ module.exports = grammar(HTML, {
         PREC.MEMBER,
         seq(
           field('function', $._primitive),
-          optional('?.'),
-          '(',
+          optional(QDOT($)),
+          LPAREN($),
           optional(field('arguments', $.arguments)),
-          ')',
+          RPAREN($),
         ),
       ),
 
@@ -1780,9 +1552,9 @@ module.exports = grammar(HTML, {
     tagged_template: ($) =>
       prec(PREC.MEMBER, seq(field('tag', $._primitive), field('template', $.template_string))),
 
-    non_null_expression: ($) => prec(PREC.MEMBER, seq($._primitive, '!')),
+    non_null_expression: ($) => prec(PREC.MEMBER, seq($._primitive, BANG($))),
 
-    arguments: ($) => seq($._argument, repeat(seq(',', $._argument))),
+    arguments: ($) => seq($._argument, repeat(seq(COMMA($), $._argument))),
 
     _argument: ($) => choice($._any_expression, $.spread),
 
@@ -1795,101 +1567,73 @@ module.exports = grammar(HTML, {
         PREC.MEMBER,
         seq(
           field('function', $._primitive),
-          '(',
+          LPAREN($),
           field('arguments', alias($._timed_argument, $.arguments)),
-          ')',
+          RPAREN($),
         ),
       ),
 
-    spread: ($) => seq('...', $._any_expression),
+    spread: ($) => seq(SPREAD($), $._any_expression),
 
     // ---------- Pipes ---------
-    pipe_sequence: ($) => prec.right(repeat1(seq(alias('|', $.pipe_operator), $.pipe_call))),
+    pipe_sequence: ($) => prec.right(repeat1(seq(alias($._expr_pipe, $.pipe_operator), $.pipe_call))),
 
     pipe_call: ($) =>
       prec.right(seq(field('name', $.identifier), optional(field('arguments', $.pipe_arguments)))),
 
     pipe_arguments: ($) => prec.right(repeat1($._pipe_argument)),
-    _pipe_argument: ($) => prec(PREC.PIPE_ARGUMENT, seq(':', $._expression)),
+    _pipe_argument: ($) => prec(PREC.PIPE_ARGUMENT, seq(COLON(), $._expression)),
 
     // ---------- Literals ----------
-    // In an interpolation that reads references as written, the scanner reads the pattern, which a
-    // `;` doesn't end there and which can't hold the "}}" that ends the interpolation.
     regular_expression: ($) =>
       seq(
-        '/',
-        field(
-          'pattern',
-          choice(
-            $.regular_expression_pattern,
-            alias($._raw_regular_expression_pattern, $.regular_expression_pattern),
-          ),
-        ),
-        token.immediate(prec(1, '/')),
+        SLASH($),
+        field('pattern', alias($._decoded_regular_expression_pattern, $.regular_expression_pattern)),
+        RE_CLOSE($),
         optional(field('flags', $.regular_expression_flags)),
       ),
 
-    // Angular ends a block parameter and a `@let` value at a `;` outside quotes
-    // (_consumeBlockParameters and _attemptUntilIgnoreQuotes in packages/compiler/src/ml_parser/lexer.ts),
-    // and a regular expression doesn't count as quotes. The copy that decodes references reads
-    // the scanner's `_decoded_regular_expression_pattern` instead (decodeReferences).
-    regular_expression_pattern: () => regexPattern(';'),
-
-    regular_expression_flags: () => token.immediate(/[dgimsuvy]+/),
-
-    // The scanner reads template_chars and escapes up to a backtick or `${`. In the copy that
-    // decodes references (decodeReferences), references can write these too. A closing backtick
-    // that a reference writes comes from the scanner, which knows where the parser decodes it
-    // (scan_template_piece).
     template_string: ($) =>
       seq(
-        $._backtick,
+        BACKTICK($),
         repeat(
           choice(
-            alias($._raw_template_chars, $.template_chars),
-            alias($._raw_escape, $.escape_sequence),
+            $.template_chars,
+            alias($._escape, $.escape_sequence),
             $.template_substitution,
           ),
         ),
-        choice($._backtick, alias($._reference_template_end, '`')),
+        BACKTICK($),
       ),
 
-    // A `${` that a reference writes comes from the scanner, which reads the template literal's
-    // characters around it (scan_template_piece).
     template_substitution: ($) =>
-      seq(choice('${', alias($._template_substitution_start, '${')), $._any_expression, '}'),
+      seq(TPL_SUB($), $._any_expression, RBRACE($)),
 
     object: ($) =>
       seq(
-        '{',
+        LBRACE($),
         optional(
-          seq($._object_member, repeat(seq(',', $._object_member)), optional(',')),
+          seq($._object_member, repeat(seq(COMMA($), $._object_member)), optional(COMMA($))),
         ),
-        '}',
+        RBRACE($),
       ),
 
     _object_member: ($) => choice($.pair, $.identifier, $.spread),
 
     pair: ($) =>
-      seq(field('key', choice($.identifier, $.string)), ':', field('value', $._any_expression)),
+      seq(field('key', choice($.identifier, $.string)), COLON($), field('value', $._any_expression)),
 
     array: ($) =>
       seq(
-        '[',
+        LBRACK($),
         optional(
-          seq($._array_element, repeat(seq(',', $._array_element)), optional(',')),
+          seq($._array_element, repeat(seq(COMMA($), $._array_element)), optional(COMMA($))),
         ),
-        ']',
+        RBRACK($),
       ),
 
     _array_element: ($) => choice($._any_expression, $.spread),
 
-    identifier: () => /[a-zA-Z_\$][a-zA-Z0-9_\$]*/,
-
-    // A string in an interpolation that holds a '&' comes from the scanner piece by piece, because
-    // the parser may decode none of its references (interpolation.h). The scanner reads every
-    // escape, because in the copy that decodes references they can write its backslash, its `u`
-    // and its hex digits.
     string: ($) =>
       choice(
         seq(
@@ -1898,22 +1642,18 @@ module.exports = grammar(HTML, {
           $._reference_string_end,
         ),
         seq(
-          $._double_quote,
-          repeat(choice(token.immediate(/[^"\\]/), alias($._raw_escape, $.escape_sequence))),
-          $._double_quote,
+          alias($._string_start_dq, '"'),
+          repeat(choice($._string_chars, alias($._escape, $.escape_sequence))),
+          alias($._string_end_dq, '"'),
         ),
         seq(
-          $._single_quote,
-          repeat(choice(token.immediate(/[^'\\]/), alias($._raw_escape, $.escape_sequence))),
-          $._single_quote,
+          alias($._string_start_sq, "'"),
+          repeat(choice($._string_chars, alias($._escape, $.escape_sequence))),
+          alias($._string_end_sq, "'"),
         ),
       ),
 
-    // Digits, `.` and exponents in any order, as Angular's scanNumber reads them. A `_` separator
-    // needs a digit on both sides.
-    number: () => /(\d+(_\d+)*|\.\d+(_\d+)*)(\.(\d+(_\d+)*)?|[eE][+-]?\d+(_\d+)*)*/,
-
-    group: ($) => seq('(', $._any_expression, ')'),
+    group: ($) => seq(LPAREN($), $._any_expression, RPAREN($)),
 
     style_unit: () => /[-_$%\p{L}\p{M}\p{N}]+/,
 
@@ -1921,11 +1661,5 @@ module.exports = grammar(HTML, {
     unit: () => choice('ms', 's'),
 
     _closing_bracket: (_) => token(prec(-1, '}')),
-    _backtick: () => '`',
-    // eslint-disable-next-line quotes
-    _single_quote: () => "'",
-    _double_quote: () => '"',
   },
 });
-
-decodeReferences(module.exports);
