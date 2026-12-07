@@ -3,8 +3,6 @@
 #include "unicode_word.h"
 #include "tree_sitter/parser.h"
 
-#include <wctype.h>
-
 enum TokenType {
   START_TAG_NAME,
   SCRIPT_START_TAG_NAME,
@@ -162,6 +160,9 @@ static const int32_t PIECES[] = {0, '"', '\'', '`'};
 static inline void advance(TSLexer *lexer) { lexer->advance(lexer, false); }
 
 static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
+
+// POSIX C-locale ASCII whitespace; avoids locale/libc divergence (e.g. U+0085 in WASI musl iswspace).
+static inline bool is_ascii_space(int32_t c) { return (c >= '\t' && c <= '\r') || c == ' '; }
 
 // chars.isWhitespace in Angular's packages/compiler/src/chars.ts, which its HTML lexer uses.
 static bool is_html_whitespace(int32_t c) { return (c >= '\t' && c <= ' ') || c == 0xA0; }
@@ -672,7 +673,7 @@ static bool scan_escapable_raw_text(Scanner *scanner, TSLexer *lexer, const bool
       lexer->result_symbol = symbol;
       return true;
     }
-    if (!iswspace(c)) {
+    if (!is_ascii_space(c)) {
       has_text = true;
       lexer->mark_end(lexer);
     }
@@ -1022,7 +1023,7 @@ static bool scan_interpolation_token_text(Scanner *scanner, TSLexer *lexer, Temp
     if (c == END_OF_TEXT) {
       return text;
     }
-    if (!iswspace(c)) {
+    if (!is_ascii_space(c)) {
       lexer->mark_end(lexer);
       text = true;
     }
@@ -1035,7 +1036,7 @@ static bool scan_unclosed_text(TSLexer *lexer, TemplateLexer raw, bool text) {
   lexer->result_symbol = INTERPOLATION_TEXT;
   for (int32_t c = read_character(&raw, IN_TEXT, lexer); c != END_OF_TEXT;
        c = read_character(&raw, IN_TEXT, lexer)) {
-    if (!iswspace(c)) {
+    if (!is_ascii_space(c)) {
       lexer->mark_end(lexer);
       text = true;
     }
@@ -1604,7 +1605,7 @@ static bool scan_attribute_value(Scanner *scanner, TSLexer *lexer, Context conte
 // a text character after the whitespace that follows it, so returns whether none follows.
 static bool lone_less_than(TSLexer *lexer) {
   lexer->mark_end(lexer);
-  while (iswspace(lexer->lookahead) || lexer->lookahead == 0xA0) {
+  while (is_ascii_space(lexer->lookahead) || lexer->lookahead == 0xA0) {
     advance(lexer);
   }
   int32_t c = lexer->lookahead;
@@ -1638,7 +1639,7 @@ static bool scan_text_run(Scanner *scanner, TSLexer *lexer, bool lone, const boo
     } else if (c == '@' || c == '&') {
       lone = true;
       lexer->mark_end(lexer);
-    } else if (!iswspace(c) && c != 0xA0) {
+    } else if (!is_ascii_space(c) && c != 0xA0) {
       lexer->mark_end(lexer);
     }
   }
@@ -1728,7 +1729,7 @@ static bool take_pending(Scanner *scanner, TSLexer *lexer, const bool *valid_sym
       !valid_symbols[INTERPOLATION_TEXT]) {
     return false;
   }
-  while (iswspace(lexer->lookahead) || lexer->lookahead == 0xA0) {
+  while (is_ascii_space(lexer->lookahead) || lexer->lookahead == 0xA0) {
     skip(lexer);
   }
   lexer->mark_end(lexer);
@@ -1957,7 +1958,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
 
   // U+00A0 is whitespace in the extras too, so a token after it, such as the `@` of a block, still
   // comes from this scanner.
-  while (iswspace(lexer->lookahead) || lexer->lookahead == 0xA0) {
+  while (is_ascii_space(lexer->lookahead) || lexer->lookahead == 0xA0) {
     skip(lexer);
     after_whitespace = true;
   }

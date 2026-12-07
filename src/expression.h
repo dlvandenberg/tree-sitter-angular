@@ -209,14 +209,14 @@ static bool scan_expr_word(const Scanner *scanner, TSLexer *lexer, bool decode, 
     bool cur_is_ref = is_ref;
     bool allow_ws = scanner->attr_mode != ATTR_UNQUOTED;
     for (;;) {
-      while (allow_ws && !cur_is_ref && iswspace(cur)) {
+      while (allow_ws && !cur_is_ref && is_ascii_space(cur)) {
         cur = read_expr_char(lexer, decode, &cur_is_ref);
       }
       if (cur != '-') {
         break;
       }
       cur = read_expr_char(lexer, decode, &cur_is_ref);
-      while (allow_ws && !cur_is_ref && iswspace(cur)) {
+      while (allow_ws && !cur_is_ref && is_ascii_space(cur)) {
         cur = read_expr_char(lexer, decode, &cur_is_ref);
       }
       if (!is_id_start(cur)) {
