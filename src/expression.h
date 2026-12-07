@@ -61,8 +61,7 @@ static bool any_expr_token_valid(const bool *valid_symbols) {
     }
   }
   return valid_symbols[EXPRESSION_COMMENT] || valid_symbols[STRING_START_DQ] ||
-         valid_symbols[STRING_START_SQ] || valid_symbols[REFERENCE_STRING_START] ||
-         valid_symbols[INTERPOLATION_END];
+         valid_symbols[STRING_START_SQ] || valid_symbols[EXPR_END];
 }
 
 // Scans a number matching:
@@ -620,49 +619,53 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
   }
 
   // Step 2a: Check unquoted value end after whitespace references (raw delimiter wins over operators!).
-  if (had_ws_prefix && valid_symbols[UNQUOTED_VALUE_END] && !first_is_ref &&
-      (first == END_OF_TEXT || is_unquoted_value_end(first))) {
-    scanner->attr_mode = 0;
-    lexer->result_symbol = UNQUOTED_VALUE_END;
+  if (had_ws_prefix && valid_symbols[EXPR_END] && scanner->attr_mode == ATTR_UNQUOTED &&
+      !first_is_ref && (first == END_OF_TEXT || is_unquoted_value_end(first))) {
+    scanner->attr_mode = ATTR_NONE;
+    lexer->result_symbol = EXPR_END;
     return true;
   }
 
   // Step 2: Check closing raw quote of binding / structural directive (wins over string start!).
-  // Yield to the internal closing quote token (emitting any whitespace prefix via RAW_EXPRESSION_SPACE).
   if (raw_quote_start &&
       ((scanner->attr_mode == ATTR_DOUBLE_QUOTED && first == '"') ||
        (scanner->attr_mode == ATTR_SINGLE_QUOTED && first == '\''))) {
-    goto fallback_ws;
+    if (had_ws_prefix) {
+      goto fallback_ws;
+    }
+    if (valid_symbols[EXPR_END]) {
+      lexer->mark_end(lexer);
+      scanner->attr_mode = ATTR_NONE;
+      lexer->result_symbol = EXPR_END;
+      return true;
+    }
+    return false;
   }
 
   // Step 3: Check string start (including interpolation reference strings that contain '&').
-  if ((first == '"' || first == '\'') &&
-      (valid_symbols[REFERENCE_STRING_START] ||
-       (first == '"' ? valid_symbols[STRING_START_DQ] : valid_symbols[STRING_START_SQ]))) {
-    lexer->mark_end(lexer);
-    if (valid_symbols[REFERENCE_STRING_START] && !valid_symbols[INTERPOLATION_END] &&
-        in_interpolation(scanner) && !in_verbatim_interpolation(scanner)) {
-      // Check if this interpolation string contains any '&' (or started with a reference quote).
-      TemplateLexer raw = {.interpolation = true, .literal = scanner->literal_strings & 1};
-      bool literal = raw.literal;
-      StringLiteral sl = read_string_literal(&raw, lexer, first, first_is_ref);
-      if (sl.quote && sl.ampersand) {
-        scanner->literal_strings >>= 1;
-        scanner->piece = first;
-        scanner->piece_literal = literal;
-        lexer->result_symbol = REFERENCE_STRING_START;
-        return true;
-      }
-    }
+  if (first == '"' || first == '\'') {
     enum TokenType ssym = first == '"' ? STRING_START_DQ : STRING_START_SQ;
     if (valid_symbols[ssym]) {
+      lexer->mark_end(lexer);
+      if (!valid_symbols[EXPR_END] && in_interpolation(scanner) &&
+          !in_verbatim_interpolation(scanner)) {
+        // Check if this interpolation string contains any '&' (or started with a reference quote).
+        TemplateLexer raw = {.interpolation = true, .literal = scanner->literal_strings & 1};
+        bool literal = raw.literal;
+        StringLiteral sl = read_string_literal(&raw, lexer, first, first_is_ref);
+        if (sl.quote && sl.ampersand) {
+          scanner->literal_strings >>= 1;
+          scanner->piece = first;
+          scanner->piece_literal = literal;
+        }
+      }
       lexer->result_symbol = ssym;
       return true;
     }
   }
 
   // Step 4: Check interpolation close "}}" (only without leading whitespace prefix!).
-  if (first == '}' && !had_ws_prefix && valid_symbols[INTERPOLATION_END] &&
+  if (first == '}' && !had_ws_prefix && valid_symbols[EXPR_END] &&
       in_interpolation(scanner)) {
     bool verbatim = in_verbatim_interpolation(scanner);
     return scan_interpolation_end(scanner, lexer, pending, verbatim);

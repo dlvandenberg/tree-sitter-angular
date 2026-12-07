@@ -16,13 +16,12 @@ enum TokenType {
   RAW_TEXT,
   COMMENT,
   INTERPOLATION_START,
-  INTERPOLATION_END,
+  EXPR_END,
   CONTROL_FLOW_START,
   EMPTY_QUOTED_STRING,
   EXPRESSION_COMMENT,
   INTERPOLATION_TEXT,
   UNCLOSED_INTERPOLATION_START,
-  REFERENCE_STRING_START,
   TEMPLATE_CHARS,
   UNQUOTED_VALUE_START,
   UNQUOTED_VALUE_END,
@@ -36,18 +35,15 @@ enum TokenType {
   ESCAPABLE_RAW_TEXT,
   TEXT_RUN,
   AFTER_NUL,
-  REFERENCE_STRING_CHARS,
-  REFERENCE_STRING_END,
   ESCAPE,
   DECODED_REGULAR_EXPRESSION_PATTERN,
   UNBOUND_ATTRIBUTE_NAME,
   PENDING_END,
   ICU_CASE_START,
-  ICU_CASE_END,
+  BLOCK_START,
   CDATA,
   DECLARATION_TEXT,
   PROCESSING_INSTRUCTION,
-  RAW_INTERPOLATION_START,
   RAW_EXPRESSION_SPACE,
   RAW_EMPTY_EXPRESSION,
   DOUBLE_QUOTED_STRUCTURAL_START,
@@ -655,9 +651,7 @@ static bool scan_escapable_raw_text(Scanner *scanner, TSLexer *lexer, const bool
         lexer->mark_end(lexer);
       }
       bool closes = piece_interpolation_closes(lexer, name, decodes);
-      TSSymbol symbol = !closes ? UNCLOSED_INTERPOLATION_START
-                        : decodes ? INTERPOLATION_START
-                                  : RAW_INTERPOLATION_START;
+      TSSymbol symbol = closes ? INTERPOLATION_START : UNCLOSED_INTERPOLATION_START;
       if (has_text && (closes || !valid_symbols[symbol])) {
         return true;
       }
@@ -782,9 +776,19 @@ static bool closed_by_child(const Scanner *scanner, Tag *parent, const Tag *chil
   return !in_namespace(scanner, scanner->tags.size - 1) && !tag_can_contain(parent, child);
 }
 
+static bool has_icu_case(const Scanner *scanner) {
+  for (unsigned i = 0; i < scanner->tags.size; i++) {
+    if (scanner->tags.contents[i].type == ICU_CASE) {
+      return true;
+    }
+  }
+  return false;
+}
+
 static bool scan_implicit_end_tag(Scanner *scanner, TSLexer *lexer, bool closed_before_tag) {
   // A tag in an ICU case closes no element outside it (_parseExpansionCase in ml_parser/parser.ts).
-  Tag *parent = scanner->tags.size == 0 || array_back(&scanner->tags)->type == ICU_CASE
+  Tag *parent = scanner->tags.size == 0 || array_back(&scanner->tags)->type == ICU_CASE ||
+                        array_back(&scanner->tags)->type == CONTROL_FLOW
                     ? NULL
                     : array_back(&scanner->tags);
 
@@ -815,7 +819,9 @@ static bool scan_implicit_end_tag(Scanner *scanner, TSLexer *lexer, bool closed_
 
     // Otherwise, dig deeper and queue implicit end tags (to be nice in
     // the case of malformed HTML)
-    for (unsigned i = scanner->tags.size; i > 0 && scanner->tags.contents[i - 1].type != ICU_CASE;
+    for (unsigned i = scanner->tags.size;
+         i > 0 && scanner->tags.contents[i - 1].type != ICU_CASE &&
+         scanner->tags.contents[i - 1].type != CONTROL_FLOW;
          i--) {
       if (end_tag_closes(scanner, &next_tag, i - 1)) {
         pop_tag(scanner);
@@ -1052,12 +1058,12 @@ static bool scan_interpolation_end(Scanner *scanner, TSLexer *lexer, PendingText
   if (pending.kind == AFTER_EXPRESSION) {
     scanner->text = (PendingText){IN_INTERPOLATION_TOKEN, pending.lexer};
   }
-  lexer->result_symbol = INTERPOLATION_END;
+  lexer->result_symbol = EXPR_END;
   return true;
 }
 
-// The characters up to a backslash or the closing quote, an escape or the closing quote of the
-// string that REFERENCE_STRING_START opened.
+// The characters up to a backslash or the closing quote, an escape or the closing quote of a
+// reference-containing interpolation string.
 static bool scan_reference_string_piece(Scanner *scanner, TSLexer *lexer) {
   int32_t quote = scanner->piece;
   if ((quote != '"' && quote != '\'') || lexer->eof(lexer)) {
@@ -1068,7 +1074,7 @@ static bool scan_reference_string_piece(Scanner *scanner, TSLexer *lexer) {
   if (c == quote) {
     lexer->mark_end(lexer);
     scanner->piece = 0;
-    lexer->result_symbol = REFERENCE_STRING_END;
+    lexer->result_symbol = quote == '"' ? STRING_END_DQ : STRING_END_SQ;
     return true;
   }
   if (c == '\\') {
@@ -1093,7 +1099,7 @@ static bool scan_reference_string_piece(Scanner *scanner, TSLexer *lexer) {
     }
   }
   scanner->piece_literal = literal;
-  lexer->result_symbol = REFERENCE_STRING_CHARS;
+  lexer->result_symbol = STRING_CHARS;
   return true;
 }
 
@@ -1792,11 +1798,10 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     return scan_template_piece(scanner, lexer, valid_symbols, !in_decoded_expr(scanner));
   }
 
-  if (valid_symbols[REFERENCE_STRING_END] && !valid_symbols[RAW_TEXT]) {
-    return scan_reference_string_piece(scanner, lexer);
-  }
-
   if (valid_symbols[STRING_CHARS] && !valid_symbols[RAW_TEXT]) {
+    if (scanner->piece == '"' || scanner->piece == '\'') {
+      return scan_reference_string_piece(scanner, lexer);
+    }
     return scan_plain_string_piece(scanner, lexer, valid_symbols);
   }
 
@@ -1886,6 +1891,14 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     }
   }
 
+  if (valid_symbols[EXPR_END] && !valid_symbols[RAW_TEXT] &&
+      scanner->attr_mode == ATTR_UNQUOTED && is_unquoted_value_end(lexer->lookahead)) {
+    scanner->attr_mode = ATTR_NONE;
+    lexer->mark_end(lexer);
+    lexer->result_symbol = EXPR_END;
+    return true;
+  }
+
   if (valid_symbols[UNQUOTED_VALUE_END] && !valid_symbols[RAW_TEXT] &&
       is_unquoted_value_end(lexer->lookahead)) {
     return scan_unquoted_value_end(scanner, lexer);
@@ -1946,11 +1959,12 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     return true;
   }
 
-  if (valid_symbols[ICU_CASE_END] && !valid_symbols[RAW_TEXT] && lexer->lookahead == '}' &&
-      scanner->tags.size > 0 && array_back(&scanner->tags)->type == ICU_CASE) {
+  if (valid_symbols[BLOCK_START] && !valid_symbols[RAW_TEXT] && lexer->lookahead == '{') {
     advance(lexer);
-    pop_tag(scanner);
-    lexer->result_symbol = ICU_CASE_END;
+    if (has_icu_case(scanner)) {
+      array_push(&scanner->tags, ((Tag){.type = CONTROL_FLOW}));
+    }
+    lexer->result_symbol = BLOCK_START;
     return true;
   }
 
@@ -2153,6 +2167,14 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
       // (_parseExpansionCase).
       pop_tag(scanner);
       lexer->result_symbol = IMPLICIT_END_TAG;
+      return true;
+    }
+    if (!valid_symbols[RAW_TEXT] && valid_symbols[TEXT_RUN] && scanner->tags.size > 0 &&
+        (array_back(&scanner->tags)->type == ICU_CASE ||
+         array_back(&scanner->tags)->type == CONTROL_FLOW)) {
+      pop_tag(scanner);
+      lexer->mark_end(lexer);
+      lexer->result_symbol = PENDING_END;
       return true;
     }
     break;

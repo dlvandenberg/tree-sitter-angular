@@ -88,13 +88,12 @@ module.exports = grammar(HTML, {
   externals: ($, original) =>
     original.concat([
       $._interpolation_start,
-      $._interpolation_end,
+      $._expr_end,
       $._control_flow_start,
       $._empty_quoted_string,
       $._expression_comment,
       $._interpolation_text,
       $._unclosed_interpolation_start,
-      $._reference_string_start,
       $.template_chars,
       $._unquoted_value_start,
       $._unquoted_value_end,
@@ -108,18 +107,15 @@ module.exports = grammar(HTML, {
       $._escapable_raw_text,
       $._text_run,
       $._after_nul,
-      $._reference_string_chars,
-      $._reference_string_end,
       $._escape,
       $._decoded_regular_expression_pattern,
       $._unbound_attribute_name,
       $._pending_end,
       $._icu_case_start,
-      $._icu_case_end,
+      $._block_start,
       $.cdata,
       $._declaration_text,
       $.processing_instruction,
-      $._raw_interpolation_start,
       $._raw_expression_space,
       $._raw_empty_expression,
       $._double_quoted_structural_start,
@@ -198,7 +194,6 @@ module.exports = grammar(HTML, {
         prec(1, $.icu_expression),
         $._after_nul,
         prec(1, $.interpolation),
-        prec(1, alias($._raw_interpolation, $.interpolation)),
         alias($._unclosed_interpolation, $.text),
         alias($._interpolation_text, $.text),
         prec(1, $._any_statement),
@@ -244,7 +239,8 @@ module.exports = grammar(HTML, {
       token(prec(1, choice(seq('//', /[^\r\n]*/), seq('/*', /[^*]*\*+([^/*][^*]*\*+)*/, '/')))),
 
     // ----------- Statement block --------
-    statement_block: ($) => prec.right(seq('{', repeat($._node), '}')),
+    statement_block: ($) => prec.right(seq(alias($._block_start, '{'), repeat($._node), '}')),
+    _semis: () => repeat1(';'),
 
     // ---------- Statements ----------
     _any_statement: ($) =>
@@ -289,7 +285,7 @@ module.exports = grammar(HTML, {
         alias($._control_flow_start, '@'),
         alias('content', $.control_keyword),
         LPAREN($),
-        repeat(';'),
+        optional($._semis),
         field('name', $.identifier),
         repeat(choice(';', field('reference', $.content_reference))),
         ')',
@@ -316,10 +312,10 @@ module.exports = grammar(HTML, {
       prec.left(
         seq(
           LPAREN($),
-          repeat(';'),
+          optional($._semis),
           field('value', $._any_expression),
           optional(alias($._expression_comment, $.comment)),
-          repeat(';'),
+          optional($._semis),
           ')',
           field('body', $.switch_body),
         ),
@@ -333,10 +329,10 @@ module.exports = grammar(HTML, {
         alias($._control_flow_start, '@'),
         alias('case', $.control_keyword),
         LPAREN($),
-        repeat(';'),
+        optional($._semis),
         field('value', $._any_expression),
         optional(alias($._expression_comment, $.comment)),
-        repeat(';'),
+        optional($._semis),
         ')',
         optional(field('body', $.statement_block)),
       ),
@@ -347,7 +343,7 @@ module.exports = grammar(HTML, {
         alias('default', $.control_keyword),
         choice(
           // A header without a body shares the next case's body (_consumeBlockStart in lexer.ts).
-          seq(optional(seq(LPAREN($), repeat(';'), ')')), optional(field('body', $.statement_block))),
+          seq(optional(seq(LPAREN($), optional($._semis), ')')), optional(field('body', $.statement_block))),
           seq(
             alias('never', $.special_keyword),
             optional(
@@ -501,7 +497,7 @@ module.exports = grammar(HTML, {
       prec.left(
         seq(
           LPAREN($),
-          repeat(';'),
+          optional($._semis),
           field('declaration', $.for_declaration),
           ')',
           field('body', $.statement_block),
@@ -574,7 +570,7 @@ module.exports = grammar(HTML, {
       prec.left(
         seq(
           LPAREN($),
-          repeat(';'),
+          optional($._semis),
           field('condition', $.if_condition),
           repeat(choice(';', field('reference', $.if_reference))),
           ')',
@@ -613,7 +609,7 @@ module.exports = grammar(HTML, {
         $.icu_category,
         alias($._icu_case_start, '{'),
         repeat($._node),
-        alias($._icu_case_end, '}'),
+        '}',
       ),
 
     icu_category: () => /[^{}\s]([^{}]*[^{}\s])?/i,
@@ -622,23 +618,9 @@ module.exports = grammar(HTML, {
     interpolation: ($) =>
       seq(
         alias($._interpolation_start, '{{'),
-        $._any_expression,
-        optional(alias($._expression_comment, $.comment)),
-        alias($._interpolation_end, '}}'),
-      ),
-
-    // An interpolation in the text of a style element in svg or math. Angular reads that text as
-    // written and finds the interpolations in it (preparseElement in
-    // template_parser/template_preparser.ts), so the expression reads references as written, as a
-    // block parameter does (decodeReferences). The text keeps the control characters below a space,
-    // NUL too, and the expression lexer skips them (_raw_expression_space). An expression of nothing
-    // but such characters is empty, which Angular accepts (_raw_empty_expression).
-    _raw_interpolation: ($) =>
-      seq(
-        alias($._raw_interpolation_start, '{{'),
         choice($._any_expression, $._raw_empty_expression),
         optional(alias($._expression_comment, $.comment)),
-        alias($._interpolation_end, '}}'),
+        alias($._expr_end, '}}'),
       ),
 
     // A "{{" that the binding parser finds no end for, with the rest of the text, which Angular keeps
@@ -649,7 +631,6 @@ module.exports = grammar(HTML, {
     // ---------- Property Binding ---------
     attribute: ($) =>
       choice(
-        prec(1, alias($._unquoted_structural_directive, $.structural_directive)),
         prec(1, $.property_binding),
         prec(1, $.two_way_binding),
         prec(1, $.animation_binding),
@@ -786,6 +767,7 @@ module.exports = grammar(HTML, {
         alias($.attribute_name, $.identifier),
         optional(
           choice(
+            '=',
             seq('=', alias($._empty_quoted_string, '""')),
             ...[
               [$._double_quoted_structural_start, '"'],
@@ -801,8 +783,14 @@ module.exports = grammar(HTML, {
                   ),
                   $._structural_colon,
                 ),
-                quote_text,
+                alias($._expr_end, quote_text),
               ),
+            ),
+            seq(
+              '=',
+              $._unquoted_value_start,
+              alias($._unquoted_template_bindings, $.structural_expression),
+              $._expr_end,
             ),
           ),
         ),
@@ -948,7 +936,7 @@ module.exports = grammar(HTML, {
             optional($._any_expression),
             repeat(seq($._chain_separator, optional($._any_expression))),
             optional(alias($._expression_comment, $.comment)),
-            quote_text,
+            alias($._expr_end, quote_text),
           ),
         ),
         // An unquoted value holds actions between `;` too, as in `(click)=a();b()`. Angular rejects
@@ -958,25 +946,12 @@ module.exports = grammar(HTML, {
           $._unquoted_value_start,
           $._any_expression,
           repeat(seq($._chain_separator, optional($._any_expression))),
-          $._unquoted_value_end,
+          optional(alias($._expression_comment, $.comment)),
+          $._expr_end,
         ),
       ),
     // parseChain reads the decoded value, so a reference can write the `;` between actions.
     _chain_separator: ($) => SEMI($),
-
-    _unquoted_structural_directive: ($) =>
-      seq(
-        '*',
-        alias($.attribute_name, $.identifier),
-        '=',
-        optional(
-          seq(
-            $._unquoted_value_start,
-            alias($._unquoted_template_bindings, $.structural_expression),
-            $._unquoted_value_end,
-          ),
-        ),
-      ),
 
     // parseTemplateBindings without `let`, `as` or a key followed by whitespace, which an unquoted
     // value cannot hold: a first expression, then keys, each after an optional `;` or `,` and with
@@ -1437,11 +1412,6 @@ module.exports = grammar(HTML, {
 
     string: ($) =>
       choice(
-        seq(
-          $._reference_string_start,
-          repeat(choice($._reference_string_chars, alias($._escape, $.escape_sequence))),
-          $._reference_string_end,
-        ),
         seq(
           alias($._string_start_dq, '"'),
           repeat(choice($._string_chars, alias($._escape, $.escape_sequence))),
