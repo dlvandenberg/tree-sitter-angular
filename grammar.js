@@ -1214,7 +1214,7 @@ module.exports = grammar(HTML, {
             PREC.MULTIPLICATIVE,
             choice(alias($._expr_star, '*'), SLASH($), alias($._expr_percent, '%')),
           ],
-          [prec.right, PREC.EXPONENT, $._expr_exp_op],
+          [prec.right, PREC.EXPONENT, alias($._expr_exp_op, '**')],
         ].map(([associativity, precedence, operator]) =>
           associativity(
             precedence,
@@ -1229,7 +1229,7 @@ module.exports = grammar(HTML, {
           PREC.ASSIGN,
           seq(
             field('left', $._assignment_target),
-            field('operator', $._expr_comp_assign_op),
+            field('operator', alias($._expr_comp_assign_op, '+=')),
             field('right', $._expression),
           ),
         ),
@@ -1248,7 +1248,7 @@ module.exports = grammar(HTML, {
       ),
 
     update_expression: ($) => {
-      const operator = field('operator', $._expr_update_op);
+      const operator = field('operator', alias($._expr_update_op, '++'));
       return choice(
         prec.left(PREC.POSTFIX, seq(field('argument', $._primitive), operator)),
         prec(PREC.UNARY, seq(operator, field('argument', $._expression))),

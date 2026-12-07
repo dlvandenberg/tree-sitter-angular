@@ -6519,8 +6519,13 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "_expr_exp_op"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_expr_exp_op"
+                  },
+                  "named": false,
+                  "value": "**"
                 }
               },
               {
@@ -6552,8 +6557,13 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "_expr_comp_assign_op"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_expr_comp_assign_op"
+                  },
+                  "named": false,
+                  "value": "+="
                 }
               },
               {
@@ -6665,8 +6675,13 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "_expr_update_op"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_expr_update_op"
+                  },
+                  "named": false,
+                  "value": "++"
                 }
               }
             ]
@@ -6682,8 +6697,13 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "SYMBOL",
-                  "name": "_expr_update_op"
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_expr_update_op"
+                  },
+                  "named": false,
+                  "value": "++"
                 }
               },
               {
