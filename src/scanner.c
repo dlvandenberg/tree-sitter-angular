@@ -74,6 +74,7 @@ enum TokenType {
   EXPR_PLUS,
   EXPR_MINUS,
   EXPR_SLASH,
+  EXPR_REGEX_START,
   EXPR_BANG,
   EXPR_QMARK,
   EXPR_QDOT,
@@ -139,6 +140,10 @@ typedef struct {
   // Packed into existing header bits 5..7 when !interpolation (mutually exclusive with closed_before_tag
   // and no_namespace_start, which are only set in HTML text between tags).
   uint8_t attr_mode;
+  // Whether the immediately preceding expression token was a keyword operator (`in`, `instanceof`,
+  // `typeof`, `void`), after which Angular reads `/` as division rather than a regex literal.
+  // Packed into bit 2 of the header varint when `piece == 0`.
+  bool after_word_op;
 } Scanner;
 
 // The pieces in the serialized state, by their number there.
@@ -234,10 +239,10 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
                                        : scanner->closed_before_tag;
   bool bit7 = (!interpolation && bit6) ? (scanner->attr_mode == ATTR_SINGLE_QUOTED)
                                        : scanner->no_namespace_start;
+  bool bit2 = piece != 0 ? scanner->piece_literal : scanner->after_word_op;
   unsigned size = write_varint(bytes, 2,
                                tag_count << 8 | bit7 << 7 | bit6 << 6 | bit5 << 5 | piece << 3 |
-                                   scanner->piece_literal << 2 | interpolation << 1 |
-                                   literal_strings);
+                                   bit2 << 2 | interpolation << 1 | literal_strings);
   if (literal_strings) {
     memcpy(&bytes[size], &scanner->literal_strings, sizeof(scanner->literal_strings));
     size += sizeof(scanner->literal_strings);
@@ -288,6 +293,7 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   scanner->literal_strings = 0;
   scanner->piece = 0;
   scanner->piece_literal = false;
+  scanner->after_word_op = false;
   if (length == 0) {
     return;
   }
@@ -301,8 +307,10 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
     size += sizeof(scanner->literal_strings);
   }
   bool interpolation = header >> 1 & 1;
-  scanner->piece_literal = header >> 2 & 1;
+  bool bit2 = header >> 2 & 1;
   scanner->piece = PIECES[header >> 3 & 3];
+  scanner->piece_literal = scanner->piece != 0 && bit2;
+  scanner->after_word_op = scanner->piece == 0 && bit2;
   bool bit5 = header >> 5 & 1;
   bool bit6 = header >> 6 & 1;
   bool bit7 = header >> 7 & 1;
@@ -1786,12 +1794,13 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   bool closed_before_tag = scanner->closed_before_tag;
   scanner->closed_before_tag = false;
 
-  // Clear decoded attribute mode as soon as the parser returns to tag attributes or HTML content.
-  if (scanner->attr_mode != ATTR_NONE && !valid_symbols[RAW_TEXT] &&
+  // Clear decoded attribute mode / after_word_op as soon as the parser returns to tag attributes or HTML content.
+  if ((scanner->attr_mode != ATTR_NONE || scanner->after_word_op) && !valid_symbols[RAW_TEXT] &&
       (valid_symbols[TEXT_RUN] || valid_symbols[START_TAG_NAME] || valid_symbols[END_TAG_NAME] ||
        valid_symbols[UNBOUND_ATTRIBUTE_NAME] || valid_symbols[SELF_CLOSING_TAG_DELIMITER] ||
        valid_symbols[CONTROL_FLOW_START])) {
     scanner->attr_mode = ATTR_NONE;
+    scanner->after_word_op = false;
     lexer->mark_end(lexer);
     lexer->result_symbol = PENDING_END;
     return true;
@@ -1956,7 +1965,13 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
       !valid_symbols[END_TAG_NAME] && !valid_symbols[SELF_CLOSING_TAG_DELIMITER] &&
       (any_expr_token_valid(valid_symbols) ||
        (in_decoded_expr(scanner) && valid_symbols[RAW_EXPRESSION_SPACE]))) {
-    return scan_expression_token(scanner, lexer, pending, after_whitespace, valid_symbols);
+    bool ok = scan_expression_token(scanner, lexer, pending, after_whitespace, valid_symbols);
+    if (ok && lexer->result_symbol != RAW_EXPRESSION_SPACE && lexer->result_symbol != COMMENT) {
+      TSSymbol s = lexer->result_symbol;
+      scanner->after_word_op =
+          (s == EXPR_IN || s == EXPR_INSTANCEOF || s == EXPR_TYPEOF || s == EXPR_VOID);
+    }
+    return ok;
   }
 
   // Text that starts with `<`, `@` or `&` comes through the switch.

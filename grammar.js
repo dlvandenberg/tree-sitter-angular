@@ -169,6 +169,7 @@ module.exports = grammar(HTML, {
       $._expr_plus,
       $._expr_minus,
       $._expr_slash,
+      $._expr_regex_start,
       $._expr_bang,
       $._expr_qmark,
       $._expr_qdot,
@@ -1329,6 +1330,8 @@ module.exports = grammar(HTML, {
               alias($._expr_le, '<='),
               alias($._expr_gt, '>'),
               alias($._expr_ge, '>='),
+              alias($._expr_in, 'in'),
+              alias($._expr_instanceof, 'instanceof'),
             ),
           ],
           [prec.left, PREC.ADDITIVE, choice(PLUS($), MINUS($))],
@@ -1356,30 +1359,19 @@ module.exports = grammar(HTML, {
             field('right', $._expression),
           ),
         ),
-        prec.left(
-          PREC.RELATIONAL,
-          seq(
-            field('left', $._expression),
-            field('operator', choice(alias($._expr_in, 'in'), alias($._expr_instanceof, 'instanceof'))),
-            field('right', $._word_operand),
-          ),
-        ),
       ),
 
     unary_expression: ($) =>
-      choice(
-        prec(PREC.UNARY, seq(field('operator', $.unary_operator), field('value', $._expression))),
-        prec(
-          PREC.UNARY,
-          seq(
-            field('operator', alias($._word_unary_operator, $.unary_operator)),
-            field('value', $._word_operand),
-          ),
-        ),
-      ),
+      prec(PREC.UNARY, seq(field('operator', $.unary_operator), field('value', $._expression))),
 
-    unary_operator: ($) => choice(BANG($), PLUS($), MINUS($)),
-    _word_unary_operator: ($) => choice(alias($._expr_typeof, 'typeof'), alias($._expr_void, 'void')),
+    unary_operator: ($) =>
+      choice(
+        BANG($),
+        PLUS($),
+        MINUS($),
+        alias($._expr_typeof, 'typeof'),
+        alias($._expr_void, 'void'),
+      ),
 
     update_expression: ($) => {
       const operator = field('operator', $._expr_update_op);
@@ -1388,130 +1380,6 @@ module.exports = grammar(HTML, {
         prec(PREC.UNARY, seq(operator, field('argument', $._expression))),
       );
     },
-
-    // The operand of `in`, `instanceof`, `typeof` and `void`. These are keyword tokens, and Angular's
-    // lexer reads a `/` after a keyword as division (isStartOfRegex), so the operand can't start with
-    // a regular expression. Operators that bind looser than `in` always end the operand, so these
-    // rules repeat only the tighter ones: assignment, `+`, `-`, `*`, `/`, `%`, `**`, the update
-    // operators and the call chain.
-    _word_operand: ($) =>
-      choice(
-        alias($._word_operand_primitive, $.expression),
-        alias($._word_operand_assignment, $.assignment_expression),
-        $.arrow_function,
-        alias($._word_operand_binary, $.binary_expression),
-        $.unary_expression,
-        alias($._word_operand_update, $.update_expression),
-      ),
-
-    _word_operand_primitive: ($) =>
-      choice(
-        $.identifier,
-        $.number,
-        $.string,
-        $.template_string,
-        $.object,
-        $.array,
-        $.group,
-        alias($._word_operand_member, $.member_expression),
-        alias($._word_operand_bracket, $.bracket_expression),
-        alias($._word_operand_call, $.call_expression),
-        alias($._word_operand_tagged_template, $.tagged_template),
-        alias($._word_operand_non_null, $.non_null_expression),
-      ),
-
-    _word_operand_target: ($) =>
-      choice(
-        $.identifier,
-        alias($._word_operand_member, $.member_expression),
-        alias($._word_operand_bracket, $.bracket_expression),
-      ),
-
-    _word_operand_assignment: ($) =>
-      prec.right(
-        PREC.ASSIGN,
-        seq(field('name', $._word_operand_target), ASSIGN($), field('value', $._any_expression)),
-      ),
-
-    _word_operand_binary: ($) =>
-      choice(
-        ...[
-          [prec.left, PREC.ADDITIVE, choice(PLUS($), MINUS($))],
-          [
-            prec.left,
-            PREC.MULTIPLICATIVE,
-            choice(alias($._expr_star, '*'), SLASH($), alias($._expr_percent, '%')),
-          ],
-          [prec.right, PREC.EXPONENT, $._expr_exp_op],
-        ].map(([associativity, precedence, operator]) =>
-          associativity(
-            precedence,
-            seq(
-              field('left', $._word_operand),
-              field('operator', operator),
-              field('right', $._expression),
-            ),
-          ),
-        ),
-        prec.right(
-          PREC.ASSIGN,
-          seq(
-            field('left', $._word_operand_target),
-            field('operator', $._expr_comp_assign_op),
-            field('right', $._expression),
-          ),
-        ),
-      ),
-
-    _word_operand_update: ($) => {
-      const operator = field('operator', $._expr_update_op);
-      return choice(
-        prec.left(PREC.POSTFIX, seq(field('argument', $._word_operand_primitive), operator)),
-        prec(PREC.UNARY, seq(operator, field('argument', $._expression))),
-      );
-    },
-
-    _word_operand_member: ($) =>
-      prec(
-        PREC.MEMBER,
-        seq(
-          field('object', $._word_operand_primitive),
-          choice(DOT($), QDOT($)),
-          field('property', $.identifier),
-        ),
-      ),
-
-    _word_operand_bracket: ($) =>
-      prec(
-        PREC.MEMBER,
-        seq(
-          field('object', $._word_operand_primitive),
-          optional(QDOT($)),
-          LBRACK($),
-          field('property', $._any_expression),
-          RBRACK($),
-        ),
-      ),
-
-    _word_operand_call: ($) =>
-      prec(
-        PREC.MEMBER,
-        seq(
-          field('function', $._word_operand_primitive),
-          optional(QDOT($)),
-          LPAREN($),
-          optional(field('arguments', $.arguments)),
-          RPAREN($),
-        ),
-      ),
-
-    _word_operand_tagged_template: ($) =>
-      prec(
-        PREC.MEMBER,
-        seq(field('tag', $._word_operand_primitive), field('template', $.template_string)),
-      ),
-
-    _word_operand_non_null: ($) => prec(PREC.MEMBER, seq($._word_operand_primitive, BANG($))),
 
     // ---------- Call chain ----------
     member_expression: ($) =>
@@ -1587,7 +1455,7 @@ module.exports = grammar(HTML, {
     // ---------- Literals ----------
     regular_expression: ($) =>
       seq(
-        SLASH($),
+        alias($._expr_regex_start, '/'),
         field('pattern', alias($._decoded_regular_expression_pattern, $.regular_expression_pattern)),
         RE_CLOSE($),
         optional(field('flags', $.regular_expression_flags)),

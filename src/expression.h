@@ -611,9 +611,10 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
   }
 
   case '/': {
-    // Check for comment "//", "/=", or "/".
+    // Check for comment "//", "/=", division "/", or regex start "/".
     bool have_slash = valid_symbols[EXPR_SLASH];
-    if (have_slash) {
+    bool have_regex = valid_symbols[EXPR_REGEX_START] && !scanner->after_word_op;
+    if (have_slash || have_regex) {
       lexer->mark_end(lexer);
     }
     // Peek second decoded char for "//" or "/=".
@@ -658,6 +659,10 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     }
     if (have_slash) {
       lexer->result_symbol = EXPR_SLASH;
+      return true;
+    }
+    if (have_regex) {
+      lexer->result_symbol = EXPR_REGEX_START;
       return true;
     }
     break;
