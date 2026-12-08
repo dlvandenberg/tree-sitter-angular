@@ -6557,13 +6557,90 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_expr_comp_assign_op"
-                  },
-                  "named": false,
-                  "value": "+="
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_add_assign"
+                      },
+                      "named": false,
+                      "value": "+="
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_sub_assign"
+                      },
+                      "named": false,
+                      "value": "-="
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_mul_assign"
+                      },
+                      "named": false,
+                      "value": "*="
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_div_assign"
+                      },
+                      "named": false,
+                      "value": "/="
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_mod_assign"
+                      },
+                      "named": false,
+                      "value": "%="
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_exp_assign"
+                      },
+                      "named": false,
+                      "value": "**="
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_and_assign"
+                      },
+                      "named": false,
+                      "value": "&&="
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_or_assign"
+                      },
+                      "named": false,
+                      "value": "||="
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_qq_assign"
+                      },
+                      "named": false,
+                      "value": "??="
+                    }
+                  ]
                 }
               },
               {
@@ -6675,13 +6752,27 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_expr_update_op"
-                  },
-                  "named": false,
-                  "value": "++"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_inc"
+                      },
+                      "named": false,
+                      "value": "++"
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_dec"
+                      },
+                      "named": false,
+                      "value": "--"
+                    }
+                  ]
                 }
               }
             ]
@@ -6697,13 +6788,27 @@
                 "type": "FIELD",
                 "name": "operator",
                 "content": {
-                  "type": "ALIAS",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_expr_update_op"
-                  },
-                  "named": false,
-                  "value": "++"
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_inc"
+                      },
+                      "named": false,
+                      "value": "++"
+                    },
+                    {
+                      "type": "ALIAS",
+                      "content": {
+                        "type": "SYMBOL",
+                        "name": "_expr_dec"
+                      },
+                      "named": false,
+                      "value": "--"
+                    }
+                  ]
                 }
               },
               {
@@ -7894,11 +7999,47 @@
     },
     {
       "type": "SYMBOL",
-      "name": "_expr_comp_assign_op"
+      "name": "_expr_add_assign"
     },
     {
       "type": "SYMBOL",
-      "name": "_expr_update_op"
+      "name": "_expr_sub_assign"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_expr_mul_assign"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_expr_div_assign"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_expr_mod_assign"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_expr_exp_assign"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_expr_and_assign"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_expr_or_assign"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_expr_qq_assign"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_expr_inc"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_expr_dec"
     },
     {
       "type": "SYMBOL",

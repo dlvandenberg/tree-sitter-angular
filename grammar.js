@@ -134,8 +134,17 @@ module.exports = grammar(HTML, {
       $._expr_star,
       $._expr_percent,
       $._expr_exp_op,
-      $._expr_comp_assign_op,
-      $._expr_update_op,
+      $._expr_add_assign,
+      $._expr_sub_assign,
+      $._expr_mul_assign,
+      $._expr_div_assign,
+      $._expr_mod_assign,
+      $._expr_exp_assign,
+      $._expr_and_assign,
+      $._expr_or_assign,
+      $._expr_qq_assign,
+      $._expr_inc,
+      $._expr_dec,
       $._expr_plus,
       $._expr_minus,
       $._expr_slash,
@@ -1229,7 +1238,20 @@ module.exports = grammar(HTML, {
           PREC.ASSIGN,
           seq(
             field('left', $._assignment_target),
-            field('operator', alias($._expr_comp_assign_op, '+=')),
+            field(
+              'operator',
+              choice(
+                alias($._expr_add_assign, '+='),
+                alias($._expr_sub_assign, '-='),
+                alias($._expr_mul_assign, '*='),
+                alias($._expr_div_assign, '/='),
+                alias($._expr_mod_assign, '%='),
+                alias($._expr_exp_assign, '**='),
+                alias($._expr_and_assign, '&&='),
+                alias($._expr_or_assign, '||='),
+                alias($._expr_qq_assign, '??='),
+              ),
+            ),
             field('right', $._expression),
           ),
         ),
@@ -1248,7 +1270,7 @@ module.exports = grammar(HTML, {
       ),
 
     update_expression: ($) => {
-      const operator = field('operator', alias($._expr_update_op, '++'));
+      const operator = field('operator', choice(alias($._expr_inc, '++'), alias($._expr_dec, '--')));
       return choice(
         prec.left(PREC.POSTFIX, seq(field('argument', $._primitive), operator)),
         prec(PREC.UNARY, seq(operator, field('argument', $._expression))),

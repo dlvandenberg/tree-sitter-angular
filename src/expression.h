@@ -735,9 +735,9 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
         return scan_icu_comment_rest(lexer, EXPRESSION_COMMENT);
       }
     }
-    if (c2 == '=' && valid_symbols[EXPR_COMP_ASSIGN_OP]) {
+    if (c2 == '=' && valid_symbols[EXPR_DIV_ASSIGN]) {
       lexer->mark_end(lexer);
-      lexer->result_symbol = EXPR_COMP_ASSIGN_OP;
+      lexer->result_symbol = EXPR_DIV_ASSIGN;
       return true;
     }
     if (have_slash) {
@@ -772,9 +772,9 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
         }
       }
       if (!skip_c3 && read_expr_char(lexer, decode, &is_ref) == '=' &&
-          valid_symbols[EXPR_COMP_ASSIGN_OP]) {
+          valid_symbols[EXPR_AND_ASSIGN]) {
         lexer->mark_end(lexer);
-        lexer->result_symbol = EXPR_COMP_ASSIGN_OP;
+        lexer->result_symbol = EXPR_AND_ASSIGN;
         return true;
       }
       if (have_and) {
@@ -826,14 +826,14 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     } MULTI_OPS[] = {
         {'=', EXPR_ASSIGN, '=', EXPR_EQ2, '=', EXPR_EQ3, '>', EXPR_ARROW},
         {'!', EXPR_BANG, '=', EXPR_NEQ, '=', EXPR_NEQ2, 0, 0},
-        {'+', EXPR_PLUS, '+', EXPR_UPDATE_OP, 0, 0, '=', EXPR_COMP_ASSIGN_OP},
-        {'-', EXPR_MINUS, '-', EXPR_UPDATE_OP, 0, 0, '=', EXPR_COMP_ASSIGN_OP},
-        {'*', EXPR_STAR, '*', EXPR_EXP_OP, '=', EXPR_COMP_ASSIGN_OP, '=', EXPR_COMP_ASSIGN_OP},
-        {'%', EXPR_PERCENT, '=', EXPR_COMP_ASSIGN_OP, 0, 0, 0, 0},
+        {'+', EXPR_PLUS, '+', EXPR_INC, 0, 0, '=', EXPR_ADD_ASSIGN},
+        {'-', EXPR_MINUS, '-', EXPR_DEC, 0, 0, '=', EXPR_SUB_ASSIGN},
+        {'*', EXPR_STAR, '*', EXPR_EXP_OP, '=', EXPR_EXP_ASSIGN, '=', EXPR_MUL_ASSIGN},
+        {'%', EXPR_PERCENT, '=', EXPR_MOD_ASSIGN, 0, 0, 0, 0},
         {'<', EXPR_LT, '=', EXPR_LE, 0, 0, 0, 0},
         {'>', EXPR_GT, '=', EXPR_GE, 0, 0, 0, 0},
-        {'?', EXPR_QMARK, '?', EXPR_QQ, '=', EXPR_COMP_ASSIGN_OP, '.', EXPR_QDOT},
-        {'|', EXPR_PIPE, '|', EXPR_OR, '=', EXPR_COMP_ASSIGN_OP, 0, 0},
+        {'?', EXPR_QMARK, '?', EXPR_QQ, '=', EXPR_QQ_ASSIGN, '.', EXPR_QDOT},
+        {'|', EXPR_PIPE, '|', EXPR_OR, '=', EXPR_OR_ASSIGN, 0, 0},
     };
     for (unsigned i = 0; i < sizeof(MULTI_OPS) / sizeof(MULTI_OPS[0]); i++) {
       if (first != MULTI_OPS[i].c1) {
