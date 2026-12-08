@@ -696,14 +696,27 @@ static bool is_foreign_object(const Tag *tag) {
   return local.size == 13 && memcmp(local.contents, "foreignObject", 13) == 0;
 }
 
-// Whether two tags have the same local name: a custom one as written, and an HTML one by its type.
+// Whether two tags have the same local name as written. A tag with an HTML type has that type's
+// name in lower case, so a custom one matches it only with a local name in lower case.
 static bool same_local_name(const Tag *a, const Tag *b) {
   if (a->type == CUSTOM && b->type == CUSTOM) {
     String x = local_name(a);
     String y = local_name(b);
     return x.size == y.size && memcmp(x.contents, y.contents, x.size) == 0;
   }
-  return local_type(a) == local_type(b);
+  if (local_type(a) != local_type(b)) {
+    return false;
+  }
+  const Tag *custom = a->type == CUSTOM ? a : b->type == CUSTOM ? b : NULL;
+  if (custom) {
+    String name = local_name(custom);
+    for (unsigned i = 0; i < name.size; i++) {
+      if (name.contents[i] >= 'A' && name.contents[i] <= 'Z') {
+        return false;
+      }
+    }
+  }
+  return true;
 }
 
 typedef struct {
@@ -719,10 +732,12 @@ static Prefix own_prefix(const Tag *tag) {
     return (Prefix){tag->custom_tag_name.contents,
                     (unsigned)(colon - tag->custom_tag_name.contents)};
   }
-  if (tag->type == SVG || is_foreign_object(tag)) {
+  // `svg` and `math` in any case, which only a name of their length can be.
+  TagType type = tag->type != CUSTOM || tag->custom_tag_name.size <= 4 ? html_type(tag) : CUSTOM;
+  if (type == SVG || is_foreign_object(tag)) {
     return (Prefix){"svg", 3};
   }
-  if (tag->type == MATH) {
+  if (type == MATH) {
     return (Prefix){"math", 4};
   }
   return (Prefix){NULL, 0};
@@ -755,7 +770,11 @@ static bool in_namespace(const Scanner *scanner, unsigned index) {
 // `</g>` closes `<svg:g>` in svg, and `</foreignObject>` closes `<svg:foreignObject>`.
 static bool end_tag_closes(const Scanner *scanner, const Tag *end_tag, unsigned index) {
   const Tag *tag = &scanner->tags.contents[index];
-  if (!same_local_name(tag, end_tag)) {
+  // The end tag that ends raw text is found in any case, and Angular gives it the name of its start
+  // tag (_consumeRawTextWithTagClose in ml_parser/lexer.ts).
+  TagType content = tag_content_type(tag);
+  bool raw_text = content == SCRIPT || content == STYLE || content == TEXTAREA || content == TITLE;
+  if (raw_text ? local_type(tag) != local_type(end_tag) : !same_local_name(tag, end_tag)) {
     return false;
   }
   Prefix element = resolve_prefix(scanner, tag, index);
@@ -790,7 +809,7 @@ static bool closed_by_parent(const Scanner *scanner, unsigned index) {
   if (in_namespace(scanner, index)) {
     return false;
   }
-  switch (scanner->tags.contents[index].type) {
+  switch (html_type(&scanner->tags.contents[index])) {
   case P:
   case TBODY:
   case TFOOT:
@@ -825,7 +844,7 @@ static bool can_self_close(const Scanner *scanner) {
   if (tag_is_void(tag) || in_namespace(scanner, index)) {
     return true;
   }
-  if (tag->type != CUSTOM) {
+  if (html_type(tag) != CUSTOM) {
     return false;
   }
   for (unsigned i = 0; i < sizeof(KNOWN) / sizeof(KNOWN[0]); i++) {
@@ -968,7 +987,8 @@ static bool scan_end_tag_name(Scanner *scanner, TSLexer *lexer, bool unexpected)
 
 static bool scan_self_closing_tag_delimiter(Scanner *scanner, TSLexer *lexer) {
   if (scanner->tags.size > 0 &&
-      (array_back(&scanner->tags)->type == SCRIPT || array_back(&scanner->tags)->type == STYLE) &&
+      (html_type(array_back(&scanner->tags)) == SCRIPT ||
+       html_type(array_back(&scanner->tags)) == STYLE) &&
       !in_namespace(scanner, scanner->tags.size - 1)) {
     return false;
   }

@@ -6335,11 +6335,11 @@
 {"id":"probes/division-after-operators/n7","error":false,"sha256":"78ea9eacc504af0eadcca0830ab5ef16c1004951fde88f092a997f05e2bf14d0"}
 {"id":"probes/division-after-operators/n8","error":false,"sha256":"cc4987f5b5f6d2ff5ffa00d637c7b057d4d35c0abb3f91a616f2708db777bfb9"}
 {"id":"probes/division-after-operators/n9","error":false,"sha256":"9b54dc6e98cd481d93f82f8d28413a71d0e8148297af0bca33ba41c3d75f92d5"}
-{"id":"probes/tag-name-case/1","error":false,"sha256":"28514346d93b15174bcc56d2e6c7206f9e50110bf67bb3476cdfabeeb4332e5e"}
+{"id":"probes/tag-name-case/1","error":false,"sha256":"e2259bf3d906b2ded6492c7dcecee3a74a30da697055e6bd3b72c984c2fc8297"}
 {"id":"probes/tag-name-case/2","error":false,"sha256":"219757f773afbda6644a5147e4c3496f11bfb2592b0ea76320f7b718e66a5b55"}
 {"id":"probes/tag-name-case/3","error":false,"sha256":"e3f61350455e8c4d3f7c073a8d4e763a08c21f15264b4784500e27fbda099ca1"}
 {"id":"probes/tag-name-case/4","error":false,"sha256":"d1002e8988bad82ecc086854c2ade3ac83e6ee9a2818a590b091adbb06d15ab2"}
-{"id":"probes/tag-name-case/5","error":false,"sha256":"d1002e8988bad82ecc086854c2ade3ac83e6ee9a2818a590b091adbb06d15ab2"}
+{"id":"probes/tag-name-case/5","error":false,"sha256":"219757f773afbda6644a5147e4c3496f11bfb2592b0ea76320f7b718e66a5b55"}
 {"id":"probes/namespace-prefix-mismatch/1","error":true,"sha256":"576b56a9838b893e766dbb4ac5855e22a26a564bde9be8ca5a349a628b52d700"}
 {"id":"probes/namespace-prefix-mismatch/2","error":false,"sha256":"614a4785d567de48fbbd52eb8bb05bb4a21f157779fd04c466fba1b598626d84"}
 {"id":"probes/namespace-prefix-mismatch/3","error":true,"sha256":"2a76891ea674558f658abdba0c0e9db71962204dd88d0ae2e95a7107a15306d6"}
