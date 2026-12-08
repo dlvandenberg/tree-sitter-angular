@@ -1,4 +1,12 @@
 ===
+probes/reference-tokens/attr-void-junk0
+:error
+===
+<p title="{{ &#118a;oid a }}"></p>
+---
+
+
+===
 probes/reference-tokens/bindsq-ge-raw
 :cst
 ===
@@ -762,6 +770,22 @@ probes/reference-tokens/if-qq-raw
 0:13 - 0:15       consequence: statement_block
 0:13 - 0:14         "{"
 0:14 - 0:15         "}"
+
+===
+probes/reference-tokens/interp-spread-junk2
+:error
+===
+<p>{{ f(..&#46a;a) }}</p>
+---
+
+
+===
+probes/reference-tokens/interp-tern-junk0
+:error
+===
+<p>{{ a &#63a; b : c }}</p>
+---
+
 
 ===
 probes/reference-tokens/let-arrow-raw

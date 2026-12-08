@@ -1020,6 +1020,14 @@ static bool scan_self_closing_tag_delimiter(Scanner *scanner, TSLexer *lexer) {
   }
   advance(lexer);
   if (lexer->lookahead == '>') {
+    TagType content = scanner->tags.size > 0 ? tag_content_type(array_back(&scanner->tags)) : CUSTOM;
+    if (content == SCRIPT || content == STYLE || content == TITLE || content == TEXTAREA) {
+      // Angular's lexer reads raw text after a start tag however the tag ends (_consumeTagOpen in
+      // ml_parser/lexer.ts), so the `/` closes nothing. It is an error, and the content follows.
+      lexer->mark_end(lexer);
+      lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+      return true;
+    }
     if (scanner->tags.size > 0 && !can_self_close(scanner)) {
       // The `/` is an error, and the element ends with its start tag, as a void element does.
       lexer->mark_end(lexer);

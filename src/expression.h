@@ -24,12 +24,17 @@ static inline bool in_decoded_expr(const Scanner *scanner) {
          (in_interpolation((Scanner *)scanner) && !in_verbatim_interpolation((Scanner *)scanner));
 }
 
-// How the characters of an expression are read: as written, with references decoded, or decoded in
-// an unquoted value, where a character that ends a name as written ends the value too
-// (_consumeAttributeValue in ml_parser/lexer.ts).
-enum { AS_WRITTEN, DECODED, DECODED_UNQUOTED };
+// How the characters of an expression are read: as written, with references decoded, decoded in an
+// unquoted value, where a character that ends a name as written ends the value too
+// (_consumeAttributeValue in ml_parser/lexer.ts), or decoded in an interpolation, where the parser
+// decodes fewer references than the lexer does in a value: `&#43a;` is no `+` there (decodeEntity in
+// ml_parser/parser.ts against _consumeEntity in ml_parser/lexer.ts).
+enum { AS_WRITTEN, DECODED, DECODED_UNQUOTED, DECODED_INTERPOLATION };
 
 static inline int expression_reading(const Scanner *scanner) {
+  if (in_interpolation((Scanner *)scanner) && !in_verbatim_interpolation((Scanner *)scanner)) {
+    return DECODED_INTERPOLATION;
+  }
   return scanner->attr_mode == ATTR_UNQUOTED ? DECODED_UNQUOTED : in_decoded_expr(scanner);
 }
 
@@ -53,7 +58,7 @@ static int32_t read_expr_char_cut(TSLexer *lexer, int decode, bool *is_ref, bool
   if (next != '#' && !((next | 0x20) >= 'a' && (next | 0x20) <= 'z')) {
     return '&';
   }
-  Reference ref = read_reference(lexer, false);
+  Reference ref = read_reference(lexer, decode == DECODED_INTERPOLATION);
   if (!ref.terminated || ref.character == OTHER_CHARACTER) {
     // An unterminated or unknown '&...' is not a decoded ASCII character.
     // Signal OTHER_CHARACTER so callers stop at their last mark_end.
@@ -429,6 +434,14 @@ static bool scan_plain_string_piece(Scanner *scanner, TSLexer *lexer) {
       return false;
     }
     int32_t raw_c = lexer->lookahead;
+    // A value ends at its closing quote as written, or where an unquoted value ends, also inside a
+    // string that a reference to a quote opened (_consumeAttributeValue in ml_parser/lexer.ts).
+    if ((scanner->attr_mode == ATTR_UNQUOTED && is_unquoted_value_end(raw_c)) ||
+        (scanner->attr_mode == ATTR_DOUBLE_QUOTED && raw_c == '"') ||
+        (scanner->attr_mode == ATTR_SINGLE_QUOTED && raw_c == '\'')) {
+      lexer->result_symbol = STRING_CHARS;
+      return has_chars;
+    }
     if (raw_c == quote) {
       if (has_chars) {
         lexer->result_symbol = STRING_CHARS;
@@ -551,7 +564,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
       advance(lexer);
       int32_t next = lexer->lookahead;
       if (next == '#' || ((next | 0x20) >= 'a' && (next | 0x20) <= 'z')) {
-        Reference ref = read_reference(lexer, false);
+        Reference ref = read_reference(lexer, decode == DECODED_INTERPOLATION);
         if (ref.terminated && ref.character == WHITESPACE_REFERENCE) {
           had_ws_prefix = true;
           refs_only = true;
@@ -590,7 +603,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
           advance(lexer);
           int32_t next = lexer->lookahead;
           if (next == '#' || ((next | 0x20) >= 'a' && (next | 0x20) <= 'z')) {
-            Reference ref = read_reference(lexer, false);
+            Reference ref = read_reference(lexer, decode == DECODED_INTERPOLATION);
             if (ref.terminated && ref.character == WHITESPACE_REFERENCE) {
               lexer->mark_end(lexer);
               continue;
@@ -684,6 +697,15 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     return true;
   }
 
+  // Where Angular reads the text as written, the first "}}" ends the interpolation, also where the
+  // expression still has a `{` open, as in `{{ {a: 1}}}` (_consumeInterpolation in
+  // ml_parser/lexer.ts). That `}` closes nothing.
+  if (first == '}' && in_verbatim_interpolation(scanner) && !valid_symbols[EXPR_END] &&
+      lexer->lookahead == '}') {
+    lexer->mark_end(lexer);
+    lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+    return true;
+  }
   // Step 4: Check interpolation close "}}" (only without leading whitespace prefix!).
   if (first == '}' && !had_ws_prefix && valid_symbols[EXPR_END] &&
       in_interpolation(scanner)) {
@@ -832,7 +854,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
       bool skip_c3 = false;
       if (decode && (lexer->lookahead == '#' || ((lexer->lookahead | 0x20) >= 'a' &&
                                                  (lexer->lookahead | 0x20) <= 'z'))) {
-        Reference ref = read_reference(lexer, false);
+        Reference ref = read_reference(lexer, decode == DECODED_INTERPOLATION);
         if (ref.terminated && unwrap_ref_char(ref.character) == '&') {
           if (have_and) {
             lexer->mark_end(lexer);

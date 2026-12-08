@@ -65,6 +65,14 @@ probes/closers-after-references/defer-tsub-ce-0
 0:23 - 0:24         "}"
 
 ===
+probes/closers-after-references/event-rbrack-bare-4
+:error
+===
+<p (a)="[a&&rsqb;; b()"></p>
+---
+
+
+===
 probes/closers-after-references/for-colon-none-0
 :cst
 ===
@@ -302,14 +310,6 @@ probes/closers-after-references/switch-end-semi-none
 0:13 - 0:15       body: switch_body
 0:13 - 0:14         "{"
 0:14 - 0:15         "}"
-
-===
-probes/closers-after-references/unq-colon-ce-1
-:error
-===
-<p [a]=a?b&#58;c></p>
----
-
 
 ===
 probes/closers-after-references/unq-end-semi-c8

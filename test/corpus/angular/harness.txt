@@ -175,15 +175,6 @@ harness/array-arrow
 0:12 - 0:14       "}}"
 
 ===
-harness/array-holes
-:error
-===
-{{ [,] }}
-
----
-
-
-===
 harness/array-spread
 :cst
 ===

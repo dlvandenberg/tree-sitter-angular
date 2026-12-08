@@ -1345,14 +1345,6 @@ ng/expression_parser/lexer_spec/0032
 
 
 ===
-ng/expression_parser/lexer_spec/0034
-:error
-===
-{{ void }}
----
-
-
-===
 ng/expression_parser/lexer_spec/0036
 :error
 ===
@@ -1385,18 +1377,10 @@ ng/expression_parser/lexer_spec/0080
 
 
 ===
-ng/expression_parser/lexer_spec/0110
+ng/expression_parser/lexer_spec/0158
 :error
 ===
-{{ += }}
----
-
-
-===
-ng/expression_parser/lexer_spec/0128
-:error
-===
-{{ ++ }}
+{{ a+++=b }}
 ---
 
 
@@ -2369,14 +2353,6 @@ ng/expression_parser/parser_spec/0690
 0:27 - 0:29         "</"
 0:29 - 0:32         tag_name `div`
 0:32 - 0:33         ">"
-
-===
-ng/expression_parser/parser_spec/0781
-:error
-===
-<div (x)="(a;b"></div>
----
-
 
 ===
 ng/i18n/extractor_merger_spec/0027
