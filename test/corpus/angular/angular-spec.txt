@@ -1353,6 +1353,22 @@ ng/expression_parser/lexer_spec/0034
 
 
 ===
+ng/expression_parser/lexer_spec/0036
+:error
+===
+{{ in }}
+---
+
+
+===
+ng/expression_parser/lexer_spec/0038
+:error
+===
+{{ instanceof }}
+---
+
+
+===
 ng/expression_parser/lexer_spec/0078
 :error
 ===

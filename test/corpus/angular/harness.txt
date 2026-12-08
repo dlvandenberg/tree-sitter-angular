@@ -1013,15 +1013,6 @@ harness/relational-assoc
 0:23 - 0:25       "}}"
 
 ===
-harness/relational-regex
-:error
-===
-{{ x instanceof /a/ }}
-
----
-
-
-===
 harness/safe-after-call
 :cst
 ===

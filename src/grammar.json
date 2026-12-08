@@ -6075,8 +6075,17 @@
             "type": "FIELD",
             "name": "body",
             "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "_expression"
+                },
+                {
+                  "type": "SYMBOL",
+                  "name": "_arrow_function_block"
+                }
+              ]
             }
           }
         ]
@@ -8379,6 +8388,10 @@
     {
       "type": "SYMBOL",
       "name": "_after_spaced_expr_end"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_arrow_function_block"
     }
   ],
   "inline": [],

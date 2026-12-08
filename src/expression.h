@@ -259,6 +259,14 @@ static bool scan_expr_word(const Scanner *scanner, TSLexer *lexer, int decode, i
     lexer->result_symbol = kw;
     return true;
   }
+  // Where a value starts, which is where a number can stand, these keywords are no value
+  // (parsePrimary). A property, a pipe and a key take them as names.
+  static const char *const NO_VALUE[] = {"as", "if", "in", "let", "var", "else", "instanceof"};
+  for (unsigned i = 0; valid_symbols[EXPR_NUMBER] && i < sizeof(NO_VALUE) / sizeof(NO_VALUE[0]); i++) {
+    if (strlen(NO_VALUE[i]) == len && memcmp(NO_VALUE[i], word, len) == 0) {
+      return false;
+    }
+  }
   if (valid_symbols[EXPR_IDENTIFIER]) {
     lexer->result_symbol = EXPR_IDENTIFIER;
     return true;
@@ -680,11 +688,17 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
       is_regex_flag(first)) {
     lexer->mark_end(lexer);
     bool is_ref = false;
+    // A flag stands once (parseRegularExpressionLiteral).
+    uint32_t seen = 1u << (first - 'a');
     for (;;) {
       int32_t c = read_expr_char(lexer, decode, &is_ref);
       if (!is_regex_flag(c)) {
         break;
       }
+      if (seen & (1u << (c - 'a'))) {
+        return false;
+      }
+      seen |= 1u << (c - 'a');
       lexer->mark_end(lexer);
     }
     lexer->result_symbol = EXPR_REGEX_FLAGS;
@@ -860,7 +874,8 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     };
     for (unsigned i = 0; i < sizeof(SINGLE_OPS) / sizeof(SINGLE_OPS[0]); i++) {
       if (first == SINGLE_OPS[i].ch) {
-        if (valid_symbols[SINGLE_OPS[i].sym]) {
+        if (valid_symbols[SINGLE_OPS[i].sym] &&
+            !(first == '{' && valid_symbols[ARROW_FUNCTION_BLOCK])) {
           lexer->mark_end(lexer);
           lexer->result_symbol = SINGLE_OPS[i].sym;
           return true;
@@ -896,6 +911,9 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
         bool have2 = valid_symbols[MULTI_OPS[i].s2a];
         if (have2) {
           lexer->mark_end(lexer);
+        } else if (first == '+' || first == '-') {
+          // Two of these are always one `++` or `--` token (scanPlusOrMinus).
+          return false;
         }
         if (MULTI_OPS[i].c3a && read_expr_char(lexer, decode, &is_ref) == MULTI_OPS[i].c3a &&
             valid_symbols[MULTI_OPS[i].s3a]) {

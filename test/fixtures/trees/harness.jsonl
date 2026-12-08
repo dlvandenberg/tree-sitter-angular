@@ -43,7 +43,7 @@
 {"id":"harness/arrow-assignment","error":false,"sha256":"304d0e60256bed050b3205949ce3e09c42715ce9a6689aa4439fd6adcda5a96d"}
 {"id":"harness/arrow-binary-body","error":false,"sha256":"f3ef22933b2f0d91ddeccb2b8e9e97ce66f334d4c6414d25d3d9c1ed97b128c1"}
 {"id":"harness/arrow-binary","error":false,"sha256":"cf733bd0a64907fd817bb34697a851a38bf4c3620ca4be0692a5206fb6b83b2a"}
-{"id":"harness/arrow-block-body","error":false,"sha256":"ca13a308134eb0e92bdda26df14cfd03b97188b36a1c3a4e243d4f5f69e7bd4e"}
+{"id":"harness/arrow-block-body","error":true,"sha256":"080a1c2030ab5fc1246cca8009a38d02c6af50e2a1eefa8faef1689232cbe4ea"}
 {"id":"harness/arrow-conditional-assignment","error":false,"sha256":"435da8287a347b57d43de5dee738b43a999dd384a294476ac47231d661b0755b"}
 {"id":"harness/arrow-conditional-pipe-invalid","error":false,"sha256":"61edce893f0e3c1b4b19c47817692c5dc21e280ffe10140c563ab2b969b59e93"}
 {"id":"harness/arrow-conditional-test","error":false,"sha256":"7adfb741fc7f00e6934b36dd30ad76cc58bcdfc12eb2ad1202f02b9bb5c5577d"}
@@ -246,7 +246,7 @@
 {"id":"harness/quote-single-structural","error":false,"sha256":"3c768131aeae46c208f30935cb252ee78bac282bb8f13bd51b134a6c9c0ba0d6"}
 {"id":"harness/regex-arithmetic","error":false,"sha256":"d416fc81086ce3fb92c6a57a04a0a5d730eb58f942ba6ad48f35052608fdbf15"}
 {"id":"harness/regex-brackets","error":false,"sha256":"0fdc387f5be2aecea61967ddc8b6c920fad1c9e373a77da4b04c59d02675d746"}
-{"id":"harness/regex-duplicate-flag","error":false,"sha256":"3822e1acae152edeecbede628e4983870d59353c35e05621bab23e93ecebefba"}
+{"id":"harness/regex-duplicate-flag","error":true,"sha256":"752055d2b8840d5f3b00adb3bcb36acfbfb9f16cd887d05cb62c2c875b9b4ef5"}
 {"id":"harness/regex-infix","error":false,"sha256":"bdeb522d6513cecd2ed087c90232404637c99222211012d10188e34f2d2b3fbf"}
 {"id":"harness/regex-invalid-flag","error":true,"sha256":"bb2344fde091ee49c5e53a184582074090be1f0cafa35b826c8aee3d706ed1c7"}
 {"id":"harness/regex-invalid-pattern","error":false,"sha256":"99fb2db119cbd81c98b85109d0594b343f82ba2fb880d69e3f76aabbc8cb486a"}

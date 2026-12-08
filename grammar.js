@@ -201,6 +201,10 @@ module.exports = grammar(HTML, {
       // No rule takes this token, so it is an error wherever the scanner returns it.
       $._invalid_expression_character,
       $._after_spaced_expr_end,
+      // Valid only where an arrow function's body starts. The scanner never returns it, and reads
+      // no `{` there, which Angular takes for the block of a function it does not support
+      // (parseArrowFunction).
+      $._arrow_function_block,
     ]),
 
   rules: {
@@ -1167,7 +1171,7 @@ module.exports = grammar(HTML, {
         seq(
           field('parameters', choice($.identifier, $.arrow_function_parameters)),
           ARROW($),
-          field('body', $._expression),
+          field('body', choice($._expression, $._arrow_function_block)),
         ),
       ),
 
