@@ -945,6 +945,32 @@ probes/reference-tokens/struct-arrow-raw
 0:18 - 0:19         ">"
 
 ===
+probes/reference-tokens/struct-cmtonly-raw
+:cst
+===
+<p *a="// c"></p>
+---
+
+0:0  - 0:17   document
+0:0  - 0:17     element
+0:0  - 0:13       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:12         attribute
+0:3  - 0:12           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:11             comment `// c`
+0:11 - 0:12             "\""
+0:12 - 0:13         ">"
+0:13 - 0:17       end_tag
+0:13 - 0:15         "</"
+0:15 - 0:16         tag_name `p`
+0:16 - 0:17         ">"
+
+===
 probes/reference-tokens/struct-neg-raw
 :cst
 ===

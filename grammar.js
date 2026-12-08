@@ -506,8 +506,11 @@ module.exports = grammar(HTML, {
           choice(
             seq(
               alias($._expr_when, $.special_keyword),
-              field('trigger', $._any_expression),
-              optional(alias($._expression_comment, $.comment)),
+              // As in an @if condition, a comment alone is an empty expression.
+              choice(
+                seq(field('trigger', $._any_expression), optional(alias($._expression_comment, $.comment))),
+                alias($._expression_comment, $.comment),
+              ),
             ),
             seq(
               alias('on', $.special_keyword),
@@ -659,7 +662,12 @@ module.exports = grammar(HTML, {
     if_condition: ($) =>
       prec.right(
         PREC.CALL,
-        seq($._any_expression, optional(alias($._expression_comment, $.comment))),
+        // A condition that holds only a comment is an empty expression, which Angular takes
+        // (_stripComments and parseBinding in expression_parser/parser.ts).
+        choice(
+          seq($._any_expression, optional(alias($._expression_comment, $.comment))),
+          alias($._expression_comment, $.comment),
+        ),
       ),
     if_reference: ($) => seq(';', alias($._expr_as, $.special_keyword), $.identifier),
 
@@ -869,6 +877,8 @@ module.exports = grammar(HTML, {
       choice(
         seq(optional($._structural_colon), choice($.structural_expression, $.structural_declaration)),
         $._structural_colon,
+        // A value that holds only a comment has no binding (parseTemplateBindings).
+        alias($._expression_comment, $.comment),
       ),
 
     // Angular decodes the quoted value before parseTemplateBindings reads it, so a reference can

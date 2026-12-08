@@ -15,6 +15,25 @@ probes/block-parameter-comments/other-02
 
 
 ===
+probes/block-parameter-comments/other-03
+:cst
+===
+@if (// c) {}
+---
+
+0:0  - 0:13   document
+0:0  - 0:13     if_statement
+0:0  - 0:1        "@"
+0:1  - 0:3        control_keyword `if`
+0:4  - 0:5        "("
+0:5  - 0:9        condition: if_condition
+0:5  - 0:9          comment `// c`
+0:9  - 0:10       ")"
+0:11 - 0:13       consequence: statement_block
+0:11 - 0:12         "{"
+0:12 - 0:13         "}"
+
+===
 probes/block-parameter-comments/other-04
 :cst
 ===
