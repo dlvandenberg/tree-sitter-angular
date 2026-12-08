@@ -898,7 +898,7 @@
                 "type": "ALIAS",
                 "content": {
                   "type": "SYMBOL",
-                  "name": "_expression_comment"
+                  "name": "_let_comment"
                 },
                 "named": true,
                 "value": "comment"
@@ -914,6 +914,10 @@
           }
         ]
       }
+    },
+    "_let_comment": {
+      "type": "SYMBOL",
+      "name": "_expression_comment"
     },
     "content_statement": {
       "type": "SEQ",
@@ -2457,23 +2461,6 @@
           "name": "_for_of"
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_expression_comment"
-              },
-              "named": true,
-              "value": "comment"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
           "type": "REPEAT",
           "content": {
             "type": "CHOICE",
@@ -2489,6 +2476,15 @@
                   "type": "SYMBOL",
                   "name": "for_reference"
                 }
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_expression_comment"
+                },
+                "named": true,
+                "value": "comment"
               }
             ]
           }
@@ -2515,23 +2511,6 @@
           }
         },
         {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_expression_comment"
-              },
-              "named": true,
-              "value": "comment"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
-        },
-        {
           "type": "REPEAT",
           "content": {
             "type": "CHOICE",
@@ -2547,6 +2526,15 @@
                   "type": "SYMBOL",
                   "name": "for_reference"
                 }
+              },
+              {
+                "type": "ALIAS",
+                "content": {
+                  "type": "SYMBOL",
+                  "name": "_expression_comment"
+                },
+                "named": true,
+                "value": "comment"
               }
             ]
           }
@@ -2596,23 +2584,6 @@
               }
             ]
           }
-        },
-        {
-          "type": "CHOICE",
-          "members": [
-            {
-              "type": "ALIAS",
-              "content": {
-                "type": "SYMBOL",
-                "name": "_expression_comment"
-              },
-              "named": true,
-              "value": "comment"
-            },
-            {
-              "type": "BLANK"
-            }
-          ]
         }
       ]
     },

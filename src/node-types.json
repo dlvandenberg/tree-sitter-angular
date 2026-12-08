@@ -986,6 +986,12 @@
     }
   },
   {
+    "type": "comment",
+    "named": true,
+    "extra": true,
+    "fields": {}
+  },
+  {
     "type": "conditional_expression",
     "named": true,
     "fields": {
@@ -2252,13 +2258,9 @@
       }
     },
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
-        {
-          "type": "comment",
-          "named": true
-        },
         {
           "type": "special_keyword",
           "named": true
@@ -4778,11 +4780,6 @@
   {
     "type": "coalescing_operator",
     "named": true
-  },
-  {
-    "type": "comment",
-    "named": true,
-    "extra": true
   },
   {
     "type": "conditional_operator",

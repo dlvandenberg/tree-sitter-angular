@@ -293,10 +293,12 @@ module.exports = grammar(HTML, {
           alias($._control_flow_start, '@'),
           alias('let', $.control_keyword),
           alias($._let_assignment, $.assignment_expression),
-          optional(alias($._expression_comment, $.comment)),
+          optional(alias($._let_comment, $.comment)),
           ';',
         ),
       ),
+
+    _let_comment: ($) => $._expression_comment,
 
     // ---------- Content Statement ----------
 
@@ -532,17 +534,23 @@ module.exports = grammar(HTML, {
         field('body', $.statement_block),
       ),
 
-    for_declaration: ($) =>
-      seq(
+    // A comment runs to the end of its parameter, so one follows the loop's source or its track
+    // expression. The grammar takes one anywhere in the list, so that a reference's expression ends
+    // as every other block parameter's does, and the scanner reads none after a `;` or a reference,
+    // where the expression parser reads none.
+    for_declaration: ($) => {
+      const rest = repeat(
+        choice(';', field('reference', $.for_reference), alias($._expression_comment, $.comment)),
+      );
+      return seq(
         $._for_of,
-        optional(alias($._expression_comment, $.comment)),
-        repeat(choice(';', field('reference', $.for_reference))),
+        rest,
         ';',
         alias($._expr_track, $.special_keyword),
         field('track', $._any_expression),
-        optional(alias($._expression_comment, $.comment)),
-        repeat(choice(';', field('reference', $.for_reference))),
-      ),
+        rest,
+      );
+    },
 
     for_reference: ($) =>
       seq(
@@ -550,7 +558,6 @@ module.exports = grammar(HTML, {
         alias($._expr_let, $.special_keyword),
         field('alias', $.assignment_expression),
         repeat(seq(',', field('alias', $.assignment_expression))),
-        optional(alias($._expression_comment, $.comment)),
       ),
 
     _for_of: ($) =>

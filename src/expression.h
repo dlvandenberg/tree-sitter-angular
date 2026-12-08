@@ -746,7 +746,10 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
       if (scanner->attr_mode == EXPR_RAW_LET) {
         return scan_let_comment_rest(lexer, EXPRESSION_COMMENT);
       }
-      if (scanner->attr_mode == EXPR_RAW_BLOCK) {
+      // After the `;` of a `@for` parameter, where `let` can follow and no expression goes on, the
+      // grammar takes a comment that Angular reads none of (for_declaration in grammar.js).
+      if (scanner->attr_mode == EXPR_RAW_BLOCK &&
+          (!valid_symbols[EXPR_LET] || valid_symbols[EXPR_PIPE] || valid_symbols[EXPR_IDENTIFIER])) {
         return scan_block_param_comment_rest(lexer, EXPRESSION_COMMENT);
       }
       if (scanner->attr_mode == ATTR_NONE) {
