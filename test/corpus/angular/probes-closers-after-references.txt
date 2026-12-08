@@ -28,47 +28,33 @@ probes/closers-after-references/defer-colon-none-0
 0:25 - 0:26         "}"
 
 ===
+probes/closers-after-references/defer-end-semi-ce
+:cst
+===
+@defer (when a;) {}
+---
+
+0:0  - 0:20   document
+0:0  - 0:20     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:17       defer_trigger
+0:7  - 0:8          "("
+0:8  - 0:14         condition: defer_trigger_condition
+0:8  - 0:12           special_keyword `when`
+0:13 - 0:14           trigger: expression
+0:13 - 0:14             identifier `a`
+0:15 - 0:16         ";"
+0:16 - 0:17         ")"
+0:18 - 0:20       body: statement_block
+0:18 - 0:19         "{"
+0:19 - 0:20         "}"
+
+===
 probes/closers-after-references/defer-rparen-c8-1
 :error
 ===
 @defer (when f(a &#41;) {}
----
-
-
-===
-probes/closers-after-references/defer-tsub-ce-0
-:cst
-===
-@defer (when `${a}`) {}
----
-
-0:0  - 0:24   document
-0:0  - 0:24     defer_statement
-0:0  - 0:1        "@"
-0:1  - 0:6        control_keyword `defer`
-0:7  - 0:21       defer_trigger
-0:7  - 0:8          "("
-0:8  - 0:20         condition: defer_trigger_condition
-0:8  - 0:12           special_keyword `when`
-0:13 - 0:20           trigger: expression
-0:13 - 0:20             template_string
-0:13 - 0:14               "\`"
-0:14 - 0:19               template_substitution
-0:14 - 0:16                 "${"
-0:16 - 0:17                 expression
-0:16 - 0:17                   identifier `a`
-0:18 - 0:19                 "}"
-0:19 - 0:20               "\`"
-0:20 - 0:21         ")"
-0:22 - 0:24       body: statement_block
-0:22 - 0:23         "{"
-0:23 - 0:24         "}"
-
-===
-probes/closers-after-references/event-rbrack-bare-4
-:error
-===
-<p (a)="[a&&rsqb;; b()"></p>
 ---
 
 
@@ -208,6 +194,31 @@ probes/closers-after-references/if-end-semi-none
 0:9  - 0:11       consequence: statement_block
 0:9  - 0:10         "{"
 0:10 - 0:11         "}"
+
+===
+probes/closers-after-references/let-colon-none-0
+:cst
+===
+@let x = a ? b : c;
+---
+
+0:0  - 0:19   document
+0:0  - 0:19     let_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `let`
+0:5  - 0:18       assignment_expression
+0:5  - 0:6          name: identifier `x`
+0:7  - 0:8          "="
+0:9  - 0:18         value: ternary_expression
+0:9  - 0:10           condition: expression
+0:9  - 0:10             identifier `a`
+0:11 - 0:12           ternary_operator `?`
+0:13 - 0:14           consequence: expression
+0:13 - 0:14             identifier `b`
+0:15 - 0:16           ternary_operator `:`
+0:17 - 0:18           alternative: expression
+0:17 - 0:18             identifier `c`
+0:18 - 0:19       ";"
 
 ===
 probes/closers-after-references/struct-colon-none-0

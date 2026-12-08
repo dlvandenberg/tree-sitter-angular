@@ -1,8 +1,8 @@
 ===
-probes/block-parameter-comments/for-0484
+probes/block-parameter-comments/for-0004
 :error
 ===
-@for (i of a | p; track i; let z = $even; // c8) {x}
+@for (i of a; track i; let z = $even; // c8) {x}
 ---
 
 
@@ -13,90 +13,4 @@ probes/block-parameter-comments/other-02
 @if (a; as b // c) {}
 ---
 
-
-===
-probes/block-parameter-comments/other-03
-:cst
-===
-@if (// c) {}
----
-
-0:0  - 0:13   document
-0:0  - 0:13     if_statement
-0:0  - 0:1        "@"
-0:1  - 0:3        control_keyword `if`
-0:4  - 0:5        "("
-0:5  - 0:9        condition: if_condition
-0:5  - 0:9          comment `// c`
-0:9  - 0:10       ")"
-0:11 - 0:13       consequence: statement_block
-0:11 - 0:12         "{"
-0:12 - 0:13         "}"
-
-===
-probes/block-parameter-comments/other-04
-:cst
-===
-@switch (a // c) { @case (1 // d) {} @default never (// e) ; }
----
-
-0:0  - 0:62   document
-0:0  - 0:62     switch_statement
-0:0  - 0:1        "@"
-0:1  - 0:7        control_keyword `switch`
-0:8  - 0:9        "("
-0:9  - 0:10       value: expression
-0:9  - 0:10         identifier `a`
-0:11 - 0:15       comment `// c`
-0:15 - 0:16       ")"
-0:17 - 0:62       body: switch_body
-0:17 - 0:18         "{"
-0:19 - 0:36         case_statement
-0:19 - 0:20           "@"
-0:20 - 0:24           control_keyword `case`
-0:25 - 0:26           "("
-0:26 - 0:27           value: expression
-0:26 - 0:27             number `1`
-0:28 - 0:32           comment `// d`
-0:32 - 0:33           ")"
-0:34 - 0:36           body: statement_block
-0:34 - 0:35             "{"
-0:35 - 0:36             "}"
-0:37 - 0:60         default_statement
-0:37 - 0:38           "@"
-0:38 - 0:45           control_keyword `default`
-0:46 - 0:51           special_keyword `never`
-0:52 - 0:53           "("
-0:53 - 0:57           comment `// e`
-0:57 - 0:58           ")"
-0:59 - 0:60           ";"
-0:61 - 0:62         "}"
-
-===
-probes/block-parameter-comments/other-09
-:cst
-===
-@defer (prefetch when a // c; on idle) {}
----
-
-0:0  - 0:41   document
-0:0  - 0:41     defer_statement
-0:0  - 0:1        "@"
-0:1  - 0:6        control_keyword `defer`
-0:7  - 0:38       defer_trigger
-0:7  - 0:8          "("
-0:8  - 0:28         condition: defer_trigger_condition
-0:8  - 0:16           prefetch_keyword `prefetch`
-0:17 - 0:21           special_keyword `when`
-0:22 - 0:23           trigger: expression
-0:22 - 0:23             identifier `a`
-0:24 - 0:28           comment `// c`
-0:28 - 0:29         ";"
-0:30 - 0:37         condition: defer_trigger_condition
-0:30 - 0:32           special_keyword `on`
-0:33 - 0:37           trigger: identifier `idle`
-0:37 - 0:38         ")"
-0:39 - 0:41       body: statement_block
-0:39 - 0:40         "{"
-0:40 - 0:41         "}"
 

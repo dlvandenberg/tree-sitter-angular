@@ -1,28 +1,4 @@
 ===
-edit/attribute-ampersands/0005/before
-:cst
-===
-<p title=a&amp;b></p>
----
-
-0:0  - 0:21   document
-0:0  - 0:21     element
-0:0  - 0:17       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `p`
-0:3  - 0:16         attribute
-0:3  - 0:8            attribute_name `title`
-0:8  - 0:9            "="
-0:9  - 0:10           attribute_value `a`
-0:10 - 0:15           entity `&amp;`
-0:15 - 0:16           attribute_value `b`
-0:16 - 0:17         ">"
-0:17 - 0:21       end_tag
-0:17 - 0:19         "</"
-0:19 - 0:20         tag_name `p`
-0:20 - 0:21         ">"
-
-===
 edit/binding-names-and-switch/0003/before
 :error
 ===
@@ -102,66 +78,33 @@ edit/binding-names-and-switch/0009/after
 0:24 - 0:25         ">"
 
 ===
-edit/binding-names-and-switch/0033/after
+edit/block-comments/0008/after
 :cst
 ===
-<a bind-style.width.%="x"></a>
+@switch (x // comment) { @default never (x); }
 ---
 
-0:0  - 0:30   document
-0:0  - 0:30     element
-0:0  - 0:26       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `a`
-0:3  - 0:25         attribute
-0:3  - 0:25           property_binding
-0:3  - 0:8              "bind-"
-0:8  - 0:21             binding_name
-0:8  - 0:13               identifier `style`
-0:13 - 0:14               "."
-0:13 - 0:14                 "."
-0:14 - 0:19               identifier `width`
-0:19 - 0:20               "."
-0:19 - 0:20                 "."
-0:20 - 0:21               unit: style_unit `%`
-0:21 - 0:22             "="
-0:22 - 0:23             "\""
-0:23 - 0:24             expression
-0:23 - 0:24               identifier `x`
-0:24 - 0:25             "\""
-0:25 - 0:26         ">"
-0:26 - 0:30       end_tag
-0:26 - 0:28         "</"
-0:28 - 0:29         tag_name `a`
-0:29 - 0:30         ">"
-
-===
-edit/block-comments/0008/before
-:cst
-===
-@switch (x) { @default never (x); }
----
-
-0:0  - 0:35   document
-0:0  - 0:35     switch_statement
+0:0  - 0:46   document
+0:0  - 0:46     switch_statement
 0:0  - 0:1        "@"
 0:1  - 0:7        control_keyword `switch`
 0:8  - 0:9        "("
 0:9  - 0:10       value: expression
 0:9  - 0:10         identifier `x`
-0:10 - 0:11       ")"
-0:12 - 0:35       body: switch_body
-0:12 - 0:13         "{"
-0:14 - 0:33         default_statement
-0:14 - 0:15           "@"
-0:15 - 0:22           control_keyword `default`
-0:23 - 0:28           special_keyword `never`
-0:29 - 0:30           "("
-0:30 - 0:31           value: expression
-0:30 - 0:31             identifier `x`
-0:31 - 0:32           ")"
-0:32 - 0:33           ";"
-0:34 - 0:35         "}"
+0:11 - 0:21       comment `// comment`
+0:21 - 0:22       ")"
+0:23 - 0:46       body: switch_body
+0:23 - 0:24         "{"
+0:25 - 0:44         default_statement
+0:25 - 0:26           "@"
+0:26 - 0:33           control_keyword `default`
+0:34 - 0:39           special_keyword `never`
+0:40 - 0:41           "("
+0:41 - 0:42           value: expression
+0:41 - 0:42             identifier `x`
+0:42 - 0:43           ")"
+0:43 - 0:44           ";"
+0:45 - 0:46         "}"
 
 ===
 edit/block-comments/0012/after
@@ -206,32 +149,6 @@ edit/expressions/0032/after
 0:31 - 0:32         ">"
 
 ===
-edit/expressions/0037/after
-:cst
-===
-<div *dir=":"></div>
----
-
-0:0  - 0:20   document
-0:0  - 0:20     element
-0:0  - 0:14       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:4          tag_name `div`
-0:5  - 0:13         attribute
-0:5  - 0:13           structural_directive
-0:5  - 0:6              "*"
-0:6  - 0:9              identifier `dir`
-0:9  - 0:10             "="
-0:10 - 0:11             "\""
-0:11 - 0:12             ":"
-0:12 - 0:13             "\""
-0:13 - 0:14         ">"
-0:14 - 0:20       end_tag
-0:14 - 0:16         "</"
-0:16 - 0:19         tag_name `div`
-0:19 - 0:20         ">"
-
-===
 edit/interpolation-regex/0019/before
 :cst
 ===
@@ -269,6 +186,16 @@ a &#64; b
 0:0 - 0:1     text `a`
 0:2 - 0:7     entity `&#64;`
 0:8 - 0:9     text `b`
+
+===
+edit/nul/0004/after
+:cst
+===
+<!-- ab -->
+---
+
+0:0  - 0:11   document
+0:0  - 0:11     comment `<!-- ab -->`
 
 ===
 edit/punctuation-references/0005/after
@@ -322,34 +249,6 @@ edit/single-quoted-bindings/0014/before
 0:18 - 0:20         "</"
 0:20 - 0:21         tag_name `b`
 0:21 - 0:22         ">"
-
-===
-edit/string-escapes/0037/after
-:cst
-===
-@if (a == '\t') {x}
----
-
-0:0  - 0:19   document
-0:0  - 0:19     if_statement
-0:0  - 0:1        "@"
-0:1  - 0:3        control_keyword `if`
-0:4  - 0:5        "("
-0:5  - 0:14       condition: if_condition
-0:5  - 0:14         binary_expression
-0:5  - 0:6            left: expression
-0:5  - 0:6              identifier `a`
-0:7  - 0:9            "=="
-0:10 - 0:14           right: expression
-0:10 - 0:14             string
-0:10 - 0:11               "'"
-0:11 - 0:13               escape_sequence `\\t`
-0:13 - 0:14               "'"
-0:14 - 0:15       ")"
-0:16 - 0:19       consequence: statement_block
-0:16 - 0:17         "{"
-0:17 - 0:18         text `x`
-0:18 - 0:19         "}"
 
 ===
 edit/unquoted-actions/0017/before

@@ -7,7 +7,7 @@ One set of Angular templates that this grammar and the editor extensions built o
 | `templates/<set>.jsonl` | The templates, one per line. |
 | `trees/<set>.jsonl` | The tree this grammar gives each template: `id`, the root's `error` flag, and the `sha256` of the full tree. |
 | `edits.jsonl` | Edits for the incremental parse check. `scripts/fixtures/constructor-edits.mjs` generates 2,880 more. |
-| `known-differences.md` | Every template Angular and the grammar read differently. Generated. |
+| `known-differences.md` | Every template Angular and the grammar give different verdicts on. Generated. |
 | `coverage.md` | What the tests in `test/corpus/angular` cover. Generated. |
 | `../corpus/angular/<set>.txt` | A small set of corpus tests picked from the templates. Generated. |
 
@@ -98,3 +98,5 @@ The edit replaces the text from `start` to `end` with `insert`. Both are indexes
 - Angular rejects it and the tree has an error: an `:error` test.
 
 It picks a small set that still shows every (parent type, field, child type) edge, every unnamed token type and every construct tag of the full set. `coverage.md` gives the counts.
+
+Every template of the set `probes-review-regressions` gets a test, whatever it adds to the small set. Each one pins a tree or a verdict that was wrong once.
