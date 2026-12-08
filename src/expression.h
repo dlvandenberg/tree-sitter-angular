@@ -84,6 +84,9 @@ static bool any_expr_token_valid(const bool *valid_symbols) {
 //   (\d+(_\d+)*|\.\d+(_\d+)*)(\.(\d+(_\d+)*)?|[eE][+-]?\d+(_\d+)*)*
 // Called after consuming the first decoded character `first` (a digit or '.').
 static bool scan_expr_number(TSLexer *lexer, int decode, int32_t first) {
+  // Set before any return: a number that ends where an exponent or a fraction has no digit, as in
+  // `1e`, is the number up to there (scanNumber in expression_parser/lexer.ts reports the rest).
+  lexer->result_symbol = EXPR_NUMBER;
   bool is_ref = false;
   int32_t c = first;
   if (c == '.') {
@@ -159,7 +162,6 @@ static bool scan_expr_number(TSLexer *lexer, int decode, int32_t first) {
     }
     break;
   }
-  lexer->result_symbol = EXPR_NUMBER;
   return true;
 }
 
