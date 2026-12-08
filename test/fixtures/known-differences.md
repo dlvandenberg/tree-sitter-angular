@@ -67,26 +67,6 @@ A cause is Angular's first error message without its names, numbers and source t
 - `probes/reference-tokens/icu-regexin-zero0` `{/a&#0038;b/, plural, =0 {x}}`
 - `probes/attribute-name-limits/13` `{n, a}b, x {y}}`
 
-### ERROR in start_tag (17)
-
-- `matrix/styles-and-namespaces/054-style-attr-binding-apos` `<style [title]=\"'a&apos;b'\"></style>`
-- `probes/closers-after-references/unq-end-prestr-ce` `<p [a]=\u000e's'></p>`
-- `probes/reference-tokens/struct-cmtonly-all` `<p *a=\"&sol;&sol; c\"></p>`
-- `probes/reference-tokens/struct-cmtonly-dec0` `<p *a=\"&#47;/ c\"></p>`
-- `probes/reference-tokens/struct-cmtonly-dec1` `<p *a=\"/&#47; c\"></p>`
-- `probes/reference-tokens/struct-cmtonly-hex0` `<p *a=\"&#x2f;/ c\"></p>`
-- `probes/reference-tokens/struct-cmtonly-hex1` `<p *a=\"/&#x2f; c\"></p>`
-- `probes/reference-tokens/struct-cmtonly-junk0` `<p *a=\"&#47a;/ c\"></p>`
-- `probes/reference-tokens/struct-cmtonly-junk1` `<p *a=\"/&#47a; c\"></p>`
-- `probes/reference-tokens/struct-cmtonly-name0` `<p *a=\"&sol;/ c\"></p>`
-- `probes/reference-tokens/struct-cmtonly-name1` `<p *a=\"/&sol; c\"></p>`
-- `probes/reference-tokens/struct-cmtonly-raw` `<p *a=\"// c\"></p>`
-- `probes/reference-tokens/struct-cmtonly-zero0` `<p *a=\"&#0047;/ c\"></p>`
-- `probes/reference-tokens/struct-cmtonly-zero1` `<p *a=\"/&#0047; c\"></p>`
-- `probes/reference-tokens/unq-cmt-all` `<p [a]=a&sol;&sol;c></p>`
-- `probes/reference-tokens/unq-cmtonly-all` `<p [a]=&sol;&sol;c></p>`
-- `probes/attribute-name-limits/10` `<b a=\"1\")c=\"2\"></b>`
-
 ### ERROR in icu_expression (16)
 
 - `probes/closers-after-references/icu-colon-c1-0` `{a ? b \u0001: c, plural, =0 {x}}`
@@ -106,6 +86,21 @@ A cause is Angular's first error message without its names, numbers and source t
 - `probes/closers-after-references/icu-rparen-nul-0` `{f(a\u0000), plural, =0 {x}}`
 - `probes/expression-nul/z16` `{a\u0000, plural, =0 {x}}\n`
 
+### ERROR in structural_directive (12)
+
+- `probes/reference-tokens/struct-cmtonly-all` `<p *a=\"&sol;&sol; c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-dec0` `<p *a=\"&#47;/ c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-dec1` `<p *a=\"/&#47; c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-hex0` `<p *a=\"&#x2f;/ c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-hex1` `<p *a=\"/&#x2f; c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-junk0` `<p *a=\"&#47a;/ c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-junk1` `<p *a=\"/&#47a; c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-name0` `<p *a=\"&sol;/ c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-name1` `<p *a=\"/&sol; c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-raw` `<p *a=\"// c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-zero0` `<p *a=\"&#0047;/ c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-zero1` `<p *a=\"/&#0047; c\"></p>`
+
 ### ERROR in element (8)
 
 - `matrix/controls-and-prefixes-2/121-nul-u2000-empty` `<svg><style>{{ \u0000  }}</style></svg>`
@@ -124,6 +119,14 @@ A cause is Angular's first error message without its names, numbers and source t
 - `probes/closers-after-references/defer-end-semi-c8` `@defer (when a\b ;) {}`
 - `probes/closers-after-references/defer-end-str-c8` `@defer (when 's'\b ) {}`
 - `probes/reference-tokens/defer-cmtonly-raw` `@defer (when // c) {}`
+
+### ERROR in start_tag (5)
+
+- `matrix/styles-and-namespaces/054-style-attr-binding-apos` `<style [title]=\"'a&apos;b'\"></style>`
+- `probes/closers-after-references/unq-end-prestr-ce` `<p [a]=\u000e's'></p>`
+- `probes/reference-tokens/unq-cmt-all` `<p [a]=a&sol;&sol;c></p>`
+- `probes/reference-tokens/unq-cmtonly-all` `<p [a]=&sol;&sol;c></p>`
+- `probes/attribute-name-limits/10` `<b a=\"1\")c=\"2\"></b>`
 
 ### ERROR in for_declaration (4)
 

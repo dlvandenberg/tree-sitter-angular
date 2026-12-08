@@ -135,8 +135,9 @@ enum AttrMode {
   EXPR_RAW_LET = 4,
   EXPR_RAW_BLOCK = 5,
   EXPR_RAW_NO_COMMENT = 6,
-  // The last token was a value's closing quote with whitespace that references write before it.
-  ATTR_SPACED_END = 7,
+  // A quoted value has just ended: the last token was its closing quote with whitespace that
+  // references write before it, or the whole value as an error (scan_invalid_quoted_value).
+  ATTR_VALUE_ENDED = 7,
 };
 
 typedef struct {
@@ -1580,6 +1581,20 @@ static bool scan_unquoted_value_end(Scanner *scanner, TSLexer *lexer) {
   return false;
 }
 
+// The template lexer decodes a value before the expression parser reads it, so a reference that is
+// an error anywhere in a bound value leaves no expression (_consumeEntity in ml_parser/lexer.ts).
+// Called at the end of such a value: the value with both quotes is one error token, and the
+// attribute after it starts where it would after any value.
+static bool scan_invalid_quoted_value(Scanner *scanner, TSLexer *lexer, int32_t quote) {
+  if (lexer->lookahead == quote) {
+    advance(lexer);
+  }
+  lexer->mark_end(lexer);
+  scanner->attr_mode = ATTR_VALUE_ENDED;
+  lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+  return true;
+}
+
 // The opening quote of a binding value. A value with nothing in it is an empty quoted string.
 static bool scan_quoted_binding_start(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   int32_t quote = lexer->lookahead;
@@ -1592,14 +1607,15 @@ static bool scan_quoted_binding_start(Scanner *scanner, TSLexer *lexer, const bo
     return true;
   }
   lexer->result_symbol = quote == '"' ? DOUBLE_QUOTED_BINDING_START : SINGLE_QUOTED_BINDING_START;
-  // The template lexer decodes the value before the expression parser reads it, so a reference
-  // that is an error anywhere in it leaves no value.
   bool invalid_reference;
-  if (value_ends_in_code(lexer, quote, &invalid_reference) && !invalid_reference) {
-    scanner->attr_mode = quote == '"' ? ATTR_DOUBLE_QUOTED : ATTR_SINGLE_QUOTED;
-    return true;
+  bool ends_in_code = value_ends_in_code(lexer, quote, &invalid_reference);
+  if (invalid_reference) {
+    return scan_invalid_quoted_value(scanner, lexer, quote);
   }
-  return false;
+  if (ends_in_code) {
+    scanner->attr_mode = quote == '"' ? ATTR_DOUBLE_QUOTED : ATTR_SINGLE_QUOTED;
+  }
+  return ends_in_code;
 }
 
 // The opening quote of a quoted structural directive value.
@@ -1619,7 +1635,7 @@ static bool scan_quoted_structural_start(Scanner *scanner, TSLexer *lexer,
       quote == '"' ? DOUBLE_QUOTED_STRUCTURAL_START : SINGLE_QUOTED_STRUCTURAL_START;
   bool invalid_reference;
   value_ends_in_code(lexer, quote, &invalid_reference);
-  return !invalid_reference;
+  return !invalid_reference || scan_invalid_quoted_value(scanner, lexer, quote);
 }
 
 // Reads the next character of an attribute value as read_character does, and says whether it is a
@@ -1960,12 +1976,33 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   bool closed_before_tag = scanner->closed_before_tag;
   scanner->closed_before_tag = false;
 
-  if (scanner->attr_mode == ATTR_SPACED_END) {
+  // While the parser recovers from an error it asks for every token.
+  bool in_error_recovery =
+      valid_symbols[RAW_TEXT] && valid_symbols[START_TAG_NAME] && valid_symbols[END_TAG_NAME];
+
+  // A parser that recovers takes no empty token here, and one would lose what attr_mode says before
+  // the parser is back at the `=` and asks for a value.
+  bool after_value_end = scanner->attr_mode == ATTR_VALUE_ENDED;
+  if (after_value_end) {
     scanner->attr_mode = ATTR_NONE;
-    if (valid_symbols[AFTER_SPACED_EXPR_END]) {
+    if (valid_symbols[AFTER_SPACED_EXPR_END] && !in_error_recovery) {
       lexer->result_symbol = AFTER_SPACED_EXPR_END;
       return true;
     }
+  }
+
+  // Where the parser asks for an unquoted value after a quoted one, it dropped the quoted value for
+  // an error in it and went back to its `=`. Angular's lexer ends a value at its closing quote
+  // whatever it holds (_consumeAttributeValue in ml_parser/lexer.ts), so the binding gets an empty
+  // value here and what follows is the next attribute: in `[a]="1 +" [b]="c"`, `[b]` is a binding.
+  if (valid_symbols[UNQUOTED_VALUE_START] && valid_symbols[EMPTY_QUOTED_STRING] &&
+      !in_error_recovery &&
+      (after_value_end || scanner->attr_mode == ATTR_DOUBLE_QUOTED ||
+       scanner->attr_mode == ATTR_SINGLE_QUOTED)) {
+    scanner->attr_mode = ATTR_NONE;
+    lexer->mark_end(lexer);
+    lexer->result_symbol = EMPTY_QUOTED_STRING;
+    return true;
   }
 
   // Clear decoded attribute mode / after_word_op as soon as the parser returns to tag attributes or HTML content.
@@ -1974,7 +2011,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
        valid_symbols[UNBOUND_ATTRIBUTE_NAME] || valid_symbols[SELF_CLOSING_TAG_DELIMITER])) {
     scanner->attr_mode = ATTR_NONE;
     scanner->after_word_op = false;
-  scanner->piece_is_ref = false;
+    scanner->piece_is_ref = false;
     lexer->mark_end(lexer);
     lexer->result_symbol = PENDING_END;
     return true;
@@ -2016,8 +2053,6 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   }
 
   // Immediate canonical binding name tokens (no leading whitespace allowed).
-  bool in_error_recovery =
-      valid_symbols[RAW_TEXT] && valid_symbols[START_TAG_NAME] && valid_symbols[END_TAG_NAME];
   if ((!valid_symbols[RAW_TEXT] || in_error_recovery) && !lexer->eof(lexer) &&
       lexer->lookahead != 0) {
     if (!in_error_recovery && valid_symbols[CANONICAL_DOT] && lexer->lookahead == '.') {

@@ -1,6 +1,6 @@
 {"id":"harness/action-arg-assign","error":false,"sha256":"d03f68095b7dad8221c668c9e6c80929a7cafbdb52ea16f810378b4165cffba4"}
 {"id":"harness/action-assignment-nesting","error":false,"sha256":"b0fa39a38632bed22be39a0a988d8c15faa4c25497d5af2404d486d5fa44619d"}
-{"id":"harness/action-assignment-target","error":true,"sha256":"64fba41cbf2e125a48fcc0f989d20426296a8ca88aa5a0e02c7ea884a16e0fa4"}
+{"id":"harness/action-assignment-target","error":true,"sha256":"2ceaa9be738c7796903364a1142b089d0dac4a04141bde5a44c0e085b77e0d3d"}
 {"id":"harness/action-chain","error":false,"sha256":"f83fe3ca8a0a919d0afd91bc0133732765ebc394c00e565189e810fd714be3b4"}
 {"id":"harness/action-compound-key","error":false,"sha256":"9966af942fbe00938c2d6ac39a957f4516a67a8be836d2020ad68515634a3be8"}
 {"id":"harness/action-compound-mul","error":false,"sha256":"c4facf682be178288e9357933c8180fbf3fd068ba2598cf7ec26154fdebf743e"}
@@ -10,7 +10,7 @@
 {"id":"harness/action-mixed-chain","error":false,"sha256":"8dc15516945f5aea0bd09a6e12c2cca940143fce9a1709fac07789581a208f19"}
 {"id":"harness/action-nested-assign","error":false,"sha256":"d42d2743f2b8d007dd7bf5759c8f62fb812844f401f5bcd6b8f2d6876dec7178"}
 {"id":"harness/action-safe-assign","error":false,"sha256":"b6d6e13dfe295ba29e6431051193963c1975e1209b5e46cd7a4b4511e5cc0d37"}
-{"id":"harness/action-valid-shift-assignment","error":true,"sha256":"ee3c5ff52e971ba5060dacfade92d6accf68f7b70f48fae0b159735cbe08d5a0"}
+{"id":"harness/action-valid-shift-assignment","error":true,"sha256":"5663d31efbef0dd9d5f8fafaf008b31d5b2ca9fa3e9dd8fcb7fc851ea75ebb49"}
 {"id":"harness/ampersand","error":false,"sha256":"3922466afe6b6d081077020a6d1e42b23a074faf64ae85191afcd4b08f3b07aa"}
 {"id":"harness/animate-enter","error":false,"sha256":"4ef2ab1c0102ce289a01504bba91590d746561de508d50dfe4b99bcf995165e7"}
 {"id":"harness/animate-more","error":false,"sha256":"bfd790b30409bda5b43a0cfe8c0d5a76fcf21ca2e8141e5fea5a5b220ffe9d99"}

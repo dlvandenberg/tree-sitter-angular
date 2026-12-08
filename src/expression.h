@@ -646,7 +646,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
         goto fallback_ws;
       }
       lexer->mark_end(lexer);
-      scanner->attr_mode = ATTR_SPACED_END;
+      scanner->attr_mode = ATTR_VALUE_ENDED;
       lexer->result_symbol = EXPR_END;
       return true;
     }
