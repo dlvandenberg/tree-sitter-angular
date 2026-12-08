@@ -502,7 +502,7 @@
 {"id":"edit/single-quoted-bindings/0005/before","error":false,"sha256":"5a1a23ca6e88aa8c7e3febce3cbb5ffcdf25e183e8f9df2a3d26be2f8cbce176"}
 {"id":"edit/single-quoted-bindings/0005/after","error":true,"sha256":"758b3884306985ce100d7395e2a2cc19d02e361e4c57c8881fd24d1c5b62c90f"}
 {"id":"edit/single-quoted-bindings/0007/before","error":false,"sha256":"d48055b3209505fbf923a700ff2228f5e2bbdb421136b3ed06f4c765aa14c129"}
-{"id":"edit/single-quoted-bindings/0007/after","error":true,"sha256":"53463f9224681ed4de6b4279bc3d00e9e9411e19b4fe473d3d4f0dfa64b9b6c2"}
+{"id":"edit/single-quoted-bindings/0007/after","error":true,"sha256":"ee0b7a7e2238670e0c01418717a8a24646fa5377408f94d1b3f2b3b87bfdca89"}
 {"id":"edit/single-quoted-bindings/0008/before","error":false,"sha256":"01747e01f1e3d6bfb768f2f040dc3c37f95b642ee36106384eec58cd127e76a1"}
 {"id":"edit/single-quoted-bindings/0008/after","error":false,"sha256":"f58169a51c4b5fbdeacc3d8a676fa99e6674c5a5a1afb8b05936195d145dd715"}
 {"id":"edit/single-quoted-bindings/0009/before","error":false,"sha256":"d8e1a18d587167154f85525e24cb10aab7ddee441c083a287db15224a4d358bf"}
@@ -1084,9 +1084,9 @@
 {"id":"edit/quote-references/0009/after","error":true,"sha256":"fc48e35b29e1b46f1e2d68122a99dc592fb63bace4ebbffd065d3c52b3b2fbd4"}
 {"id":"edit/quote-references/0010/before","error":false,"sha256":"927b2239d0d562ce75862916a6e2ccba7b5d8d008beb54e6653be4a533cffcb8"}
 {"id":"edit/quote-references/0010/after","error":true,"sha256":"b72098689af3c2b3f0be343cbebdf43e81ef48d0756e951855a0a640f7d54143"}
-{"id":"edit/quote-references/0011/before","error":true,"sha256":"122e21369e325f9ecab84d8bb357cebf0055d2fe5f9d54393893e350ae673dd8"}
+{"id":"edit/quote-references/0011/before","error":true,"sha256":"fe9938ab8b1677e7ab60e768e6ddf4abccb2b2c6c25bbbb70619fb72adfe9a23"}
 {"id":"edit/quote-references/0011/after","error":true,"sha256":"73a661d2af4e3835a5fbfddbd23d13560d13f7fb95a8f14b0e0299e7eff66801"}
-{"id":"edit/quote-references/0013/after","error":true,"sha256":"a16313de5d73964ee50f6ac63e4bf8c5cd9658fec611f6bebc023689552902e8"}
+{"id":"edit/quote-references/0013/after","error":true,"sha256":"874bfb99569744cc3ee80c40e2d3832206502f9f658e43f8a914703e3a536d20"}
 {"id":"edit/quote-references/0018/after","error":false,"sha256":"1dbab61a7bd9ec4a7ab7bfa2416c1fbec8f81dc90cbc90ea0689948a4468906c"}
 {"id":"edit/quote-references/0019/before","error":false,"sha256":"f5fd4160887a1e38bb3797a3a842cc29e5d8ab159119cfdf3a33d48bbc09d2ad"}
 {"id":"edit/quote-references/0019/after","error":false,"sha256":"3d00c99acee347e72ec40b9bf6b1f7418b8d86bcda7553822df5ef3316573da4"}

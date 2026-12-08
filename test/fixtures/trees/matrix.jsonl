@@ -484,7 +484,7 @@
 {"id":"matrix/styles-and-namespaces/143-vg-struct-and-name-div","error":false,"sha256":"630577191458633085f24555c59d001de4404ba1df53dc6bde5a86768159eff9"}
 {"id":"matrix/styles-and-namespaces/144-vg-bind-and-rx","error":false,"sha256":"9bb222bbc028f556df5222e0305bb4817e1b68377d82f86c9f413fb4679c28d8"}
 {"id":"matrix/styles-and-namespaces/145-vg-on-and-rx","error":false,"sha256":"ccbaefb120db170f73067a61eb4083bee390c477917b7223078101aeebd27c3c"}
-{"id":"matrix/styles-and-namespaces/146-vg-unquoted-and-rx","error":false,"sha256":"c1c047aa0ef803019e698011bee350d60d2d01cd38f034a905db2ccd4cd2cfd6"}
+{"id":"matrix/styles-and-namespaces/146-vg-unquoted-and-rx","error":true,"sha256":"6afba6085b384aaffddf576ab4bc5686d631f26967ebdfbfa15184b9b99e0391"}
 {"id":"matrix/styles-and-namespaces/147-vg-cmt-after-and","error":false,"sha256":"d506705b1bef78767a886f512d986eb0ce0ee9c713889948b19a2fcc98f15fdf"}
 {"id":"matrix/styles-and-namespaces/148-vg-cmt-after-and-name","error":false,"sha256":"5dde746de8bf8d174f8cae473e6efcfebaf343a5725496818af1e1f642cc5cc8"}
 {"id":"matrix/styles-and-namespaces/149-vg-cmt-after-str-amp","error":false,"sha256":"a4f3efaf934a56bc191fb3b012c19b70c63b64237021c0e1743ea70feff9bbd3"}
@@ -821,7 +821,7 @@
 {"id":"matrix/reference-decoding-extra/inj-unquoted-style-only-entity","error":false,"sha256":"4677e42bee6ce2987c0fbb1d4ee2bf26e938339e829c2b019a38d50780f45be2"}
 {"id":"matrix/reference-decoding-extra/inj-unquoted-style-two-entities","error":false,"sha256":"a38fc4de3867875160a69e4ab9b75ef2f88d50f14c9e3fbd38776fe431bd5e50"}
 {"id":"matrix/reference-decoding-extra/qcheck","error":false,"sha256":"442c32663dc9b2dd7e848a3cc5379e5886c71ff9d12c07b0a87a76902deb53c1"}
-{"id":"matrix/contexts-followup/nonbindable-bindings","error":true,"sha256":"bedf33fe764e0e66f41032d4b1e0ddca94769cf51fa2fe98c125fb987031b6dd"}
+{"id":"matrix/contexts-followup/nonbindable-bindings","error":true,"sha256":"124c7d0374ccdc7e4824431b5dfa398832d893c066af15472725b2ce733d3b7c"}
 {"id":"matrix/contexts-followup/nonbindable-expression","error":true,"sha256":"59f707edbc6b9e483e39b959bb160fd166d5e13ec0a97efa8bfc6b86da66187a"}
 {"id":"matrix/contexts-followup/nonbindable-svg-style","error":true,"sha256":"93f4674cda48de7ce441f969de5cb9fa9e7c78405d2c8490363e264a8067e5b1"}
 {"id":"matrix/contexts-followup/prefix-declaration","error":false,"sha256":"0716fcd5abe4806b42f505f88b2bfd41c60278ca6c80dfdec9265cbf1d704908"}
@@ -859,7 +859,7 @@
 {"id":"matrix/contexts/action-extra-16","error":false,"sha256":"bdfe489943b25210c372dfc91a26f04ae37da0270b707707e6b3bbde51e7223b"}
 {"id":"matrix/contexts/action-extra-17","error":false,"sha256":"70c79b82d19766712ab14601121bfa0521dcfa7457676f8deabb1292177a5a6f"}
 {"id":"matrix/contexts/action-extra-18","error":true,"sha256":"a7f78eafd3d169e81e4ac6902d5d91b9631f2936939b24f7a56be2caca46fecc"}
-{"id":"matrix/contexts/action-extra-19","error":true,"sha256":"a190473ac52c164a630d94352913b2a0641e1c6402bd70d3610020df8720aa01"}
+{"id":"matrix/contexts/action-extra-19","error":true,"sha256":"95b8acbe9be01ec63031cced24ebc36e3e4f1855dda146fc99590ca4e5a47f6c"}
 {"id":"matrix/contexts/action-extra-2","error":false,"sha256":"22a496aa13e280f0b43cd287cb6cdd5fde331580670b2cefdf901899e7659ece"}
 {"id":"matrix/contexts/action-extra-20","error":true,"sha256":"841e6444702103d6d2320afa3b2226504666286a3cae46d86185eb674050ad95"}
 {"id":"matrix/contexts/action-extra-3","error":false,"sha256":"e390be951e800a6352626ed6ece0256120937fc99443f3f7556378f2544e2a84"}
@@ -1185,7 +1185,7 @@
 {"id":"matrix/contexts/gate-extra-16","error":false,"sha256":"f14fe92b175e68f9074b29d8ae344cfcec76a8a5f5d541293a431ac359ae4723"}
 {"id":"matrix/contexts/gate-extra-17","error":false,"sha256":"c438bd651facac4584b211ebd692785516fd5c43e90943789d3018a8ec3574b1"}
 {"id":"matrix/contexts/gate-extra-18","error":true,"sha256":"2a309f1d038172900cde5958278f6a2a13482f377802859913728df310f9333c"}
-{"id":"matrix/contexts/gate-extra-19","error":true,"sha256":"d448b7d2be6eaf12ab465b7b3152bb4cbec1c4a25fe23e931e9795533e28221e"}
+{"id":"matrix/contexts/gate-extra-19","error":true,"sha256":"4621aa95e19c30f5a2718a718ca6672303ea4d5bff850814d183f197f821b5eb"}
 {"id":"matrix/contexts/gate-extra-2","error":false,"sha256":"9cccd03c148205a4becdc078e96b9d11bc244df1d91486b3b78cfc54494442e0"}
 {"id":"matrix/contexts/gate-extra-20","error":true,"sha256":"e2ffe9470d799e630ebf0d6fa3afeb7112b660123487fba98d15fa357ed14939"}
 {"id":"matrix/contexts/gate-extra-3","error":false,"sha256":"68c614c005379b327e5ecca3160068afcf1ae2d36db8f3af013af5f76fde1189"}
@@ -3362,9 +3362,9 @@
 {"id":"matrix/expressions-and-markup/expression-133","error":false,"sha256":"dd03d5d854cf486a6f7657793c6b960b35c7db28ccb540b612f79c9367ae9e6a"}
 {"id":"matrix/expressions-and-markup/expression-134","error":true,"sha256":"06f16398cb090437e9dcb92dbdd752554b23f220e755c39f33eac1e09d2032d2"}
 {"id":"matrix/expressions-and-markup/expression-135","error":true,"sha256":"642f661467be485eba57cbfbc0a672a6f3b7da0196495253011ff6d22d64a1c9"}
-{"id":"matrix/expressions-and-markup/expression-136","error":true,"sha256":"67d1180c68c66b781e21733494941a60391641e8baaa43c6519d03c0f91eece6"}
-{"id":"matrix/expressions-and-markup/expression-137","error":true,"sha256":"f9516bd4e34fa4d18ffd397e746dccfbfda532b6e032d13c7c8af880e0b8a0a5"}
-{"id":"matrix/expressions-and-markup/expression-138","error":true,"sha256":"6e24a754c092e41761a6cef5373835305b392245579f8e5c41ee82ea046c2187"}
+{"id":"matrix/expressions-and-markup/expression-136","error":true,"sha256":"76dae9759497005552633f1094736fafd87e1eabce3e304713e917a25d144d3e"}
+{"id":"matrix/expressions-and-markup/expression-137","error":true,"sha256":"8e23dceab081149cdeb4708e5b4024bfeb4efb865cb9c708d0a0b8d1485bdf7b"}
+{"id":"matrix/expressions-and-markup/expression-138","error":true,"sha256":"a9285f3eef7be7458e066aac949d4ddd31957419fadbefbc2bd17a708f29d373"}
 {"id":"matrix/expressions-and-markup/expression-139","error":false,"sha256":"39070742f776d5cf14348f09473eb09a33705854991162ab853ceff9e359de7a"}
 {"id":"matrix/expressions-and-markup/expression-140","error":false,"sha256":"94bf8c85e4465132518585015e286c94edef564609e0ab31ab320878983dd2a5"}
 {"id":"matrix/expressions-and-markup/expression-141","error":false,"sha256":"07415e33d07142defdfe0cecd20bf537f914c3252a744547cb1e016370c90f21"}

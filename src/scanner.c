@@ -1925,11 +1925,25 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     }
   }
 
-  if (valid_symbols[EXPR_END] && !valid_symbols[RAW_TEXT] &&
-      scanner->attr_mode == ATTR_UNQUOTED && is_unquoted_value_end(lexer->lookahead)) {
-    scanner->attr_mode = ATTR_NONE;
+  // Angular's template lexer ends an unquoted value at the first character that ends a name
+  // (_consumeAttributeValue), wherever that leaves the expression. Whitespace and a NUL character
+  // there are an error of their own, so that no token after them goes on with the expression.
+  if (!valid_symbols[RAW_TEXT] && scanner->attr_mode == ATTR_UNQUOTED &&
+      is_unquoted_value_end(lexer->lookahead)) {
     lexer->mark_end(lexer);
-    lexer->result_symbol = EXPR_END;
+    if (valid_symbols[EXPR_END]) {
+      scanner->attr_mode = ATTR_NONE;
+      lexer->result_symbol = EXPR_END;
+      return true;
+    }
+    if (lexer->eof(lexer) || !(is_html_whitespace(lexer->lookahead) || lexer->lookahead == 0)) {
+      return false;
+    }
+    while (!lexer->eof(lexer) && (is_html_whitespace(lexer->lookahead) || lexer->lookahead == 0)) {
+      advance(lexer);
+    }
+    lexer->mark_end(lexer);
+    lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
     return true;
   }
 
@@ -2073,6 +2087,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   // Right after a binding's closing bracket, a `)` or `]` would go on with that binding's name, so
   // it starts a name only after whitespace.
   if (valid_symbols[UNBOUND_ATTRIBUTE_NAME] && !valid_symbols[RAW_TEXT] &&
+      !valid_symbols[UNQUOTED_VALUE_START] &&
       (lexer->lookahead == '(' || lexer->lookahead == '[' ||
        (after_whitespace && (lexer->lookahead == ')' || lexer->lookahead == ']')))) {
     return scan_unbound_attribute_name(lexer);

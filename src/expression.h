@@ -24,14 +24,24 @@ static inline bool in_decoded_expr(const Scanner *scanner) {
          (in_interpolation((Scanner *)scanner) && !in_verbatim_interpolation((Scanner *)scanner));
 }
 
+// How the characters of an expression are read: as written, with references decoded, or decoded in
+// an unquoted value, where a character that ends a name as written ends the value too
+// (_consumeAttributeValue in ml_parser/lexer.ts).
+enum { AS_WRITTEN, DECODED, DECODED_UNQUOTED };
+
+static inline int expression_reading(const Scanner *scanner) {
+  return scanner->attr_mode == ATTR_UNQUOTED ? DECODED_UNQUOTED : in_decoded_expr(scanner);
+}
+
 // Consumes one character (decoding a character reference when `decode` is true).
 // Sets *is_ref to true if a valid terminated reference was decoded (not OTHER_CHARACTER).
 // Returns END_OF_TEXT on EOF.
 // Note: when decode && lookahead == '&' and no valid reference follows, returns '&' only if
 // no characters after '&' were consumed (so caller's mark_end stays valid for backtracking).
-static int32_t read_expr_char_cut(TSLexer *lexer, bool decode, bool *is_ref, bool *cut) {
+static int32_t read_expr_char_cut(TSLexer *lexer, int decode, bool *is_ref, bool *cut) {
   *is_ref = false;
-  if (lexer->eof(lexer)) {
+  if (lexer->eof(lexer) ||
+      (decode == DECODED_UNQUOTED && is_unquoted_value_end(lexer->lookahead))) {
     return END_OF_TEXT;
   }
   int32_t c = lexer->lookahead;
@@ -54,7 +64,7 @@ static int32_t read_expr_char_cut(TSLexer *lexer, bool decode, bool *is_ref, boo
   return unwrap_ref_char(ref.character);
 }
 
-static int32_t read_expr_char(TSLexer *lexer, bool decode, bool *is_ref) {
+static int32_t read_expr_char(TSLexer *lexer, int decode, bool *is_ref) {
   bool cut = false;
   return read_expr_char_cut(lexer, decode, is_ref, &cut);
 }
@@ -73,7 +83,7 @@ static bool any_expr_token_valid(const bool *valid_symbols) {
 // Scans a number matching:
 //   (\d+(_\d+)*|\.\d+(_\d+)*)(\.(\d+(_\d+)*)?|[eE][+-]?\d+(_\d+)*)*
 // Called after consuming the first decoded character `first` (a digit or '.').
-static bool scan_expr_number(TSLexer *lexer, bool decode, int32_t first) {
+static bool scan_expr_number(TSLexer *lexer, int decode, int32_t first) {
   bool is_ref = false;
   int32_t c = first;
   if (c == '.') {
@@ -185,7 +195,7 @@ static enum TokenType match_expr_keyword(const Scanner *scanner, const char *wor
 }
 
 // Scans identifier, keyword, or _hyphenated_key after consuming `first`.
-static bool scan_expr_word(const Scanner *scanner, TSLexer *lexer, bool decode, int32_t first,
+static bool scan_expr_word(const Scanner *scanner, TSLexer *lexer, int decode, int32_t first,
                            const bool *valid_symbols) {
   char word[12];
   unsigned len = 0;
@@ -479,7 +489,7 @@ static bool scan_plain_string_piece(Scanner *scanner, TSLexer *lexer) {
 
 // Scans immediate regex closing '/'.
 static bool scan_immediate_regex_close(Scanner *scanner, TSLexer *lexer) {
-  bool decode = in_decoded_expr(scanner);
+  int decode = expression_reading(scanner);
   bool is_ref = false;
   int32_t c = read_expr_char(lexer, decode, &is_ref);
   if (c == '/') {
@@ -504,7 +514,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     return false;
   }
 
-  bool decode = in_decoded_expr(scanner);
+  int decode = expression_reading(scanner);
   bool had_ws_prefix = false;
   bool refs_only = false;
   bool unquoted_end = valid_symbols[EXPR_END] && scanner->attr_mode == ATTR_UNQUOTED;
@@ -603,6 +613,12 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     scanner->attr_mode = ATTR_NONE;
     lexer->result_symbol = EXPR_END;
     return true;
+  }
+  // Whitespace that references write keeps the value going, and a character that ends a name as
+  // written still ends it there.
+  if (decode == DECODED_UNQUOTED && !first_is_ref && first != END_OF_TEXT &&
+      is_unquoted_value_end(first)) {
+    return false;
   }
 
   // Step 2: Check closing raw quote of binding / structural directive (wins over string start!).
