@@ -313,8 +313,8 @@
 {"id":"ng/ml_parser/lexer_spec/0160","error":false,"sha256":"39c49c986c6ab597c99fbda0906b0e9018ae16317d8dc321fa72275bcd664a4d"}
 {"id":"ng/ml_parser/lexer_spec/0161","error":false,"sha256":"29c5eb0433462c31f18692c051a03d6117273df19dfebbbde218afc5bf58f553"}
 {"id":"ng/ml_parser/lexer_spec/0162","error":false,"sha256":"31948917c998fe660f5a576a071087557029f6473c1779cacdba9e3b02532e7b"}
-{"id":"ng/ml_parser/lexer_spec/0164","error":false,"sha256":"65c3c5dc5fdfc8438481ca824b5c8dbda6a4f486fb9159a7c8d6bf9e814caef2"}
-{"id":"ng/ml_parser/lexer_spec/0165","error":true,"sha256":"c3f0218709f45411ecab7915b0fce320518b1f29269238bcd96bd4821ca7d733"}
+{"id":"ng/ml_parser/lexer_spec/0164","error":false,"sha256":"cd18ebc13fc51d849cdfbf643c91b620795d8e8a922773137309a7d13273c5ad"}
+{"id":"ng/ml_parser/lexer_spec/0165","error":false,"sha256":"faac7b76bfdd59eec8b2c69ef2c653e41c54d469ff7c6bd138a7372bf8ffb838"}
 {"id":"ng/ml_parser/lexer_spec/0166","error":true,"sha256":"7375e231b14fce4fa5a4b365568478a6efb6549f03c911c162a01ccb6d72f503"}
 {"id":"ng/ml_parser/lexer_spec/0167","error":true,"sha256":"95ccde90e548d9d579df517e73224fc8e3cb031c4d5d14b671a2b1f01e551a52"}
 {"id":"ng/ml_parser/lexer_spec/0168","error":true,"sha256":"9b1400ae11cebba0e83e8cd3b79060b3547cc61671df484be23cc9ad46418ff3"}
@@ -1626,7 +1626,7 @@
 {"id":"ng/render3/r3_template_transform_spec/0088","error":true,"sha256":"256566ae8fcd7454412a42ef99df6726d03b83b399dff1dc8dc554db0385158c"}
 {"id":"ng/render3/r3_template_transform_spec/0089","error":false,"sha256":"9b8d4f7d0253224eb69f916e6e9216921ef8adcb1a9d4f9d4c909de1e4f38c73"}
 {"id":"ng/render3/r3_template_transform_spec/0090","error":false,"sha256":"0fb83693bb10e431b3a30e867eeaddd90c1080478dcc4b343e16f9bbcdd5c86f"}
-{"id":"ng/render3/r3_template_transform_spec/0091","error":true,"sha256":"b08c16f5b7ef1d00368ff4d83fc54a7bad69ae11603aae535d2863eae289d4bf"}
+{"id":"ng/render3/r3_template_transform_spec/0091","error":true,"sha256":"2b0f08fc57f5262e5401e4ec9f0502b7f411d925bc1475563b4deba3fb07e0f8"}
 {"id":"ng/render3/r3_template_transform_spec/0092","error":true,"sha256":"d5468412756bbb9053f5519f0bf6779f9f71ab71c154ecd5803275374095e853"}
 {"id":"ng/render3/r3_template_transform_spec/0093","error":true,"sha256":"479452a138a3687448bf38fd050e0f8d655567b10bb1c2e2295778b010f10955"}
 {"id":"ng/render3/r3_template_transform_spec/0094","error":true,"sha256":"ba30d2aadcfcb5b63073c435f356d909eb96b751fd2827ea2adb555dde2c7597"}
@@ -2667,7 +2667,7 @@
 {"id":"ng/compliance/r3_view_compiler_styling/component_animations/animation_listeners/0000","error":false,"sha256":"bbb609b8dcb343f3f867f8f1e5f7b139036b9880c87448186d877b403997f213"}
 {"id":"ng/compliance/r3_view_compiler_styling/component_animations/animation_property_bindings/0000","error":false,"sha256":"a637f8749ebc3d277394292bdc47c651496f8dc8d75246a1cecd16da2f87116f"}
 {"id":"ng/compliance/r3_view_compiler_styling/host_bindings/class_interpolation/0000","error":false,"sha256":"5ff04537b92f1a86bc6dc7d226a86fd4eed9aab32ff7cec78449d6edba170e45"}
-{"id":"ng/compliance/r3_view_compiler_styling/host_bindings/important/0000","error":true,"sha256":"c3f165320966bc9b9f0bc43a41eb12d5d8d5fbf5e96b67da579a069d6774c4bc"}
+{"id":"ng/compliance/r3_view_compiler_styling/host_bindings/important/0000","error":false,"sha256":"3d2b9aa60761ab0e9710ba1bc1fe6041a8fc0df2d6b263b59e11c5f4b7edd699"}
 {"id":"ng/compliance/r3_view_compiler_styling/host_bindings/multiple_directives/0000","error":false,"sha256":"54b1b7a30b0580934201aa0869b4a6c879c1fd8ea7773b3c7caee1b3b9602eb5"}
 {"id":"ng/compliance/r3_view_compiler_styling/host_bindings/style_interpolation/0000","error":false,"sha256":"1349b527dba95c717ab94106fa40c67f64db439b5455c23b2609d25b2f166066"}
 {"id":"ng/compliance/r3_view_compiler_styling/interpolations/class_interpolations/0000","error":false,"sha256":"55a41f003ebb28c8c569f0b18766ea1640faaf311a7859e5a5403c17e5c43058"}
@@ -2894,10 +2894,10 @@
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/interpolated_signal_not_invoked/interpolated_signal_not_invoked_spec/0063","error":false,"sha256":"5ab38b737cc46daa08d6ea6f2e56fa995c57a9536b2cf4e11c661d1533c133dc"}
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/interpolated_signal_not_invoked/interpolated_signal_not_invoked_spec/0064","error":false,"sha256":"89e8354a22faf3c9c10d16e5398f1003e4869a090c73d78411ad4ab3084a2090"}
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/interpolated_signal_not_invoked/interpolated_signal_not_invoked_spec/0065","error":false,"sha256":"241dac69732d08a1b917132bf158b751b10f073ead52d8c7c9114ef12e94c6ff"}
-{"id":"ng/ngtsc-src/typecheck/extended/test/checks/invalid_banana_in_box/invalid_banana_in_box_spec/0000","error":true,"sha256":"329f03d46d08525e94be338171c1803674607cf90f190ea499e3332650a5b258"}
+{"id":"ng/ngtsc-src/typecheck/extended/test/checks/invalid_banana_in_box/invalid_banana_in_box_spec/0000","error":false,"sha256":"3bb9805c68dae39a6d55b03ddf252f539235fc2df601bf2adb6114f8f5b9a205"}
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/invalid_banana_in_box/invalid_banana_in_box_spec/0001","error":false,"sha256":"6fd1585064d7a9d6bd5b919b2110226c4acec71d1c460816778a709aad697ac3"}
-{"id":"ng/ngtsc-src/typecheck/extended/test/checks/invalid_banana_in_box/invalid_banana_in_box_spec/0002","error":true,"sha256":"b98d912d5cd3fbb5a4759fd7164056c1316307035180c13bde2cece6747d84af"}
-{"id":"ng/ngtsc-src/typecheck/extended/test/checks/invalid_banana_in_box/invalid_banana_in_box_spec/0003","error":true,"sha256":"f615d9bd62b9184f4781ea8e69795c2f28fc64e165ff21cf1c63b8a7f9262b27"}
+{"id":"ng/ngtsc-src/typecheck/extended/test/checks/invalid_banana_in_box/invalid_banana_in_box_spec/0002","error":false,"sha256":"3bb9805c68dae39a6d55b03ddf252f539235fc2df601bf2adb6114f8f5b9a205"}
+{"id":"ng/ngtsc-src/typecheck/extended/test/checks/invalid_banana_in_box/invalid_banana_in_box_spec/0003","error":false,"sha256":"af65ea14522ca61a4fdb3f01552315aa3f60498c3d9f2a6dce3417998afbb27e"}
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/missing_control_flow_directive/missing_control_flow_directive_spec/0000","error":false,"sha256":"cdd0859057e85677974a6822dfc333cf0eda038499bc8c593630cffd57a79523"}
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/missing_ngforof_let/missing_ngforof_let_spec/0000","error":false,"sha256":"f234e0e125f7244bc9e2600d2f5a83bec2419abc0e2d7172f01302c6161ae7e0"}
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/missing_ngforof_let/missing_ngforof_let_spec/0001","error":false,"sha256":"0bc2aa26dc4738ccab0518dd00a753a9eba451007337f6a21c813af015dab78a"}
@@ -2931,7 +2931,7 @@
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/suffix_not_supported/suffix_not_supported_spec/0000","error":false,"sha256":"5ca82a0ca8e8a4ad8d0e82a37a092c2dc4a56ea2fb85c3a8771069ab03f069a7"}
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/suffix_not_supported/suffix_not_supported_spec/0001","error":false,"sha256":"20a851ca929bfe190771b4f34b53cc7bd6745da7d54c21e2643bda8b022186d5"}
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/suffix_not_supported/suffix_not_supported_spec/0002","error":false,"sha256":"4f8f6788590e7dd138c8e041a6c33b28aa9f82e1b27573dd8a09502c01d61622"}
-{"id":"ng/ngtsc-src/typecheck/extended/test/checks/suffix_not_supported/suffix_not_supported_spec/0003","error":true,"sha256":"05f97b969ac4238ff52bede72b212d9f0d09bfc688adb8efb958057eedbc3ea1"}
+{"id":"ng/ngtsc-src/typecheck/extended/test/checks/suffix_not_supported/suffix_not_supported_spec/0003","error":false,"sha256":"42cfc118a30901ea3a6f7c2ae8767d439c8e8c194e7c1fc208d42d8f2308133a"}
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/suffix_not_supported/suffix_not_supported_spec/0004","error":false,"sha256":"9cc18116d9b40110c6f4e03a6ef0e7785da47a0ffe13379e923f738c5be48d75"}
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/suffix_not_supported/suffix_not_supported_spec/0005","error":false,"sha256":"1ef368f8519d0d59d80dc82e4bcd054c962f38e12aa5d3b8db42750d9a46c34e"}
 {"id":"ng/ngtsc-src/typecheck/extended/test/checks/text_attribute_not_binding/text_attribute_not_binding_spec/0000","error":false,"sha256":"25ded9eeb23a70cf118b246730a92fd705e94f43255fe2e401a99df221df4c45"}
@@ -3181,9 +3181,9 @@
 {"id":"ng/ngtsc/defer_spec/0118","error":false,"sha256":"55c6d54bed655e59f399ec28ecd46bd23f5d5f01a0a2cb1a4e0c42bc2ed48b2b"}
 {"id":"ng/ngtsc/defer_spec/0119","error":false,"sha256":"bb5c15c1f33261692e5d617668f1fa61a5cfd743a8bd77f8cda40ed15f756343"}
 {"id":"ng/ngtsc/defer_spec/0120","error":false,"sha256":"5441645272f32567cacd98854f628301963e1f4a6a01fa628d9fd3a22ade92e2"}
-{"id":"ng/ngtsc/extended_template_diagnostics_spec/0000","error":true,"sha256":"126612903e23700f20b67d3e2d4c9ba87b736092f7f8eb1489b640903c8af392"}
-{"id":"ng/ngtsc/extended_template_diagnostics_spec/0001","error":true,"sha256":"6bfb9a01b8f6b603ec748f36ec272fd4878d525680d5140fb6598c808e62d060"}
-{"id":"ng/ngtsc/extended_template_diagnostics_spec/0002","error":true,"sha256":"029685420adc46fb9db3636f7e03ba5118be29251c763d6e23cc664f1642b256"}
+{"id":"ng/ngtsc/extended_template_diagnostics_spec/0000","error":false,"sha256":"abcf1557739dbab80d81931922bbfd2a37024025e7109e3ae3f5349b35d09461"}
+{"id":"ng/ngtsc/extended_template_diagnostics_spec/0001","error":false,"sha256":"71ac32f2c5e1f780c3fc97072222919d388d6a08972ba0bf49629a3d60528c2f"}
+{"id":"ng/ngtsc/extended_template_diagnostics_spec/0002","error":false,"sha256":"a6bbab97cab77da7083ced42f186f0087cfd409d010d3903ca492f3c05b342a4"}
 {"id":"ng/ngtsc/hmr_spec/0001","error":false,"sha256":"35a6846b0aa219ce016fb18b6ddb807184ed10fc3180d0a9474b824a82d805e8"}
 {"id":"ng/ngtsc/hmr_spec/0003","error":false,"sha256":"488312594dfd59d570fc8dfceb60ced2deb8417a643e8191338e4bb4247063aa"}
 {"id":"ng/ngtsc/hmr_spec/0004","error":false,"sha256":"b49fdc4845c3f9bdff5bff2e5327b013f27b21aeebc0d19a93bfb9e5fd3876a7"}
@@ -6066,8 +6066,8 @@
 {"id":"ng/language-service/code_fixes_spec/0001","error":false,"sha256":"37923b347e2e3d7786ac26ab2fd3a57f83ec965f70c51d3e2cf44a0fb11462dc"}
 {"id":"ng/language-service/code_fixes_spec/0002","error":false,"sha256":"4fc76c5f2ca5caba53ebbbc38749c8c0fe3421e71415a407de2b63132e77971b"}
 {"id":"ng/language-service/code_fixes_spec/0003","error":false,"sha256":"8bcf39062814bc204a0ce6196f540a3dd697e1619c2a80ba1bf6ddddca0a77bc"}
-{"id":"ng/language-service/code_fixes_spec/0004","error":true,"sha256":"4c8e819fcd171f99eb9b89cf426324181631f5fcb09257eca63a9fe24da4523a"}
-{"id":"ng/language-service/code_fixes_spec/0005","error":true,"sha256":"504e1b7f7f928f2757d652e82f97dfb9648f72910977dd2734d20c11cdb7a733"}
+{"id":"ng/language-service/code_fixes_spec/0004","error":false,"sha256":"97cb55108a8822789befed4a21fe814c72ffbf95c2d43ee1e053e01e90a20cb2"}
+{"id":"ng/language-service/code_fixes_spec/0005","error":false,"sha256":"5f8c870f82c4f626675961209bbc48222738d8d8d65c19f75ed1247ab5533a7d"}
 {"id":"ng/language-service/code_fixes_spec/0006","error":false,"sha256":"1226ed1118b1ad5f80ce316c60d1e5ea65c7372fe713a28d59cc713d9a54e51b"}
 {"id":"ng/language-service/code_fixes_spec/0010","error":false,"sha256":"6b9995fd5db77a813932c09d03c6fbe60e7e011f068965378b9460434bce1fd7"}
 {"id":"ng/language-service/code_fixes_spec/0014","error":false,"sha256":"a74795792fb49d03cbdb54956394e28bf6f17fcc510766b9f9d430f19a3696d6"}
@@ -6124,7 +6124,7 @@
 {"id":"ng/language-service/completions_spec/0050","error":true,"sha256":"480678ed82eba8b72f3322e67c90390f9c7db33ac356c251258a2bba1b65878c"}
 {"id":"ng/language-service/completions_spec/0051","error":false,"sha256":"2f0917dc07717c7877a2170399c1dd166fa9ddfec78b2a96560f5541330a85df"}
 {"id":"ng/language-service/completions_spec/0052","error":true,"sha256":"eebd0f4d6f235b44c84f49f35dc65b8d942e6d1b5d4719a285debd0eb13a51bf"}
-{"id":"ng/language-service/completions_spec/0053","error":true,"sha256":"f1ba6f50155bdd4b60f74624c9904128882c5cd8f1bcc26a43e656afb6753d05"}
+{"id":"ng/language-service/completions_spec/0053","error":true,"sha256":"36c628fb4fcb9643e66c64b550a50f996a80526c04b2473b875fac569bed42f8"}
 {"id":"ng/language-service/completions_spec/0054","error":false,"sha256":"ad2c1aa6dbc9c2cefef018e73865b44e0ab726eaf109f4afab4b24d78659b1d8"}
 {"id":"ng/language-service/completions_spec/0055","error":true,"sha256":"8885902dd1431ec79b60f65163096741d6e551830923461e503d74edd2bba898"}
 {"id":"ng/language-service/completions_spec/0056","error":false,"sha256":"8df8aa5d533f132c1ea6bfbaca1add17edaeac86a6842d73260a4ee6e5e12c8b"}
@@ -6146,9 +6146,9 @@
 {"id":"ng/language-service/completions_spec/0081","error":false,"sha256":"9def18f9a51c596198011a2c954954d12dc297642e3220eed335bd70f617094f"}
 {"id":"ng/language-service/completions_spec/0082","error":false,"sha256":"a40e789176e0087d96ad1bedad46341b6b9dad11132a5e3d5e0307fd96e33bda"}
 {"id":"ng/language-service/completions_spec/0083","error":false,"sha256":"7b9c3199a6b716dc44e5a26f72553e5bedc2c44f3a9885d6a13f0157b88fd834"}
-{"id":"ng/language-service/completions_spec/0084","error":true,"sha256":"bfbbe91cc5042beddc948698cb9883744e2b538f30f0746a649c92d7c505540e"}
+{"id":"ng/language-service/completions_spec/0084","error":false,"sha256":"7beed7bce1325d5ee096bcb398ef3a3534b1dc1bd1b446b50f00447c5870c0a9"}
 {"id":"ng/language-service/completions_spec/0086","error":false,"sha256":"b16a416087ade5690db1d9b4d91641402fd047fc1b86ccafebd245010f3debde"}
-{"id":"ng/language-service/completions_spec/0087","error":true,"sha256":"59e5154376f204d223b382faf117208b6d1acba8174ee8798849f06d9152b69d"}
+{"id":"ng/language-service/completions_spec/0087","error":true,"sha256":"7d32ea4bd45285030e104c38d3967160867422c881709c23f062ec176d5e96b1"}
 {"id":"ng/language-service/completions_spec/0088","error":false,"sha256":"8ced543c200703ad6d8f77ae73ba82f8764035367f90bdd373da17b0c6ad83cc"}
 {"id":"ng/language-service/completions_spec/0089","error":true,"sha256":"bc6db9734452eccf00860c8fb95ac52248f87d53936ab3a25911f579d727b7d9"}
 {"id":"ng/language-service/completions_spec/0090","error":true,"sha256":"2dfd1b10963f760ce1c8c77130a75e37d95d8f6b395821dc1b2382b235ebcaa8"}

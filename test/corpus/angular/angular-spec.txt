@@ -2476,14 +2476,6 @@ ng/language-service/completions_spec/0038
 0:0 - 0:2     text `@i`
 
 ===
-ng/language-service/completions_spec/0087
-:error
-===
-<input [@]>
----
-
-
-===
 ng/language-service/completions_spec/0088
 :cst
 ===
@@ -2503,6 +2495,14 @@ ng/language-service/completions_spec/0088
 0:10 - 0:13               identifier `dis`
 0:13 - 0:14             "]"
 0:14 - 0:15         ">"
+
+===
+ng/language-service/completions_spec/0090
+:error
+===
+<input (@)>
+---
+
 
 ===
 ng/language-service/completions_spec/0120

@@ -1,6 +1,5 @@
 #include "interpolation.h"
 #include "tag.h"
-#include "unicode_word.h"
 #include "tree_sitter/parser.h"
 
 enum TokenType {
@@ -1723,6 +1722,48 @@ static bool scan_unbound_attribute_name(TSLexer *lexer) {
   return true;
 }
 
+// Reads one part of a bracketed binding name and returns its length. Angular takes any character
+// into an attribute name, and a name that starts with `[` goes on to the end of the line while one
+// of its brackets is open (_consumeAttributeName in ml_parser/lexer.ts). The scanner reads a name
+// as a binding only when its closing bracket is its last character (scan_unbound_attribute_name),
+// so a part ends before a `]`, `)` or `)]` that the end of the name follows. A `]` that closes a `[`
+// of the same part is not that bracket. A part of a dotted name also ends before a `.` or `:`.
+static unsigned scan_binding_name_part(TSLexer *lexer, bool dotted, char word[6]) {
+  unsigned length = 0;
+  int open_brackets = 0;
+  lexer->mark_end(lexer);
+  for (;;) {
+    int32_t c = lexer->lookahead;
+    if (lexer->eof(lexer) || c == 0 || c == '\r' || c == '\n' ||
+        (dotted && (c == '.' || c == ':'))) {
+      return length;
+    }
+    advance(lexer);
+    if (c == '[') {
+      open_brackets++;
+    } else if (c == ']') {
+      open_brackets--;
+    }
+    if (c == ')' && lexer->lookahead == ']') {
+      // `)]` ends the name of a two-way binding.
+      advance(lexer);
+      open_brackets--;
+      if (lexer->eof(lexer) || is_name_end(lexer->lookahead)) {
+        return length;
+      }
+      length++;
+    } else if ((c == ')' || (c == ']' && open_brackets < 0)) &&
+               (lexer->eof(lexer) || is_name_end(lexer->lookahead))) {
+      return length;
+    }
+    if (length < 6) {
+      word[length] = (char)c;
+    }
+    length++;
+    lexer->mark_end(lexer);
+  }
+}
+
 // The token that takes pending text: value text, the rest of textarea or title content after a
 // "{{" without an end, or text. Text ends before a tag, a comment, a block outside the
 // interpolation token, a '}' or the end of input, which other tokens read.
@@ -2017,70 +2058,22 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   }
 
   // Bracketed binding name tokens (whitespace already skipped above).
-  if (!valid_symbols[RAW_TEXT] && !lexer->eof(lexer) && lexer->lookahead != 0) {
+  if (!valid_symbols[RAW_TEXT] &&
+      (valid_symbols[CLASS_NAME] || valid_symbols[STYLE_UNIT] || valid_symbols[BINDING_IDENTIFIER])) {
+    char word[6];
+    unsigned length = scan_binding_name_part(lexer, !valid_symbols[CLASS_NAME], word);
+    if (length > 0) {
+      bool word5 = length == 5 && !valid_symbols[CLASS_NAME] && !valid_symbols[STYLE_UNIT];
+      lexer->result_symbol =
+          valid_symbols[CLASS_NAME]   ? CLASS_NAME
+          : valid_symbols[STYLE_UNIT] ? STYLE_UNIT
+          : word5 && memcmp(word, "style", 5) == 0 && valid_symbols[BINDING_STYLE] ? BINDING_STYLE
+          : word5 && memcmp(word, "class", 5) == 0 && valid_symbols[BINDING_CLASS] ? BINDING_CLASS
+                                                                                   : BINDING_IDENTIFIER;
+      return true;
+    }
     if (valid_symbols[CLASS_NAME]) {
-      unsigned depth = 0;
-      bool has_any = false;
-      while (!lexer->eof(lexer) && lexer->lookahead != 0 && lexer->lookahead != '\r' &&
-             lexer->lookahead != '\n') {
-        int32_t c = lexer->lookahead;
-        if (c == '[') {
-          if (depth == 5) {
-            break;
-          }
-          advance(lexer);
-          depth++;
-        } else if (c == ']') {
-          if (depth == 0) {
-            break;
-          }
-          advance(lexer);
-          depth--;
-          if (depth == 0) {
-            lexer->mark_end(lexer);
-            has_any = true;
-          }
-        } else {
-          advance(lexer);
-          if (depth == 0) {
-            lexer->mark_end(lexer);
-            has_any = true;
-          }
-        }
-      }
-      if (has_any) {
-        lexer->result_symbol = CLASS_NAME;
-        return true;
-      }
       return false;
-    }
-    if (valid_symbols[STYLE_UNIT] && is_binding_word_char(lexer->lookahead, true)) {
-      while (!lexer->eof(lexer) && is_binding_word_char(lexer->lookahead, true)) {
-        advance(lexer);
-      }
-      lexer->mark_end(lexer);
-      lexer->result_symbol = STYLE_UNIT;
-      return true;
-    }
-    if (valid_symbols[BINDING_IDENTIFIER] && is_binding_word_char(lexer->lookahead, false)) {
-      char buf[6];
-      unsigned len = 0;
-      while (!lexer->eof(lexer) && is_binding_word_char(lexer->lookahead, false)) {
-        if (len < 6) {
-          buf[len] = (char)lexer->lookahead;
-        }
-        advance(lexer);
-        len++;
-      }
-      lexer->mark_end(lexer);
-      if (len == 5 && memcmp(buf, "style", 5) == 0 && valid_symbols[BINDING_STYLE]) {
-        lexer->result_symbol = BINDING_STYLE;
-      } else if (len == 5 && memcmp(buf, "class", 5) == 0 && valid_symbols[BINDING_CLASS]) {
-        lexer->result_symbol = BINDING_CLASS;
-      } else {
-        lexer->result_symbol = BINDING_IDENTIFIER;
-      }
-      return true;
     }
   }
 

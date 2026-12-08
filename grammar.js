@@ -764,10 +764,7 @@ module.exports = grammar(HTML, {
         ),
       ),
     _canonical_dotted_name: ($) =>
-      seq(
-        alias($._canonical_identifier, $.identifier),
-        repeat(choice(alias($._canonical_dot, '.'), alias($._canonical_identifier, $.identifier))),
-      ),
+      repeat1(choice(alias($._canonical_dot, '.'), alias($._canonical_identifier, $.identifier))),
     // Outside square brackets the class name ends where the attribute name does (isNameEnd in
     // lexer.ts), and the binding parser keeps everything after `class.` (binding_parser.ts).
     _canonical_class_binding: ($) =>
@@ -794,10 +791,11 @@ module.exports = grammar(HTML, {
     _binding_name_dot: (_) => token(prec(1, '.')),
 
     // ---------- Structural Directives ---------
+    // The name is all of the attribute's name after the `*`, which may be nothing, as in `<li *>`.
     structural_directive: ($) =>
-      seq(
+      prec.right(seq(
         '*',
-        alias($.attribute_name, $.identifier),
+        optional(alias($.attribute_name, $.identifier)),
         optional(
           choice(
             '=',
@@ -816,7 +814,7 @@ module.exports = grammar(HTML, {
             ),
           ),
         ),
-      ),
+      )),
 
     _quoted_structural_body: ($) =>
       choice(
@@ -949,7 +947,7 @@ module.exports = grammar(HTML, {
         seq(
           '[@',
           optional('.'),
-          $.binding_name,
+          alias($._trigger_name, $.binding_name),
           ']',
           optional(field('trigger', $._binding_assignment)),
         ),
@@ -1043,15 +1041,18 @@ module.exports = grammar(HTML, {
     // [attr.xlink:href] (createBoundElementProperty in binding_parser.ts).
     binding_name: ($) =>
       seq($._binding_primitive, repeat(seq(':', optional($._binding_primitive)))),
-    // Every segment of a dotted name is a child of binding_name, so one query pattern selects each
-    // segment of (keydown.control.alt.shift.enter) the same way.
-    _binding_primitive: ($) =>
+    // The dot of [@.disabled] is the binding's own, so the name after it starts with a segment.
+    _trigger_name: ($) =>
       seq(
         alias($.binding_identifier, $.identifier),
-        repeat(seq(alias($._binding_name_dot, '.'), alias($.binding_identifier, $.identifier))),
-        // [title.] names the property `title.`.
-        optional(alias($._binding_name_dot, '.')),
+        optional($._binding_primitive),
+        repeat(seq(':', optional($._binding_primitive))),
       ),
+    // Every segment of a dotted name is a child of binding_name, so one query pattern selects each
+    // segment of (keydown.control.alt.shift.enter) the same way.
+    // The binding parser splits a name at every dot, wherever it is, as in (.click) and [title.].
+    _binding_primitive: ($) =>
+      repeat1(choice(alias($.binding_identifier, $.identifier), alias($._binding_name_dot, '.'))),
     _property_name: ($) => choice($.binding_name, alias($._style_binding_name, $.binding_name)),
     // In [class:x] the first part is class:x, so it is a property name and no class binding
     // (createBoundElementProperty in binding_parser.ts).
