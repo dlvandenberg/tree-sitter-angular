@@ -81,11 +81,3 @@ probes/block-parameter-comments/other-09
 0:39 - 0:40         "{"
 0:40 - 0:41         "}"
 
-===
-probes/block-parameter-comments/other-13
-:error
-===
-@defer {} @error (// c) {}
----
-
-

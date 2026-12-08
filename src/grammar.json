@@ -193,6 +193,15 @@
                 {
                   "type": "SYMBOL",
                   "name": "_implicit_end_tag"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_unexpected_end_tag"
+                  },
+                  "named": true,
+                  "value": "erroneous_end_tag"
                 }
               ]
             }
@@ -608,6 +617,28 @@
     "text": {
       "type": "PATTERN",
       "value": "([^<@{}&\\s]|<([^a-zA-Z\\/!?<@{}&\\s]|\\s+[^<@{}&\\s]))(\\s*([^<@{}&\\s]|<([^a-zA-Z\\/!?<@{}&\\s]|\\s+[^<@{}&\\s])))*|&|@"
+    },
+    "_unexpected_end_tag": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "</"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_unexpected_end_tag_name"
+          },
+          "named": true,
+          "value": "erroneous_end_tag_name"
+        },
+        {
+          "type": "STRING",
+          "value": ">"
+        }
+      ]
     },
     "_tag_member": {
       "type": "CHOICE",
@@ -8456,6 +8487,10 @@
     {
       "type": "SYMBOL",
       "name": "_arrow_function_block"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_unexpected_end_tag_name"
     }
   ],
   "inline": [],

@@ -330,8 +330,8 @@ An end tag's local name doesn't close an element whose name has no prefix
         (tag_name))
       (erroneous_end_tag
         (erroneous_end_tag_name)))
-    (end_tag
-      (tag_name))))
+    (erroneous_end_tag
+      (erroneous_end_tag_name))))
 
 ===============================================================================
 An interpolation in an attribute of a prefixed style element decodes references

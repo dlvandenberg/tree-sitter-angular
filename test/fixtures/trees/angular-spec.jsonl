@@ -58,7 +58,7 @@
 {"id":"ng/ml_parser/html_parser_spec/0052","error":false,"sha256":"5c5fe6d3c60dbd89741bc3ecbb9b6aceb59c04d980270e617b74bc6f82bf7e2e"}
 {"id":"ng/ml_parser/html_parser_spec/0053","error":false,"sha256":"ea2de969c9d1c3c4246c4a1d391036d7439a1b76a701b1d815e32a157f474a75"}
 {"id":"ng/ml_parser/html_parser_spec/0054","error":false,"sha256":"d8d04ab1eebc60776549503cc16ae7c51c9268f4e19bff354aa1c30fb632306b"}
-{"id":"ng/ml_parser/html_parser_spec/0055","error":false,"sha256":"3288b5b336ca1fbaae53c97afef6b1461d4e659337b98d590f2540a60fd6cb83"}
+{"id":"ng/ml_parser/html_parser_spec/0055","error":true,"sha256":"6a8481c5d69f3b16680b9b0b62ceb9dad79598cc6eed8e36a7d2825ee6786186"}
 {"id":"ng/ml_parser/html_parser_spec/0056","error":false,"sha256":"142c510e26253925d21e88dd1899bd62a045593cbeec31f8c013c0d0280d5b16"}
 {"id":"ng/ml_parser/html_parser_spec/0057","error":false,"sha256":"e63f64f3e75b27d92f6def51e42db205f7c6e4e253efc5696c5af5e76ec66e0c"}
 {"id":"ng/ml_parser/html_parser_spec/0058","error":false,"sha256":"e63f64f3e75b27d92f6def51e42db205f7c6e4e253efc5696c5af5e76ec66e0c"}
@@ -83,7 +83,7 @@
 {"id":"ng/ml_parser/html_parser_spec/0082","error":false,"sha256":"d52a02ecd7e5318fd3687eff707f5f6a18ccf439a1f70bd25ddd233575d57fa2"}
 {"id":"ng/ml_parser/html_parser_spec/0083","error":true,"sha256":"f0745d3fdb1194a6ab63c3f4b1d54f076d7f097eecea34f00ba6852be5a5a4f2"}
 {"id":"ng/ml_parser/html_parser_spec/0084","error":true,"sha256":"d6e567e69370349ec3f1ac03908a91b371cd64616e868955e3aff86eb00bdc07"}
-{"id":"ng/ml_parser/html_parser_spec/0085","error":true,"sha256":"f4e77628b2536c06de13a91cb6ce0157d9dde17f64efa625a87bb1ca2ae54df9"}
+{"id":"ng/ml_parser/html_parser_spec/0085","error":true,"sha256":"310b6cc214bf64eff14547a936982b7aea8a11be50261b3855bd2260574cac7a"}
 {"id":"ng/ml_parser/html_parser_spec/0086","error":true,"sha256":"e6de6febd87ba5f21d4834dd49f827426e6230667b133218b6e8466bccd0e3c0"}
 {"id":"ng/ml_parser/html_parser_spec/0087","error":false,"sha256":"b881c98073988cb19c8e1744ef29a4a49a8315e4e18c8f54c4dd15d61cdd06c9"}
 {"id":"ng/ml_parser/html_parser_spec/0088","error":false,"sha256":"fca8d0ed1f831a1eb1a0e06f9e9f59c64822db5012f1fff233458a01a25de982"}
@@ -97,7 +97,7 @@
 {"id":"ng/ml_parser/html_parser_spec/0096","error":false,"sha256":"98266e93ba56b26fd34ea5053f1c0f587a8d13502103830378bcde34f8024181"}
 {"id":"ng/ml_parser/html_parser_spec/0097","error":true,"sha256":"1701786da09100bd32322c87f1d66576d07262a491d18b7f58ecfa96e3f38f83"}
 {"id":"ng/ml_parser/html_parser_spec/0098","error":true,"sha256":"00b64fd9e2ba81f4c6e645cc4ac3b71e2b333635ded936f9c26623f51f573e6f"}
-{"id":"ng/ml_parser/html_parser_spec/0099","error":false,"sha256":"ed7c092aa228961509707d021d8ccda49b1b6e28d6a1975cb065d80b25143c47"}
+{"id":"ng/ml_parser/html_parser_spec/0099","error":true,"sha256":"b11c4a67f5319a4bc8d7213e091fd033c716dbc4cc2cb00a663f3331dd740460"}
 {"id":"ng/ml_parser/html_parser_spec/0100","error":true,"sha256":"4ec8b2c2d580a7a34af754de749cf8aab8b74da630dbbd3f5e8155bb20393a18"}
 {"id":"ng/ml_parser/html_parser_spec/0101","error":true,"sha256":"6e422afc1f99c089d6507d525c42d8d3e2ed5408b11f285dbdbbc5ca9d219bd0"}
 {"id":"ng/ml_parser/html_parser_spec/0102","error":false,"sha256":"41aec78be4728b0d4ab8d0517ba1135e4ff288cadc5c5cbd577ac06d6927ad5c"}
@@ -129,13 +129,13 @@
 {"id":"ng/ml_parser/html_parser_spec/0132","error":false,"sha256":"69fcb75c013972b9b70cca1f64fc822dea08cba8e5eca1c44270d22b23a8d4ef"}
 {"id":"ng/ml_parser/html_parser_spec/0133","error":false,"sha256":"efd4b392f7c81ae5af7b690d2179d5ddea5e1992c998152bdac60fb610480a97"}
 {"id":"ng/ml_parser/html_parser_spec/0134","error":false,"sha256":"66d961cc452d024a595ab889663148d01ba873dafc4e6d2e656aabef7d70f10c"}
-{"id":"ng/ml_parser/html_parser_spec/0135","error":false,"sha256":"fe5e7851cf27c482a59bc6cb13c7d573100737ae26d598391d8c41f3ce4e78e2"}
-{"id":"ng/ml_parser/html_parser_spec/0136","error":true,"sha256":"ed9645b3048e690a3aebcdf14069cb27763983839009254fd6d6bd0107d3585d"}
+{"id":"ng/ml_parser/html_parser_spec/0135","error":false,"sha256":"f5174601d95aaca21a8c54a244ca5bdd58af919bf9fc1d883aa2c87b3e9c5aec"}
+{"id":"ng/ml_parser/html_parser_spec/0136","error":true,"sha256":"e136d54d88ce76d9decd6b9ec0bcc52ab40e21587d9d547f5b26328d6a69d467"}
 {"id":"ng/ml_parser/html_parser_spec/0137","error":true,"sha256":"dc62958e54acf68cf7250aa460597414187521d6ebe113fb131d42a5d27b7c08"}
 {"id":"ng/ml_parser/html_parser_spec/0138","error":true,"sha256":"45f4782709ee5a4a65163702100a7a551528651227b46464c633481aa119d98f"}
 {"id":"ng/ml_parser/html_parser_spec/0139","error":true,"sha256":"70a910e752acbaa7139ed360fd31263f6e83430896c732ac403fe0ceb49fea2b"}
 {"id":"ng/ml_parser/html_parser_spec/0140","error":true,"sha256":"38126743eed1f176a36c888d1e9f18f87a1b1b7b53ceae5a7a8e305e1e54a0a6"}
-{"id":"ng/ml_parser/html_parser_spec/0141","error":false,"sha256":"8640230d842a43c0ab1daa3ac88d832f20c8c7f170a02d42228c9a66a2af77dd"}
+{"id":"ng/ml_parser/html_parser_spec/0141","error":true,"sha256":"d9efdbeeb78d5cb6dbd3b22ef5125fd333d1dd9e2cab2ae9e6b71cd340f5a143"}
 {"id":"ng/ml_parser/html_parser_spec/0142","error":false,"sha256":"f2d72d1cd25162e156d307bb0e6ac91a50a32c12c4a89c998c121a139dddb4bf"}
 {"id":"ng/ml_parser/html_parser_spec/0143","error":true,"sha256":"5cd7f7abe28cf6c6610e293726369648b80f94cae779b54d0cad0e9e1212bfc0"}
 {"id":"ng/ml_parser/html_whitespaces_spec/0000","error":false,"sha256":"a5e74edda55e0916832449077de74ca5b854bd59912eb0a74b4a354ef31c2aeb"}
@@ -195,7 +195,7 @@
 {"id":"ng/ml_parser/lexer_spec/0028","error":false,"sha256":"ae71bf23539cefb96337924f2b12bf4ad4b68f01e69ec6cc41120d137f432685"}
 {"id":"ng/ml_parser/lexer_spec/0029","error":false,"sha256":"4cac108864a7b4da453f038d4b5644151ce1be9baba8a15418b060390228c9da"}
 {"id":"ng/ml_parser/lexer_spec/0031","error":true,"sha256":"4f499582277852e62c4f80792deb0fa458ee04a617813cc0bc9c47da102938d9"}
-{"id":"ng/ml_parser/lexer_spec/0032","error":true,"sha256":"28a9662572ce65fc2a7b82d586501d6cddebb8dafe42fac46c053c57c99b9976"}
+{"id":"ng/ml_parser/lexer_spec/0032","error":true,"sha256":"44c45b2174f3842a021fda63b7640583ffb7021c3bf3891e638e22cf09710f42"}
 {"id":"ng/ml_parser/lexer_spec/0035","error":false,"sha256":"137ee2904a98263de95ed8d2317945a7ecd1e618bdd83576ea64a8de8d0ae214"}
 {"id":"ng/ml_parser/lexer_spec/0036","error":false,"sha256":"b7aae049e262d787a35cdcdb436f60931bc111aba295f4adcb36917f95b62a18"}
 {"id":"ng/ml_parser/lexer_spec/0037","error":false,"sha256":"d3ec020a51c7c0033ab2c1a99b1677c9670bee68924ff7572f2239c567da7ef3"}
@@ -212,7 +212,7 @@
 {"id":"ng/ml_parser/lexer_spec/0048","error":false,"sha256":"cea434bb0842b13dfd4e31fd2ded86995ab197b5c3c8e7b2c39de10641af0f82"}
 {"id":"ng/ml_parser/lexer_spec/0049","error":false,"sha256":"0598a3af0761a6fbdbc5c04b5d6c0a674dfe7e1a15b45995bb770cb455698c5b"}
 {"id":"ng/ml_parser/lexer_spec/0055","error":true,"sha256":"ece88ae59da88fe8607bd2fa480478f7ee60d718766481beacd6535ee26b96cd"}
-{"id":"ng/ml_parser/lexer_spec/0056","error":true,"sha256":"2d8669e70194c56519cb98708958adf14bcecaad123aaea19222f0f88ff2540a"}
+{"id":"ng/ml_parser/lexer_spec/0056","error":true,"sha256":"473995736b219854b542a6fcb8fd3dbd73d5301c62182527ebc63c2f0e3951fd"}
 {"id":"ng/ml_parser/lexer_spec/0057","error":false,"sha256":"9d98093b45348a53228967fb44abda44bf149b8919f800d896c06db1890f2487"}
 {"id":"ng/ml_parser/lexer_spec/0058","error":false,"sha256":"b95c561aadbd5f01faf900554fc4f91a7e011a1db5e65b172ee94a412b320f42"}
 {"id":"ng/ml_parser/lexer_spec/0059","error":false,"sha256":"b95c561aadbd5f01faf900554fc4f91a7e011a1db5e65b172ee94a412b320f42"}
@@ -294,7 +294,7 @@
 {"id":"ng/ml_parser/lexer_spec/0140","error":false,"sha256":"b44fab47867712c96bb2d0a719a90fe5f686c171c7c65472afe3ac92f99c80e5"}
 {"id":"ng/ml_parser/lexer_spec/0141","error":false,"sha256":"e1bbd112b37fbd2491eeb5a55e957ebbac79c30142be4f75c2b480a0d24b2f3f"}
 {"id":"ng/ml_parser/lexer_spec/0142","error":true,"sha256":"7a7481312df0673919fd4d2aed79cc6e6e2fcd792aeab3417de6a73a4f9041d5"}
-{"id":"ng/ml_parser/lexer_spec/0143","error":false,"sha256":"0da1ba4ae5e6701989ff2a31ea610a6156d91e37cc8879aedd9f9d9447dead38"}
+{"id":"ng/ml_parser/lexer_spec/0143","error":true,"sha256":"4426c93c7a5b2e58cff00f3f70d8bbc9ba71ff744bc44557336e4844bc98bf3d"}
 {"id":"ng/ml_parser/lexer_spec/0144","error":false,"sha256":"a693f99be2b6c98914c26cc165271ef19c5256ee08ba3a1f287ccf87d2dda8cd"}
 {"id":"ng/ml_parser/lexer_spec/0145","error":false,"sha256":"cab30ad01a9c1c285eaec6da9e26343788d06b5cc6d3a3d7af11d3acac202173"}
 {"id":"ng/ml_parser/lexer_spec/0146","error":false,"sha256":"abc0f47b0f10d28eb73063a5a40a1bdaf3aad4be1f676bb189b04a26c97f5052"}
@@ -340,9 +340,9 @@
 {"id":"ng/ml_parser/lexer_spec/0192","error":true,"sha256":"57499d82db3bd175e283b96424ecace52d360a08e46457d441454f5ddf262bd9"}
 {"id":"ng/ml_parser/lexer_spec/0196","error":false,"sha256":"b95c561aadbd5f01faf900554fc4f91a7e011a1db5e65b172ee94a412b320f42"}
 {"id":"ng/ml_parser/lexer_spec/0198","error":false,"sha256":"faf248e66500fcb2413fef1b589b77413e3f2b6d9c8816a19f17d3b8cd04c7df"}
-{"id":"ng/ml_parser/lexer_spec/0199","error":true,"sha256":"28175ee355e40f15035108823728b6563fd24cfb12683e202d35041d1a2e34b6"}
+{"id":"ng/ml_parser/lexer_spec/0199","error":true,"sha256":"f623d0f2f027e1402baa039f7dab60ba41f913bf482e07d9d8bac4c118842269"}
 {"id":"ng/ml_parser/lexer_spec/0200","error":false,"sha256":"d6999722ef79fb4e0ec383e655b72e0c7ced87c5c6d41fd385849cee0563f7bf"}
-{"id":"ng/ml_parser/lexer_spec/0201","error":true,"sha256":"2e9da29177e959eba83658ae9bbabd96d5543f00077559d23203345eb3808796"}
+{"id":"ng/ml_parser/lexer_spec/0201","error":true,"sha256":"71d2e2e04b5ec9f40083f2a8f73a70e4537b889c3f9f5c7d4a83eb1f6703edfc"}
 {"id":"ng/ml_parser/lexer_spec/0202","error":true,"sha256":"324c71519cf495b12d0b5b68c77fda97fe0ef432c6e0425fe5d80c57746359af"}
 {"id":"ng/ml_parser/lexer_spec/0204","error":true,"sha256":"16f7930404124008fbd16b563ba58c430c9f887ffa759168e2b065200240ce01"}
 {"id":"ng/ml_parser/lexer_spec/0205","error":false,"sha256":"7d1acbd03fb51bdc8b6394972e8f272caf2772b3c027eaf80296ea42af4756d5"}
@@ -451,7 +451,7 @@
 {"id":"ng/expression_parser/lexer_spec/0045","error":false,"sha256":"4a75ad54b1981c03b1b004048836176f912f46453788509ea6253b4522b7c5ac"}
 {"id":"ng/expression_parser/lexer_spec/0046","error":false,"sha256":"130f01d2faedc592f510fa590f60935cd24244180622eda85dc642ee0f441a03"}
 {"id":"ng/expression_parser/lexer_spec/0047","error":false,"sha256":"21ab8d698820d880d2684e9bd667d87bca5a7a178094065374b77daa572bf283"}
-{"id":"ng/expression_parser/lexer_spec/0048","error":true,"sha256":"85a6455724a8e2cdcec8e9f9276b4d764b571f82790f53f1dd106d7ac63e506c"}
+{"id":"ng/expression_parser/lexer_spec/0048","error":true,"sha256":"26b0720f3181a72ede133c8f3d4e43b6984db5a31d7d374df7d4e4170d79add1"}
 {"id":"ng/expression_parser/lexer_spec/0049","error":true,"sha256":"4a82bed1ca0b89269542cde0d95821548a4098700d4422120241614f6fd08e4a"}
 {"id":"ng/expression_parser/lexer_spec/0050","error":true,"sha256":"e618cd700062e8ecf335beeaf3f4343d2cc8af5ad34c30a35f926f1ee1251068"}
 {"id":"ng/expression_parser/lexer_spec/0051","error":false,"sha256":"6fbf383f24f5229e02b8e0f5637dd2ef43b91d183cb2ec3cb8df82efb5a3879d"}
@@ -1576,7 +1576,7 @@
 {"id":"ng/render3/r3_template_transform_spec/0022","error":false,"sha256":"f98323cdf80fb7558f9483c0bfce218f03bf50dcd4511a925321e11a8b1d9efb"}
 {"id":"ng/render3/r3_template_transform_spec/0024","error":false,"sha256":"0f9c93f9892165a6d93cca8ca423bac04587e3b7f8e27d80781b6984d202f09e"}
 {"id":"ng/render3/r3_template_transform_spec/0025","error":false,"sha256":"449c83e9714e69dcba9bc4dac2a9baa7aa47396a8e9ff0f434bf838669ca1225"}
-{"id":"ng/render3/r3_template_transform_spec/0026","error":false,"sha256":"26acfbe1ec5e72a3ef9adca7a6e00e8da810f24cbb461a5ec0c06c30be977346"}
+{"id":"ng/render3/r3_template_transform_spec/0026","error":true,"sha256":"7b52a6326a4ec0fee0b252ea9a5be9fc37253e04fb84061c951b32a4bc65e6d1"}
 {"id":"ng/render3/r3_template_transform_spec/0027","error":false,"sha256":"0a33b1ef8bf05297592cf0ac29a89977a5a3e285d7a3972f9ef50778e7a367a8"}
 {"id":"ng/render3/r3_template_transform_spec/0029","error":false,"sha256":"6e07bae78aea1eff0537f260ac2877d3e56d0be2d8b961f028257d94b73ba71a"}
 {"id":"ng/render3/r3_template_transform_spec/0030","error":false,"sha256":"8a7fce849fea2a821885798ccfebb97bf7fbff5916b899f59e215b80c129cd34"}
@@ -1632,10 +1632,10 @@
 {"id":"ng/render3/r3_template_transform_spec/0094","error":true,"sha256":"ba30d2aadcfcb5b63073c435f356d909eb96b751fd2827ea2adb555dde2c7597"}
 {"id":"ng/render3/r3_template_transform_spec/0095","error":true,"sha256":"21def36c34f1c4ffb163ade2a7d4fb577e29732c78b71452d371cbbcc5608a1c"}
 {"id":"ng/render3/r3_template_transform_spec/0096","error":false,"sha256":"0ade8f83d6d440d9f25bf395259515c55bac0a652008ad5063e52c0848d1154b"}
-{"id":"ng/render3/r3_template_transform_spec/0097","error":false,"sha256":"5ac226ae701666b6fba31f5258d6d459783186fae5b1ac2f7d7725d1dc8d3f0c"}
+{"id":"ng/render3/r3_template_transform_spec/0097","error":true,"sha256":"17804e86101c5bb2ed9f3e4f81dab9cf2dd4f0ee094976a75d1cafa9411c53d3"}
 {"id":"ng/render3/r3_template_transform_spec/0100","error":false,"sha256":"0346fb77b68dc12e17e50eafbef128b1574e421f3ef5f51069d10e6818a11b90"}
-{"id":"ng/render3/r3_template_transform_spec/0101","error":false,"sha256":"4ab7e4bb3fb8f43ac41f320e798e1ef8ef7b727b9f9314d4e0589ed625fab19c"}
-{"id":"ng/render3/r3_template_transform_spec/0102","error":false,"sha256":"9a0890c7bf69d0bdfe7a9d940b471cd6129fdc04b791116de635843e674c700d"}
+{"id":"ng/render3/r3_template_transform_spec/0101","error":true,"sha256":"40b7b789c6f01c6049166f14a9e1241d9bfe195ab149c9805974e6b164470ec8"}
+{"id":"ng/render3/r3_template_transform_spec/0102","error":true,"sha256":"b6065b85e599b1b05773b4cf363b9612d1c334783bb694cb2e805d7860422f8b"}
 {"id":"ng/render3/r3_template_transform_spec/0103","error":false,"sha256":"45978b260c066477a8a0975f213310b2f99770841cc73a849100544006dc81c4"}
 {"id":"ng/render3/r3_template_transform_spec/0104","error":true,"sha256":"694a582539ef170dc3f5ee49010531e2069a4a7ac4303eca771f47bd9eab92d2"}
 {"id":"ng/render3/r3_template_transform_spec/0105","error":false,"sha256":"7f20bc6293e9ddc3f750c89ddda35a6aaa6c9435e5670d88892ccda9df757895"}
@@ -6064,7 +6064,7 @@
 {"id":"ng/schematics/standalone_migration_spec/0169","error":false,"sha256":"71b7cced895594ca2587173c3fa46b5f7246f3a810bab215c8a300329de2f725"}
 {"id":"ng/schematics/standalone_routes_spec/0020","error":false,"sha256":"4f42a2bca41ad6dc13caf9028c8e5cf073f3abeb41b3a5bd0c44aaa1b53033e9"}
 {"id":"ng/language-service/code_fixes_spec/0001","error":false,"sha256":"37923b347e2e3d7786ac26ab2fd3a57f83ec965f70c51d3e2cf44a0fb11462dc"}
-{"id":"ng/language-service/code_fixes_spec/0002","error":false,"sha256":"4fc76c5f2ca5caba53ebbbc38749c8c0fe3421e71415a407de2b63132e77971b"}
+{"id":"ng/language-service/code_fixes_spec/0002","error":true,"sha256":"22f2aa0fa75ea328f7a5bd1cb6cb867fc7022a54c65b00d95bc902671e69a660"}
 {"id":"ng/language-service/code_fixes_spec/0003","error":false,"sha256":"8bcf39062814bc204a0ce6196f540a3dd697e1619c2a80ba1bf6ddddca0a77bc"}
 {"id":"ng/language-service/code_fixes_spec/0004","error":false,"sha256":"97cb55108a8822789befed4a21fe814c72ffbf95c2d43ee1e053e01e90a20cb2"}
 {"id":"ng/language-service/code_fixes_spec/0005","error":false,"sha256":"5f8c870f82c4f626675961209bbc48222738d8d8d65c19f75ed1247ab5533a7d"}
@@ -6162,7 +6162,7 @@
 {"id":"ng/language-service/completions_spec/0099","error":false,"sha256":"649cccceee75aff173af2c11fca6d67224fcf3d54f51e858d79738ce64dfe025"}
 {"id":"ng/language-service/completions_spec/0100","error":true,"sha256":"5b875e44cb657a9dad4372791fa0b669a12cb6a0a7f64f9072c63217a5678b75"}
 {"id":"ng/language-service/completions_spec/0103","error":true,"sha256":"395fea038debec1d3e2c1d69fc0791aef14de93c05a1bf444574c431fa33b5dd"}
-{"id":"ng/language-service/completions_spec/0104","error":false,"sha256":"baea542f47b9a4a86feaa3232c53e01c89d2b665e0de14a49ab1fd2a50aedeb1"}
+{"id":"ng/language-service/completions_spec/0104","error":true,"sha256":"7c5ff0f7db541e5bb1d595f460e98b00caed1defd5711a5bc027b0ad7b1fb1b3"}
 {"id":"ng/language-service/completions_spec/0105","error":true,"sha256":"29d28f1aebaf7aa14c7898516e70401333257d6d93bdaf9446d31fb675524d88"}
 {"id":"ng/language-service/completions_spec/0106","error":false,"sha256":"647121f72b50d37b57b0c9b83b93a97a15c719749f2925b33b8955906a04b8ac"}
 {"id":"ng/language-service/completions_spec/0107","error":false,"sha256":"b4e5b4ba839d85d76f332c76c27a8348c8f33c6b58b1beccf89292f21662c781"}

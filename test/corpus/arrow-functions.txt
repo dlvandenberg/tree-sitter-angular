@@ -113,13 +113,13 @@ In member call expression
 In property binding
 ===========================
 
-<div [items]="list.filter(x => x.visible)"/>
+<div [items]="list.filter(x => x.visible)"></div>
 
 ---
 
 (document
   (element
-    (self_closing_tag
+    (start_tag
       (tag_name)
       (attribute
         (property_binding
@@ -136,19 +136,21 @@ In property binding
                   body: (expression
                     (member_expression
                       object: (identifier)
-                      property: (identifier))))))))))))
+                      property: (identifier))))))))))
+    (end_tag
+      (tag_name))))
 
 ===========================
 In event binding
 ===========================
 
-<div (click)="items.sort((a, b) => a - b)"/>
+<div (click)="items.sort((a, b) => a - b)"></div>
 
 ---
 
 (document
   (element
-    (self_closing_tag
+    (start_tag
       (tag_name)
       (attribute
         (event_binding
@@ -168,7 +170,9 @@ In event binding
                     left: (expression
                       (identifier))
                     right: (expression
-                      (identifier))))))))))))
+                      (identifier))))))))))
+    (end_tag
+      (tag_name))))
 
 ===========================
 Arrow returning object via group

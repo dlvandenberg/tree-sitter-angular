@@ -205,6 +205,9 @@ module.exports = grammar(HTML, {
       // no `{` there, which Angular takes for the block of a function it does not support
       // (parseArrowFunction).
       $._arrow_function_block,
+      // The name of an end tag that closes its element and, with it, an element that its parent
+      // does not close.
+      $._unexpected_end_tag_name,
     ]),
 
   rules: {
@@ -242,6 +245,25 @@ module.exports = grammar(HTML, {
       const char = /[^<@{}&\s]|<([^a-zA-Z\/!?<@{}&\s]|\s+[^<@{}&\s])/.source;
       return new RegExp(`(${char})(\\s*(${char}))*|&|@`);
     },
+
+    // Angular closes the elements that an end tag leaves open, and reports "Unexpected closing
+    // tag" when one of them is an element that its parent does not close (_popContainer in
+    // ml_parser/parser.ts). That end tag still ends its element here, as an erroneous_end_tag.
+    element: ($) =>
+      choice(
+        seq(
+          $.start_tag,
+          repeat($._node),
+          choice(
+            $.end_tag,
+            $._implicit_end_tag,
+            alias($._unexpected_end_tag, $.erroneous_end_tag),
+          ),
+        ),
+        $.self_closing_tag,
+      ),
+    _unexpected_end_tag: ($) =>
+      seq('</', alias($._unexpected_end_tag_name, $.erroneous_end_tag_name), '>'),
 
     start_tag: ($) => seq('<', alias($._start_tag_name, $.tag_name), repeat($._tag_member), '>'),
     script_start_tag: ($) =>

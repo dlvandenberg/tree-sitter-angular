@@ -569,6 +569,15 @@ harness/defer-name
 0:20 - 0:21         "}"
 
 ===
+harness/defer-placeholder
+:error
+===
+@defer {} @placeholder (minimum 1s) {<b/>} @loading (after 1s; minimum 2s) {} @error {}
+
+---
+
+
+===
 harness/defer-placeholder-unit
 :cst
 ===

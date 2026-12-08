@@ -23,6 +23,14 @@ edit/attribute-ampersands/0005/before
 0:20 - 0:21         ">"
 
 ===
+edit/binding-names-and-switch/0003/before
+:error
+===
+<svg bind-attr.xlink :href="u"></svg>
+---
+
+
+===
 edit/binding-names-and-switch/0008/after
 :cst
 ===

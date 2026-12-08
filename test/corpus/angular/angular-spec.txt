@@ -2466,10 +2466,10 @@ ng/language-service/code_fixes_spec/0010
 0:15 - 0:17         "/>"
 
 ===
-ng/language-service/completions_spec/0016
+ng/language-service/completions_spec/0035
 :error
 ===
-<h1 [(model)]="title."></h1>
+<input dir [(twoWayValue)]="'foo'.">
 ---
 
 
@@ -2927,14 +2927,6 @@ ng/ngtsc/ngtsc_spec/0135
 3:26 - 3:27         ">"
 
 ===
-ng/ngtsc/ngtsc_spec/0209
-:error
-===
-<input [value]="x/>
----
-
-
-===
 ng/ngtsc/template_typecheck_spec/0113
 :cst
 ===
@@ -3277,18 +3269,26 @@ ng/render3/r3_template_transform_spec/0060
 0:33 - 0:34         ">"
 
 ===
-ng/render3/r3_template_transform_spec/0088
-:error
-===
-<div bindon-></div>
----
-
-
-===
 ng/render3/r3_template_transform_spec/0091
 :error
 ===
 <div (@)="onAnimationEvent($event)"></div>
+---
+
+
+===
+ng/render3/r3_template_transform_spec/0097
+:error
+===
+<ng-template let-><ng-template>
+---
+
+
+===
+ng/render3/r3_template_transform_spec/0102
+:error
+===
+<div #></div>
 ---
 
 
@@ -3479,21 +3479,6 @@ ng/render3/r3_template_transform_spec/0310
 :error
 ===
 @content {}
----
-
-
-===
-ng/schematics/control_flow_migration_spec/0039
-:error
-===
-<div>
-<span *ngIf="show; then thenBlock; else elseBlock">Ignored</span>
-<ng-template #thenBlock><div>THEN Stuff</div></ng-template>
-<ng-template #elseBlock let-ctx>{{ ctx }} Else Content</ng-template>
-</div>
-<ng-container *ngTemplateOutlet="
-              elseBlock;
-              context: $implicit: 'Hello'"></ng-container>
 ---
 
 

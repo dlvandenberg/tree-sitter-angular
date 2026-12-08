@@ -121,6 +121,7 @@ enum TokenType {
   INVALID_EXPRESSION_CHARACTER,
   AFTER_SPACED_EXPR_END,
   ARROW_FUNCTION_BLOCK,
+  UNEXPECTED_END_TAG_NAME,
 };
 
 #define EXPR_TOKEN_FIRST EXPR_EQ2
@@ -150,7 +151,8 @@ typedef struct {
   int32_t piece;
   bool piece_literal;
   // Whether the last token closed an element before a `<`. A start tag closes at most one element
-  // (_pushContainer in ml_parser/parser.ts), so the tag that follows closes no other.
+  // (_pushContainer in ml_parser/parser.ts), so the tag that follows closes no other. Before an end
+  // tag, it says that the end tag closed an element that its parent does not close.
   bool closed_before_tag;
   // Whether the next start tag's element has no namespace: a `constructor` that closed its parent,
   // which Angular named against that parent.
@@ -796,6 +798,66 @@ static bool closed_by_child(const Scanner *scanner, Tag *parent, const Tag *chil
   return !in_namespace(scanner, scanner->tags.size - 1) && !tag_can_contain(parent, child);
 }
 
+// Whether an end tag or the end of a block further out closes the element at `index` without an
+// error: Angular reports one for every element in between whose tag definition is not
+// closedByParent (_popContainer in ml_parser/parser.ts and getHtmlTagDefinition in
+// ml_parser/html_tags.ts). A void element is, and an element in a namespace has the default
+// definition, which is not.
+static bool closed_by_parent(const Scanner *scanner, unsigned index) {
+  if (in_namespace(scanner, index)) {
+    return false;
+  }
+  switch (scanner->tags.contents[index].type) {
+  case P:
+  case TBODY:
+  case TFOOT:
+  case TR:
+  case TD:
+  case TH:
+  case LI:
+  case DD:
+  case RB:
+  case RT:
+  case RTC:
+  case RP:
+  case OPTGROUP:
+  case OPTION:
+    return true;
+  default:
+    return tag_is_void(&scanner->tags.contents[index]);
+  }
+}
+
+// Whether `/>` may end the start tag of the element at the top: a void element, an element in a
+// namespace, or one whose name Angular's element schema does not know (_consumeElementStartTag in
+// ml_parser/parser.ts, and canSelfClose in getHtmlTagDefinition). The schema knows every HTML name
+// that has a tag type here, and the names below.
+static bool can_self_close(const Scanner *scanner) {
+  static const char *const KNOWN[] = {
+      "content", "search", "media",           "dir",     "font",   "frame",    "frameset",
+      "listing", "marquee", "selectedcontent", "unknown", "keygen", "menuitem", "geolocation",
+  };
+  unsigned index = scanner->tags.size - 1;
+  const Tag *tag = &scanner->tags.contents[index];
+  if (tag_is_void(tag) || in_namespace(scanner, index)) {
+    return true;
+  }
+  if (tag->type != CUSTOM) {
+    return false;
+  }
+  for (unsigned i = 0; i < sizeof(KNOWN) / sizeof(KNOWN[0]); i++) {
+    unsigned j = 0;
+    while (j < tag->custom_tag_name.size && KNOWN[i][j] &&
+           (tag->custom_tag_name.contents[j] | 0x20) == KNOWN[i][j]) {
+      j++;
+    }
+    if (j == tag->custom_tag_name.size && !KNOWN[i][j]) {
+      return false;
+    }
+  }
+  return true;
+}
+
 static bool can_implicit_end(const Scanner *scanner) {
   if (scanner->tags.size == 0) {
     return false;
@@ -843,6 +905,9 @@ static bool scan_implicit_end_tag(Scanner *scanner, TSLexer *lexer, bool closed_
          scanner->tags.contents[i - 1].type != CONTROL_FLOW;
          i--) {
       if (end_tag_closes(scanner, &next_tag, i - 1)) {
+        // The end tag is unexpected when it closes an element that its parent does not close.
+        scanner->closed_before_tag =
+            closed_before_tag || !closed_by_parent(scanner, scanner->tags.size - 1);
         pop_tag(scanner);
         lexer->result_symbol = IMPLICIT_END_TAG;
         tag_free(&next_tag);
@@ -898,7 +963,7 @@ static bool scan_start_tag_name(Scanner *scanner, TSLexer *lexer) {
   return true;
 }
 
-static bool scan_end_tag_name(Scanner *scanner, TSLexer *lexer) {
+static bool scan_end_tag_name(Scanner *scanner, TSLexer *lexer, bool unexpected) {
   String tag_name = scan_tag_name(lexer);
 
   if (tag_name.size == 0) {
@@ -909,7 +974,7 @@ static bool scan_end_tag_name(Scanner *scanner, TSLexer *lexer) {
   Tag tag = tag_for_name(tag_name);
   if (scanner->tags.size > 0 && end_tag_closes(scanner, &tag, scanner->tags.size - 1)) {
     pop_tag(scanner);
-    lexer->result_symbol = END_TAG_NAME;
+    lexer->result_symbol = unexpected ? UNEXPECTED_END_TAG_NAME : END_TAG_NAME;
   } else {
     lexer->result_symbol = ERRONEOUS_END_TAG_NAME;
   }
@@ -926,6 +991,14 @@ static bool scan_self_closing_tag_delimiter(Scanner *scanner, TSLexer *lexer) {
   }
   advance(lexer);
   if (lexer->lookahead == '>') {
+    if (scanner->tags.size > 0 && !can_self_close(scanner)) {
+      // The `/` is an error, and the element ends with its start tag, as a void element does.
+      lexer->mark_end(lexer);
+      tag_free(array_back(&scanner->tags));
+      array_back(&scanner->tags)->type = BR;
+      lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+      return true;
+    }
     advance(lexer);
     if (scanner->tags.size > 0) {
       pop_tag(scanner);
@@ -934,6 +1007,35 @@ static bool scan_self_closing_tag_delimiter(Scanner *scanner, TSLexer *lexer) {
     return true;
   }
   return false;
+}
+
+// Whether the attribute name at the lexer is one that Angular rejects by its spelling: a name that
+// starts with `:` (_consumeAttr in ml_parser/parser.ts), `#` or `ref-` with no name after it or with
+// a `-` in that name, and `let-` with no name (parseReference and parseVariable in
+// render3/r3_template_transform.ts). Reads the name to its end.
+static bool scan_invalid_attribute_name(TSLexer *lexer) {
+  char start[5] = {0};
+  unsigned length = 0;
+  bool dash = false;
+  while (!lexer->eof(lexer) && lexer->lookahead != 0 && !is_name_end(lexer->lookahead)) {
+    if (length < 4) {
+      start[length] = (char)lexer->lookahead;
+    }
+    unsigned prefix = start[0] == '#' ? 1 : 4;
+    dash = dash || (length >= prefix && lexer->lookahead == '-');
+    length++;
+    advance(lexer);
+  }
+  lexer->mark_end(lexer);
+  lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+  if (start[0] == ':') {
+    return true;
+  }
+  if (start[0] == '#') {
+    return length == 1 || dash;
+  }
+  return (memcmp(start, "ref-", 4) == 0 && (length == 4 || dash)) ||
+         (memcmp(start, "let-", 4) == 0 && length == 4);
 }
 
 // After a "{{" in text: an interpolation when the parser finds its end, otherwise the start of text
@@ -2078,6 +2180,13 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     }
   }
 
+  if (valid_symbols[UNBOUND_ATTRIBUTE_NAME] && !valid_symbols[RAW_TEXT] &&
+      !valid_symbols[UNQUOTED_VALUE_START] && after_whitespace &&
+      (lexer->lookahead == '#' || lexer->lookahead == 'r' || lexer->lookahead == 'l' ||
+       lexer->lookahead == ':')) {
+    return scan_invalid_attribute_name(lexer);
+  }
+
   // Right after a binding's closing bracket, a `)` or `]` would go on with that binding's name, so
   // it starts a name only after whitespace.
   if (valid_symbols[UNBOUND_ATTRIBUTE_NAME] && !valid_symbols[RAW_TEXT] &&
@@ -2213,7 +2322,19 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     if (valid_symbols[IMPLICIT_END_TAG] && !valid_symbols[RAW_TEXT] && scanner->tags.size > 0) {
       // Outside an interpolation, a `}` closes open elements inside a block/ICU case via
       // IMPLICIT_END_TAG, and finally pops the block's CONTROL_FLOW or ICU_CASE barrier via the
-      // trailing optional($._implicit_end_tag) right before '}'.
+      // trailing optional($._implicit_end_tag) right before '}'. The `}` of a block is an error
+      // when it closes an element that its parent does not close (_consumeBlockClose in
+      // ml_parser/parser.ts). An ICU case has a tree builder of its own, which reports none.
+      if (can_implicit_end(scanner) && !closed_by_parent(scanner, scanner->tags.size - 1)) {
+        unsigned below = scanner->tags.size - 1;
+        while (below > 0 && scanner->tags.contents[below].type != ICU_CASE &&
+               scanner->tags.contents[below].type != CONTROL_FLOW) {
+          below--;
+        }
+        if (scanner->tags.contents[below].type != ICU_CASE) {
+          return false;
+        }
+      }
       pop_tag(scanner);
       lexer->result_symbol = IMPLICIT_END_TAG;
       return true;
@@ -2273,8 +2394,9 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   default:
     if ((valid_symbols[START_TAG_NAME] || valid_symbols[END_TAG_NAME]) &&
         !valid_symbols[RAW_TEXT]) {
-      return valid_symbols[START_TAG_NAME] ? scan_start_tag_name(scanner, lexer)
-                                           : scan_end_tag_name(scanner, lexer);
+      return valid_symbols[START_TAG_NAME]
+                 ? scan_start_tag_name(scanner, lexer)
+                 : scan_end_tag_name(scanner, lexer, closed_before_tag);
     }
   }
 

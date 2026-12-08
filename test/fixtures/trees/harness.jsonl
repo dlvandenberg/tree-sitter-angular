@@ -131,7 +131,7 @@
 {"id":"harness/defer-parenthesized-empty","error":false,"sha256":"398500d6dad929d7d00c0b25c25aa13ec9177c3bd286b02c555b16281aad125f"}
 {"id":"harness/defer-placeholder-unit","error":false,"sha256":"e1f480b62b13eb49782c4cf1ee2a65771e46f6f1e9aa4f25ba8d8d404a8f7207"}
 {"id":"harness/defer-placeholder-valid","error":false,"sha256":"59023b1a427d1c4dd64e0f6fe73a66fe340ef46bc5a0737b6676515d95858c1e"}
-{"id":"harness/defer-placeholder","error":false,"sha256":"72777aea9637a8538d4e16f2020bfdd01a79da4e57517b0b46f2ac1ac40f4ea2"}
+{"id":"harness/defer-placeholder","error":true,"sha256":"86bc35423be56b9191373320e3738f2b6a74cd599cffc832be71dfca5da83c3c"}
 {"id":"harness/defer-trigger-shape","error":false,"sha256":"f890b5822bd8f0266c17a301c24b16292b6683e29088fb6866cda7663c48fdb7"}
 {"id":"harness/defer-viewport-options","error":false,"sha256":"3fc40416bdf945c9d974856b0b3dcddae902ecf09a89a3fba54e21814ed64320"}
 {"id":"harness/direct-call-group","error":false,"sha256":"0adc9a0baacda9582d25878422a180e04df5ae9e30ec657ac235476a56122a81"}

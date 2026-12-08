@@ -12,8 +12,8 @@
 {"id":"corpus/arrow-functions/03","error":false,"sha256":"76949e38e27e4464f3c940c8b304ac84d19971d9f6be14fa0369fef7fc15b8ce"}
 {"id":"corpus/arrow-functions/04","error":false,"sha256":"602cb89ab0d43d073623473b424b058b86d09175d19d5e60e18fc7d618fb0f6f"}
 {"id":"corpus/arrow-functions/05","error":false,"sha256":"dd9a57d83a35e9c1166c91583116b9524a2ee82653af9981af00066024fa9fcd"}
-{"id":"corpus/arrow-functions/06","error":false,"sha256":"4540b1e94e81cb5434a2db559fa97f3ae0d97ee69cea33b53417154b3a86ba7c"}
-{"id":"corpus/arrow-functions/07","error":false,"sha256":"8628ce456d8ba0dd3a089b29077e5cb5e4960b42ac380b98bfeeb619765aec6f"}
+{"id":"corpus/arrow-functions/06","error":true,"sha256":"f358023447c859faa1a497942a019ccc6ae0dde6695700d8c28b9208b1030d2c"}
+{"id":"corpus/arrow-functions/07","error":true,"sha256":"f514b4398e7ae30ca442693ca9e584da6480af1db488a328bd9994f3c3d8ef35"}
 {"id":"corpus/arrow-functions/08","error":false,"sha256":"20d75aab204f7789a174b728bc4e33979b696583dfa6508747c9999783c2388e"}
 {"id":"corpus/arrow-functions/09","error":false,"sha256":"2624224bb6ccffa2047f53830a3d3bd555913619c84112e32edf546d7418febb"}
 {"id":"corpus/assignments/01","error":false,"sha256":"3bf7f3c465ae5da2d94f75d3c42c9315cc4b13e2166a62eebdce31e6665b1623"}
@@ -343,9 +343,9 @@
 {"id":"corpus/namespaced-style/06","error":false,"sha256":"3c61daa487629a59f7df8a645054912f7ea6d189be67c0519c5c347da593ae37"}
 {"id":"corpus/namespaced-style/07","error":false,"sha256":"54554f8b721909e6f7bee5b6ce6e47a2d553b87d0020b7fea0d9e72c3fd9943f"}
 {"id":"corpus/namespaced-style/08","error":false,"sha256":"d408016bc9d966507c2f543a0874703ca14bd9cd9f562138afc2230f5a297b8e"}
-{"id":"corpus/namespaced-style/09","error":true,"sha256":"1f0c239a7ee8e2628942fd9b406addb8621f38b055f4d17556d308378ae6b980"}
-{"id":"corpus/namespaced-style/10","error":true,"sha256":"2e5802e90af3a56ff51716993a25413c4fa156e1194afcc6e3171c724542e90e"}
-{"id":"corpus/namespaced-style/11","error":true,"sha256":"bf72d831bfa76f1c109b7dda93bee5576191b3d34cfadfc68312368e9fe15814"}
+{"id":"corpus/namespaced-style/09","error":true,"sha256":"a791e78f812485ddbc7cf546a45879dc9cda4e2901a0563f1c1cb729ed501637"}
+{"id":"corpus/namespaced-style/10","error":true,"sha256":"3fd0dfcac77720d8b1c2bca3a003a023662fa1f5ebacbab2c0a70406d98953af"}
+{"id":"corpus/namespaced-style/11","error":true,"sha256":"b09bd6e7598fa09dcc6bfd9782ddcc64c6e98a524dd511f0cf99e1adbd596b06"}
 {"id":"corpus/namespaced-style/12","error":false,"sha256":"08cfe230b756f5aa498eb01353b8dc2d59ed52ecc6b709940ebe09b64a7fc568"}
 {"id":"corpus/namespaced-style/13","error":false,"sha256":"b97bc967f041dc9ad245d7f75d0f1c774f6d068b18350e047858391c2c5d6e32"}
 {"id":"corpus/nul-character/01","error":false,"sha256":"f8e4b05cf8e23a0b5855dc0ee7f02657159f65df32b0dc03aa75f950f289fffe"}
@@ -381,7 +381,7 @@
 {"id":"corpus/prefixed-raw-text/04","error":false,"sha256":"159d3e04add4429f20318d6c07f91c77c12968f73f1a5637a2f854318a044479"}
 {"id":"corpus/prefixed-raw-text/05","error":false,"sha256":"46478ff77035a221621c59a36b02d2ee853942a0449d55c2250a1126e973f349"}
 {"id":"corpus/prefixed-raw-text/06","error":false,"sha256":"bc3cfa874895b5d5925b5790ab00f9db86e9fff895cde955e99f572dbff6d2ec"}
-{"id":"corpus/prefixed-raw-text/07","error":false,"sha256":"0696a858e352d79d0c8b2a51cda54efd5d794dd7667fc6498238825f9eadeb31"}
+{"id":"corpus/prefixed-raw-text/07","error":false,"sha256":"9cb86b69dfc0c9470ba5d2259ad9f9adcfa55a493a3911138c5cd725f4f74b4c"}
 {"id":"corpus/prefixed-raw-text/08","error":false,"sha256":"33bb5f7b687716b7504c071d2a22493061d9b235f30273271ea0518677943a29"}
 {"id":"corpus/prefixed-raw-text/09","error":false,"sha256":"23fc3ce5920a45c11d5fc76f46c5f9ab1a43be8196a26190e5eb306a82c548f6"}
 {"id":"corpus/prefixed-raw-text/10","error":false,"sha256":"17d861d25224864b92b811d40f2e6e39e9dc34e2900d9e4611881793a734ab46"}
