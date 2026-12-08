@@ -448,14 +448,6 @@ probes/reference-tokens/for-arrowp-raw
 0:34 - 0:35         "}"
 
 ===
-probes/reference-tokens/for-expeq-unterminated2
-:error
-===
-@for (i of a **&#61 b; track i) {}
----
-
-
-===
 probes/reference-tokens/for-neg-raw
 :cst
 ===
@@ -793,6 +785,14 @@ probes/reference-tokens/let-arrow-raw
 0:15 - 0:16       ";"
 
 ===
+probes/reference-tokens/let-expeq-unterminated2
+:error
+===
+@let x = a **&#61 b;
+---
+
+
+===
 probes/reference-tokens/let-mod-raw
 :cst
 ===
@@ -835,14 +835,6 @@ probes/reference-tokens/let-qq-raw
 0:14 - 0:15           default: expression
 0:14 - 0:15             identifier `b`
 0:15 - 0:16       ";"
-
-===
-probes/reference-tokens/let-regexflags-unterminated0
-:error
-===
-@let x = /ab/&#103i;
----
-
 
 ===
 probes/reference-tokens/let-typeof-raw
@@ -990,6 +982,14 @@ probes/reference-tokens/struct-qq-raw
 0:15 - 0:17         "</"
 0:17 - 0:18         tag_name `p`
 0:18 - 0:19         ">"
+
+===
+probes/reference-tokens/struct-regexafter-unterminated2
+:error
+===
+<p *a="a + /b&#47"></p>
+---
+
 
 ===
 probes/reference-tokens/structlet-add-raw

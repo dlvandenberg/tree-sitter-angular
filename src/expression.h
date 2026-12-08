@@ -513,8 +513,15 @@ static bool scan_immediate_regex_close(Scanner *scanner, TSLexer *lexer) {
 // skipped so immediate tokens such as regular_expression_flags require adjacency).
 static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText pending,
                                   bool after_whitespace, const bool *valid_symbols) {
-  // Skip any remaining chars in [\t-\x20\xA0] (extras includes 0x0E..0x1F, not in iswspace).
-  while (is_html_whitespace(lexer->lookahead)) {
+  int decode = expression_reading(scanner);
+  // Skip any remaining chars in [\t-\x20\xA0] (extras includes 0x0E..0x1F, not in iswspace). In a
+  // block parameter, a `@let` value and an interpolation that Angular reads as written, the
+  // expression lexer skips U+0001 to U+0008 as it skips a space (scanToken). The value of an ICU
+  // expression ends at its first comma, which a closer's token would read past with these.
+  bool skips_controls = decode == AS_WRITTEN &&
+                        (scanner->attr_mode != ATTR_NONE || in_interpolation(scanner));
+  while (is_html_whitespace(lexer->lookahead) ||
+         (skips_controls && lexer->lookahead >= 1 && lexer->lookahead <= 8)) {
     skip(lexer);
     after_whitespace = true;
   }
@@ -522,7 +529,6 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     return false;
   }
 
-  int decode = expression_reading(scanner);
   bool had_ws_prefix = false;
   bool refs_only = false;
   bool unquoted_end = valid_symbols[EXPR_END] && scanner->attr_mode == ATTR_UNQUOTED;

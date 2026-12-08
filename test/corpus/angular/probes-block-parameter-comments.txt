@@ -1,8 +1,8 @@
 ===
-probes/block-parameter-comments/for-0180
+probes/block-parameter-comments/for-0484
 :error
 ===
-@for (i of a; let x = $index; // c3; track i) {x}
+@for (i of a | p; track i; let z = $even; // c8) {x}
 ---
 
 

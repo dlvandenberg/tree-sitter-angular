@@ -232,6 +232,14 @@ edit/expressions/0037/after
 0:19 - 0:20         ">"
 
 ===
+edit/foreign-style-nul/0017/after
+:error
+===
+<style title="{{ a && 'x&apos;' }}"></style></svg>
+---
+
+
+===
 edit/interpolation-regex/0019/before
 :cst
 ===

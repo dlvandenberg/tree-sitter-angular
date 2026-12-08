@@ -2044,10 +2044,10 @@ ng/expression_parser/parser_spec/0146
 0:34 - 0:35         ">"
 
 ===
-ng/expression_parser/parser_spec/0158
+ng/expression_parser/parser_spec/0232
 :error
 ===
-<div (x)='{a["b"]}'></div>
+<div (x)='a["a"] = '></div>
 ---
 
 
@@ -2214,10 +2214,10 @@ ng/expression_parser/parser_spec/0503
 0:13 - 0:15       "}}"
 
 ===
-ng/expression_parser/parser_spec/0558
+ng/expression_parser/parser_spec/0556
 :error
 ===
-{{ a | b: (a | ) + | c }}
+{{ a | b: | c }}
 ---
 
 
@@ -2371,14 +2371,6 @@ ng/expression_parser/parser_spec/0690
 0:32 - 0:33         ">"
 
 ===
-ng/expression_parser/parser_spec/0700
-:error
-===
-<div *ngIf="name && {{name}}"></div>
----
-
-
-===
 ng/expression_parser/parser_spec/0781
 :error
 ===
@@ -2466,6 +2458,14 @@ ng/language-service/code_fixes_spec/0010
 0:15 - 0:17         "/>"
 
 ===
+ng/language-service/completions_spec/0021
+:error
+===
+{{((value) => value.)(foo)}}
+---
+
+
+===
 ng/language-service/completions_spec/0035
 :error
 ===
@@ -2503,6 +2503,14 @@ ng/language-service/completions_spec/0088
 0:10 - 0:13               identifier `dis`
 0:13 - 0:14             "]"
 0:14 - 0:15         ">"
+
+===
+ng/language-service/completions_spec/0090
+:error
+===
+<input (@)>
+---
+
 
 ===
 ng/language-service/completions_spec/0120
@@ -2559,14 +2567,6 @@ ng/language-service/get_outlining_spans_spec/0006
 3:29 - 3:30         "{"
 4:12 - 4:22         text `error body`
 5:10 - 5:11         "}"
-
-===
-ng/ml_parser/html_parser_spec/0048
-:error
-===
-<div foo="{{&amp;}}"></div>
----
-
 
 ===
 ng/ml_parser/html_parser_spec/0083
@@ -2764,10 +2764,10 @@ primary/80]="expr"/>
 
 
 ===
-ng/ml_parser/lexer_spec/0285
+ng/ml_parser/lexer_spec/0287
 :error
 ===
-@default never;
+@default never(expr);
 ---
 
 
@@ -2780,10 +2780,10 @@ ng/ml_parser/lexer_spec/0291
 
 
 ===
-ng/ml_parser/lexer_spec/0305
+ng/ml_parser/lexer_spec/0303
 :error
 ===
-@if (a === ") {hello}
+@if (a === b {hello}
 ---
 
 
@@ -3267,14 +3267,6 @@ ng/render3/r3_template_transform_spec/0060
 0:28 - 0:30         "</"
 0:30 - 0:33         tag_name `div`
 0:33 - 0:34         ">"
-
-===
-ng/render3/r3_template_transform_spec/0091
-:error
-===
-<div (@)="onAnimationEvent($event)"></div>
----
-
 
 ===
 ng/render3/r3_template_transform_spec/0097
