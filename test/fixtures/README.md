@@ -41,7 +41,7 @@ node scripts/fixtures/tree-gate.mjs --write         # record the trees of this b
 node scripts/fixtures/build-corpus.mjs              # regenerate the corpus tests and both reports
 ```
 
-`tree-gate.mjs --wasm <file>` compares the trees of another build with `trees/`.
+`tree-gate.mjs --wasm <file>` compares the trees of another build with `trees/`. `tree-gate.mjs --against <file>` groups what this build's trees have more or less of than the trees of the build in `<file>`, one line per kind of difference.
 
 ## Add templates
 
@@ -68,7 +68,7 @@ node scripts/fixtures/build-corpus.mjs
 |---|---|
 | `id` | Stable and unique: `<source prefix>/<file or set>/<index or name>`. |
 | `source` | One of `angular-spec`, `corpus`, `harness`, `shape`, `probe`, `matrix`, `extension`, `edit`. |
-| `origin` | Where the template came from: a path in this repository, a path in the Angular repository with its line, or a path in the work folder the probes were written in. |
+| `origin` | Where the template came from: a path in this repository or in the extension's, a path in the Angular repository with its line, or the file a probe was first written to, outside any repository. |
 | `also` | The other origins that gave the same text. |
 | `constructs` | The Angular and HTML constructs in the template. `coverage.md` lists every tag. |
 | `template` | The exact text. JSON escapes NUL and the other control characters. |
@@ -99,4 +99,4 @@ It picks a small set that still shows every (parent type, field, child type) edg
 
 ## Probe collectors
 
-`scripts/fixtures/probes/all.py` and `matrices.py` rebuild the `probe/r11` and `matrix` inputs from the work folder they were written in. They are kept for the record. The templates they produce are already in `templates/`.
+`scripts/fixtures/probes/all.py` and `matrices.py` collected the `probe/r11` and `matrix` templates from the files they were first written to. Those files are outside this repository, and the templates are already in `templates/`. The scripts stay as the record of how each list was read.

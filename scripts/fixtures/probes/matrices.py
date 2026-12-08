@@ -1,7 +1,7 @@
-"""Usage: python3 matrices.py <work folder> <out dir>
-Collects the council's round 3, 4 and 5 matrices from the work folder they were written in: Sol's
-cases.json, matrix.json and focused.json rows and its targeted and followup files, and Neon's case
-files. Writes each input as <out dir>/<matrix>/<name>.html. Add them to the fixtures with
+"""Usage: python3 matrices.py <source folder> <out dir>
+Collects the `matrix` templates from the folder they were first written in: the rows of each
+cases.json, matrix.json and focused.json, and the case files next to them. Writes each input as
+<out dir>/<matrix>/<name>.html. Add them to the fixtures with
     node scripts/fixtures/build-manifest.mjs html:matrix:matrix:<out dir>"""
 import glob, json, os, shutil, sys
 C, OUT = sys.argv[1] + '/council', sys.argv[2]

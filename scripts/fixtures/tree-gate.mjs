@@ -1,4 +1,4 @@
-// Usage: node scripts/fixtures/tree-gate.mjs [--write] [--wasm <file>] [--show <id>]
+// Usage: node scripts/fixtures/tree-gate.mjs [--write] [--wasm <file>] [--show <id>] [--against <file>]
 // Parses every template of test/fixtures/templates with a fresh WASM build of this checkout and
 // compares the full tree with test/fixtures/trees: the root error flag and the sha256 of the dump of
 // every node, named and unnamed, with its field, type, range and flags.
@@ -6,7 +6,8 @@
 //   --write        record the trees of this build
 //   --wasm <file>  compare another build
 //   --show <id>    print the dump of one template
-import { buildWasm, dump, parserFor, readSets, templates, treeRow, writeSets } from "./lib.mjs";
+//   --against <file>  group what the build has more or less of than the build in <file>
+import { buildWasm, dump, parserFor, readSets, templates, treeRow, typeOf, walk, writeSets } from "./lib.mjs";
 
 // One line per set and the ids that differ. A tree that has an error on both sides and a different
 // recovery counts as `err->err`.
@@ -30,10 +31,45 @@ export function treeGate(parser) {
 	return { ok: different.length === 0, summary: `${total - different.length} of ${total} trees match test/fixtures/trees`, lines, different };
 }
 
+// How often each (parent type, field, type, flags) node occurs in the tree of a template.
+function nodeCounts(parser, template) {
+	const tree = parser.parse(template);
+	const counts = new Map();
+	const parents = [];
+	walk(tree, (node, field, depth) => {
+		parents.length = depth;
+		const flags = (node.isMissing ? " MISSING" : "") + (node.isExtra ? " extra" : "") + (node.hasError ? " hasError" : "");
+		const key = `${parents[depth - 1] ?? "^"} > ${field ? `${field}:` : ""}${typeOf(node)}${flags}`;
+		counts.set(key, (counts.get(key) ?? 0) + 1);
+		parents.push(node.type);
+	});
+	tree.delete();
+	return counts;
+}
+
+// One line per kind of difference between two builds: the nodes `parser` has more of (+) or fewer
+// of (-) than `other`, how many templates differ that way, and one of them.
+export function families(parser, other) {
+	const kinds = new Map();
+	for (const { id, template } of templates()) {
+		const [now, before] = [nodeCounts(parser, template), nodeCounts(other, template)];
+		const changed = [...new Set([...now.keys(), ...before.keys()])]
+			.filter((key) => now.get(key) !== before.get(key))
+			.map((key) => `${(now.get(key) ?? 0) > (before.get(key) ?? 0) ? "+" : "-"}${key}`)
+			.sort();
+		if (!changed.length) continue;
+		const kind = kinds.get(changed.join("  ")) ?? { count: 0, example: id };
+		kinds.set(changed.join("  "), { ...kind, count: kind.count + 1 });
+	}
+	return [...kinds].sort(([, a], [, b]) => b.count - a.count).map(([kind, { count, example }]) => `${count} | ${kind.slice(0, 220)} | ${example}`);
+}
+
 if (import.meta.main) {
 	const flag = (name) => process.argv.includes(name) && (process.argv[process.argv.indexOf(name) + 1] ?? true);
 	const parser = await parserFor(flag("--wasm") || buildWasm());
-	if (flag("--show")) {
+	if (flag("--against")) {
+		console.log(families(parser, await parserFor(flag("--against"))).join("\n"));
+	} else if (flag("--show")) {
 		const row = templates().find(({ id }) => id === flag("--show"));
 		console.log(dump(parser.parse(row.template)));
 	} else if (flag("--write")) {

@@ -1,8 +1,7 @@
-"""Usage: python3 all.py <work folder> <out dir>
-Collects the probes of rounds 7 to 11 from the work folder they were written in: the council's probe
-files, the probe files each round's report names, and the text lists with their \\n, \\t, \\0 and
-\\xHH escapes (neon7 and trial write \\xHH as bytes). Writes each probe as <out dir>/<set>/<id>.html.
-Add them to the fixtures with
+"""Usage: python3 all.py <source folder> <out dir>
+Collects the `probe/r11` templates from the folder they were first written in: probe files, and
+text lists that hold one probe per line with \\n, \\t, \\0 and \\xHH escapes (two lists write \\xHH
+as bytes). Writes each probe as <out dir>/<set>/<id>.html. Add them to the fixtures with
     node scripts/fixtures/build-manifest.mjs html:probe:probe/r11:<out dir>"""
 import glob, os, re, shutil, sys
 WORK, OUT = sys.argv[1], sys.argv[2]
@@ -49,7 +48,6 @@ add_files('interpolation', glob.glob(WORK + '/scratch/interp-c7/probes/*.html'))
 X = WORK + '/scratch/r7x'
 for d in ['in', 'in5b', 'in67b', 'in8b', 'council', 'rx', 'nul', 'nul2', 'nul3', 'nul4', 'c4']:
     add_files('expressions-' + d, glob.glob(f'{X}/{d}/*.html'))
-# Round 8
 add_files('council-r2', glob.glob(V + '/r2/s*.html') + glob.glob(V + '/r2/g*.html') + glob.glob(V + '/r2/b1.html'))
 T8 = WORK + '/scratch/r8text'
 for f in ['repro', 'ns-all', 'style', 'style-edge', 'decl-nul', 'decl']:
@@ -60,7 +58,6 @@ for d in ['r8', 'r8g', 'r8e']:
     add_files('r8-expressions-' + d, glob.glob(f'{X}/{d}/*.html'))
 for d in ['probes', 'probes-mrg', 'probes-edge']:
     add_files('r8-interpolation-' + d, glob.glob(f'{WORK}/scratch/interp-r8/{d}/*.html'))
-# Round 9
 add_files('council-r3', glob.glob(V + '/r3/t*.html'))
 T9 = WORK + '/scratch/r9text'
 add_text('r9-text-ns-void', lines(f'{T8}/ns-void.txt', True))
@@ -68,11 +65,9 @@ for f in ['style', 'ns-end', 'cross', 'prefixed', 'skel', 'case', 'eof']:
     add_text('r9-text-' + f, lines(f'{T9}/{f}.txt', True))
 for d in ['r9', 'r9n']:
     add_files('r9-expressions-' + d, glob.glob(f'{X}/{d}/*.html'))
-# Round 10
 add_files('council-r4', glob.glob(V + '/r4/u*.html'))
 for f in ['all', 'prefix', 'attr']:
     add_text('r10-text-' + f, lines(f'{WORK}/scratch/r10text/{f}.txt', True))
-# Round 11
 add_files('council-r5', glob.glob(V + '/r5/v*.html'))
 T11 = WORK + '/scratch/r11text'
 for f in ['prefix', 'nbsp', 'x0e', 'extra']:
