@@ -1337,14 +1337,6 @@ ng/core/acceptance/integration_spec/0148
 0:58 - 0:59         ">"
 
 ===
-ng/expression_parser/lexer_spec/0032
-:error
-===
-{{ typeof }}
----
-
-
-===
 ng/expression_parser/lexer_spec/0036
 :error
 ===

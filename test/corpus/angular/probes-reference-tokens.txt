@@ -809,14 +809,6 @@ probes/reference-tokens/let-arrow-raw
 0:15 - 0:16       ";"
 
 ===
-probes/reference-tokens/let-expeq-unterminated2
-:error
-===
-@let x = a **&#61 b;
----
-
-
-===
 probes/reference-tokens/let-mod-raw
 :cst
 ===

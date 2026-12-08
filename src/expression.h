@@ -170,6 +170,98 @@ static bool scan_expr_number(TSLexer *lexer, int decode, int32_t first) {
   return true;
 }
 
+// Reads on from `c`, the character after a `(`, `[`, `{` or quote, to the end of that group or
+// string, and returns the character after it. A quote hides the brackets up to the next one.
+static int32_t skip_expr_group(TSLexer *lexer, int decode, int32_t open) {
+  bool is_ref;
+  int depth = is_quote(open) ? 0 : 1;
+  int32_t quote = depth ? 0 : open;
+  while (depth > 0 || quote) {
+    int32_t c = read_expr_char(lexer, decode, &is_ref);
+    if (c == END_OF_TEXT) {
+      return c;
+    }
+    if (quote) {
+      if (c == '\\') {
+        read_expr_char(lexer, decode, &is_ref);
+      } else if (c == quote) {
+        quote = 0;
+      }
+    } else if (is_quote(c)) {
+      quote = c;
+    } else if (c == '(' || c == '[' || c == '{') {
+      depth++;
+    } else if (c == ')' || c == ']' || c == '}') {
+      depth--;
+    }
+  }
+  return read_expr_char(lexer, decode, &is_ref);
+}
+
+// Whether `**` follows the operand of a unary operator. Called after `+`, `-`, `!`, `typeof` or
+// `void` where an operand starts, with `c` the character after it. Angular reads the operand as
+// more of these operators, a primary and its call chain, and reports a `**` right after it
+// (parseExponentiation, parsePrefix and parseCallChain in expression_parser/parser.ts). Text that
+// is no such operand gives false or an error of its own.
+static bool unary_operand_before_exponent(TSLexer *lexer, int decode, int32_t c) {
+  bool is_ref;
+  for (;;) {
+    while ((c >= 0 && c <= ' ') || c == 0xA0 || c == WHITESPACE_REFERENCE || c == '+' ||
+           c == '-' || c == '!') {
+      c = read_expr_char(lexer, decode, &is_ref);
+    }
+    if (c == '(' || c == '[' || c == '{' || is_quote(c)) {
+      c = skip_expr_group(lexer, decode, c);
+      break;
+    }
+    if (!is_identifier_part(c) && c != '.') {
+      return false;
+    }
+    // A name, or a number with its fraction and exponent. After `typeof` or `void` the operand
+    // goes on.
+    char word[6] = {0};
+    unsigned length = 0;
+    int32_t last = c;
+    while (is_identifier_part(c) ||
+           (is_digit(word[0]) && (c == '.' || ((last | 0x20) == 'e' && (c == '+' || c == '-'))))) {
+      if (length < sizeof(word)) {
+        word[length] = (char)c;
+      }
+      length++;
+      last = c;
+      c = read_expr_char(lexer, decode, &is_ref);
+    }
+    if (!(length == 6 && memcmp(word, "typeof", 6) == 0) &&
+        !(length == 4 && memcmp(word, "void", 4) == 0)) {
+      break;
+    }
+  }
+  for (;;) {
+    while ((c >= 0 && c <= ' ') || c == 0xA0 || c == WHITESPACE_REFERENCE) {
+      c = read_expr_char(lexer, decode, &is_ref);
+    }
+    if (c == '(' || c == '[' || c == '`') {
+      c = skip_expr_group(lexer, decode, c);
+    } else if (c == '.' || c == '?' || c == '!') {
+      int32_t operator = c;
+      c = read_expr_char(lexer, decode, &is_ref);
+      if (operator == '?' ? c != '.' : operator == '!' && c == '=') {
+        return false;
+      }
+      if (operator == '?') {
+        c = read_expr_char(lexer, decode, &is_ref);
+      }
+      while (operator != '!' && is_identifier_part(c)) {
+        c = read_expr_char(lexer, decode, &is_ref);
+      }
+    } else {
+      break;
+    }
+  }
+  return c == '*' && read_expr_char(lexer, decode, &is_ref) == '*' &&
+         read_expr_char(lexer, decode, &is_ref) != '=';
+}
+
 static enum TokenType match_expr_keyword(const Scanner *scanner, const char *word, unsigned len,
                                          const bool *valid_symbols) {
   static const struct {
@@ -263,7 +355,10 @@ static bool scan_expr_word(const Scanner *scanner, TSLexer *lexer, int decode, i
 
   enum TokenType kw = match_expr_keyword(scanner, word, len, valid_symbols);
   if (kw) {
-    lexer->result_symbol = kw;
+    bool unary = kw == EXPR_TYPEOF || kw == EXPR_VOID;
+    lexer->result_symbol = unary && unary_operand_before_exponent(lexer, decode, c)
+                               ? INVALID_EXPRESSION_CHARACTER
+                               : kw;
     return true;
   }
   // Where a value starts, which is where a number can stand, these keywords are no value
@@ -961,7 +1056,11 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
         return true;
       }
       if (have1) {
-        lexer->result_symbol = MULTI_OPS[i].s1;
+        // A unary operator stands where a number can, and one right before `**` is an error.
+        bool unary = (first == '+' || first == '-' || first == '!') && valid_symbols[EXPR_NUMBER];
+        lexer->result_symbol = unary && unary_operand_before_exponent(lexer, decode, c2)
+                                   ? INVALID_EXPRESSION_CHARACTER
+                                   : MULTI_OPS[i].s1;
         return true;
       }
       break;
