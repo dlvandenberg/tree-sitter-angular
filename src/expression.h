@@ -29,7 +29,7 @@ static inline bool in_decoded_expr(const Scanner *scanner) {
 // Returns END_OF_TEXT on EOF.
 // Note: when decode && lookahead == '&' and no valid reference follows, returns '&' only if
 // no characters after '&' were consumed (so caller's mark_end stays valid for backtracking).
-static int32_t read_expr_char(TSLexer *lexer, bool decode, bool *is_ref) {
+static int32_t read_expr_char_cut(TSLexer *lexer, bool decode, bool *is_ref, bool *cut) {
   *is_ref = false;
   if (lexer->eof(lexer)) {
     return END_OF_TEXT;
@@ -50,7 +50,13 @@ static int32_t read_expr_char(TSLexer *lexer, bool decode, bool *is_ref) {
     return OTHER_CHARACTER;
   }
   *is_ref = true;
+  *cut = ref.cut;
   return unwrap_ref_char(ref.character);
+}
+
+static int32_t read_expr_char(TSLexer *lexer, bool decode, bool *is_ref) {
+  bool cut = false;
+  return read_expr_char_cut(lexer, decode, is_ref, &cut);
 }
 
 // Whether `valid_symbols` has at least one token handled by scan_expression_token.
@@ -503,6 +509,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
   bool refs_only = false;
   bool unquoted_end = valid_symbols[EXPR_END] && scanner->attr_mode == ATTR_UNQUOTED;
   bool first_is_ref = false;
+  bool first_cut = false;
   int32_t first = END_OF_TEXT;
   bool raw_quote_start = false;
 
@@ -526,6 +533,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
         } else if (ref.terminated && ref.character != OTHER_CHARACTER) {
           first = unwrap_ref_char(ref.character);
           first_is_ref = true;
+          first_cut = ref.cut;
         } else {
           // Unknown or unterminated '&...': cannot start a decoded expression token.
           return false;
@@ -564,6 +572,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
             if (ref.terminated && ref.character != OTHER_CHARACTER) {
               first = unwrap_ref_char(ref.character);
               first_is_ref = true;
+              first_cut = ref.cut;
               break;
             }
             // Unknown/unterminated '&...' after whitespace prefix.
@@ -715,8 +724,10 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
       lexer->mark_end(lexer);
     }
     // Peek second decoded char for "//" or "/=".
-    int32_t c2 = read_expr_char(lexer, decode, &is_ref);
-    if (c2 == '/' && valid_symbols[EXPRESSION_COMMENT]) {
+    bool cut = first_cut;
+    int32_t c2 = read_expr_char_cut(lexer, decode, &is_ref, &cut);
+    // The binding parser finds an interpolation's comment in text where it decodes no "&#47a;".
+    if (c2 == '/' && valid_symbols[EXPRESSION_COMMENT] && !(cut && in_interpolation(scanner))) {
       if (in_interpolation(scanner) && !valid_symbols[INTERPOLATION_START]) {
         // Consume rest of interpolation comment up to "}}".
         TemplateLexer raw = {.interpolation = true,

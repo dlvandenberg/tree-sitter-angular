@@ -127,6 +127,9 @@ typedef struct {
   // they fit. An attribute value's '&' that no ';' ends is text, and the template lexer goes back to
   // read them after it (_consumeEntity).
   char name[sizeof("DiacriticalGrave")];
+  // Whether a digit that is not decimal follows the decimal digits after "&#", where the lexer
+  // decodes the reference and the parser, inside an interpolation, does not.
+  bool cut;
 } Reference;
 
 // Reads a character reference after its '&': a name, or '#', an optional 'x' and digits, then ';'.
@@ -176,6 +179,7 @@ static Reference read_reference(TSLexer *lexer, bool in_interpolation) {
   }
   consume(lexer);
   reference.terminated = true;
+  reference.cut = cut;
   // A name holds letters and digits, and digits sort before letters.
   reference.entity = length > 0 && (numeric ? hex_digits && (hex || name[0] <= '9') : name[0] > '9');
 
