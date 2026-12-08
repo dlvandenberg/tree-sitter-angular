@@ -80,7 +80,7 @@ export function constructorEdits() {
 	function add(label, template, from, to) {
 		const start = template.indexOf(from);
 		const row = (name, text, gone, insert) => rows.push({
-			id: `edit/round-11-constructor/${String(rows.length + 1).padStart(4, "0")}`,
+			id: `edit/constructor/${String(rows.length + 1).padStart(4, "0")}`,
 			origin: `scripts/fixtures/constructor-edits.mjs#${name}`,
 			template: text,
 			start,

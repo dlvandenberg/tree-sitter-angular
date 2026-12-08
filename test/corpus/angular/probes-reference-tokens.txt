@@ -1,5 +1,5 @@
 ===
-probe/r2/probes3/bindsq-ge-raw
+probes/reference-tokens/bindsq-ge-raw
 :cst
 ===
 <p [a]='a >= b'></p>
@@ -32,7 +32,7 @@ probe/r2/probes3/bindsq-ge-raw
 0:19 - 0:20         ">"
 
 ===
-probe/r2/probes3/defer-and-raw
+probes/reference-tokens/defer-and-raw
 :cst
 ===
 @defer (when a && b) {}
@@ -58,7 +58,7 @@ probe/r2/probes3/defer-and-raw
 0:22 - 0:23         "}"
 
 ===
-probe/r2/probes3/defer-arrow-raw
+probes/reference-tokens/defer-arrow-raw
 :cst
 ===
 @defer (when a => b) {}
@@ -83,7 +83,7 @@ probe/r2/probes3/defer-arrow-raw
 0:22 - 0:23         "}"
 
 ===
-probe/r2/probes3/defer-ne-raw
+probes/reference-tokens/defer-ne-raw
 :cst
 ===
 @defer (when a != b) {}
@@ -109,7 +109,7 @@ probe/r2/probes3/defer-ne-raw
 0:22 - 0:23         "}"
 
 ===
-probe/r2/probes3/defer-neg-raw
+probes/reference-tokens/defer-neg-raw
 :cst
 ===
 @defer (when -a) {}
@@ -134,7 +134,7 @@ probe/r2/probes3/defer-neg-raw
 0:18 - 0:19         "}"
 
 ===
-probe/r2/probes3/defer-qq-raw
+probes/reference-tokens/defer-qq-raw
 :cst
 ===
 @defer (when a ?? b) {}
@@ -160,7 +160,7 @@ probe/r2/probes3/defer-qq-raw
 0:22 - 0:23         "}"
 
 ===
-probe/r2/probes3/event-andeq-raw
+probes/reference-tokens/event-andeq-raw
 :cst
 ===
 <p (a)="a &&= b"></p>
@@ -192,7 +192,7 @@ probe/r2/probes3/event-andeq-raw
 0:20 - 0:21         ">"
 
 ===
-probe/r2/probes3/event-arrow-raw
+probes/reference-tokens/event-arrow-raw
 :cst
 ===
 <p (a)="a => b"></p>
@@ -224,7 +224,7 @@ probe/r2/probes3/event-arrow-raw
 0:19 - 0:20         ">"
 
 ===
-probe/r2/probes3/event-expeq-raw
+probes/reference-tokens/event-expeq-raw
 :cst
 ===
 <p (a)="a **= b"></p>
@@ -256,7 +256,7 @@ probe/r2/probes3/event-expeq-raw
 0:20 - 0:21         ">"
 
 ===
-probe/r2/probes3/event-modeq-raw
+probes/reference-tokens/event-modeq-raw
 :cst
 ===
 <p (a)="a %= b"></p>
@@ -288,7 +288,7 @@ probe/r2/probes3/event-modeq-raw
 0:19 - 0:20         ">"
 
 ===
-probe/r2/probes3/event-muleq-raw
+probes/reference-tokens/event-muleq-raw
 :cst
 ===
 <p (a)="a *= b"></p>
@@ -320,7 +320,7 @@ probe/r2/probes3/event-muleq-raw
 0:19 - 0:20         ">"
 
 ===
-probe/r2/probes3/event-oreq-raw
+probes/reference-tokens/event-oreq-raw
 :cst
 ===
 <p (a)="a ||= b"></p>
@@ -352,7 +352,7 @@ probe/r2/probes3/event-oreq-raw
 0:20 - 0:21         ">"
 
 ===
-probe/r2/probes3/event-subeq-raw
+probes/reference-tokens/event-subeq-raw
 :cst
 ===
 <p (a)="a -= b"></p>
@@ -384,7 +384,7 @@ probe/r2/probes3/event-subeq-raw
 0:19 - 0:20         ">"
 
 ===
-probe/r2/probes3/for-and-raw
+probes/reference-tokens/for-and-raw
 :cst
 ===
 @for (i of a && b; track i) {}
@@ -414,7 +414,7 @@ probe/r2/probes3/for-and-raw
 0:29 - 0:30         "}"
 
 ===
-probe/r2/probes3/for-arrowp-raw
+probes/reference-tokens/for-arrowp-raw
 :cst
 ===
 @for (i of (a, b) => a; track i) {}
@@ -448,7 +448,7 @@ probe/r2/probes3/for-arrowp-raw
 0:34 - 0:35         "}"
 
 ===
-probe/r2/probes3/for-expeq-unterminated2
+probes/reference-tokens/for-expeq-unterminated2
 :error
 ===
 @for (i of a **&#61 b; track i) {}
@@ -456,7 +456,7 @@ probe/r2/probes3/for-expeq-unterminated2
 
 
 ===
-probe/r2/probes3/for-neg-raw
+probes/reference-tokens/for-neg-raw
 :cst
 ===
 @for (i of -a; track i) {}
@@ -485,7 +485,7 @@ probe/r2/probes3/for-neg-raw
 0:25 - 0:26         "}"
 
 ===
-probe/r2/probes3/for-qq-raw
+probes/reference-tokens/for-qq-raw
 :cst
 ===
 @for (i of a ?? b; track i) {}
@@ -515,7 +515,7 @@ probe/r2/probes3/for-qq-raw
 0:29 - 0:30         "}"
 
 ===
-probe/r2/probes3/for-sub-raw
+probes/reference-tokens/for-sub-raw
 :cst
 ===
 @for (i of a - b; track i) {}
@@ -545,7 +545,7 @@ probe/r2/probes3/for-sub-raw
 0:28 - 0:29         "}"
 
 ===
-probe/r2/probes3/icu-and-raw
+probes/reference-tokens/icu-and-raw
 :cst
 ===
 {a && b, plural, =0 {x}}
@@ -571,7 +571,7 @@ probe/r2/probes3/icu-and-raw
 0:23 - 0:24       "}"
 
 ===
-probe/r2/probes3/icu-arrow-raw
+probes/reference-tokens/icu-arrow-raw
 :cst
 ===
 {a => b, plural, =0 {x}}
@@ -596,7 +596,7 @@ probe/r2/probes3/icu-arrow-raw
 0:23 - 0:24       "}"
 
 ===
-probe/r2/probes3/icu-ne2-raw
+probes/reference-tokens/icu-ne2-raw
 :cst
 ===
 {a !== b, plural, =0 {x}}
@@ -622,7 +622,7 @@ probe/r2/probes3/icu-ne2-raw
 0:24 - 0:25       "}"
 
 ===
-probe/r2/probes3/icu-neg-raw
+probes/reference-tokens/icu-neg-raw
 :cst
 ===
 {-a, plural, =0 {x}}
@@ -647,7 +647,7 @@ probe/r2/probes3/icu-neg-raw
 0:19 - 0:20       "}"
 
 ===
-probe/r2/probes3/icu-qdotcall-raw
+probes/reference-tokens/icu-qdotcall-raw
 :cst
 ===
 {a?.(b), plural, =0 {x}}
@@ -676,7 +676,7 @@ probe/r2/probes3/icu-qdotcall-raw
 0:23 - 0:24       "}"
 
 ===
-probe/r2/probes3/icu-qq-raw
+probes/reference-tokens/icu-qq-raw
 :cst
 ===
 {a ?? b, plural, =0 {x}}
@@ -702,7 +702,7 @@ probe/r2/probes3/icu-qq-raw
 0:23 - 0:24       "}"
 
 ===
-probe/r2/probes3/if-arrow-raw
+probes/reference-tokens/if-arrow-raw
 :cst
 ===
 @if (a => b) {}
@@ -725,7 +725,7 @@ probe/r2/probes3/if-arrow-raw
 0:14 - 0:15         "}"
 
 ===
-probe/r2/probes3/if-neg-raw
+probes/reference-tokens/if-neg-raw
 :cst
 ===
 @if (-a) {}
@@ -748,7 +748,7 @@ probe/r2/probes3/if-neg-raw
 0:10 - 0:11         "}"
 
 ===
-probe/r2/probes3/if-qq-raw
+probes/reference-tokens/if-qq-raw
 :cst
 ===
 @if (a ?? b) {}
@@ -772,7 +772,7 @@ probe/r2/probes3/if-qq-raw
 0:14 - 0:15         "}"
 
 ===
-probe/r2/probes3/let-arrow-raw
+probes/reference-tokens/let-arrow-raw
 :cst
 ===
 @let x = a => b;
@@ -793,7 +793,7 @@ probe/r2/probes3/let-arrow-raw
 0:15 - 0:16       ";"
 
 ===
-probe/r2/probes3/let-mod-raw
+probes/reference-tokens/let-mod-raw
 :cst
 ===
 @let x = a % b;
@@ -815,7 +815,7 @@ probe/r2/probes3/let-mod-raw
 0:14 - 0:15       ";"
 
 ===
-probe/r2/probes3/let-qq-raw
+probes/reference-tokens/let-qq-raw
 :cst
 ===
 @let x = a ?? b;
@@ -837,7 +837,7 @@ probe/r2/probes3/let-qq-raw
 0:15 - 0:16       ";"
 
 ===
-probe/r2/probes3/let-typeof-raw
+probes/reference-tokens/let-typeof-raw
 :cst
 ===
 @let x = typeof a;
@@ -858,7 +858,7 @@ probe/r2/probes3/let-typeof-raw
 0:17 - 0:18       ";"
 
 ===
-probe/r2/probes3/struct-and-raw
+probes/reference-tokens/struct-and-raw
 :cst
 ===
 <p *a="a && b"></p>
@@ -890,7 +890,7 @@ probe/r2/probes3/struct-and-raw
 0:18 - 0:19         ">"
 
 ===
-probe/r2/probes3/struct-arrow-raw
+probes/reference-tokens/struct-arrow-raw
 :cst
 ===
 <p *a="a => b"></p>
@@ -921,7 +921,7 @@ probe/r2/probes3/struct-arrow-raw
 0:18 - 0:19         ">"
 
 ===
-probe/r2/probes3/struct-neg-raw
+probes/reference-tokens/struct-neg-raw
 :cst
 ===
 <p *a="-a"></p>
@@ -952,7 +952,7 @@ probe/r2/probes3/struct-neg-raw
 0:14 - 0:15         ">"
 
 ===
-probe/r2/probes3/struct-qq-raw
+probes/reference-tokens/struct-qq-raw
 :cst
 ===
 <p *a="a ?? b"></p>
@@ -984,7 +984,7 @@ probe/r2/probes3/struct-qq-raw
 0:18 - 0:19         ">"
 
 ===
-probe/r2/probes3/structlet-add-raw
+probes/reference-tokens/structlet-add-raw
 :cst
 ===
 <p *a="let x of a + b"></p>
@@ -1020,7 +1020,7 @@ probe/r2/probes3/structlet-add-raw
 0:26 - 0:27         ">"
 
 ===
-probe/r2/probes3/structlet-and-raw
+probes/reference-tokens/structlet-and-raw
 :cst
 ===
 <p *a="let x of a && b"></p>
@@ -1056,7 +1056,7 @@ probe/r2/probes3/structlet-and-raw
 0:27 - 0:28         ">"
 
 ===
-probe/r2/probes3/structlet-arrow-raw
+probes/reference-tokens/structlet-arrow-raw
 :cst
 ===
 <p *a="let x of a => b"></p>
@@ -1091,7 +1091,7 @@ probe/r2/probes3/structlet-arrow-raw
 0:27 - 0:28         ">"
 
 ===
-probe/r2/probes3/structlet-not-raw
+probes/reference-tokens/structlet-not-raw
 :cst
 ===
 <p *a="let x of !a"></p>
@@ -1126,7 +1126,7 @@ probe/r2/probes3/structlet-not-raw
 0:23 - 0:24         ">"
 
 ===
-probe/r2/probes3/structlet-qq-raw
+probes/reference-tokens/structlet-qq-raw
 :cst
 ===
 <p *a="let x of a ?? b"></p>
@@ -1162,7 +1162,7 @@ probe/r2/probes3/structlet-qq-raw
 0:27 - 0:28         ">"
 
 ===
-probe/r2/probes3/structlet-tern-raw
+probes/reference-tokens/structlet-tern-raw
 :cst
 ===
 <p *a="let x of a ? b : c"></p>
@@ -1201,7 +1201,7 @@ probe/r2/probes3/structlet-tern-raw
 0:30 - 0:31         ">"
 
 ===
-probe/r2/probes3/unq-neg-raw
+probes/reference-tokens/unq-neg-raw
 :cst
 ===
 <p [a]=-a></p>
@@ -1231,7 +1231,7 @@ probe/r2/probes3/unq-neg-raw
 0:13 - 0:14         ">"
 
 ===
-probe/r2/probes3/unq-qq-raw
+probes/reference-tokens/unq-qq-raw
 :cst
 ===
 <p [a]=a??b></p>

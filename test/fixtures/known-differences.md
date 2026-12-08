@@ -16,89 +16,89 @@ A cause is Angular's first error message without its names, numbers and source t
 
 ### ERROR in document (83)
 
-- `matrix/neon-r4-cases/040-style-attr-rx-sol` `<style title=\"{{ /a&sol;b/ }}\"></style>`
-- `probe/r11/attributes-limits/13` `{n, a}b, x {y}}`
-- `probe/r2/probes/defer-end-cmt-c1` `@defer (when a \u0001// c) {}`
-- `probe/r2/probes/defer-end-cmt-c8` `@defer (when a \b // c) {}`
-- `probe/r2/probes/defer-end-pre-c1` `@defer (when \u0001a) {}`
-- `probe/r2/probes/defer-tsub-c1-0` `@defer (when \u0060${a\u0001}\u0060) {}`
-- `probe/r2/probes/defer-tsub-c8-0` `@defer (when \u0060${a\b }\u0060) {}`
-- `probe/r2/probes/defer-tsub-nul-0` `@defer (when \u0060${a\u0000}\u0060) {}`
-- `probe/r2/probes/for-end-cmt-c1` `@for (i of a \u0001// c; track i) {}`
-- `probe/r2/probes/for-end-cmt-c8` `@for (i of a \b // c; track i) {}`
-- `probe/r2/probes/for-end-pre-c1` `@for (i of \u0001a; track i) {}`
-- `probe/r2/probes/for-end-pre-c8` `@for (i of \b a; track i) {}`
-- `probe/r2/probes/for-end-prestr-c1` `@for (i of \u0001's'; track i) {}`
-- `probe/r2/probes/for-end-prestr-c8` `@for (i of \b 's'; track i) {}`
-- `probe/r2/probes/for-rbrace-c1-0` `@for (i of {a: 1\u0001}; track i) {}`
-- `probe/r2/probes/for-rbrace-c8-0` `@for (i of {a: 1\b }; track i) {}`
-- `probe/r2/probes/for-rbrack-c1-0` `@for (i of [a\u0001]; track i) {}`
-- `probe/r2/probes/for-rbrack-c8-0` `@for (i of [a\b ]; track i) {}`
-- `probe/r2/probes/for-tsub-c1-0` `@for (i of \u0060${a\u0001}\u0060; track i) {}`
-- `probe/r2/probes/for-tsub-c8-0` `@for (i of \u0060${a\b }\u0060; track i) {}`
-- `probe/r2/probes/for-tsub-nul-0` `@for (i of \u0060${a\u0000}\u0060; track i) {}`
-- `probe/r2/probes/icu-end-cmt-c1` `{a \u0001// c, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-cmt-c8` `{a \b // c, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-cmt-nul` `{a \u0000// c, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-pre-c1` `{\u0001a, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-pre-c8` `{\b a, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-pre-nul` `{\u0000a, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-prestr-c1` `{\u0001's', plural, =0 {x}}`
-- `probe/r2/probes/icu-end-prestr-c8` `{\b 's', plural, =0 {x}}`
-- `probe/r2/probes/icu-end-prestr-nul` `{\u0000's', plural, =0 {x}}`
-- `probe/r2/probes/icu-rbrack-c1-0` `{[a\u0001], plural, =0 {x}}`
-- `probe/r2/probes/icu-rbrack-c8-0` `{[a\b ], plural, =0 {x}}`
-- `probe/r2/probes/icu-rbrack-nul-0` `{[a\u0000], plural, =0 {x}}`
-- `probe/r2/probes/icu-tsub-c1-0` `{\u0060${a\u0001}\u0060, plural, =0 {x}}`
-- `probe/r2/probes/icu-tsub-c8-0` `{\u0060${a\b }\u0060, plural, =0 {x}}`
-- `probe/r2/probes/icu-tsub-nul-0` `{\u0060${a\u0000}\u0060, plural, =0 {x}}`
-- `probe/r2/probes/if-end-cmt-c1` `@if (a \u0001// c) {}`
-- `probe/r2/probes/if-end-cmt-c8` `@if (a \b // c) {}`
-- `probe/r2/probes/if-end-pre-c1` `@if (\u0001a) {}`
-- `probe/r2/probes/if-end-pre-c8` `@if (\b a) {}`
-- `probe/r2/probes/if-end-prestr-c1` `@if (\u0001's') {}`
-- `probe/r2/probes/if-end-prestr-c8` `@if (\b 's') {}`
-- `probe/r2/probes/if-rbrace-c1-0` `@if ({a: 1\u0001}) {}`
-- `probe/r2/probes/if-rbrace-c8-0` `@if ({a: 1\b }) {}`
-- `probe/r2/probes/if-rbrack-c1-0` `@if ([a\u0001]) {}`
-- `probe/r2/probes/if-rbrack-c8-0` `@if ([a\b ]) {}`
-- `probe/r2/probes/if-tsub-c1-0` `@if (\u0060${a\u0001}\u0060) {}`
-- `probe/r2/probes/if-tsub-c8-0` `@if (\u0060${a\b }\u0060) {}`
-- `probe/r2/probes/if-tsub-nul-0` `@if (\u0060${a\u0000}\u0060) {}`
-- `probe/r2/probes/let-end-cmt-c1` `@let x = a \u0001// c;`
-- `probe/r2/probes/let-end-cmt-c8` `@let x = a \b // c;`
-- `probe/r2/probes/let-end-pre-c1` `@let x = \u0001a;`
-- `probe/r2/probes/let-end-pre-c8` `@let x = \b a;`
-- `probe/r2/probes/let-end-prestr-c1` `@let x = \u0001's';`
-- `probe/r2/probes/let-end-prestr-c8` `@let x = \b 's';`
-- `probe/r2/probes/let-rbrace-c1-0` `@let x = {a: 1\u0001};`
-- `probe/r2/probes/let-rbrace-c8-0` `@let x = {a: 1\b };`
-- `probe/r2/probes/let-rbrack-c1-0` `@let x = [a\u0001];`
-- `probe/r2/probes/let-rbrack-c8-0` `@let x = [a\b ];`
-- `probe/r2/probes/let-tsub-c1-0` `@let x = \u0060${a\u0001}\u0060;`
-- `probe/r2/probes/let-tsub-c8-0` `@let x = \u0060${a\b }\u0060;`
-- `probe/r2/probes/let-tsub-nul-0` `@let x = \u0060${a\u0000}\u0060;`
-- `probe/r2/probes/switch-end-cmt-c1` `@switch (a \u0001// c) {}`
-- `probe/r2/probes/switch-end-cmt-c8` `@switch (a \b // c) {}`
-- `probe/r2/probes/switch-end-pre-c1` `@switch (\u0001a) {}`
-- `probe/r2/probes/switch-end-pre-c8` `@switch (\b a) {}`
-- `probe/r2/probes/switch-end-prestr-c1` `@switch (\u0001's') {}`
-- `probe/r2/probes/switch-end-prestr-c8` `@switch (\b 's') {}`
-- `probe/r2/probes/switch-rbrace-c1-0` `@switch ({a: 1\u0001}) {}`
-- `probe/r2/probes/switch-rbrace-c8-0` `@switch ({a: 1\b }) {}`
-- `probe/r2/probes/switch-rbrack-c1-0` `@switch ([a\u0001]) {}`
-- `probe/r2/probes/switch-rbrack-c8-0` `@switch ([a\b ]) {}`
-- `probe/r2/probes/switch-tsub-c1-0` `@switch (\u0060${a\u0001}\u0060) {}`
-- `probe/r2/probes/switch-tsub-c8-0` `@switch (\u0060${a\b }\u0060) {}`
-- `probe/r2/probes/switch-tsub-nul-0` `@switch (\u0060${a\u0000}\u0060) {}`
-- `probe/r2/probes2/other-03` `@if (// c) {}`
-- `probe/r2/probes3/for-cmtonly-raw` `@for (i of // c; track i) {}`
-- `probe/r2/probes3/icu-cmtonly-raw` `{// c, plural, =0 {x}}`
-- `probe/r2/probes3/icu-regexin-all` `{/a&amp;b/, plural, =0 {x}}`
-- `probe/r2/probes3/icu-regexin-dec0` `{/a&#38;b/, plural, =0 {x}}`
-- `probe/r2/probes3/icu-regexin-hex0` `{/a&#x26;b/, plural, =0 {x}}`
-- `probe/r2/probes3/icu-regexin-junk0` `{/a&#38a;b/, plural, =0 {x}}`
-- `probe/r2/probes3/icu-regexin-zero0` `{/a&#0038;b/, plural, =0 {x}}`
+- `matrix/styles-and-namespaces/040-style-attr-rx-slash` `<style title=\"{{ /a&sol;b/ }}\"></style>`
+- `probes/block-parameter-comments/other-03` `@if (// c) {}`
+- `probes/closers-after-references/defer-end-cmt-c1` `@defer (when a \u0001// c) {}`
+- `probes/closers-after-references/defer-end-cmt-c8` `@defer (when a \b // c) {}`
+- `probes/closers-after-references/defer-end-pre-c1` `@defer (when \u0001a) {}`
+- `probes/closers-after-references/defer-tsub-c1-0` `@defer (when \u0060${a\u0001}\u0060) {}`
+- `probes/closers-after-references/defer-tsub-c8-0` `@defer (when \u0060${a\b }\u0060) {}`
+- `probes/closers-after-references/defer-tsub-nul-0` `@defer (when \u0060${a\u0000}\u0060) {}`
+- `probes/closers-after-references/for-end-cmt-c1` `@for (i of a \u0001// c; track i) {}`
+- `probes/closers-after-references/for-end-cmt-c8` `@for (i of a \b // c; track i) {}`
+- `probes/closers-after-references/for-end-pre-c1` `@for (i of \u0001a; track i) {}`
+- `probes/closers-after-references/for-end-pre-c8` `@for (i of \b a; track i) {}`
+- `probes/closers-after-references/for-end-prestr-c1` `@for (i of \u0001's'; track i) {}`
+- `probes/closers-after-references/for-end-prestr-c8` `@for (i of \b 's'; track i) {}`
+- `probes/closers-after-references/for-rbrace-c1-0` `@for (i of {a: 1\u0001}; track i) {}`
+- `probes/closers-after-references/for-rbrace-c8-0` `@for (i of {a: 1\b }; track i) {}`
+- `probes/closers-after-references/for-rbrack-c1-0` `@for (i of [a\u0001]; track i) {}`
+- `probes/closers-after-references/for-rbrack-c8-0` `@for (i of [a\b ]; track i) {}`
+- `probes/closers-after-references/for-tsub-c1-0` `@for (i of \u0060${a\u0001}\u0060; track i) {}`
+- `probes/closers-after-references/for-tsub-c8-0` `@for (i of \u0060${a\b }\u0060; track i) {}`
+- `probes/closers-after-references/for-tsub-nul-0` `@for (i of \u0060${a\u0000}\u0060; track i) {}`
+- `probes/closers-after-references/icu-end-cmt-c1` `{a \u0001// c, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-cmt-c8` `{a \b // c, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-cmt-nul` `{a \u0000// c, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-pre-c1` `{\u0001a, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-pre-c8` `{\b a, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-pre-nul` `{\u0000a, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-prestr-c1` `{\u0001's', plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-prestr-c8` `{\b 's', plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-prestr-nul` `{\u0000's', plural, =0 {x}}`
+- `probes/closers-after-references/icu-rbrack-c1-0` `{[a\u0001], plural, =0 {x}}`
+- `probes/closers-after-references/icu-rbrack-c8-0` `{[a\b ], plural, =0 {x}}`
+- `probes/closers-after-references/icu-rbrack-nul-0` `{[a\u0000], plural, =0 {x}}`
+- `probes/closers-after-references/icu-tsub-c1-0` `{\u0060${a\u0001}\u0060, plural, =0 {x}}`
+- `probes/closers-after-references/icu-tsub-c8-0` `{\u0060${a\b }\u0060, plural, =0 {x}}`
+- `probes/closers-after-references/icu-tsub-nul-0` `{\u0060${a\u0000}\u0060, plural, =0 {x}}`
+- `probes/closers-after-references/if-end-cmt-c1` `@if (a \u0001// c) {}`
+- `probes/closers-after-references/if-end-cmt-c8` `@if (a \b // c) {}`
+- `probes/closers-after-references/if-end-pre-c1` `@if (\u0001a) {}`
+- `probes/closers-after-references/if-end-pre-c8` `@if (\b a) {}`
+- `probes/closers-after-references/if-end-prestr-c1` `@if (\u0001's') {}`
+- `probes/closers-after-references/if-end-prestr-c8` `@if (\b 's') {}`
+- `probes/closers-after-references/if-rbrace-c1-0` `@if ({a: 1\u0001}) {}`
+- `probes/closers-after-references/if-rbrace-c8-0` `@if ({a: 1\b }) {}`
+- `probes/closers-after-references/if-rbrack-c1-0` `@if ([a\u0001]) {}`
+- `probes/closers-after-references/if-rbrack-c8-0` `@if ([a\b ]) {}`
+- `probes/closers-after-references/if-tsub-c1-0` `@if (\u0060${a\u0001}\u0060) {}`
+- `probes/closers-after-references/if-tsub-c8-0` `@if (\u0060${a\b }\u0060) {}`
+- `probes/closers-after-references/if-tsub-nul-0` `@if (\u0060${a\u0000}\u0060) {}`
+- `probes/closers-after-references/let-end-cmt-c1` `@let x = a \u0001// c;`
+- `probes/closers-after-references/let-end-cmt-c8` `@let x = a \b // c;`
+- `probes/closers-after-references/let-end-pre-c1` `@let x = \u0001a;`
+- `probes/closers-after-references/let-end-pre-c8` `@let x = \b a;`
+- `probes/closers-after-references/let-end-prestr-c1` `@let x = \u0001's';`
+- `probes/closers-after-references/let-end-prestr-c8` `@let x = \b 's';`
+- `probes/closers-after-references/let-rbrace-c1-0` `@let x = {a: 1\u0001};`
+- `probes/closers-after-references/let-rbrace-c8-0` `@let x = {a: 1\b };`
+- `probes/closers-after-references/let-rbrack-c1-0` `@let x = [a\u0001];`
+- `probes/closers-after-references/let-rbrack-c8-0` `@let x = [a\b ];`
+- `probes/closers-after-references/let-tsub-c1-0` `@let x = \u0060${a\u0001}\u0060;`
+- `probes/closers-after-references/let-tsub-c8-0` `@let x = \u0060${a\b }\u0060;`
+- `probes/closers-after-references/let-tsub-nul-0` `@let x = \u0060${a\u0000}\u0060;`
+- `probes/closers-after-references/switch-end-cmt-c1` `@switch (a \u0001// c) {}`
+- `probes/closers-after-references/switch-end-cmt-c8` `@switch (a \b // c) {}`
+- `probes/closers-after-references/switch-end-pre-c1` `@switch (\u0001a) {}`
+- `probes/closers-after-references/switch-end-pre-c8` `@switch (\b a) {}`
+- `probes/closers-after-references/switch-end-prestr-c1` `@switch (\u0001's') {}`
+- `probes/closers-after-references/switch-end-prestr-c8` `@switch (\b 's') {}`
+- `probes/closers-after-references/switch-rbrace-c1-0` `@switch ({a: 1\u0001}) {}`
+- `probes/closers-after-references/switch-rbrace-c8-0` `@switch ({a: 1\b }) {}`
+- `probes/closers-after-references/switch-rbrack-c1-0` `@switch ([a\u0001]) {}`
+- `probes/closers-after-references/switch-rbrack-c8-0` `@switch ([a\b ]) {}`
+- `probes/closers-after-references/switch-tsub-c1-0` `@switch (\u0060${a\u0001}\u0060) {}`
+- `probes/closers-after-references/switch-tsub-c8-0` `@switch (\u0060${a\b }\u0060) {}`
+- `probes/closers-after-references/switch-tsub-nul-0` `@switch (\u0060${a\u0000}\u0060) {}`
+- `probes/reference-tokens/for-cmtonly-raw` `@for (i of // c; track i) {}`
+- `probes/reference-tokens/icu-cmtonly-raw` `{// c, plural, =0 {x}}`
+- `probes/reference-tokens/icu-regexin-all` `{/a&amp;b/, plural, =0 {x}}`
+- `probes/reference-tokens/icu-regexin-dec0` `{/a&#38;b/, plural, =0 {x}}`
+- `probes/reference-tokens/icu-regexin-hex0` `{/a&#x26;b/, plural, =0 {x}}`
+- `probes/reference-tokens/icu-regexin-junk0` `{/a&#38a;b/, plural, =0 {x}}`
+- `probes/reference-tokens/icu-regexin-zero0` `{/a&#0038;b/, plural, =0 {x}}`
+- `probes/attribute-name-limits/13` `{n, a}b, x {y}}`
 
 ### ERROR in start_tag (48)
 
@@ -113,213 +113,213 @@ A cause is Angular's first error message without its names, numbers and source t
 - `ng/language-service/code_fixes_spec/0004` `<input ([ngModel])=\"title\">`
 - `ng/language-service/code_fixes_spec/0005` `<input ([ngModel])=\"title\"><input ([value])=\"title\">`
 - `ng/language-service/completions_spec/0084` `<li *>`
-- `matrix/neon-cases/r2-n5b` `<div (my@event)=\"go()\"></div>`
-- `matrix/neon-r4-cases/054-style-attr-binding-apos` `<style [title]=\"'a&apos;b'\"></style>`
-- `matrix/sol-r4-followup/nonbindable-bindings` `<div ngNonBindable><button [foo]=\"not an Angular expression\" (click)=\"some { text\">Press</button></d`
-- `matrix/sol-r4/bind-012` `<div [class.[[[[[[deep]]]]]]]=\"v\"></div>`
-- `matrix/sol-r4/bind-022` `<div ([a])=\"v\"></div>`
-- `matrix/sol-r4/bind-031` `<div [style.margin-top.some+unit]=\"v\"></div>`
-- `matrix/sol-r4/bind-048` `<div (.click)=\"v\"></div>`
-- `matrix/sol-r4/bind-050` `<div [data-foo/bar]=\"v\"></div>`
-- `matrix/sol-r4/bind-051` `<div [x!]=\"v\"></div>`
-- `matrix/sol-r4/bind-052` `<div [data.??]=\"v\"></div>`
-- `matrix/sol-r4/event-special` `<x-counter (foo!bar)=\"h()\" [screen/foo]=\"state\"></x-counter>`
-- `matrix/sol-r4/style-bracketed-plus` `<div [style.width.foo+bar]=\"size\"></div>`
-- `probe/r11/attributes-limits/10` `<b a=\"1\")c=\"2\"></b>`
-- `probe/r11/attributes-limits/6` `<b [a:.b]=\"v\"></b>`
-- `probe/r11/council-r2/g7` `<div [attr.a@b]=\"1\"></div>`
-- `probe/r2/probes/unq-end-prestr-ce` `<p [a]=\u000e's'></p>`
-- `probe/r2/probes/unq-rbrack-c1-0` `<p [a]=[a\u0001]></p>`
-- `probe/r2/probes/unq-rbrack-c8-0` `<p [a]=[a\b]></p>`
-- `probe/r2/probes/unq-rbrack-d9-0` `<p [a]=[a&#9;]></p>`
-- `probe/r2/probes/unq-rbrack-nbsp-0` `<p [a]=[a&nbsp;]></p>`
-- `probe/r2/probes/unq-rbrack-tab-0` `<p [a]=[a&Tab;]></p>`
-- `probe/r2/probes/unq-rbrack-x20-0` `<p [a]=[a&#x20;]></p>`
-- `probe/r2/probes3/struct-cmtonly-all` `<p *a=\"&sol;&sol; c\"></p>`
-- `probe/r2/probes3/struct-cmtonly-dec0` `<p *a=\"&#47;/ c\"></p>`
-- `probe/r2/probes3/struct-cmtonly-dec1` `<p *a=\"/&#47; c\"></p>`
-- `probe/r2/probes3/struct-cmtonly-hex0` `<p *a=\"&#x2f;/ c\"></p>`
-- `probe/r2/probes3/struct-cmtonly-hex1` `<p *a=\"/&#x2f; c\"></p>`
-- `probe/r2/probes3/struct-cmtonly-junk0` `<p *a=\"&#47a;/ c\"></p>`
-- `probe/r2/probes3/struct-cmtonly-junk1` `<p *a=\"/&#47a; c\"></p>`
-- `probe/r2/probes3/struct-cmtonly-name0` `<p *a=\"&sol;/ c\"></p>`
-- `probe/r2/probes3/struct-cmtonly-name1` `<p *a=\"/&sol; c\"></p>`
-- `probe/r2/probes3/struct-cmtonly-raw` `<p *a=\"// c\"></p>`
-- `probe/r2/probes3/struct-cmtonly-zero0` `<p *a=\"&#0047;/ c\"></p>`
-- `probe/r2/probes3/struct-cmtonly-zero1` `<p *a=\"/&#0047; c\"></p>`
-- `probe/r2/probes3/unq-arr-raw` `<p [a]=[1,2]></p>`
-- `probe/r2/probes3/unq-cmt-all` `<p [a]=a&sol;&sol;c></p>`
-- `probe/r2/probes3/unq-cmtonly-all` `<p [a]=&sol;&sol;c></p>`
+- `matrix/reference-decoding/n5b` `<div (my@event)=\"go()\"></div>`
+- `matrix/styles-and-namespaces/054-style-attr-binding-apos` `<style [title]=\"'a&apos;b'\"></style>`
+- `matrix/contexts-followup/nonbindable-bindings` `<div ngNonBindable><button [foo]=\"not an Angular expression\" (click)=\"some { text\">Press</button></d`
+- `matrix/contexts/bind-012` `<div [class.[[[[[[deep]]]]]]]=\"v\"></div>`
+- `matrix/contexts/bind-022` `<div ([a])=\"v\"></div>`
+- `matrix/contexts/bind-031` `<div [style.margin-top.some+unit]=\"v\"></div>`
+- `matrix/contexts/bind-048` `<div (.click)=\"v\"></div>`
+- `matrix/contexts/bind-050` `<div [data-foo/bar]=\"v\"></div>`
+- `matrix/contexts/bind-051` `<div [x!]=\"v\"></div>`
+- `matrix/contexts/bind-052` `<div [data.??]=\"v\"></div>`
+- `matrix/contexts/event-special` `<x-counter (foo!bar)=\"h()\" [screen/foo]=\"state\"></x-counter>`
+- `matrix/contexts/style-bracketed-plus` `<div [style.width.foo+bar]=\"size\"></div>`
+- `probes/closers-after-references/unq-end-prestr-ce` `<p [a]=\u000e's'></p>`
+- `probes/closers-after-references/unq-rbrack-c1-0` `<p [a]=[a\u0001]></p>`
+- `probes/closers-after-references/unq-rbrack-c8-0` `<p [a]=[a\b]></p>`
+- `probes/closers-after-references/unq-rbrack-d9-0` `<p [a]=[a&#9;]></p>`
+- `probes/closers-after-references/unq-rbrack-nbsp-0` `<p [a]=[a&nbsp;]></p>`
+- `probes/closers-after-references/unq-rbrack-tab-0` `<p [a]=[a&Tab;]></p>`
+- `probes/closers-after-references/unq-rbrack-x20-0` `<p [a]=[a&#x20;]></p>`
+- `probes/reference-tokens/struct-cmtonly-all` `<p *a=\"&sol;&sol; c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-dec0` `<p *a=\"&#47;/ c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-dec1` `<p *a=\"/&#47; c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-hex0` `<p *a=\"&#x2f;/ c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-hex1` `<p *a=\"/&#x2f; c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-junk0` `<p *a=\"&#47a;/ c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-junk1` `<p *a=\"/&#47a; c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-name0` `<p *a=\"&sol;/ c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-name1` `<p *a=\"/&sol; c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-raw` `<p *a=\"// c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-zero0` `<p *a=\"&#0047;/ c\"></p>`
+- `probes/reference-tokens/struct-cmtonly-zero1` `<p *a=\"/&#0047; c\"></p>`
+- `probes/reference-tokens/unq-arr-raw` `<p [a]=[1,2]></p>`
+- `probes/reference-tokens/unq-cmt-all` `<p [a]=a&sol;&sol;c></p>`
+- `probes/reference-tokens/unq-cmtonly-all` `<p [a]=&sol;&sol;c></p>`
+- `probes/attribute-name-limits/10` `<b a=\"1\")c=\"2\"></b>`
+- `probes/attribute-name-limits/6` `<b [a:.b]=\"v\"></b>`
+- `probes/references-and-styles/g7` `<div [attr.a@b]=\"1\"></div>`
 
 ### MISSING ">" in start_tag (28)
 
-- `probe/r2/probes/unq-rbrack-c1-1` `<p [a]=[a\u0001&#93;></p>`
-- `probe/r2/probes/unq-rbrack-c1-2` `<p [a]=[a\u0001&#x5d;></p>`
-- `probe/r2/probes/unq-rbrack-c1-3` `<p [a]=[a\u0001&rbrack;></p>`
-- `probe/r2/probes/unq-rbrack-c1-4` `<p [a]=[a\u0001&rsqb;></p>`
-- `probe/r2/probes/unq-rbrack-c8-1` `<p [a]=[a\b&#93;></p>`
-- `probe/r2/probes/unq-rbrack-c8-2` `<p [a]=[a\b&#x5d;></p>`
-- `probe/r2/probes/unq-rbrack-c8-3` `<p [a]=[a\b&rbrack;></p>`
-- `probe/r2/probes/unq-rbrack-c8-4` `<p [a]=[a\b&rsqb;></p>`
-- `probe/r2/probes/unq-rbrack-d9-1` `<p [a]=[a&#9;&#93;></p>`
-- `probe/r2/probes/unq-rbrack-d9-2` `<p [a]=[a&#9;&#x5d;></p>`
-- `probe/r2/probes/unq-rbrack-d9-3` `<p [a]=[a&#9;&rbrack;></p>`
-- `probe/r2/probes/unq-rbrack-d9-4` `<p [a]=[a&#9;&rsqb;></p>`
-- `probe/r2/probes/unq-rbrack-nbsp-1` `<p [a]=[a&nbsp;&#93;></p>`
-- `probe/r2/probes/unq-rbrack-nbsp-2` `<p [a]=[a&nbsp;&#x5d;></p>`
-- `probe/r2/probes/unq-rbrack-nbsp-3` `<p [a]=[a&nbsp;&rbrack;></p>`
-- `probe/r2/probes/unq-rbrack-nbsp-4` `<p [a]=[a&nbsp;&rsqb;></p>`
-- `probe/r2/probes/unq-rbrack-none-1` `<p [a]=[a&#93;></p>`
-- `probe/r2/probes/unq-rbrack-none-2` `<p [a]=[a&#x5d;></p>`
-- `probe/r2/probes/unq-rbrack-none-3` `<p [a]=[a&rbrack;></p>`
-- `probe/r2/probes/unq-rbrack-none-4` `<p [a]=[a&rsqb;></p>`
-- `probe/r2/probes/unq-rbrack-tab-1` `<p [a]=[a&Tab;&#93;></p>`
-- `probe/r2/probes/unq-rbrack-tab-2` `<p [a]=[a&Tab;&#x5d;></p>`
-- `probe/r2/probes/unq-rbrack-tab-3` `<p [a]=[a&Tab;&rbrack;></p>`
-- `probe/r2/probes/unq-rbrack-tab-4` `<p [a]=[a&Tab;&rsqb;></p>`
-- `probe/r2/probes/unq-rbrack-x20-1` `<p [a]=[a&#x20;&#93;></p>`
-- `probe/r2/probes/unq-rbrack-x20-2` `<p [a]=[a&#x20;&#x5d;></p>`
-- `probe/r2/probes/unq-rbrack-x20-3` `<p [a]=[a&#x20;&rbrack;></p>`
-- `probe/r2/probes/unq-rbrack-x20-4` `<p [a]=[a&#x20;&rsqb;></p>`
+- `probes/closers-after-references/unq-rbrack-c1-1` `<p [a]=[a\u0001&#93;></p>`
+- `probes/closers-after-references/unq-rbrack-c1-2` `<p [a]=[a\u0001&#x5d;></p>`
+- `probes/closers-after-references/unq-rbrack-c1-3` `<p [a]=[a\u0001&rbrack;></p>`
+- `probes/closers-after-references/unq-rbrack-c1-4` `<p [a]=[a\u0001&rsqb;></p>`
+- `probes/closers-after-references/unq-rbrack-c8-1` `<p [a]=[a\b&#93;></p>`
+- `probes/closers-after-references/unq-rbrack-c8-2` `<p [a]=[a\b&#x5d;></p>`
+- `probes/closers-after-references/unq-rbrack-c8-3` `<p [a]=[a\b&rbrack;></p>`
+- `probes/closers-after-references/unq-rbrack-c8-4` `<p [a]=[a\b&rsqb;></p>`
+- `probes/closers-after-references/unq-rbrack-d9-1` `<p [a]=[a&#9;&#93;></p>`
+- `probes/closers-after-references/unq-rbrack-d9-2` `<p [a]=[a&#9;&#x5d;></p>`
+- `probes/closers-after-references/unq-rbrack-d9-3` `<p [a]=[a&#9;&rbrack;></p>`
+- `probes/closers-after-references/unq-rbrack-d9-4` `<p [a]=[a&#9;&rsqb;></p>`
+- `probes/closers-after-references/unq-rbrack-nbsp-1` `<p [a]=[a&nbsp;&#93;></p>`
+- `probes/closers-after-references/unq-rbrack-nbsp-2` `<p [a]=[a&nbsp;&#x5d;></p>`
+- `probes/closers-after-references/unq-rbrack-nbsp-3` `<p [a]=[a&nbsp;&rbrack;></p>`
+- `probes/closers-after-references/unq-rbrack-nbsp-4` `<p [a]=[a&nbsp;&rsqb;></p>`
+- `probes/closers-after-references/unq-rbrack-none-1` `<p [a]=[a&#93;></p>`
+- `probes/closers-after-references/unq-rbrack-none-2` `<p [a]=[a&#x5d;></p>`
+- `probes/closers-after-references/unq-rbrack-none-3` `<p [a]=[a&rbrack;></p>`
+- `probes/closers-after-references/unq-rbrack-none-4` `<p [a]=[a&rsqb;></p>`
+- `probes/closers-after-references/unq-rbrack-tab-1` `<p [a]=[a&Tab;&#93;></p>`
+- `probes/closers-after-references/unq-rbrack-tab-2` `<p [a]=[a&Tab;&#x5d;></p>`
+- `probes/closers-after-references/unq-rbrack-tab-3` `<p [a]=[a&Tab;&rbrack;></p>`
+- `probes/closers-after-references/unq-rbrack-tab-4` `<p [a]=[a&Tab;&rsqb;></p>`
+- `probes/closers-after-references/unq-rbrack-x20-1` `<p [a]=[a&#x20;&#93;></p>`
+- `probes/closers-after-references/unq-rbrack-x20-2` `<p [a]=[a&#x20;&#x5d;></p>`
+- `probes/closers-after-references/unq-rbrack-x20-3` `<p [a]=[a&#x20;&rbrack;></p>`
+- `probes/closers-after-references/unq-rbrack-x20-4` `<p [a]=[a&#x20;&rsqb;></p>`
 
 ### ERROR in defer_trigger (22)
 
-- `probe/r2/probes/defer-colon-c1-0` `@defer (when a ? b \u0001: c) {}`
-- `probe/r2/probes/defer-colon-c8-0` `@defer (when a ? b \b : c) {}`
-- `probe/r2/probes/defer-comma-c1-0` `@defer (when f(a\u0001, b)) {}`
-- `probe/r2/probes/defer-comma-c8-0` `@defer (when f(a\b , b)) {}`
-- `probe/r2/probes/defer-end-call-c1` `@defer (when f()\u0001) {}`
-- `probe/r2/probes/defer-end-call-c8` `@defer (when f()\b ) {}`
-- `probe/r2/probes/defer-end-id-c1` `@defer (when a\u0001) {}`
-- `probe/r2/probes/defer-end-id-c8` `@defer (when a\b ) {}`
-- `probe/r2/probes/defer-end-pre-c8` `@defer (when \b a) {}`
-- `probe/r2/probes/defer-end-prestr-c1` `@defer (when \u0001's') {}`
-- `probe/r2/probes/defer-end-prestr-c8` `@defer (when \b 's') {}`
-- `probe/r2/probes/defer-end-semi-c1` `@defer (when a\u0001;) {}`
-- `probe/r2/probes/defer-end-semi-c8` `@defer (when a\b ;) {}`
-- `probe/r2/probes/defer-end-str-c1` `@defer (when 's'\u0001) {}`
-- `probe/r2/probes/defer-end-str-c8` `@defer (when 's'\b ) {}`
-- `probe/r2/probes/defer-rbrace-c1-0` `@defer (when {a: 1\u0001}) {}`
-- `probe/r2/probes/defer-rbrace-c8-0` `@defer (when {a: 1\b }) {}`
-- `probe/r2/probes/defer-rbrack-c1-0` `@defer (when [a\u0001]) {}`
-- `probe/r2/probes/defer-rbrack-c8-0` `@defer (when [a\b ]) {}`
-- `probe/r2/probes/defer-rparen-c1-0` `@defer (when f(a\u0001)) {}`
-- `probe/r2/probes/defer-rparen-c8-0` `@defer (when f(a\b )) {}`
-- `probe/r2/probes3/defer-cmtonly-raw` `@defer (when // c) {}`
+- `probes/closers-after-references/defer-colon-c1-0` `@defer (when a ? b \u0001: c) {}`
+- `probes/closers-after-references/defer-colon-c8-0` `@defer (when a ? b \b : c) {}`
+- `probes/closers-after-references/defer-comma-c1-0` `@defer (when f(a\u0001, b)) {}`
+- `probes/closers-after-references/defer-comma-c8-0` `@defer (when f(a\b , b)) {}`
+- `probes/closers-after-references/defer-end-call-c1` `@defer (when f()\u0001) {}`
+- `probes/closers-after-references/defer-end-call-c8` `@defer (when f()\b ) {}`
+- `probes/closers-after-references/defer-end-id-c1` `@defer (when a\u0001) {}`
+- `probes/closers-after-references/defer-end-id-c8` `@defer (when a\b ) {}`
+- `probes/closers-after-references/defer-end-pre-c8` `@defer (when \b a) {}`
+- `probes/closers-after-references/defer-end-prestr-c1` `@defer (when \u0001's') {}`
+- `probes/closers-after-references/defer-end-prestr-c8` `@defer (when \b 's') {}`
+- `probes/closers-after-references/defer-end-semi-c1` `@defer (when a\u0001;) {}`
+- `probes/closers-after-references/defer-end-semi-c8` `@defer (when a\b ;) {}`
+- `probes/closers-after-references/defer-end-str-c1` `@defer (when 's'\u0001) {}`
+- `probes/closers-after-references/defer-end-str-c8` `@defer (when 's'\b ) {}`
+- `probes/closers-after-references/defer-rbrace-c1-0` `@defer (when {a: 1\u0001}) {}`
+- `probes/closers-after-references/defer-rbrace-c8-0` `@defer (when {a: 1\b }) {}`
+- `probes/closers-after-references/defer-rbrack-c1-0` `@defer (when [a\u0001]) {}`
+- `probes/closers-after-references/defer-rbrack-c8-0` `@defer (when [a\b ]) {}`
+- `probes/closers-after-references/defer-rparen-c1-0` `@defer (when f(a\u0001)) {}`
+- `probes/closers-after-references/defer-rparen-c8-0` `@defer (when f(a\b )) {}`
+- `probes/reference-tokens/defer-cmtonly-raw` `@defer (when // c) {}`
 
 ### ERROR in icu_expression (16)
 
-- `probe/r11/expressions-nul/z16` `{a\u0000, plural, =0 {x}}\n`
-- `probe/r2/probes/icu-colon-c1-0` `{a ? b \u0001: c, plural, =0 {x}}`
-- `probe/r2/probes/icu-colon-c8-0` `{a ? b \b : c, plural, =0 {x}}`
-- `probe/r2/probes/icu-colon-nul-0` `{a ? b \u0000: c, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-call-c1` `{f()\u0001, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-call-c8` `{f()\b , plural, =0 {x}}`
-- `probe/r2/probes/icu-end-call-nul` `{f()\u0000, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-id-c1` `{a\u0001, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-id-c8` `{a\b , plural, =0 {x}}`
-- `probe/r2/probes/icu-end-id-nul` `{a\u0000, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-str-c1` `{'s'\u0001, plural, =0 {x}}`
-- `probe/r2/probes/icu-end-str-c8` `{'s'\b , plural, =0 {x}}`
-- `probe/r2/probes/icu-end-str-nul` `{'s'\u0000, plural, =0 {x}}`
-- `probe/r2/probes/icu-rparen-c1-0` `{f(a\u0001), plural, =0 {x}}`
-- `probe/r2/probes/icu-rparen-c8-0` `{f(a\b ), plural, =0 {x}}`
-- `probe/r2/probes/icu-rparen-nul-0` `{f(a\u0000), plural, =0 {x}}`
+- `probes/closers-after-references/icu-colon-c1-0` `{a ? b \u0001: c, plural, =0 {x}}`
+- `probes/closers-after-references/icu-colon-c8-0` `{a ? b \b : c, plural, =0 {x}}`
+- `probes/closers-after-references/icu-colon-nul-0` `{a ? b \u0000: c, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-call-c1` `{f()\u0001, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-call-c8` `{f()\b , plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-call-nul` `{f()\u0000, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-id-c1` `{a\u0001, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-id-c8` `{a\b , plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-id-nul` `{a\u0000, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-str-c1` `{'s'\u0001, plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-str-c8` `{'s'\b , plural, =0 {x}}`
+- `probes/closers-after-references/icu-end-str-nul` `{'s'\u0000, plural, =0 {x}}`
+- `probes/closers-after-references/icu-rparen-c1-0` `{f(a\u0001), plural, =0 {x}}`
+- `probes/closers-after-references/icu-rparen-c8-0` `{f(a\b ), plural, =0 {x}}`
+- `probes/closers-after-references/icu-rparen-nul-0` `{f(a\u0000), plural, =0 {x}}`
+- `probes/expression-nul/z16` `{a\u0000, plural, =0 {x}}\n`
 
 ### ERROR in for_declaration (14)
 
-- `probe/r2/probes/for-colon-c1-0` `@for (i of a ? b \u0001: c; track i) {}`
-- `probe/r2/probes/for-colon-c8-0` `@for (i of a ? b \b : c; track i) {}`
-- `probe/r2/probes/for-comma-c1-0` `@for (i of f(a\u0001, b); track i) {}`
-- `probe/r2/probes/for-comma-c8-0` `@for (i of f(a\b , b); track i) {}`
-- `probe/r2/probes/for-end-call-c1` `@for (i of f()\u0001; track i) {}`
-- `probe/r2/probes/for-end-call-c8` `@for (i of f()\b ; track i) {}`
-- `probe/r2/probes/for-end-id-c1` `@for (i of a\u0001; track i) {}`
-- `probe/r2/probes/for-end-id-c8` `@for (i of a\b ; track i) {}`
-- `probe/r2/probes/for-end-semi-c1` `@for (i of a\u0001;; track i) {}`
-- `probe/r2/probes/for-end-semi-c8` `@for (i of a\b ;; track i) {}`
-- `probe/r2/probes/for-end-str-c1` `@for (i of 's'\u0001; track i) {}`
-- `probe/r2/probes/for-end-str-c8` `@for (i of 's'\b ; track i) {}`
-- `probe/r2/probes/for-rparen-c1-0` `@for (i of f(a\u0001); track i) {}`
-- `probe/r2/probes/for-rparen-c8-0` `@for (i of f(a\b ); track i) {}`
+- `probes/closers-after-references/for-colon-c1-0` `@for (i of a ? b \u0001: c; track i) {}`
+- `probes/closers-after-references/for-colon-c8-0` `@for (i of a ? b \b : c; track i) {}`
+- `probes/closers-after-references/for-comma-c1-0` `@for (i of f(a\u0001, b); track i) {}`
+- `probes/closers-after-references/for-comma-c8-0` `@for (i of f(a\b , b); track i) {}`
+- `probes/closers-after-references/for-end-call-c1` `@for (i of f()\u0001; track i) {}`
+- `probes/closers-after-references/for-end-call-c8` `@for (i of f()\b ; track i) {}`
+- `probes/closers-after-references/for-end-id-c1` `@for (i of a\u0001; track i) {}`
+- `probes/closers-after-references/for-end-id-c8` `@for (i of a\b ; track i) {}`
+- `probes/closers-after-references/for-end-semi-c1` `@for (i of a\u0001;; track i) {}`
+- `probes/closers-after-references/for-end-semi-c8` `@for (i of a\b ;; track i) {}`
+- `probes/closers-after-references/for-end-str-c1` `@for (i of 's'\u0001; track i) {}`
+- `probes/closers-after-references/for-end-str-c8` `@for (i of 's'\b ; track i) {}`
+- `probes/closers-after-references/for-rparen-c1-0` `@for (i of f(a\u0001); track i) {}`
+- `probes/closers-after-references/for-rparen-c8-0` `@for (i of f(a\b ); track i) {}`
 
 ### ERROR in if_statement (14)
 
-- `probe/r2/probes/if-colon-c1-0` `@if (a ? b \u0001: c) {}`
-- `probe/r2/probes/if-colon-c8-0` `@if (a ? b \b : c) {}`
-- `probe/r2/probes/if-comma-c1-0` `@if (f(a\u0001, b)) {}`
-- `probe/r2/probes/if-comma-c8-0` `@if (f(a\b , b)) {}`
-- `probe/r2/probes/if-end-call-c1` `@if (f()\u0001) {}`
-- `probe/r2/probes/if-end-call-c8` `@if (f()\b ) {}`
-- `probe/r2/probes/if-end-id-c1` `@if (a\u0001) {}`
-- `probe/r2/probes/if-end-id-c8` `@if (a\b ) {}`
-- `probe/r2/probes/if-end-semi-c1` `@if (a\u0001;) {}`
-- `probe/r2/probes/if-end-semi-c8` `@if (a\b ;) {}`
-- `probe/r2/probes/if-end-str-c1` `@if ('s'\u0001) {}`
-- `probe/r2/probes/if-end-str-c8` `@if ('s'\b ) {}`
-- `probe/r2/probes/if-rparen-c1-0` `@if (f(a\u0001)) {}`
-- `probe/r2/probes/if-rparen-c8-0` `@if (f(a\b )) {}`
+- `probes/closers-after-references/if-colon-c1-0` `@if (a ? b \u0001: c) {}`
+- `probes/closers-after-references/if-colon-c8-0` `@if (a ? b \b : c) {}`
+- `probes/closers-after-references/if-comma-c1-0` `@if (f(a\u0001, b)) {}`
+- `probes/closers-after-references/if-comma-c8-0` `@if (f(a\b , b)) {}`
+- `probes/closers-after-references/if-end-call-c1` `@if (f()\u0001) {}`
+- `probes/closers-after-references/if-end-call-c8` `@if (f()\b ) {}`
+- `probes/closers-after-references/if-end-id-c1` `@if (a\u0001) {}`
+- `probes/closers-after-references/if-end-id-c8` `@if (a\b ) {}`
+- `probes/closers-after-references/if-end-semi-c1` `@if (a\u0001;) {}`
+- `probes/closers-after-references/if-end-semi-c8` `@if (a\b ;) {}`
+- `probes/closers-after-references/if-end-str-c1` `@if ('s'\u0001) {}`
+- `probes/closers-after-references/if-end-str-c8` `@if ('s'\b ) {}`
+- `probes/closers-after-references/if-rparen-c1-0` `@if (f(a\u0001)) {}`
+- `probes/closers-after-references/if-rparen-c8-0` `@if (f(a\b )) {}`
 
 ### ERROR in let_statement (14)
 
-- `probe/r2/probes/let-colon-c1-0` `@let x = a ? b \u0001: c;`
-- `probe/r2/probes/let-colon-c8-0` `@let x = a ? b \b : c;`
-- `probe/r2/probes/let-comma-c1-0` `@let x = f(a\u0001, b);`
-- `probe/r2/probes/let-comma-c8-0` `@let x = f(a\b , b);`
-- `probe/r2/probes/let-end-call-c1` `@let x = f()\u0001;`
-- `probe/r2/probes/let-end-call-c8` `@let x = f()\b ;`
-- `probe/r2/probes/let-end-id-c1` `@let x = a\u0001;`
-- `probe/r2/probes/let-end-id-c8` `@let x = a\b ;`
-- `probe/r2/probes/let-end-semi-c1` `@let x = a\u0001;;`
-- `probe/r2/probes/let-end-semi-c8` `@let x = a\b ;;`
-- `probe/r2/probes/let-end-str-c1` `@let x = 's'\u0001;`
-- `probe/r2/probes/let-end-str-c8` `@let x = 's'\b ;`
-- `probe/r2/probes/let-rparen-c1-0` `@let x = f(a\u0001);`
-- `probe/r2/probes/let-rparen-c8-0` `@let x = f(a\b );`
+- `probes/closers-after-references/let-colon-c1-0` `@let x = a ? b \u0001: c;`
+- `probes/closers-after-references/let-colon-c8-0` `@let x = a ? b \b : c;`
+- `probes/closers-after-references/let-comma-c1-0` `@let x = f(a\u0001, b);`
+- `probes/closers-after-references/let-comma-c8-0` `@let x = f(a\b , b);`
+- `probes/closers-after-references/let-end-call-c1` `@let x = f()\u0001;`
+- `probes/closers-after-references/let-end-call-c8` `@let x = f()\b ;`
+- `probes/closers-after-references/let-end-id-c1` `@let x = a\u0001;`
+- `probes/closers-after-references/let-end-id-c8` `@let x = a\b ;`
+- `probes/closers-after-references/let-end-semi-c1` `@let x = a\u0001;;`
+- `probes/closers-after-references/let-end-semi-c8` `@let x = a\b ;;`
+- `probes/closers-after-references/let-end-str-c1` `@let x = 's'\u0001;`
+- `probes/closers-after-references/let-end-str-c8` `@let x = 's'\b ;`
+- `probes/closers-after-references/let-rparen-c1-0` `@let x = f(a\u0001);`
+- `probes/closers-after-references/let-rparen-c8-0` `@let x = f(a\b );`
 
 ### ERROR in switch_statement (14)
 
-- `probe/r2/probes/switch-colon-c1-0` `@switch (a ? b \u0001: c) {}`
-- `probe/r2/probes/switch-colon-c8-0` `@switch (a ? b \b : c) {}`
-- `probe/r2/probes/switch-comma-c1-0` `@switch (f(a\u0001, b)) {}`
-- `probe/r2/probes/switch-comma-c8-0` `@switch (f(a\b , b)) {}`
-- `probe/r2/probes/switch-end-call-c1` `@switch (f()\u0001) {}`
-- `probe/r2/probes/switch-end-call-c8` `@switch (f()\b ) {}`
-- `probe/r2/probes/switch-end-id-c1` `@switch (a\u0001) {}`
-- `probe/r2/probes/switch-end-id-c8` `@switch (a\b ) {}`
-- `probe/r2/probes/switch-end-semi-c1` `@switch (a\u0001;) {}`
-- `probe/r2/probes/switch-end-semi-c8` `@switch (a\b ;) {}`
-- `probe/r2/probes/switch-end-str-c1` `@switch ('s'\u0001) {}`
-- `probe/r2/probes/switch-end-str-c8` `@switch ('s'\b ) {}`
-- `probe/r2/probes/switch-rparen-c1-0` `@switch (f(a\u0001)) {}`
-- `probe/r2/probes/switch-rparen-c8-0` `@switch (f(a\b )) {}`
+- `probes/closers-after-references/switch-colon-c1-0` `@switch (a ? b \u0001: c) {}`
+- `probes/closers-after-references/switch-colon-c8-0` `@switch (a ? b \b : c) {}`
+- `probes/closers-after-references/switch-comma-c1-0` `@switch (f(a\u0001, b)) {}`
+- `probes/closers-after-references/switch-comma-c8-0` `@switch (f(a\b , b)) {}`
+- `probes/closers-after-references/switch-end-call-c1` `@switch (f()\u0001) {}`
+- `probes/closers-after-references/switch-end-call-c8` `@switch (f()\b ) {}`
+- `probes/closers-after-references/switch-end-id-c1` `@switch (a\u0001) {}`
+- `probes/closers-after-references/switch-end-id-c8` `@switch (a\b ) {}`
+- `probes/closers-after-references/switch-end-semi-c1` `@switch (a\u0001;) {}`
+- `probes/closers-after-references/switch-end-semi-c8` `@switch (a\b ;) {}`
+- `probes/closers-after-references/switch-end-str-c1` `@switch ('s'\u0001) {}`
+- `probes/closers-after-references/switch-end-str-c8` `@switch ('s'\b ) {}`
+- `probes/closers-after-references/switch-rparen-c1-0` `@switch (f(a\u0001)) {}`
+- `probes/closers-after-references/switch-rparen-c8-0` `@switch (f(a\b )) {}`
 
 ### ERROR in element (8)
 
-- `matrix/neon-r5-cases-v2/121-nul-u2000-empty` `<svg><style>{{ \u0000  }}</style></svg>`
-- `matrix/neon-r5-cases-v2/122-nul-ufeff-empty` `<svg><style>{{ \u0000﻿ }}</style></svg>`
-- `matrix/sol-r4-followup/nonbindable-expression` `<div ngNonBindable>{{ name ?? }}</div><p>{{ name }}</p>\n`
-- `matrix/sol-r4-followup/nonbindable-svg-style` `<svg ngNonBindable><style>{{ 'literal &amp;' }}</style><style>{{ name ?? }}</style></svg><p>{{ name `
-- `matrix/sol-r5/0405-ctrl-65279-empty-slash` `<svg><style>{{﻿ /a/.test(b)}}</style><path/></svg><div>after</div>`
-- `probe/r11/r10-text-all/88` `<textarea>{{\u0000}}</textarea>`
-- `probe/r11/r10-text-all/94` `<p>{{\u000e}}</p>`
-- `probe/r11/r10-text-all/95` `<p>{{\u0001}}</p>`
+- `matrix/controls-and-prefixes-2/121-nul-u2000-empty` `<svg><style>{{ \u0000  }}</style></svg>`
+- `matrix/controls-and-prefixes-2/122-nul-ufeff-empty` `<svg><style>{{ \u0000﻿ }}</style></svg>`
+- `matrix/contexts-followup/nonbindable-expression` `<div ngNonBindable>{{ name ?? }}</div><p>{{ name }}</p>\n`
+- `matrix/contexts-followup/nonbindable-svg-style` `<svg ngNonBindable><style>{{ 'literal &amp;' }}</style><style>{{ name ?? }}</style></svg><p>{{ name `
+- `matrix/prefixes-and-controls/0405-ctrl-65279-empty-slash` `<svg><style>{{﻿ /a/.test(b)}}</style><path/></svg><div>after</div>`
+- `probes/foreign-style-control-characters/88` `<textarea>{{\u0000}}</textarea>`
+- `probes/foreign-style-control-characters/94` `<p>{{\u000e}}</p>`
+- `probes/foreign-style-control-characters/95` `<p>{{\u0001}}</p>`
 
 ### ERROR in event_binding (3)
 
-- `matrix/neon-cases/r2-n5c` `<div (keydown..)=\"go()\"></div>`
-- `matrix/sol-r4/bind-046` `<div on-.name=\"v\"></div>`
-- `probe/r11/attributes-limits/11` `<b on-.a=\"v()\"></b>`
+- `matrix/reference-decoding/n5c` `<div (keydown..)=\"go()\"></div>`
+- `matrix/contexts/bind-046` `<div on-.name=\"v\"></div>`
+- `probes/attribute-name-limits/11` `<b on-.a=\"v()\"></b>`
 
 ### ERROR in property_binding (3)
 
-- `edit/round-7-attributes/0025/before` `<div [a b]=\"c\"></div>`
-- `probe/r11/attributes-limits/5` `<b [a b]=\"v\"></b>`
-- `probe/r11/attributes-limits/7` `<b [a]]=\"v\"></b>`
+- `edit/binding-names-and-switch/0025/before` `<div [a b]=\"c\"></div>`
+- `probes/attribute-name-limits/5` `<b [a b]=\"v\"></b>`
+- `probes/attribute-name-limits/7` `<b [a]]=\"v\"></b>`
 
 ### ERROR in quoted_attribute_value (1)
 
-- `probe/r11/r10-text-all/91` `<p title=\"{{\u0000}}\"></p>`
+- `probes/foreign-style-control-characters/91` `<p title=\"{{\u0000}}\"></p>`
 
 ### ERROR in self_closing_tag (1)
 
@@ -327,7 +327,7 @@ A cause is Angular's first error message without its names, numbers and source t
 
 ### MISSING "=" in event_binding (1)
 
-- `probe/r11/attributes-limits/9` `<b (a)(b)=\"v()\"></b>`
+- `probes/attribute-name-limits/9` `<b (a)(b)=\"v()\"></b>`
 
 ## Angular rejects, the grammar gives no error
 
@@ -360,779 +360,779 @@ A cause is Angular's first error message without its names, numbers and source t
 - `harness/binding-assignment` `<b [x]=\"a = b\"></b>\n` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
 - `harness/binding-compound` `<b [x]=\"a += b\"></b>\n` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
 - `harness/update-interp` `{{ f(i++) }}\n` `Parser Error: Bindings cannot contain assignments at column 7 in [ f(i++) ] in template.html@0:0`
-- `matrix/sol/r3-expression-083` `{{ a-- / 2 }}` `Parser Error: Bindings cannot contain assignments at column 10 in [ a-- / 2 ] in template.html@0:0`
-- `matrix/sol/r3-expression-084` `<p title=\"{{ a-- / 2 }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 10 in [ a-- / 2 ] in template.html@0:10`
-- `matrix/sol/r3-expression-085` `<svg><style>{{ a-- / 2 }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 10 in [{{ a-- / 2 }}] in template.html@0:12`
-- `matrix/sol/r3-expression-086` `@if (a-- / 2) { good }` `Parser Error: Bindings cannot contain assignments at column 8 in [a-- / 2] in template.html@0:5`
-- `matrix/sol/r3-expression-087` `@let local = a-- / 2;` `Parser Error: Bindings cannot contain assignments at column 8 in [a-- / 2] in template.html@0:13`
-- `probe/r2/probes3/attr-addeq-all` `<p title=\"{{ a &plus;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
-- `probe/r2/probes3/attr-addeq-dec0` `<p title=\"{{ a &#43;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
-- `probe/r2/probes3/attr-addeq-dec1` `<p title=\"{{ a +&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
-- `probe/r2/probes3/attr-addeq-hex0` `<p title=\"{{ a &#x2b;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
-- `probe/r2/probes3/attr-addeq-hex1` `<p title=\"{{ a +&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
-- `probe/r2/probes3/attr-addeq-name0` `<p title=\"{{ a &plus;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
-- `probe/r2/probes3/attr-addeq-name1` `<p title=\"{{ a +&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
-- `probe/r2/probes3/attr-addeq-raw` `<p title=\"{{ a += b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
-- `probe/r2/probes3/attr-addeq-zero0` `<p title=\"{{ a &#0043;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
-- `probe/r2/probes3/attr-addeq-zero1` `<p title=\"{{ a +&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-all` `<p title=\"{{ a &amp;&amp;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-dec0` `<p title=\"{{ a &#38;&= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-hex0` `<p title=\"{{ a &#x26;&= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-name0` `<p title=\"{{ a &amp;&= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-raw` `<p title=\"{{ a &&= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-zero0` `<p title=\"{{ a &#0038;&= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-arrow-junk1` `<p title=\"{{ a =&#62a; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [ a =&#62a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-assign-all` `<p title=\"{{ a &equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:10`
-- `probe/r2/probes3/attr-assign-dec0` `<p title=\"{{ a &#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:10`
-- `probe/r2/probes3/attr-assign-hex0` `<p title=\"{{ a &#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:10`
-- `probe/r2/probes3/attr-assign-raw` `<p title=\"{{ a = b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:10`
-- `probe/r2/probes3/attr-assign-zero0` `<p title=\"{{ a &#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-all` `<p title=\"{{ a &sol;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-dec0` `<p title=\"{{ a &#47;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-dec1` `<p title=\"{{ a /&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-hex0` `<p title=\"{{ a &#x2f;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-hex1` `<p title=\"{{ a /&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-name0` `<p title=\"{{ a &sol;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-name1` `<p title=\"{{ a /&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-raw` `<p title=\"{{ a /= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-zero0` `<p title=\"{{ a &#0047;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-zero1` `<p title=\"{{ a /&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-eq2-junk1` `<p title=\"{{ a =&#61a; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [ a =&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-all` `<p title=\"{{ a &ast;&ast;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-dec0` `<p title=\"{{ a &#42;*= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-dec2` `<p title=\"{{ a **&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-hex0` `<p title=\"{{ a &#x2a;*= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-hex2` `<p title=\"{{ a **&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-name0` `<p title=\"{{ a &ast;*= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-name2` `<p title=\"{{ a **&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-raw` `<p title=\"{{ a **= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-zero0` `<p title=\"{{ a &#0042;*= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-zero2` `<p title=\"{{ a **&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-all` `<p title=\"{{ a &percnt;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-dec0` `<p title=\"{{ a &#37;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-dec1` `<p title=\"{{ a %&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-hex0` `<p title=\"{{ a &#x25;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-hex1` `<p title=\"{{ a %&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-name0` `<p title=\"{{ a &percnt;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-name1` `<p title=\"{{ a %&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-raw` `<p title=\"{{ a %= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-zero0` `<p title=\"{{ a &#0037;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-zero1` `<p title=\"{{ a %&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-all` `<p title=\"{{ a &ast;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-dec0` `<p title=\"{{ a &#42;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-dec1` `<p title=\"{{ a *&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-hex0` `<p title=\"{{ a &#x2a;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-hex1` `<p title=\"{{ a *&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-name0` `<p title=\"{{ a &ast;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-name1` `<p title=\"{{ a *&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-raw` `<p title=\"{{ a *= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-zero0` `<p title=\"{{ a &#0042;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-zero1` `<p title=\"{{ a *&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-all` `<p title=\"{{ a &vert;&vert;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-dec0` `<p title=\"{{ a &#124;\u007c= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-dec2` `<p title=\"{{ a \u007c\u007c&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-hex0` `<p title=\"{{ a &#x7c;\u007c= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-hex2` `<p title=\"{{ a \u007c\u007c&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-name0` `<p title=\"{{ a &vert;\u007c= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-name2` `<p title=\"{{ a \u007c\u007c&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-raw` `<p title=\"{{ a \u007c\u007c= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-zero0` `<p title=\"{{ a &#00124;\u007c= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-zero2` `<p title=\"{{ a \u007c\u007c&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-all` `<p title=\"{{ a &quest;&quest;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-dec0` `<p title=\"{{ a &#63;?= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-dec2` `<p title=\"{{ a ??&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-hex0` `<p title=\"{{ a &#x3f;?= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-hex2` `<p title=\"{{ a ??&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-name0` `<p title=\"{{ a &quest;?= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-name2` `<p title=\"{{ a ??&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-raw` `<p title=\"{{ a ??= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-zero0` `<p title=\"{{ a &#0063;?= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-zero2` `<p title=\"{{ a ??&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-subeq-all` `<p title=\"{{ a &#45;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-subeq-dec0` `<p title=\"{{ a &#45;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-subeq-dec1` `<p title=\"{{ a -&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-subeq-hex0` `<p title=\"{{ a &#x2d;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-subeq-hex1` `<p title=\"{{ a -&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-subeq-name1` `<p title=\"{{ a -&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-subeq-raw` `<p title=\"{{ a -= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-subeq-zero0` `<p title=\"{{ a &#0045;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-subeq-zero1` `<p title=\"{{ a -&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
-- `probe/r2/probes3/bind-addeq-all` `<p [a]=\"a &plus;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-addeq-dec0` `<p [a]=\"a &#43;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-addeq-dec1` `<p [a]=\"a +&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-addeq-hex0` `<p [a]=\"a &#x2b;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-addeq-hex1` `<p [a]=\"a +&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-addeq-junk0` `<p [a]=\"a &#43a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-addeq-junk1` `<p [a]=\"a +&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-addeq-name0` `<p [a]=\"a &plus;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-addeq-name1` `<p [a]=\"a +&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-addeq-raw` `<p [a]=\"a += b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-addeq-zero0` `<p [a]=\"a &#0043;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-addeq-zero1` `<p [a]=\"a +&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-all` `<p [a]=\"a &amp;&amp;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-dec0` `<p [a]=\"a &#38;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-dec2` `<p [a]=\"a &&&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-hex0` `<p [a]=\"a &#x26;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-hex2` `<p [a]=\"a &&&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-junk0` `<p [a]=\"a &#38a;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-junk2` `<p [a]=\"a &&&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-name0` `<p [a]=\"a &amp;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-name2` `<p [a]=\"a &&&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-raw` `<p [a]=\"a &&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-zero0` `<p [a]=\"a &#0038;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-andeq-zero2` `<p [a]=\"a &&&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bind-assign-all` `<p [a]=\"a &equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bind-assign-dec0` `<p [a]=\"a &#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bind-assign-hex0` `<p [a]=\"a &#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bind-assign-junk0` `<p [a]=\"a &#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bind-assign-raw` `<p [a]=\"a = b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bind-assign-zero0` `<p [a]=\"a &#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-all` `<p [a]=\"a &sol;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-dec0` `<p [a]=\"a &#47;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-dec1` `<p [a]=\"a /&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-hex0` `<p [a]=\"a &#x2f;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-hex1` `<p [a]=\"a /&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-junk0` `<p [a]=\"a &#47a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-junk1` `<p [a]=\"a /&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-name0` `<p [a]=\"a &sol;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-name1` `<p [a]=\"a /&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-raw` `<p [a]=\"a /= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-zero0` `<p [a]=\"a &#0047;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-diveq-zero1` `<p [a]=\"a /&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-all` `<p [a]=\"a &ast;&ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-dec0` `<p [a]=\"a &#42;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-dec2` `<p [a]=\"a **&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-hex0` `<p [a]=\"a &#x2a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-hex2` `<p [a]=\"a **&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-junk0` `<p [a]=\"a &#42a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-junk2` `<p [a]=\"a **&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-name0` `<p [a]=\"a &ast;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-name2` `<p [a]=\"a **&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-raw` `<p [a]=\"a **= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-zero0` `<p [a]=\"a &#0042;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-expeq-zero2` `<p [a]=\"a **&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-all` `<p [a]=\"a &percnt;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-dec0` `<p [a]=\"a &#37;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-dec1` `<p [a]=\"a %&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-hex0` `<p [a]=\"a &#x25;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-hex1` `<p [a]=\"a %&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-junk0` `<p [a]=\"a &#37a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-junk1` `<p [a]=\"a %&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-name0` `<p [a]=\"a &percnt;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-name1` `<p [a]=\"a %&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-raw` `<p [a]=\"a %= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-zero0` `<p [a]=\"a &#0037;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-modeq-zero1` `<p [a]=\"a %&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-all` `<p [a]=\"a &ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-dec0` `<p [a]=\"a &#42;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-dec1` `<p [a]=\"a *&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-hex0` `<p [a]=\"a &#x2a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-hex1` `<p [a]=\"a *&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-junk0` `<p [a]=\"a &#42a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-junk1` `<p [a]=\"a *&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-name0` `<p [a]=\"a &ast;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-name1` `<p [a]=\"a *&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-raw` `<p [a]=\"a *= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-zero0` `<p [a]=\"a &#0042;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-muleq-zero1` `<p [a]=\"a *&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-all` `<p [a]=\"a &vert;&vert;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-dec0` `<p [a]=\"a &#124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-dec2` `<p [a]=\"a \u007c\u007c&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-hex0` `<p [a]=\"a &#x7c;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-hex2` `<p [a]=\"a \u007c\u007c&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-junk0` `<p [a]=\"a &#124a;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-junk2` `<p [a]=\"a \u007c\u007c&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-name0` `<p [a]=\"a &vert;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-name2` `<p [a]=\"a \u007c\u007c&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-raw` `<p [a]=\"a \u007c\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-zero0` `<p [a]=\"a &#00124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-oreq-zero2` `<p [a]=\"a \u007c\u007c&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-all` `<p [a]=\"a &quest;&quest;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-dec0` `<p [a]=\"a &#63;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-dec2` `<p [a]=\"a ??&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-hex0` `<p [a]=\"a &#x3f;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-hex2` `<p [a]=\"a ??&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-junk0` `<p [a]=\"a &#63a;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-junk2` `<p [a]=\"a ??&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-name0` `<p [a]=\"a &quest;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-name2` `<p [a]=\"a ??&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-raw` `<p [a]=\"a ??= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-zero0` `<p [a]=\"a &#0063;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-qqeq-zero2` `<p [a]=\"a ??&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bind-subeq-all` `<p [a]=\"a &#45;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bind-subeq-dec0` `<p [a]=\"a &#45;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bind-subeq-dec1` `<p [a]=\"a -&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bind-subeq-hex0` `<p [a]=\"a &#x2d;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bind-subeq-hex1` `<p [a]=\"a -&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bind-subeq-junk0` `<p [a]=\"a &#45a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bind-subeq-junk1` `<p [a]=\"a -&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bind-subeq-name1` `<p [a]=\"a -&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bind-subeq-raw` `<p [a]=\"a -= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bind-subeq-zero0` `<p [a]=\"a &#0045;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bind-subeq-zero1` `<p [a]=\"a -&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-all` `<p [a]='a &plus;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-dec0` `<p [a]='a &#43;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-dec1` `<p [a]='a +&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-hex0` `<p [a]='a &#x2b;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-hex1` `<p [a]='a +&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-junk0` `<p [a]='a &#43a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-junk1` `<p [a]='a +&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-name0` `<p [a]='a &plus;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-name1` `<p [a]='a +&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-raw` `<p [a]='a += b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-zero0` `<p [a]='a &#0043;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-addeq-zero1` `<p [a]='a +&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-all` `<p [a]='a &amp;&amp;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-dec0` `<p [a]='a &#38;&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-dec2` `<p [a]='a &&&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-hex0` `<p [a]='a &#x26;&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-hex2` `<p [a]='a &&&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-junk0` `<p [a]='a &#38a;&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-junk2` `<p [a]='a &&&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-name0` `<p [a]='a &amp;&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-name2` `<p [a]='a &&&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-raw` `<p [a]='a &&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-zero0` `<p [a]='a &#0038;&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-andeq-zero2` `<p [a]='a &&&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-assign-all` `<p [a]='a &equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-assign-dec0` `<p [a]='a &#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-assign-hex0` `<p [a]='a &#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-assign-junk0` `<p [a]='a &#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-assign-raw` `<p [a]='a = b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-assign-zero0` `<p [a]='a &#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-all` `<p [a]='a &sol;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-dec0` `<p [a]='a &#47;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-dec1` `<p [a]='a /&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-hex0` `<p [a]='a &#x2f;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-hex1` `<p [a]='a /&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-junk0` `<p [a]='a &#47a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-junk1` `<p [a]='a /&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-name0` `<p [a]='a &sol;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-name1` `<p [a]='a /&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-raw` `<p [a]='a /= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-zero0` `<p [a]='a &#0047;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-diveq-zero1` `<p [a]='a /&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-all` `<p [a]='a &ast;&ast;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-dec0` `<p [a]='a &#42;*= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-dec2` `<p [a]='a **&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-hex0` `<p [a]='a &#x2a;*= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-hex2` `<p [a]='a **&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-junk0` `<p [a]='a &#42a;*= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-junk2` `<p [a]='a **&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-name0` `<p [a]='a &ast;*= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-name2` `<p [a]='a **&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-raw` `<p [a]='a **= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-zero0` `<p [a]='a &#0042;*= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-expeq-zero2` `<p [a]='a **&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-all` `<p [a]='a &percnt;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-dec0` `<p [a]='a &#37;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-dec1` `<p [a]='a %&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-hex0` `<p [a]='a &#x25;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-hex1` `<p [a]='a %&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-junk0` `<p [a]='a &#37a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-junk1` `<p [a]='a %&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-name0` `<p [a]='a &percnt;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-name1` `<p [a]='a %&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-raw` `<p [a]='a %= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-zero0` `<p [a]='a &#0037;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-modeq-zero1` `<p [a]='a %&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-all` `<p [a]='a &ast;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-dec0` `<p [a]='a &#42;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-dec1` `<p [a]='a *&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-hex0` `<p [a]='a &#x2a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-hex1` `<p [a]='a *&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-junk0` `<p [a]='a &#42a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-junk1` `<p [a]='a *&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-name0` `<p [a]='a &ast;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-name1` `<p [a]='a *&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-raw` `<p [a]='a *= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-zero0` `<p [a]='a &#0042;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-muleq-zero1` `<p [a]='a *&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-all` `<p [a]='a &vert;&vert;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-dec0` `<p [a]='a &#124;\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-dec2` `<p [a]='a \u007c\u007c&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-hex0` `<p [a]='a &#x7c;\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-hex2` `<p [a]='a \u007c\u007c&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-junk0` `<p [a]='a &#124a;\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-junk2` `<p [a]='a \u007c\u007c&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-name0` `<p [a]='a &vert;\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-name2` `<p [a]='a \u007c\u007c&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-raw` `<p [a]='a \u007c\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-zero0` `<p [a]='a &#00124;\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-oreq-zero2` `<p [a]='a \u007c\u007c&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-all` `<p [a]='a &quest;&quest;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-dec0` `<p [a]='a &#63;?= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-dec2` `<p [a]='a ??&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-hex0` `<p [a]='a &#x3f;?= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-hex2` `<p [a]='a ??&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-junk0` `<p [a]='a &#63a;?= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-junk2` `<p [a]='a ??&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-name0` `<p [a]='a &quest;?= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-name2` `<p [a]='a ??&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-raw` `<p [a]='a ??= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-zero0` `<p [a]='a &#0063;?= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-qqeq-zero2` `<p [a]='a ??&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-subeq-all` `<p [a]='a &#45;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-subeq-dec0` `<p [a]='a &#45;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-subeq-dec1` `<p [a]='a -&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-subeq-hex0` `<p [a]='a &#x2d;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-subeq-hex1` `<p [a]='a -&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-subeq-junk0` `<p [a]='a &#45a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-subeq-junk1` `<p [a]='a -&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-subeq-name1` `<p [a]='a -&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-subeq-raw` `<p [a]='a -= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-subeq-zero0` `<p [a]='a &#0045;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/bindsq-subeq-zero1` `<p [a]='a -&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/defer-addeq-raw` `@defer (when a += b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
-- `probe/r2/probes3/defer-andeq-raw` `@defer (when a &&= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
-- `probe/r2/probes3/defer-assign-raw` `@defer (when a = b) {}` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
-- `probe/r2/probes3/defer-diveq-raw` `@defer (when a /= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
-- `probe/r2/probes3/defer-expeq-raw` `@defer (when a **= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
-- `probe/r2/probes3/defer-modeq-raw` `@defer (when a %= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
-- `probe/r2/probes3/defer-muleq-raw` `@defer (when a *= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
-- `probe/r2/probes3/defer-oreq-raw` `@defer (when a \u007c\u007c= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
-- `probe/r2/probes3/defer-qqeq-raw` `@defer (when a ??= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
-- `probe/r2/probes3/defer-subeq-raw` `@defer (when a -= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
-- `probe/r2/probes3/for-addeq-raw` `@for (i of a += b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:6`
-- `probe/r2/probes3/for-andeq-raw` `@for (i of a &&= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:6`
-- `probe/r2/probes3/for-assign-raw` `@for (i of a = b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:6`
-- `probe/r2/probes3/for-diveq-raw` `@for (i of a /= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:6`
-- `probe/r2/probes3/for-expeq-raw` `@for (i of a **= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:6`
-- `probe/r2/probes3/for-modeq-raw` `@for (i of a %= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:6`
-- `probe/r2/probes3/for-muleq-raw` `@for (i of a *= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:6`
-- `probe/r2/probes3/for-oreq-raw` `@for (i of a \u007c\u007c= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:6`
-- `probe/r2/probes3/for-qqeq-raw` `@for (i of a ??= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:6`
-- `probe/r2/probes3/for-subeq-raw` `@for (i of a -= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:6`
-- `probe/r2/probes3/icu-addeq-raw` `{a += b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:1`
-- `probe/r2/probes3/icu-andeq-raw` `{a &&= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:1`
-- `probe/r2/probes3/icu-assign-raw` `{a = b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:1`
-- `probe/r2/probes3/icu-diveq-raw` `{a /= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:1`
-- `probe/r2/probes3/icu-expeq-raw` `{a **= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:1`
-- `probe/r2/probes3/icu-modeq-raw` `{a %= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:1`
-- `probe/r2/probes3/icu-muleq-raw` `{a *= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:1`
-- `probe/r2/probes3/icu-oreq-raw` `{a \u007c\u007c= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:1`
-- `probe/r2/probes3/icu-qqeq-raw` `{a ??= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:1`
-- `probe/r2/probes3/icu-subeq-raw` `{a -= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:1`
-- `probe/r2/probes3/if-addeq-raw` `@if (a += b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:5`
-- `probe/r2/probes3/if-andeq-raw` `@if (a &&= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:5`
-- `probe/r2/probes3/if-assign-raw` `@if (a = b) {}` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:5`
-- `probe/r2/probes3/if-diveq-raw` `@if (a /= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:5`
-- `probe/r2/probes3/if-expeq-raw` `@if (a **= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:5`
-- `probe/r2/probes3/if-modeq-raw` `@if (a %= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:5`
-- `probe/r2/probes3/if-muleq-raw` `@if (a *= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:5`
-- `probe/r2/probes3/if-oreq-raw` `@if (a \u007c\u007c= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:5`
-- `probe/r2/probes3/if-qqeq-raw` `@if (a ??= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:5`
-- `probe/r2/probes3/if-subeq-raw` `@if (a -= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:5`
-- `probe/r2/probes3/interp-addeq-all` `<p>{{ a &plus;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
-- `probe/r2/probes3/interp-addeq-dec0` `<p>{{ a &#43;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
-- `probe/r2/probes3/interp-addeq-dec1` `<p>{{ a +&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
-- `probe/r2/probes3/interp-addeq-hex0` `<p>{{ a &#x2b;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
-- `probe/r2/probes3/interp-addeq-hex1` `<p>{{ a +&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
-- `probe/r2/probes3/interp-addeq-name0` `<p>{{ a &plus;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
-- `probe/r2/probes3/interp-addeq-name1` `<p>{{ a +&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
-- `probe/r2/probes3/interp-addeq-raw` `<p>{{ a += b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
-- `probe/r2/probes3/interp-addeq-zero0` `<p>{{ a &#0043;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
-- `probe/r2/probes3/interp-addeq-zero1` `<p>{{ a +&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-all` `<p>{{ a &amp;&amp;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-dec0` `<p>{{ a &#38;&= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-hex0` `<p>{{ a &#x26;&= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-name0` `<p>{{ a &amp;&= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-raw` `<p>{{ a &&= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-zero0` `<p>{{ a &#0038;&= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-arrow-junk1` `<p>{{ a =&#62a; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 5 in [ a =&#62a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-assign-all` `<p>{{ a &equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:3`
-- `probe/r2/probes3/interp-assign-dec0` `<p>{{ a &#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:3`
-- `probe/r2/probes3/interp-assign-hex0` `<p>{{ a &#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:3`
-- `probe/r2/probes3/interp-assign-raw` `<p>{{ a = b }}</p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:3`
-- `probe/r2/probes3/interp-assign-zero0` `<p>{{ a &#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-all` `<p>{{ a &sol;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-dec0` `<p>{{ a &#47;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-dec1` `<p>{{ a /&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-hex0` `<p>{{ a &#x2f;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-hex1` `<p>{{ a /&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-name0` `<p>{{ a &sol;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-name1` `<p>{{ a /&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-raw` `<p>{{ a /= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-zero0` `<p>{{ a &#0047;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-zero1` `<p>{{ a /&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-eq2-junk1` `<p>{{ a =&#61a; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 5 in [ a =&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-all` `<p>{{ a &ast;&ast;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-dec0` `<p>{{ a &#42;*= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-dec2` `<p>{{ a **&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-hex0` `<p>{{ a &#x2a;*= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-hex2` `<p>{{ a **&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-name0` `<p>{{ a &ast;*= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-name2` `<p>{{ a **&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-raw` `<p>{{ a **= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-zero0` `<p>{{ a &#0042;*= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-zero2` `<p>{{ a **&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-all` `<p>{{ a &percnt;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-dec0` `<p>{{ a &#37;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-dec1` `<p>{{ a %&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-hex0` `<p>{{ a &#x25;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-hex1` `<p>{{ a %&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-name0` `<p>{{ a &percnt;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-name1` `<p>{{ a %&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-raw` `<p>{{ a %= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-zero0` `<p>{{ a &#0037;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-zero1` `<p>{{ a %&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-all` `<p>{{ a &ast;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-dec0` `<p>{{ a &#42;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-dec1` `<p>{{ a *&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-hex0` `<p>{{ a &#x2a;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-hex1` `<p>{{ a *&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-name0` `<p>{{ a &ast;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-name1` `<p>{{ a *&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-raw` `<p>{{ a *= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-zero0` `<p>{{ a &#0042;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-zero1` `<p>{{ a *&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-all` `<p>{{ a &vert;&vert;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-dec0` `<p>{{ a &#124;\u007c= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-dec2` `<p>{{ a \u007c\u007c&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-hex0` `<p>{{ a &#x7c;\u007c= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-hex2` `<p>{{ a \u007c\u007c&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-name0` `<p>{{ a &vert;\u007c= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-name2` `<p>{{ a \u007c\u007c&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-raw` `<p>{{ a \u007c\u007c= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-zero0` `<p>{{ a &#00124;\u007c= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-zero2` `<p>{{ a \u007c\u007c&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-all` `<p>{{ a &quest;&quest;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-dec0` `<p>{{ a &#63;?= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-dec2` `<p>{{ a ??&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-hex0` `<p>{{ a &#x3f;?= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-hex2` `<p>{{ a ??&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-name0` `<p>{{ a &quest;?= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-name2` `<p>{{ a ??&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-raw` `<p>{{ a ??= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-zero0` `<p>{{ a &#0063;?= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-zero2` `<p>{{ a ??&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-subeq-all` `<p>{{ a &#45;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-subeq-dec0` `<p>{{ a &#45;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-subeq-dec1` `<p>{{ a -&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-subeq-hex0` `<p>{{ a &#x2d;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-subeq-hex1` `<p>{{ a -&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-subeq-name1` `<p>{{ a -&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-subeq-raw` `<p>{{ a -= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-subeq-zero0` `<p>{{ a &#0045;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-subeq-zero1` `<p>{{ a -&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
-- `probe/r2/probes3/let-addeq-raw` `@let x = a += b;` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:9`
-- `probe/r2/probes3/let-andeq-raw` `@let x = a &&= b;` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:9`
-- `probe/r2/probes3/let-assign-raw` `@let x = a = b;` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:9`
-- `probe/r2/probes3/let-diveq-raw` `@let x = a /= b;` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:9`
-- `probe/r2/probes3/let-expeq-raw` `@let x = a **= b;` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:9`
-- `probe/r2/probes3/let-modeq-raw` `@let x = a %= b;` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:9`
-- `probe/r2/probes3/let-muleq-raw` `@let x = a *= b;` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:9`
-- `probe/r2/probes3/let-oreq-raw` `@let x = a \u007c\u007c= b;` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:9`
-- `probe/r2/probes3/let-qqeq-raw` `@let x = a ??= b;` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:9`
-- `probe/r2/probes3/let-subeq-raw` `@let x = a -= b;` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:9`
-- `probe/r2/probes3/struct-addeq-all` `<p *a=\"a &plus;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-addeq-dec0` `<p *a=\"a &#43;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-addeq-dec1` `<p *a=\"a +&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-addeq-hex0` `<p *a=\"a &#x2b;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-addeq-hex1` `<p *a=\"a +&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-addeq-junk0` `<p *a=\"a &#43a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-addeq-junk1` `<p *a=\"a +&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-addeq-name0` `<p *a=\"a &plus;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-addeq-name1` `<p *a=\"a +&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-addeq-raw` `<p *a=\"a += b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-addeq-zero0` `<p *a=\"a &#0043;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-addeq-zero1` `<p *a=\"a +&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-all` `<p *a=\"a &amp;&amp;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-dec0` `<p *a=\"a &#38;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-dec2` `<p *a=\"a &&&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-hex0` `<p *a=\"a &#x26;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-hex2` `<p *a=\"a &&&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-junk0` `<p *a=\"a &#38a;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-junk2` `<p *a=\"a &&&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-name0` `<p *a=\"a &amp;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-name2` `<p *a=\"a &&&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-raw` `<p *a=\"a &&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-zero0` `<p *a=\"a &#0038;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-andeq-zero2` `<p *a=\"a &&&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
-- `probe/r2/probes3/struct-assign-all` `<p *a=\"a &equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
-- `probe/r2/probes3/struct-assign-dec0` `<p *a=\"a &#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
-- `probe/r2/probes3/struct-assign-hex0` `<p *a=\"a &#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
-- `probe/r2/probes3/struct-assign-junk0` `<p *a=\"a &#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
-- `probe/r2/probes3/struct-assign-raw` `<p *a=\"a = b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
-- `probe/r2/probes3/struct-assign-zero0` `<p *a=\"a &#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-all` `<p *a=\"a &sol;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-dec0` `<p *a=\"a &#47;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-dec1` `<p *a=\"a /&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-hex0` `<p *a=\"a &#x2f;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-hex1` `<p *a=\"a /&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-junk0` `<p *a=\"a &#47a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-junk1` `<p *a=\"a /&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-name0` `<p *a=\"a &sol;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-name1` `<p *a=\"a /&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-raw` `<p *a=\"a /= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-zero0` `<p *a=\"a &#0047;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-diveq-zero1` `<p *a=\"a /&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-all` `<p *a=\"a &ast;&ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-dec0` `<p *a=\"a &#42;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-dec2` `<p *a=\"a **&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-hex0` `<p *a=\"a &#x2a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-hex2` `<p *a=\"a **&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-junk0` `<p *a=\"a &#42a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-junk2` `<p *a=\"a **&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-name0` `<p *a=\"a &ast;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-name2` `<p *a=\"a **&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-raw` `<p *a=\"a **= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-zero0` `<p *a=\"a &#0042;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-expeq-zero2` `<p *a=\"a **&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-all` `<p *a=\"a &percnt;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-dec0` `<p *a=\"a &#37;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-dec1` `<p *a=\"a %&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-hex0` `<p *a=\"a &#x25;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-hex1` `<p *a=\"a %&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-junk0` `<p *a=\"a &#37a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-junk1` `<p *a=\"a %&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-name0` `<p *a=\"a &percnt;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-name1` `<p *a=\"a %&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-raw` `<p *a=\"a %= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-zero0` `<p *a=\"a &#0037;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-modeq-zero1` `<p *a=\"a %&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-all` `<p *a=\"a &ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-dec0` `<p *a=\"a &#42;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-dec1` `<p *a=\"a *&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-hex0` `<p *a=\"a &#x2a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-hex1` `<p *a=\"a *&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-junk0` `<p *a=\"a &#42a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-junk1` `<p *a=\"a *&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-name0` `<p *a=\"a &ast;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-name1` `<p *a=\"a *&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-raw` `<p *a=\"a *= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-zero0` `<p *a=\"a &#0042;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-muleq-zero1` `<p *a=\"a *&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-all` `<p *a=\"a &vert;&vert;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-dec0` `<p *a=\"a &#124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-dec2` `<p *a=\"a \u007c\u007c&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-hex0` `<p *a=\"a &#x7c;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-hex2` `<p *a=\"a \u007c\u007c&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-junk0` `<p *a=\"a &#124a;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-junk2` `<p *a=\"a \u007c\u007c&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-name0` `<p *a=\"a &vert;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-name2` `<p *a=\"a \u007c\u007c&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-raw` `<p *a=\"a \u007c\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-zero0` `<p *a=\"a &#00124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-oreq-zero2` `<p *a=\"a \u007c\u007c&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-all` `<p *a=\"a &quest;&quest;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-dec0` `<p *a=\"a &#63;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-dec2` `<p *a=\"a ??&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-hex0` `<p *a=\"a &#x3f;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-hex2` `<p *a=\"a ??&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-junk0` `<p *a=\"a &#63a;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-junk2` `<p *a=\"a ??&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-name0` `<p *a=\"a &quest;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-name2` `<p *a=\"a ??&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-raw` `<p *a=\"a ??= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-zero0` `<p *a=\"a &#0063;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-qqeq-zero2` `<p *a=\"a ??&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
-- `probe/r2/probes3/struct-subeq-all` `<p *a=\"a &#45;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
-- `probe/r2/probes3/struct-subeq-dec0` `<p *a=\"a &#45;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
-- `probe/r2/probes3/struct-subeq-dec1` `<p *a=\"a -&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
-- `probe/r2/probes3/struct-subeq-hex0` `<p *a=\"a &#x2d;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
-- `probe/r2/probes3/struct-subeq-hex1` `<p *a=\"a -&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
-- `probe/r2/probes3/struct-subeq-junk0` `<p *a=\"a &#45a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
-- `probe/r2/probes3/struct-subeq-junk1` `<p *a=\"a -&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
-- `probe/r2/probes3/struct-subeq-name1` `<p *a=\"a -&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
-- `probe/r2/probes3/struct-subeq-raw` `<p *a=\"a -= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
-- `probe/r2/probes3/struct-subeq-zero0` `<p *a=\"a &#0045;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
-- `probe/r2/probes3/struct-subeq-zero1` `<p *a=\"a -&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-all` `<p *a=\"let x of a &plus;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-dec0` `<p *a=\"let x of a &#43;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-dec1` `<p *a=\"let x of a +&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-hex0` `<p *a=\"let x of a &#x2b;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-hex1` `<p *a=\"let x of a +&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-junk0` `<p *a=\"let x of a &#43a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-junk1` `<p *a=\"let x of a +&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-name0` `<p *a=\"let x of a &plus;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-name1` `<p *a=\"let x of a +&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-raw` `<p *a=\"let x of a += b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-zero0` `<p *a=\"let x of a &#0043;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-addeq-zero1` `<p *a=\"let x of a +&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-all` `<p *a=\"let x of a &amp;&amp;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-dec0` `<p *a=\"let x of a &#38;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-dec2` `<p *a=\"let x of a &&&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-hex0` `<p *a=\"let x of a &#x26;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-hex2` `<p *a=\"let x of a &&&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-junk0` `<p *a=\"let x of a &#38a;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-junk2` `<p *a=\"let x of a &&&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-name0` `<p *a=\"let x of a &amp;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-name2` `<p *a=\"let x of a &&&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-raw` `<p *a=\"let x of a &&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-zero0` `<p *a=\"let x of a &#0038;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-andeq-zero2` `<p *a=\"let x of a &&&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-assign-all` `<p *a=\"let x of a &equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
-- `probe/r2/probes3/structlet-assign-dec0` `<p *a=\"let x of a &#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
-- `probe/r2/probes3/structlet-assign-hex0` `<p *a=\"let x of a &#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
-- `probe/r2/probes3/structlet-assign-junk0` `<p *a=\"let x of a &#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
-- `probe/r2/probes3/structlet-assign-raw` `<p *a=\"let x of a = b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
-- `probe/r2/probes3/structlet-assign-zero0` `<p *a=\"let x of a &#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-all` `<p *a=\"let x of a &sol;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-dec0` `<p *a=\"let x of a &#47;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-dec1` `<p *a=\"let x of a /&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-hex0` `<p *a=\"let x of a &#x2f;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-hex1` `<p *a=\"let x of a /&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-junk0` `<p *a=\"let x of a &#47a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-junk1` `<p *a=\"let x of a /&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-name0` `<p *a=\"let x of a &sol;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-name1` `<p *a=\"let x of a /&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-raw` `<p *a=\"let x of a /= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-zero0` `<p *a=\"let x of a &#0047;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-diveq-zero1` `<p *a=\"let x of a /&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-all` `<p *a=\"let x of a &ast;&ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-dec0` `<p *a=\"let x of a &#42;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-dec2` `<p *a=\"let x of a **&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-hex0` `<p *a=\"let x of a &#x2a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-hex2` `<p *a=\"let x of a **&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-junk0` `<p *a=\"let x of a &#42a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-junk2` `<p *a=\"let x of a **&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-name0` `<p *a=\"let x of a &ast;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-name2` `<p *a=\"let x of a **&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-raw` `<p *a=\"let x of a **= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-zero0` `<p *a=\"let x of a &#0042;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-expeq-zero2` `<p *a=\"let x of a **&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-all` `<p *a=\"let x of a &percnt;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-dec0` `<p *a=\"let x of a &#37;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-dec1` `<p *a=\"let x of a %&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-hex0` `<p *a=\"let x of a &#x25;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-hex1` `<p *a=\"let x of a %&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-junk0` `<p *a=\"let x of a &#37a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-junk1` `<p *a=\"let x of a %&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-name0` `<p *a=\"let x of a &percnt;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-name1` `<p *a=\"let x of a %&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-raw` `<p *a=\"let x of a %= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-zero0` `<p *a=\"let x of a &#0037;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-modeq-zero1` `<p *a=\"let x of a %&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-all` `<p *a=\"let x of a &ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-dec0` `<p *a=\"let x of a &#42;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-dec1` `<p *a=\"let x of a *&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-hex0` `<p *a=\"let x of a &#x2a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-hex1` `<p *a=\"let x of a *&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-junk0` `<p *a=\"let x of a &#42a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-junk1` `<p *a=\"let x of a *&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-name0` `<p *a=\"let x of a &ast;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-name1` `<p *a=\"let x of a *&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-raw` `<p *a=\"let x of a *= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-zero0` `<p *a=\"let x of a &#0042;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-muleq-zero1` `<p *a=\"let x of a *&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-all` `<p *a=\"let x of a &vert;&vert;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-dec0` `<p *a=\"let x of a &#124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-dec2` `<p *a=\"let x of a \u007c\u007c&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-hex0` `<p *a=\"let x of a &#x7c;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-hex2` `<p *a=\"let x of a \u007c\u007c&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-junk0` `<p *a=\"let x of a &#124a;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-junk2` `<p *a=\"let x of a \u007c\u007c&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-name0` `<p *a=\"let x of a &vert;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-name2` `<p *a=\"let x of a \u007c\u007c&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-raw` `<p *a=\"let x of a \u007c\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-zero0` `<p *a=\"let x of a &#00124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-oreq-zero2` `<p *a=\"let x of a \u007c\u007c&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-all` `<p *a=\"let x of a &quest;&quest;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-dec0` `<p *a=\"let x of a &#63;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-dec2` `<p *a=\"let x of a ??&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-hex0` `<p *a=\"let x of a &#x3f;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-hex2` `<p *a=\"let x of a ??&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-junk0` `<p *a=\"let x of a &#63a;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-junk2` `<p *a=\"let x of a ??&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-name0` `<p *a=\"let x of a &quest;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-name2` `<p *a=\"let x of a ??&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-raw` `<p *a=\"let x of a ??= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-zero0` `<p *a=\"let x of a &#0063;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-qqeq-zero2` `<p *a=\"let x of a ??&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-subeq-all` `<p *a=\"let x of a &#45;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-subeq-dec0` `<p *a=\"let x of a &#45;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-subeq-dec1` `<p *a=\"let x of a -&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-subeq-hex0` `<p *a=\"let x of a &#x2d;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-subeq-hex1` `<p *a=\"let x of a -&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-subeq-junk0` `<p *a=\"let x of a &#45a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-subeq-junk1` `<p *a=\"let x of a -&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-subeq-name1` `<p *a=\"let x of a -&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-subeq-raw` `<p *a=\"let x of a -= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-subeq-zero0` `<p *a=\"let x of a &#0045;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
-- `probe/r2/probes3/structlet-subeq-zero1` `<p *a=\"let x of a -&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
-- `probe/r2/probes3/svgstyle-addeq-raw` `<svg><style>{{ a += b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a += b }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-andeq-raw` `<svg><style>{{ a &&= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a &&= b }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-assign-raw` `<svg><style>{{ a = b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 6 in [{{ a = b }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-diveq-raw` `<svg><style>{{ a /= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a /= b }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-expeq-raw` `<svg><style>{{ a **= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a **= b }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-modeq-raw` `<svg><style>{{ a %= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a %= b }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-muleq-raw` `<svg><style>{{ a *= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a *= b }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-oreq-raw` `<svg><style>{{ a \u007c\u007c= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a \u007c\u007c= b }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-qqeq-raw` `<svg><style>{{ a ??= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a ??= b }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-subeq-raw` `<svg><style>{{ a -= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a -= b }}] in template.html@0:12`
-- `probe/r2/probes3/textarea-addeq-raw` `<textarea>{{ a += b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a += b }}] in template.html@0:10`
-- `probe/r2/probes3/textarea-assign-raw` `<textarea>{{ a = b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 6 in [{{ a = b }}] in template.html@0:10`
-- `probe/r2/probes3/textarea-diveq-raw` `<textarea>{{ a /= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a /= b }}] in template.html@0:10`
-- `probe/r2/probes3/textarea-expeq-raw` `<textarea>{{ a **= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a **= b }}] in template.html@0:10`
-- `probe/r2/probes3/textarea-modeq-raw` `<textarea>{{ a %= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a %= b }}] in template.html@0:10`
-- `probe/r2/probes3/textarea-muleq-raw` `<textarea>{{ a *= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a *= b }}] in template.html@0:10`
-- `probe/r2/probes3/textarea-oreq-raw` `<textarea>{{ a \u007c\u007c= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a \u007c\u007c= b }}] in template.html@0:10`
-- `probe/r2/probes3/textarea-qqeq-raw` `<textarea>{{ a ??= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a ??= b }}] in template.html@0:10`
-- `probe/r2/probes3/textarea-subeq-raw` `<textarea>{{ a -= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a -= b }}] in template.html@0:10`
-- `probe/r2/probes3/title-addeq-raw` `<title>{{ a += b }}</title>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a += b }}] in template.html@0:7`
-- `probe/r2/probes3/title-assign-raw` `<title>{{ a = b }}</title>` `Parser Error: Bindings cannot contain assignments at column 6 in [{{ a = b }}] in template.html@0:7`
-- `probe/r2/probes3/title-diveq-raw` `<title>{{ a /= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a /= b }}] in template.html@0:7`
-- `probe/r2/probes3/title-expeq-raw` `<title>{{ a **= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a **= b }}] in template.html@0:7`
-- `probe/r2/probes3/title-modeq-raw` `<title>{{ a %= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a %= b }}] in template.html@0:7`
-- `probe/r2/probes3/title-muleq-raw` `<title>{{ a *= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a *= b }}] in template.html@0:7`
-- `probe/r2/probes3/title-oreq-raw` `<title>{{ a \u007c\u007c= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a \u007c\u007c= b }}] in template.html@0:7`
-- `probe/r2/probes3/title-qqeq-raw` `<title>{{ a ??= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a ??= b }}] in template.html@0:7`
-- `probe/r2/probes3/title-subeq-raw` `<title>{{ a -= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a -= b }}] in template.html@0:7`
-- `probe/r2/probes3/unq-addeq-all` `<p [a]=a&plus;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
-- `probe/r2/probes3/unq-addeq-dec1` `<p [a]=a+&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
-- `probe/r2/probes3/unq-addeq-hex1` `<p [a]=a+&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
-- `probe/r2/probes3/unq-addeq-junk1` `<p [a]=a+&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
-- `probe/r2/probes3/unq-addeq-name1` `<p [a]=a+&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
-- `probe/r2/probes3/unq-addeq-zero1` `<p [a]=a+&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-all` `<p [a]=a&amp;&amp;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-dec2` `<p [a]=a&&&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-hex2` `<p [a]=a&&&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-junk2` `<p [a]=a&&&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-name2` `<p [a]=a&&&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-zero2` `<p [a]=a&&&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
-- `probe/r2/probes3/unq-assign-all` `<p [a]=a&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 3 in [a=b] in template.html@0:7`
-- `probe/r2/probes3/unq-assign-dec0` `<p [a]=a&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 3 in [a=b] in template.html@0:7`
-- `probe/r2/probes3/unq-assign-hex0` `<p [a]=a&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 3 in [a=b] in template.html@0:7`
-- `probe/r2/probes3/unq-assign-junk0` `<p [a]=a&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 3 in [a=b] in template.html@0:7`
-- `probe/r2/probes3/unq-assign-zero0` `<p [a]=a&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 3 in [a=b] in template.html@0:7`
-- `probe/r2/probes3/unq-diveq-all` `<p [a]=a&sol;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a/=b] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-all` `<p [a]=a&ast;&ast;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-dec2` `<p [a]=a**&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-hex2` `<p [a]=a**&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-junk2` `<p [a]=a**&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-name2` `<p [a]=a**&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-zero2` `<p [a]=a**&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-all` `<p [a]=a&percnt;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-dec1` `<p [a]=a%&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-hex1` `<p [a]=a%&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-junk1` `<p [a]=a%&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-name1` `<p [a]=a%&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-zero1` `<p [a]=a%&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-all` `<p [a]=a&ast;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-dec1` `<p [a]=a*&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-hex1` `<p [a]=a*&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-junk1` `<p [a]=a*&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-name1` `<p [a]=a*&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-zero1` `<p [a]=a*&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-all` `<p [a]=a&vert;&vert;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-dec2` `<p [a]=a\u007c\u007c&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-hex2` `<p [a]=a\u007c\u007c&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-junk2` `<p [a]=a\u007c\u007c&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-name2` `<p [a]=a\u007c\u007c&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-zero2` `<p [a]=a\u007c\u007c&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-all` `<p [a]=a&quest;&quest;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-dec2` `<p [a]=a??&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-hex2` `<p [a]=a??&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-junk2` `<p [a]=a??&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-name2` `<p [a]=a??&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-zero2` `<p [a]=a??&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
-- `probe/r2/probes3/unq-subeq-all` `<p [a]=a&#45;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
-- `probe/r2/probes3/unq-subeq-dec1` `<p [a]=a-&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
-- `probe/r2/probes3/unq-subeq-hex1` `<p [a]=a-&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
-- `probe/r2/probes3/unq-subeq-junk1` `<p [a]=a-&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
-- `probe/r2/probes3/unq-subeq-name1` `<p [a]=a-&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
-- `probe/r2/probes3/unq-subeq-zero1` `<p [a]=a-&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
+- `matrix/expressions-and-markup/expression-083` `{{ a-- / 2 }}` `Parser Error: Bindings cannot contain assignments at column 10 in [ a-- / 2 ] in template.html@0:0`
+- `matrix/expressions-and-markup/expression-084` `<p title=\"{{ a-- / 2 }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 10 in [ a-- / 2 ] in template.html@0:10`
+- `matrix/expressions-and-markup/expression-085` `<svg><style>{{ a-- / 2 }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 10 in [{{ a-- / 2 }}] in template.html@0:12`
+- `matrix/expressions-and-markup/expression-086` `@if (a-- / 2) { good }` `Parser Error: Bindings cannot contain assignments at column 8 in [a-- / 2] in template.html@0:5`
+- `matrix/expressions-and-markup/expression-087` `@let local = a-- / 2;` `Parser Error: Bindings cannot contain assignments at column 8 in [a-- / 2] in template.html@0:13`
+- `probes/reference-tokens/attr-addeq-all` `<p title=\"{{ a &plus;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
+- `probes/reference-tokens/attr-addeq-dec0` `<p title=\"{{ a &#43;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
+- `probes/reference-tokens/attr-addeq-dec1` `<p title=\"{{ a +&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
+- `probes/reference-tokens/attr-addeq-hex0` `<p title=\"{{ a &#x2b;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
+- `probes/reference-tokens/attr-addeq-hex1` `<p title=\"{{ a +&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
+- `probes/reference-tokens/attr-addeq-name0` `<p title=\"{{ a &plus;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
+- `probes/reference-tokens/attr-addeq-name1` `<p title=\"{{ a +&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
+- `probes/reference-tokens/attr-addeq-raw` `<p title=\"{{ a += b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
+- `probes/reference-tokens/attr-addeq-zero0` `<p title=\"{{ a &#0043;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
+- `probes/reference-tokens/attr-addeq-zero1` `<p title=\"{{ a +&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-all` `<p title=\"{{ a &amp;&amp;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-dec0` `<p title=\"{{ a &#38;&= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-hex0` `<p title=\"{{ a &#x26;&= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-name0` `<p title=\"{{ a &amp;&= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-raw` `<p title=\"{{ a &&= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-zero0` `<p title=\"{{ a &#0038;&= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-arrow-junk1` `<p title=\"{{ a =&#62a; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [ a =&#62a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-assign-all` `<p title=\"{{ a &equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:10`
+- `probes/reference-tokens/attr-assign-dec0` `<p title=\"{{ a &#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:10`
+- `probes/reference-tokens/attr-assign-hex0` `<p title=\"{{ a &#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:10`
+- `probes/reference-tokens/attr-assign-raw` `<p title=\"{{ a = b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:10`
+- `probes/reference-tokens/attr-assign-zero0` `<p title=\"{{ a &#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-all` `<p title=\"{{ a &sol;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-dec0` `<p title=\"{{ a &#47;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-dec1` `<p title=\"{{ a /&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-hex0` `<p title=\"{{ a &#x2f;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-hex1` `<p title=\"{{ a /&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-name0` `<p title=\"{{ a &sol;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-name1` `<p title=\"{{ a /&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-raw` `<p title=\"{{ a /= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-zero0` `<p title=\"{{ a &#0047;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-zero1` `<p title=\"{{ a /&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-eq2-junk1` `<p title=\"{{ a =&#61a; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [ a =&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-all` `<p title=\"{{ a &ast;&ast;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-dec0` `<p title=\"{{ a &#42;*= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-dec2` `<p title=\"{{ a **&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-hex0` `<p title=\"{{ a &#x2a;*= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-hex2` `<p title=\"{{ a **&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-name0` `<p title=\"{{ a &ast;*= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-name2` `<p title=\"{{ a **&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-raw` `<p title=\"{{ a **= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-zero0` `<p title=\"{{ a &#0042;*= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-zero2` `<p title=\"{{ a **&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-all` `<p title=\"{{ a &percnt;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-dec0` `<p title=\"{{ a &#37;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-dec1` `<p title=\"{{ a %&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-hex0` `<p title=\"{{ a &#x25;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-hex1` `<p title=\"{{ a %&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-name0` `<p title=\"{{ a &percnt;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-name1` `<p title=\"{{ a %&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-raw` `<p title=\"{{ a %= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-zero0` `<p title=\"{{ a &#0037;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-zero1` `<p title=\"{{ a %&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-all` `<p title=\"{{ a &ast;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-dec0` `<p title=\"{{ a &#42;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-dec1` `<p title=\"{{ a *&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-hex0` `<p title=\"{{ a &#x2a;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-hex1` `<p title=\"{{ a *&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-name0` `<p title=\"{{ a &ast;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-name1` `<p title=\"{{ a *&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-raw` `<p title=\"{{ a *= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-zero0` `<p title=\"{{ a &#0042;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-zero1` `<p title=\"{{ a *&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-all` `<p title=\"{{ a &vert;&vert;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-dec0` `<p title=\"{{ a &#124;\u007c= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-dec2` `<p title=\"{{ a \u007c\u007c&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-hex0` `<p title=\"{{ a &#x7c;\u007c= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-hex2` `<p title=\"{{ a \u007c\u007c&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-name0` `<p title=\"{{ a &vert;\u007c= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-name2` `<p title=\"{{ a \u007c\u007c&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-raw` `<p title=\"{{ a \u007c\u007c= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-zero0` `<p title=\"{{ a &#00124;\u007c= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-zero2` `<p title=\"{{ a \u007c\u007c&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-all` `<p title=\"{{ a &quest;&quest;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-dec0` `<p title=\"{{ a &#63;?= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-dec2` `<p title=\"{{ a ??&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-hex0` `<p title=\"{{ a &#x3f;?= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-hex2` `<p title=\"{{ a ??&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-name0` `<p title=\"{{ a &quest;?= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-name2` `<p title=\"{{ a ??&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-raw` `<p title=\"{{ a ??= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-zero0` `<p title=\"{{ a &#0063;?= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-zero2` `<p title=\"{{ a ??&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-subeq-all` `<p title=\"{{ a &#45;&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-subeq-dec0` `<p title=\"{{ a &#45;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-subeq-dec1` `<p title=\"{{ a -&#61; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-subeq-hex0` `<p title=\"{{ a &#x2d;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-subeq-hex1` `<p title=\"{{ a -&#x3d; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-subeq-name1` `<p title=\"{{ a -&equals; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-subeq-raw` `<p title=\"{{ a -= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-subeq-zero0` `<p title=\"{{ a &#0045;= b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-subeq-zero1` `<p title=\"{{ a -&#0061; b }}\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:10`
+- `probes/reference-tokens/bind-addeq-all` `<p [a]=\"a &plus;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-addeq-dec0` `<p [a]=\"a &#43;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-addeq-dec1` `<p [a]=\"a +&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-addeq-hex0` `<p [a]=\"a &#x2b;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-addeq-hex1` `<p [a]=\"a +&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-addeq-junk0` `<p [a]=\"a &#43a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-addeq-junk1` `<p [a]=\"a +&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-addeq-name0` `<p [a]=\"a &plus;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-addeq-name1` `<p [a]=\"a +&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-addeq-raw` `<p [a]=\"a += b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-addeq-zero0` `<p [a]=\"a &#0043;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-addeq-zero1` `<p [a]=\"a +&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-all` `<p [a]=\"a &amp;&amp;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-dec0` `<p [a]=\"a &#38;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-dec2` `<p [a]=\"a &&&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-hex0` `<p [a]=\"a &#x26;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-hex2` `<p [a]=\"a &&&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-junk0` `<p [a]=\"a &#38a;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-junk2` `<p [a]=\"a &&&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-name0` `<p [a]=\"a &amp;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-name2` `<p [a]=\"a &&&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-raw` `<p [a]=\"a &&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-zero0` `<p [a]=\"a &#0038;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-andeq-zero2` `<p [a]=\"a &&&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bind-assign-all` `<p [a]=\"a &equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bind-assign-dec0` `<p [a]=\"a &#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bind-assign-hex0` `<p [a]=\"a &#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bind-assign-junk0` `<p [a]=\"a &#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bind-assign-raw` `<p [a]=\"a = b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bind-assign-zero0` `<p [a]=\"a &#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-all` `<p [a]=\"a &sol;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-dec0` `<p [a]=\"a &#47;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-dec1` `<p [a]=\"a /&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-hex0` `<p [a]=\"a &#x2f;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-hex1` `<p [a]=\"a /&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-junk0` `<p [a]=\"a &#47a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-junk1` `<p [a]=\"a /&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-name0` `<p [a]=\"a &sol;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-name1` `<p [a]=\"a /&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-raw` `<p [a]=\"a /= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-zero0` `<p [a]=\"a &#0047;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-diveq-zero1` `<p [a]=\"a /&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-all` `<p [a]=\"a &ast;&ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-dec0` `<p [a]=\"a &#42;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-dec2` `<p [a]=\"a **&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-hex0` `<p [a]=\"a &#x2a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-hex2` `<p [a]=\"a **&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-junk0` `<p [a]=\"a &#42a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-junk2` `<p [a]=\"a **&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-name0` `<p [a]=\"a &ast;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-name2` `<p [a]=\"a **&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-raw` `<p [a]=\"a **= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-zero0` `<p [a]=\"a &#0042;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-expeq-zero2` `<p [a]=\"a **&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-all` `<p [a]=\"a &percnt;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-dec0` `<p [a]=\"a &#37;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-dec1` `<p [a]=\"a %&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-hex0` `<p [a]=\"a &#x25;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-hex1` `<p [a]=\"a %&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-junk0` `<p [a]=\"a &#37a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-junk1` `<p [a]=\"a %&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-name0` `<p [a]=\"a &percnt;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-name1` `<p [a]=\"a %&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-raw` `<p [a]=\"a %= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-zero0` `<p [a]=\"a &#0037;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-modeq-zero1` `<p [a]=\"a %&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-all` `<p [a]=\"a &ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-dec0` `<p [a]=\"a &#42;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-dec1` `<p [a]=\"a *&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-hex0` `<p [a]=\"a &#x2a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-hex1` `<p [a]=\"a *&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-junk0` `<p [a]=\"a &#42a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-junk1` `<p [a]=\"a *&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-name0` `<p [a]=\"a &ast;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-name1` `<p [a]=\"a *&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-raw` `<p [a]=\"a *= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-zero0` `<p [a]=\"a &#0042;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-muleq-zero1` `<p [a]=\"a *&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-all` `<p [a]=\"a &vert;&vert;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-dec0` `<p [a]=\"a &#124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-dec2` `<p [a]=\"a \u007c\u007c&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-hex0` `<p [a]=\"a &#x7c;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-hex2` `<p [a]=\"a \u007c\u007c&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-junk0` `<p [a]=\"a &#124a;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-junk2` `<p [a]=\"a \u007c\u007c&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-name0` `<p [a]=\"a &vert;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-name2` `<p [a]=\"a \u007c\u007c&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-raw` `<p [a]=\"a \u007c\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-zero0` `<p [a]=\"a &#00124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-oreq-zero2` `<p [a]=\"a \u007c\u007c&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-all` `<p [a]=\"a &quest;&quest;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-dec0` `<p [a]=\"a &#63;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-dec2` `<p [a]=\"a ??&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-hex0` `<p [a]=\"a &#x3f;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-hex2` `<p [a]=\"a ??&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-junk0` `<p [a]=\"a &#63a;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-junk2` `<p [a]=\"a ??&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-name0` `<p [a]=\"a &quest;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-name2` `<p [a]=\"a ??&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-raw` `<p [a]=\"a ??= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-zero0` `<p [a]=\"a &#0063;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-qqeq-zero2` `<p [a]=\"a ??&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bind-subeq-all` `<p [a]=\"a &#45;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bind-subeq-dec0` `<p [a]=\"a &#45;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bind-subeq-dec1` `<p [a]=\"a -&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bind-subeq-hex0` `<p [a]=\"a &#x2d;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bind-subeq-hex1` `<p [a]=\"a -&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bind-subeq-junk0` `<p [a]=\"a &#45a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bind-subeq-junk1` `<p [a]=\"a -&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bind-subeq-name1` `<p [a]=\"a -&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bind-subeq-raw` `<p [a]=\"a -= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bind-subeq-zero0` `<p [a]=\"a &#0045;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bind-subeq-zero1` `<p [a]=\"a -&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-all` `<p [a]='a &plus;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-dec0` `<p [a]='a &#43;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-dec1` `<p [a]='a +&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-hex0` `<p [a]='a &#x2b;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-hex1` `<p [a]='a +&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-junk0` `<p [a]='a &#43a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-junk1` `<p [a]='a +&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-name0` `<p [a]='a &plus;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-name1` `<p [a]='a +&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-raw` `<p [a]='a += b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-zero0` `<p [a]='a &#0043;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-addeq-zero1` `<p [a]='a +&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-all` `<p [a]='a &amp;&amp;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-dec0` `<p [a]='a &#38;&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-dec2` `<p [a]='a &&&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-hex0` `<p [a]='a &#x26;&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-hex2` `<p [a]='a &&&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-junk0` `<p [a]='a &#38a;&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-junk2` `<p [a]='a &&&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-name0` `<p [a]='a &amp;&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-name2` `<p [a]='a &&&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-raw` `<p [a]='a &&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-zero0` `<p [a]='a &#0038;&= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-andeq-zero2` `<p [a]='a &&&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-assign-all` `<p [a]='a &equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-assign-dec0` `<p [a]='a &#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-assign-hex0` `<p [a]='a &#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-assign-junk0` `<p [a]='a &#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-assign-raw` `<p [a]='a = b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-assign-zero0` `<p [a]='a &#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-all` `<p [a]='a &sol;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-dec0` `<p [a]='a &#47;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-dec1` `<p [a]='a /&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-hex0` `<p [a]='a &#x2f;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-hex1` `<p [a]='a /&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-junk0` `<p [a]='a &#47a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-junk1` `<p [a]='a /&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-name0` `<p [a]='a &sol;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-name1` `<p [a]='a /&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-raw` `<p [a]='a /= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-zero0` `<p [a]='a &#0047;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-diveq-zero1` `<p [a]='a /&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-all` `<p [a]='a &ast;&ast;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-dec0` `<p [a]='a &#42;*= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-dec2` `<p [a]='a **&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-hex0` `<p [a]='a &#x2a;*= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-hex2` `<p [a]='a **&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-junk0` `<p [a]='a &#42a;*= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-junk2` `<p [a]='a **&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-name0` `<p [a]='a &ast;*= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-name2` `<p [a]='a **&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-raw` `<p [a]='a **= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-zero0` `<p [a]='a &#0042;*= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-expeq-zero2` `<p [a]='a **&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-all` `<p [a]='a &percnt;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-dec0` `<p [a]='a &#37;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-dec1` `<p [a]='a %&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-hex0` `<p [a]='a &#x25;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-hex1` `<p [a]='a %&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-junk0` `<p [a]='a &#37a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-junk1` `<p [a]='a %&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-name0` `<p [a]='a &percnt;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-name1` `<p [a]='a %&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-raw` `<p [a]='a %= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-zero0` `<p [a]='a &#0037;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-modeq-zero1` `<p [a]='a %&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-all` `<p [a]='a &ast;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-dec0` `<p [a]='a &#42;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-dec1` `<p [a]='a *&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-hex0` `<p [a]='a &#x2a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-hex1` `<p [a]='a *&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-junk0` `<p [a]='a &#42a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-junk1` `<p [a]='a *&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-name0` `<p [a]='a &ast;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-name1` `<p [a]='a *&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-raw` `<p [a]='a *= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-zero0` `<p [a]='a &#0042;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-muleq-zero1` `<p [a]='a *&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-all` `<p [a]='a &vert;&vert;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-dec0` `<p [a]='a &#124;\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-dec2` `<p [a]='a \u007c\u007c&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-hex0` `<p [a]='a &#x7c;\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-hex2` `<p [a]='a \u007c\u007c&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-junk0` `<p [a]='a &#124a;\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-junk2` `<p [a]='a \u007c\u007c&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-name0` `<p [a]='a &vert;\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-name2` `<p [a]='a \u007c\u007c&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-raw` `<p [a]='a \u007c\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-zero0` `<p [a]='a &#00124;\u007c= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-oreq-zero2` `<p [a]='a \u007c\u007c&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-all` `<p [a]='a &quest;&quest;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-dec0` `<p [a]='a &#63;?= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-dec2` `<p [a]='a ??&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-hex0` `<p [a]='a &#x3f;?= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-hex2` `<p [a]='a ??&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-junk0` `<p [a]='a &#63a;?= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-junk2` `<p [a]='a ??&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-name0` `<p [a]='a &quest;?= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-name2` `<p [a]='a ??&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-raw` `<p [a]='a ??= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-zero0` `<p [a]='a &#0063;?= b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-qqeq-zero2` `<p [a]='a ??&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-subeq-all` `<p [a]='a &#45;&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-subeq-dec0` `<p [a]='a &#45;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-subeq-dec1` `<p [a]='a -&#61; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-subeq-hex0` `<p [a]='a &#x2d;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-subeq-hex1` `<p [a]='a -&#x3d; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-subeq-junk0` `<p [a]='a &#45a;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-subeq-junk1` `<p [a]='a -&#61a; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-subeq-name1` `<p [a]='a -&equals; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-subeq-raw` `<p [a]='a -= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-subeq-zero0` `<p [a]='a &#0045;= b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/bindsq-subeq-zero1` `<p [a]='a -&#0061; b'></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/defer-addeq-raw` `@defer (when a += b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:8`
+- `probes/reference-tokens/defer-andeq-raw` `@defer (when a &&= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:8`
+- `probes/reference-tokens/defer-assign-raw` `@defer (when a = b) {}` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:8`
+- `probes/reference-tokens/defer-diveq-raw` `@defer (when a /= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:8`
+- `probes/reference-tokens/defer-expeq-raw` `@defer (when a **= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:8`
+- `probes/reference-tokens/defer-modeq-raw` `@defer (when a %= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:8`
+- `probes/reference-tokens/defer-muleq-raw` `@defer (when a *= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:8`
+- `probes/reference-tokens/defer-oreq-raw` `@defer (when a \u007c\u007c= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:8`
+- `probes/reference-tokens/defer-qqeq-raw` `@defer (when a ??= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:8`
+- `probes/reference-tokens/defer-subeq-raw` `@defer (when a -= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:8`
+- `probes/reference-tokens/for-addeq-raw` `@for (i of a += b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:6`
+- `probes/reference-tokens/for-andeq-raw` `@for (i of a &&= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:6`
+- `probes/reference-tokens/for-assign-raw` `@for (i of a = b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:6`
+- `probes/reference-tokens/for-diveq-raw` `@for (i of a /= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:6`
+- `probes/reference-tokens/for-expeq-raw` `@for (i of a **= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:6`
+- `probes/reference-tokens/for-modeq-raw` `@for (i of a %= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:6`
+- `probes/reference-tokens/for-muleq-raw` `@for (i of a *= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:6`
+- `probes/reference-tokens/for-oreq-raw` `@for (i of a \u007c\u007c= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:6`
+- `probes/reference-tokens/for-qqeq-raw` `@for (i of a ??= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:6`
+- `probes/reference-tokens/for-subeq-raw` `@for (i of a -= b; track i) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:6`
+- `probes/reference-tokens/icu-addeq-raw` `{a += b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:1`
+- `probes/reference-tokens/icu-andeq-raw` `{a &&= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:1`
+- `probes/reference-tokens/icu-assign-raw` `{a = b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:1`
+- `probes/reference-tokens/icu-diveq-raw` `{a /= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:1`
+- `probes/reference-tokens/icu-expeq-raw` `{a **= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:1`
+- `probes/reference-tokens/icu-modeq-raw` `{a %= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:1`
+- `probes/reference-tokens/icu-muleq-raw` `{a *= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:1`
+- `probes/reference-tokens/icu-oreq-raw` `{a \u007c\u007c= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:1`
+- `probes/reference-tokens/icu-qqeq-raw` `{a ??= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:1`
+- `probes/reference-tokens/icu-subeq-raw` `{a -= b, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:1`
+- `probes/reference-tokens/if-addeq-raw` `@if (a += b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:5`
+- `probes/reference-tokens/if-andeq-raw` `@if (a &&= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:5`
+- `probes/reference-tokens/if-assign-raw` `@if (a = b) {}` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:5`
+- `probes/reference-tokens/if-diveq-raw` `@if (a /= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:5`
+- `probes/reference-tokens/if-expeq-raw` `@if (a **= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:5`
+- `probes/reference-tokens/if-modeq-raw` `@if (a %= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:5`
+- `probes/reference-tokens/if-muleq-raw` `@if (a *= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:5`
+- `probes/reference-tokens/if-oreq-raw` `@if (a \u007c\u007c= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:5`
+- `probes/reference-tokens/if-qqeq-raw` `@if (a ??= b) {}` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:5`
+- `probes/reference-tokens/if-subeq-raw` `@if (a -= b) {}` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:5`
+- `probes/reference-tokens/interp-addeq-all` `<p>{{ a &plus;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
+- `probes/reference-tokens/interp-addeq-dec0` `<p>{{ a &#43;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
+- `probes/reference-tokens/interp-addeq-dec1` `<p>{{ a +&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
+- `probes/reference-tokens/interp-addeq-hex0` `<p>{{ a &#x2b;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
+- `probes/reference-tokens/interp-addeq-hex1` `<p>{{ a +&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
+- `probes/reference-tokens/interp-addeq-name0` `<p>{{ a &plus;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
+- `probes/reference-tokens/interp-addeq-name1` `<p>{{ a +&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
+- `probes/reference-tokens/interp-addeq-raw` `<p>{{ a += b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
+- `probes/reference-tokens/interp-addeq-zero0` `<p>{{ a &#0043;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
+- `probes/reference-tokens/interp-addeq-zero1` `<p>{{ a +&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a += b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-all` `<p>{{ a &amp;&amp;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-dec0` `<p>{{ a &#38;&= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-hex0` `<p>{{ a &#x26;&= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-name0` `<p>{{ a &amp;&= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-raw` `<p>{{ a &&= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-zero0` `<p>{{ a &#0038;&= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a &&= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-arrow-junk1` `<p>{{ a =&#62a; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 5 in [ a =&#62a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-assign-all` `<p>{{ a &equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:3`
+- `probes/reference-tokens/interp-assign-dec0` `<p>{{ a &#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:3`
+- `probes/reference-tokens/interp-assign-hex0` `<p>{{ a &#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:3`
+- `probes/reference-tokens/interp-assign-raw` `<p>{{ a = b }}</p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:3`
+- `probes/reference-tokens/interp-assign-zero0` `<p>{{ a &#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 6 in [ a = b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-all` `<p>{{ a &sol;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-dec0` `<p>{{ a &#47;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-dec1` `<p>{{ a /&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-hex0` `<p>{{ a &#x2f;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-hex1` `<p>{{ a /&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-name0` `<p>{{ a &sol;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-name1` `<p>{{ a /&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-raw` `<p>{{ a /= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-zero0` `<p>{{ a &#0047;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-zero1` `<p>{{ a /&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a /= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-eq2-junk1` `<p>{{ a =&#61a; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 5 in [ a =&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-all` `<p>{{ a &ast;&ast;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-dec0` `<p>{{ a &#42;*= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-dec2` `<p>{{ a **&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-hex0` `<p>{{ a &#x2a;*= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-hex2` `<p>{{ a **&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-name0` `<p>{{ a &ast;*= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-name2` `<p>{{ a **&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-raw` `<p>{{ a **= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-zero0` `<p>{{ a &#0042;*= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-zero2` `<p>{{ a **&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a **= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-all` `<p>{{ a &percnt;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-dec0` `<p>{{ a &#37;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-dec1` `<p>{{ a %&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-hex0` `<p>{{ a &#x25;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-hex1` `<p>{{ a %&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-name0` `<p>{{ a &percnt;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-name1` `<p>{{ a %&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-raw` `<p>{{ a %= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-zero0` `<p>{{ a &#0037;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-zero1` `<p>{{ a %&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a %= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-all` `<p>{{ a &ast;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-dec0` `<p>{{ a &#42;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-dec1` `<p>{{ a *&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-hex0` `<p>{{ a &#x2a;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-hex1` `<p>{{ a *&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-name0` `<p>{{ a &ast;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-name1` `<p>{{ a *&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-raw` `<p>{{ a *= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-zero0` `<p>{{ a &#0042;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-zero1` `<p>{{ a *&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a *= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-all` `<p>{{ a &vert;&vert;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-dec0` `<p>{{ a &#124;\u007c= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-dec2` `<p>{{ a \u007c\u007c&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-hex0` `<p>{{ a &#x7c;\u007c= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-hex2` `<p>{{ a \u007c\u007c&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-name0` `<p>{{ a &vert;\u007c= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-name2` `<p>{{ a \u007c\u007c&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-raw` `<p>{{ a \u007c\u007c= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-zero0` `<p>{{ a &#00124;\u007c= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-zero2` `<p>{{ a \u007c\u007c&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a \u007c\u007c= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-all` `<p>{{ a &quest;&quest;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-dec0` `<p>{{ a &#63;?= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-dec2` `<p>{{ a ??&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-hex0` `<p>{{ a &#x3f;?= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-hex2` `<p>{{ a ??&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-name0` `<p>{{ a &quest;?= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-name2` `<p>{{ a ??&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-raw` `<p>{{ a ??= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-zero0` `<p>{{ a &#0063;?= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-zero2` `<p>{{ a ??&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 8 in [ a ??= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-subeq-all` `<p>{{ a &#45;&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-subeq-dec0` `<p>{{ a &#45;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-subeq-dec1` `<p>{{ a -&#61; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-subeq-hex0` `<p>{{ a &#x2d;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-subeq-hex1` `<p>{{ a -&#x3d; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-subeq-name1` `<p>{{ a -&equals; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-subeq-raw` `<p>{{ a -= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-subeq-zero0` `<p>{{ a &#0045;= b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-subeq-zero1` `<p>{{ a -&#0061; b }}</p>` `Parser Error: Bindings cannot contain assignments at column 7 in [ a -= b ] in template.html@0:3`
+- `probes/reference-tokens/let-addeq-raw` `@let x = a += b;` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:9`
+- `probes/reference-tokens/let-andeq-raw` `@let x = a &&= b;` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:9`
+- `probes/reference-tokens/let-assign-raw` `@let x = a = b;` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:9`
+- `probes/reference-tokens/let-diveq-raw` `@let x = a /= b;` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:9`
+- `probes/reference-tokens/let-expeq-raw` `@let x = a **= b;` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:9`
+- `probes/reference-tokens/let-modeq-raw` `@let x = a %= b;` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:9`
+- `probes/reference-tokens/let-muleq-raw` `@let x = a *= b;` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:9`
+- `probes/reference-tokens/let-oreq-raw` `@let x = a \u007c\u007c= b;` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:9`
+- `probes/reference-tokens/let-qqeq-raw` `@let x = a ??= b;` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:9`
+- `probes/reference-tokens/let-subeq-raw` `@let x = a -= b;` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:9`
+- `probes/reference-tokens/struct-addeq-all` `<p *a=\"a &plus;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-addeq-dec0` `<p *a=\"a &#43;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-addeq-dec1` `<p *a=\"a +&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-addeq-hex0` `<p *a=\"a &#x2b;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-addeq-hex1` `<p *a=\"a +&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-addeq-junk0` `<p *a=\"a &#43a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-addeq-junk1` `<p *a=\"a +&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-addeq-name0` `<p *a=\"a &plus;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-addeq-name1` `<p *a=\"a +&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-addeq-raw` `<p *a=\"a += b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-addeq-zero0` `<p *a=\"a &#0043;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-addeq-zero1` `<p *a=\"a +&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a += b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-all` `<p *a=\"a &amp;&amp;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-dec0` `<p *a=\"a &#38;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-dec2` `<p *a=\"a &&&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-hex0` `<p *a=\"a &#x26;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-hex2` `<p *a=\"a &&&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-junk0` `<p *a=\"a &#38a;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-junk2` `<p *a=\"a &&&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-name0` `<p *a=\"a &amp;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-name2` `<p *a=\"a &&&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-raw` `<p *a=\"a &&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-zero0` `<p *a=\"a &#0038;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-andeq-zero2` `<p *a=\"a &&&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a &&= b] in template.html@0:3`
+- `probes/reference-tokens/struct-assign-all` `<p *a=\"a &equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
+- `probes/reference-tokens/struct-assign-dec0` `<p *a=\"a &#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
+- `probes/reference-tokens/struct-assign-hex0` `<p *a=\"a &#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
+- `probes/reference-tokens/struct-assign-junk0` `<p *a=\"a &#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
+- `probes/reference-tokens/struct-assign-raw` `<p *a=\"a = b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
+- `probes/reference-tokens/struct-assign-zero0` `<p *a=\"a &#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a = b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-all` `<p *a=\"a &sol;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-dec0` `<p *a=\"a &#47;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-dec1` `<p *a=\"a /&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-hex0` `<p *a=\"a &#x2f;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-hex1` `<p *a=\"a /&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-junk0` `<p *a=\"a &#47a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-junk1` `<p *a=\"a /&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-name0` `<p *a=\"a &sol;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-name1` `<p *a=\"a /&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-raw` `<p *a=\"a /= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-zero0` `<p *a=\"a &#0047;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-diveq-zero1` `<p *a=\"a /&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a /= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-all` `<p *a=\"a &ast;&ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-dec0` `<p *a=\"a &#42;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-dec2` `<p *a=\"a **&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-hex0` `<p *a=\"a &#x2a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-hex2` `<p *a=\"a **&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-junk0` `<p *a=\"a &#42a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-junk2` `<p *a=\"a **&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-name0` `<p *a=\"a &ast;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-name2` `<p *a=\"a **&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-raw` `<p *a=\"a **= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-zero0` `<p *a=\"a &#0042;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-expeq-zero2` `<p *a=\"a **&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a **= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-all` `<p *a=\"a &percnt;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-dec0` `<p *a=\"a &#37;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-dec1` `<p *a=\"a %&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-hex0` `<p *a=\"a &#x25;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-hex1` `<p *a=\"a %&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-junk0` `<p *a=\"a &#37a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-junk1` `<p *a=\"a %&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-name0` `<p *a=\"a &percnt;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-name1` `<p *a=\"a %&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-raw` `<p *a=\"a %= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-zero0` `<p *a=\"a &#0037;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-modeq-zero1` `<p *a=\"a %&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a %= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-all` `<p *a=\"a &ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-dec0` `<p *a=\"a &#42;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-dec1` `<p *a=\"a *&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-hex0` `<p *a=\"a &#x2a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-hex1` `<p *a=\"a *&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-junk0` `<p *a=\"a &#42a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-junk1` `<p *a=\"a *&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-name0` `<p *a=\"a &ast;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-name1` `<p *a=\"a *&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-raw` `<p *a=\"a *= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-zero0` `<p *a=\"a &#0042;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-muleq-zero1` `<p *a=\"a *&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a *= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-all` `<p *a=\"a &vert;&vert;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-dec0` `<p *a=\"a &#124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-dec2` `<p *a=\"a \u007c\u007c&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-hex0` `<p *a=\"a &#x7c;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-hex2` `<p *a=\"a \u007c\u007c&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-junk0` `<p *a=\"a &#124a;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-junk2` `<p *a=\"a \u007c\u007c&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-name0` `<p *a=\"a &vert;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-name2` `<p *a=\"a \u007c\u007c&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-raw` `<p *a=\"a \u007c\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-zero0` `<p *a=\"a &#00124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-oreq-zero2` `<p *a=\"a \u007c\u007c&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-all` `<p *a=\"a &quest;&quest;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-dec0` `<p *a=\"a &#63;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-dec2` `<p *a=\"a ??&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-hex0` `<p *a=\"a &#x3f;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-hex2` `<p *a=\"a ??&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-junk0` `<p *a=\"a &#63a;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-junk2` `<p *a=\"a ??&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-name0` `<p *a=\"a &quest;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-name2` `<p *a=\"a ??&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-raw` `<p *a=\"a ??= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-zero0` `<p *a=\"a &#0063;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-qqeq-zero2` `<p *a=\"a ??&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 7 in [a ??= b] in template.html@0:3`
+- `probes/reference-tokens/struct-subeq-all` `<p *a=\"a &#45;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
+- `probes/reference-tokens/struct-subeq-dec0` `<p *a=\"a &#45;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
+- `probes/reference-tokens/struct-subeq-dec1` `<p *a=\"a -&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
+- `probes/reference-tokens/struct-subeq-hex0` `<p *a=\"a &#x2d;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
+- `probes/reference-tokens/struct-subeq-hex1` `<p *a=\"a -&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
+- `probes/reference-tokens/struct-subeq-junk0` `<p *a=\"a &#45a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
+- `probes/reference-tokens/struct-subeq-junk1` `<p *a=\"a -&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
+- `probes/reference-tokens/struct-subeq-name1` `<p *a=\"a -&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
+- `probes/reference-tokens/struct-subeq-raw` `<p *a=\"a -= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
+- `probes/reference-tokens/struct-subeq-zero0` `<p *a=\"a &#0045;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
+- `probes/reference-tokens/struct-subeq-zero1` `<p *a=\"a -&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 6 in [a -= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-all` `<p *a=\"let x of a &plus;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-dec0` `<p *a=\"let x of a &#43;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-dec1` `<p *a=\"let x of a +&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-hex0` `<p *a=\"let x of a &#x2b;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-hex1` `<p *a=\"let x of a +&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-junk0` `<p *a=\"let x of a &#43a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-junk1` `<p *a=\"let x of a +&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-name0` `<p *a=\"let x of a &plus;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-name1` `<p *a=\"let x of a +&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-raw` `<p *a=\"let x of a += b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-zero0` `<p *a=\"let x of a &#0043;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-addeq-zero1` `<p *a=\"let x of a +&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a += b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-all` `<p *a=\"let x of a &amp;&amp;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-dec0` `<p *a=\"let x of a &#38;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-dec2` `<p *a=\"let x of a &&&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-hex0` `<p *a=\"let x of a &#x26;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-hex2` `<p *a=\"let x of a &&&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-junk0` `<p *a=\"let x of a &#38a;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-junk2` `<p *a=\"let x of a &&&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-name0` `<p *a=\"let x of a &amp;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-name2` `<p *a=\"let x of a &&&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-raw` `<p *a=\"let x of a &&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-zero0` `<p *a=\"let x of a &#0038;&= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-andeq-zero2` `<p *a=\"let x of a &&&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a &&= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-assign-all` `<p *a=\"let x of a &equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
+- `probes/reference-tokens/structlet-assign-dec0` `<p *a=\"let x of a &#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
+- `probes/reference-tokens/structlet-assign-hex0` `<p *a=\"let x of a &#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
+- `probes/reference-tokens/structlet-assign-junk0` `<p *a=\"let x of a &#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
+- `probes/reference-tokens/structlet-assign-raw` `<p *a=\"let x of a = b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
+- `probes/reference-tokens/structlet-assign-zero0` `<p *a=\"let x of a &#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 14 in [let x of a = b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-all` `<p *a=\"let x of a &sol;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-dec0` `<p *a=\"let x of a &#47;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-dec1` `<p *a=\"let x of a /&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-hex0` `<p *a=\"let x of a &#x2f;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-hex1` `<p *a=\"let x of a /&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-junk0` `<p *a=\"let x of a &#47a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-junk1` `<p *a=\"let x of a /&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-name0` `<p *a=\"let x of a &sol;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-name1` `<p *a=\"let x of a /&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-raw` `<p *a=\"let x of a /= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-zero0` `<p *a=\"let x of a &#0047;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-diveq-zero1` `<p *a=\"let x of a /&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a /= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-all` `<p *a=\"let x of a &ast;&ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-dec0` `<p *a=\"let x of a &#42;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-dec2` `<p *a=\"let x of a **&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-hex0` `<p *a=\"let x of a &#x2a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-hex2` `<p *a=\"let x of a **&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-junk0` `<p *a=\"let x of a &#42a;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-junk2` `<p *a=\"let x of a **&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-name0` `<p *a=\"let x of a &ast;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-name2` `<p *a=\"let x of a **&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-raw` `<p *a=\"let x of a **= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-zero0` `<p *a=\"let x of a &#0042;*= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-expeq-zero2` `<p *a=\"let x of a **&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a **= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-all` `<p *a=\"let x of a &percnt;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-dec0` `<p *a=\"let x of a &#37;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-dec1` `<p *a=\"let x of a %&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-hex0` `<p *a=\"let x of a &#x25;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-hex1` `<p *a=\"let x of a %&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-junk0` `<p *a=\"let x of a &#37a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-junk1` `<p *a=\"let x of a %&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-name0` `<p *a=\"let x of a &percnt;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-name1` `<p *a=\"let x of a %&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-raw` `<p *a=\"let x of a %= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-zero0` `<p *a=\"let x of a &#0037;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-modeq-zero1` `<p *a=\"let x of a %&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a %= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-all` `<p *a=\"let x of a &ast;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-dec0` `<p *a=\"let x of a &#42;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-dec1` `<p *a=\"let x of a *&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-hex0` `<p *a=\"let x of a &#x2a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-hex1` `<p *a=\"let x of a *&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-junk0` `<p *a=\"let x of a &#42a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-junk1` `<p *a=\"let x of a *&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-name0` `<p *a=\"let x of a &ast;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-name1` `<p *a=\"let x of a *&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-raw` `<p *a=\"let x of a *= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-zero0` `<p *a=\"let x of a &#0042;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-muleq-zero1` `<p *a=\"let x of a *&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a *= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-all` `<p *a=\"let x of a &vert;&vert;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-dec0` `<p *a=\"let x of a &#124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-dec2` `<p *a=\"let x of a \u007c\u007c&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-hex0` `<p *a=\"let x of a &#x7c;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-hex2` `<p *a=\"let x of a \u007c\u007c&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-junk0` `<p *a=\"let x of a &#124a;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-junk2` `<p *a=\"let x of a \u007c\u007c&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-name0` `<p *a=\"let x of a &vert;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-name2` `<p *a=\"let x of a \u007c\u007c&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-raw` `<p *a=\"let x of a \u007c\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-zero0` `<p *a=\"let x of a &#00124;\u007c= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-oreq-zero2` `<p *a=\"let x of a \u007c\u007c&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a \u007c\u007c= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-all` `<p *a=\"let x of a &quest;&quest;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-dec0` `<p *a=\"let x of a &#63;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-dec2` `<p *a=\"let x of a ??&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-hex0` `<p *a=\"let x of a &#x3f;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-hex2` `<p *a=\"let x of a ??&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-junk0` `<p *a=\"let x of a &#63a;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-junk2` `<p *a=\"let x of a ??&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-name0` `<p *a=\"let x of a &quest;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-name2` `<p *a=\"let x of a ??&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-raw` `<p *a=\"let x of a ??= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-zero0` `<p *a=\"let x of a &#0063;?= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-qqeq-zero2` `<p *a=\"let x of a ??&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 16 in [let x of a ??= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-subeq-all` `<p *a=\"let x of a &#45;&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-subeq-dec0` `<p *a=\"let x of a &#45;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-subeq-dec1` `<p *a=\"let x of a -&#61; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-subeq-hex0` `<p *a=\"let x of a &#x2d;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-subeq-hex1` `<p *a=\"let x of a -&#x3d; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-subeq-junk0` `<p *a=\"let x of a &#45a;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-subeq-junk1` `<p *a=\"let x of a -&#61a; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-subeq-name1` `<p *a=\"let x of a -&equals; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-subeq-raw` `<p *a=\"let x of a -= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-subeq-zero0` `<p *a=\"let x of a &#0045;= b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
+- `probes/reference-tokens/structlet-subeq-zero1` `<p *a=\"let x of a -&#0061; b\"></p>` `Parser Error: Bindings cannot contain assignments at column 15 in [let x of a -= b] in template.html@0:3`
+- `probes/reference-tokens/svgstyle-addeq-raw` `<svg><style>{{ a += b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a += b }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-andeq-raw` `<svg><style>{{ a &&= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a &&= b }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-assign-raw` `<svg><style>{{ a = b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 6 in [{{ a = b }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-diveq-raw` `<svg><style>{{ a /= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a /= b }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-expeq-raw` `<svg><style>{{ a **= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a **= b }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-modeq-raw` `<svg><style>{{ a %= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a %= b }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-muleq-raw` `<svg><style>{{ a *= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a *= b }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-oreq-raw` `<svg><style>{{ a \u007c\u007c= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a \u007c\u007c= b }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-qqeq-raw` `<svg><style>{{ a ??= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a ??= b }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-subeq-raw` `<svg><style>{{ a -= b }}</style></svg>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a -= b }}] in template.html@0:12`
+- `probes/reference-tokens/textarea-addeq-raw` `<textarea>{{ a += b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a += b }}] in template.html@0:10`
+- `probes/reference-tokens/textarea-assign-raw` `<textarea>{{ a = b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 6 in [{{ a = b }}] in template.html@0:10`
+- `probes/reference-tokens/textarea-diveq-raw` `<textarea>{{ a /= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a /= b }}] in template.html@0:10`
+- `probes/reference-tokens/textarea-expeq-raw` `<textarea>{{ a **= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a **= b }}] in template.html@0:10`
+- `probes/reference-tokens/textarea-modeq-raw` `<textarea>{{ a %= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a %= b }}] in template.html@0:10`
+- `probes/reference-tokens/textarea-muleq-raw` `<textarea>{{ a *= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a *= b }}] in template.html@0:10`
+- `probes/reference-tokens/textarea-oreq-raw` `<textarea>{{ a \u007c\u007c= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a \u007c\u007c= b }}] in template.html@0:10`
+- `probes/reference-tokens/textarea-qqeq-raw` `<textarea>{{ a ??= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a ??= b }}] in template.html@0:10`
+- `probes/reference-tokens/textarea-subeq-raw` `<textarea>{{ a -= b }}</textarea>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a -= b }}] in template.html@0:10`
+- `probes/reference-tokens/title-addeq-raw` `<title>{{ a += b }}</title>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a += b }}] in template.html@0:7`
+- `probes/reference-tokens/title-assign-raw` `<title>{{ a = b }}</title>` `Parser Error: Bindings cannot contain assignments at column 6 in [{{ a = b }}] in template.html@0:7`
+- `probes/reference-tokens/title-diveq-raw` `<title>{{ a /= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a /= b }}] in template.html@0:7`
+- `probes/reference-tokens/title-expeq-raw` `<title>{{ a **= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a **= b }}] in template.html@0:7`
+- `probes/reference-tokens/title-modeq-raw` `<title>{{ a %= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a %= b }}] in template.html@0:7`
+- `probes/reference-tokens/title-muleq-raw` `<title>{{ a *= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a *= b }}] in template.html@0:7`
+- `probes/reference-tokens/title-oreq-raw` `<title>{{ a \u007c\u007c= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a \u007c\u007c= b }}] in template.html@0:7`
+- `probes/reference-tokens/title-qqeq-raw` `<title>{{ a ??= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 8 in [{{ a ??= b }}] in template.html@0:7`
+- `probes/reference-tokens/title-subeq-raw` `<title>{{ a -= b }}</title>` `Parser Error: Bindings cannot contain assignments at column 7 in [{{ a -= b }}] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-all` `<p [a]=a&plus;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-dec1` `<p [a]=a+&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-hex1` `<p [a]=a+&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-junk1` `<p [a]=a+&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-name1` `<p [a]=a+&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-zero1` `<p [a]=a+&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a+=b] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-all` `<p [a]=a&amp;&amp;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-dec2` `<p [a]=a&&&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-hex2` `<p [a]=a&&&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-junk2` `<p [a]=a&&&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-name2` `<p [a]=a&&&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-zero2` `<p [a]=a&&&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a&&=b] in template.html@0:7`
+- `probes/reference-tokens/unq-assign-all` `<p [a]=a&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 3 in [a=b] in template.html@0:7`
+- `probes/reference-tokens/unq-assign-dec0` `<p [a]=a&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 3 in [a=b] in template.html@0:7`
+- `probes/reference-tokens/unq-assign-hex0` `<p [a]=a&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 3 in [a=b] in template.html@0:7`
+- `probes/reference-tokens/unq-assign-junk0` `<p [a]=a&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 3 in [a=b] in template.html@0:7`
+- `probes/reference-tokens/unq-assign-zero0` `<p [a]=a&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 3 in [a=b] in template.html@0:7`
+- `probes/reference-tokens/unq-diveq-all` `<p [a]=a&sol;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a/=b] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-all` `<p [a]=a&ast;&ast;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-dec2` `<p [a]=a**&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-hex2` `<p [a]=a**&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-junk2` `<p [a]=a**&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-name2` `<p [a]=a**&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-zero2` `<p [a]=a**&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a**=b] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-all` `<p [a]=a&percnt;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-dec1` `<p [a]=a%&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-hex1` `<p [a]=a%&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-junk1` `<p [a]=a%&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-name1` `<p [a]=a%&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-zero1` `<p [a]=a%&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a%=b] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-all` `<p [a]=a&ast;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-dec1` `<p [a]=a*&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-hex1` `<p [a]=a*&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-junk1` `<p [a]=a*&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-name1` `<p [a]=a*&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-zero1` `<p [a]=a*&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a*=b] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-all` `<p [a]=a&vert;&vert;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-dec2` `<p [a]=a\u007c\u007c&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-hex2` `<p [a]=a\u007c\u007c&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-junk2` `<p [a]=a\u007c\u007c&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-name2` `<p [a]=a\u007c\u007c&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-zero2` `<p [a]=a\u007c\u007c&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a\u007c\u007c=b] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-all` `<p [a]=a&quest;&quest;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-dec2` `<p [a]=a??&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-hex2` `<p [a]=a??&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-junk2` `<p [a]=a??&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-name2` `<p [a]=a??&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-zero2` `<p [a]=a??&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 5 in [a??=b] in template.html@0:7`
+- `probes/reference-tokens/unq-subeq-all` `<p [a]=a&#45;&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
+- `probes/reference-tokens/unq-subeq-dec1` `<p [a]=a-&#61;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
+- `probes/reference-tokens/unq-subeq-hex1` `<p [a]=a-&#x3d;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
+- `probes/reference-tokens/unq-subeq-junk1` `<p [a]=a-&#61a;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
+- `probes/reference-tokens/unq-subeq-name1` `<p [a]=a-&equals;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
+- `probes/reference-tokens/unq-subeq-zero1` `<p [a]=a-&#0061;b></p>` `Parser Error: Bindings cannot contain assignments at column 4 in [a-=b] in template.html@0:7`
 
 ### Parser Error: Bindings cannot contain assignments at the end of the expression […] in template.html (360)
 
@@ -1157,345 +1157,345 @@ A cause is Angular's first error message without its names, numbers and source t
 - `harness/update-binding` `<b [x]=\"i++\"></b>\n` `Parser Error: Bindings cannot contain assignments at the end of the expression [i++] in template.html@0:8`
 - `harness/update-negative-prefix` `{{ --a }}\n` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:0`
 - `harness/update-prefix-interp` `{{ ++a }}\n` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:0`
-- `probe/r2/probes3/attr-dec-all` `<p title=\"{{ a&#45;&#45; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
-- `probe/r2/probes3/attr-dec-dec0` `<p title=\"{{ a&#45;- }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
-- `probe/r2/probes3/attr-dec-dec1` `<p title=\"{{ a-&#45; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
-- `probe/r2/probes3/attr-dec-hex0` `<p title=\"{{ a&#x2d;- }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
-- `probe/r2/probes3/attr-dec-hex1` `<p title=\"{{ a-&#x2d; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
-- `probe/r2/probes3/attr-dec-raw` `<p title=\"{{ a-- }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
-- `probe/r2/probes3/attr-dec-zero0` `<p title=\"{{ a&#0045;- }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
-- `probe/r2/probes3/attr-dec-zero1` `<p title=\"{{ a-&#0045; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-all` `<p title=\"{{ a&plus;&plus; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-dec0` `<p title=\"{{ a&#43;+ }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-dec1` `<p title=\"{{ a+&#43; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-hex0` `<p title=\"{{ a&#x2b;+ }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-hex1` `<p title=\"{{ a+&#x2b; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-name0` `<p title=\"{{ a&plus;+ }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-name1` `<p title=\"{{ a+&plus; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-raw` `<p title=\"{{ a++ }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-zero0` `<p title=\"{{ a&#0043;+ }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-zero1` `<p title=\"{{ a+&#0043; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
-- `probe/r2/probes3/attr-predec-all` `<p title=\"{{ &#45;&#45;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
-- `probe/r2/probes3/attr-predec-dec0` `<p title=\"{{ &#45;-a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
-- `probe/r2/probes3/attr-predec-dec1` `<p title=\"{{ -&#45;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
-- `probe/r2/probes3/attr-predec-hex0` `<p title=\"{{ &#x2d;-a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
-- `probe/r2/probes3/attr-predec-hex1` `<p title=\"{{ -&#x2d;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
-- `probe/r2/probes3/attr-predec-raw` `<p title=\"{{ --a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
-- `probe/r2/probes3/attr-predec-zero0` `<p title=\"{{ &#0045;-a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
-- `probe/r2/probes3/attr-predec-zero1` `<p title=\"{{ -&#0045;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-all` `<p title=\"{{ &plus;&plus;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-dec0` `<p title=\"{{ &#43;+a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-dec1` `<p title=\"{{ +&#43;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-hex0` `<p title=\"{{ &#x2b;+a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-hex1` `<p title=\"{{ +&#x2b;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-name0` `<p title=\"{{ &plus;+a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-name1` `<p title=\"{{ +&plus;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-raw` `<p title=\"{{ ++a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-zero0` `<p title=\"{{ &#0043;+a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-zero1` `<p title=\"{{ +&#0043;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
-- `probe/r2/probes3/bind-dec-all` `<p [a]=\"a&#45;&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bind-dec-dec0` `<p [a]=\"a&#45;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bind-dec-dec1` `<p [a]=\"a-&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bind-dec-hex0` `<p [a]=\"a&#x2d;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bind-dec-hex1` `<p [a]=\"a-&#x2d;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bind-dec-junk0` `<p [a]=\"a&#45a;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bind-dec-junk1` `<p [a]=\"a-&#45a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bind-dec-raw` `<p [a]=\"a--\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bind-dec-zero0` `<p [a]=\"a&#0045;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bind-dec-zero1` `<p [a]=\"a-&#0045;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-all` `<p [a]=\"a&plus;&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-dec0` `<p [a]=\"a&#43;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-dec1` `<p [a]=\"a+&#43;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-hex0` `<p [a]=\"a&#x2b;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-hex1` `<p [a]=\"a+&#x2b;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-junk0` `<p [a]=\"a&#43a;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-junk1` `<p [a]=\"a+&#43a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-name0` `<p [a]=\"a&plus;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-name1` `<p [a]=\"a+&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-raw` `<p [a]=\"a++\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-zero0` `<p [a]=\"a&#0043;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-inc-zero1` `<p [a]=\"a+&#0043;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bind-predec-all` `<p [a]=\"&#45;&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bind-predec-dec0` `<p [a]=\"&#45;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bind-predec-dec1` `<p [a]=\"-&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bind-predec-hex0` `<p [a]=\"&#x2d;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bind-predec-hex1` `<p [a]=\"-&#x2d;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bind-predec-junk0` `<p [a]=\"&#45a;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bind-predec-junk1` `<p [a]=\"-&#45a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bind-predec-raw` `<p [a]=\"--a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bind-predec-zero0` `<p [a]=\"&#0045;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bind-predec-zero1` `<p [a]=\"-&#0045;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-all` `<p [a]=\"&plus;&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-dec0` `<p [a]=\"&#43;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-dec1` `<p [a]=\"+&#43;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-hex0` `<p [a]=\"&#x2b;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-hex1` `<p [a]=\"+&#x2b;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-junk0` `<p [a]=\"&#43a;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-junk1` `<p [a]=\"+&#43a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-name0` `<p [a]=\"&plus;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-name1` `<p [a]=\"+&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-raw` `<p [a]=\"++a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-zero0` `<p [a]=\"&#0043;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bind-preinc-zero1` `<p [a]=\"+&#0043;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-dec-all` `<p [a]='a&#45;&#45;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bindsq-dec-dec0` `<p [a]='a&#45;-'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bindsq-dec-dec1` `<p [a]='a-&#45;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bindsq-dec-hex0` `<p [a]='a&#x2d;-'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bindsq-dec-hex1` `<p [a]='a-&#x2d;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bindsq-dec-junk0` `<p [a]='a&#45a;-'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bindsq-dec-junk1` `<p [a]='a-&#45a;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bindsq-dec-raw` `<p [a]='a--'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bindsq-dec-zero0` `<p [a]='a&#0045;-'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bindsq-dec-zero1` `<p [a]='a-&#0045;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-all` `<p [a]='a&plus;&plus;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-dec0` `<p [a]='a&#43;+'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-dec1` `<p [a]='a+&#43;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-hex0` `<p [a]='a&#x2b;+'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-hex1` `<p [a]='a+&#x2b;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-junk0` `<p [a]='a&#43a;+'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-junk1` `<p [a]='a+&#43a;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-name0` `<p [a]='a&plus;+'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-name1` `<p [a]='a+&plus;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-raw` `<p [a]='a++'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-zero0` `<p [a]='a&#0043;+'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-inc-zero1` `<p [a]='a+&#0043;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/bindsq-predec-all` `<p [a]='&#45;&#45;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-predec-dec0` `<p [a]='&#45;-a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-predec-dec1` `<p [a]='-&#45;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-predec-hex0` `<p [a]='&#x2d;-a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-predec-hex1` `<p [a]='-&#x2d;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-predec-junk0` `<p [a]='&#45a;-a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-predec-junk1` `<p [a]='-&#45a;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-predec-raw` `<p [a]='--a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-predec-zero0` `<p [a]='&#0045;-a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-predec-zero1` `<p [a]='-&#0045;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-all` `<p [a]='&plus;&plus;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-dec0` `<p [a]='&#43;+a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-dec1` `<p [a]='+&#43;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-hex0` `<p [a]='&#x2b;+a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-hex1` `<p [a]='+&#x2b;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-junk0` `<p [a]='&#43a;+a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-junk1` `<p [a]='+&#43a;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-name0` `<p [a]='&plus;+a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-name1` `<p [a]='+&plus;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-raw` `<p [a]='++a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-zero0` `<p [a]='&#0043;+a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/bindsq-preinc-zero1` `<p [a]='+&#0043;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/defer-dec-raw` `@defer (when a--) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
-- `probe/r2/probes3/defer-inc-raw` `@defer (when a++) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
-- `probe/r2/probes3/defer-predec-raw` `@defer (when --a) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
-- `probe/r2/probes3/defer-preinc-raw` `@defer (when ++a) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
-- `probe/r2/probes3/for-dec-raw` `@for (i of a--; track i) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:6`
-- `probe/r2/probes3/for-inc-raw` `@for (i of a++; track i) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:6`
-- `probe/r2/probes3/for-predec-raw` `@for (i of --a; track i) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:6`
-- `probe/r2/probes3/for-preinc-raw` `@for (i of ++a; track i) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:6`
-- `probe/r2/probes3/icu-dec-raw` `{a--, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:1`
-- `probe/r2/probes3/icu-inc-raw` `{a++, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:1`
-- `probe/r2/probes3/icu-predec-raw` `{--a, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:1`
-- `probe/r2/probes3/icu-preinc-raw` `{++a, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:1`
-- `probe/r2/probes3/if-dec-raw` `@if (a--) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:5`
-- `probe/r2/probes3/if-inc-raw` `@if (a++) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:5`
-- `probe/r2/probes3/if-predec-raw` `@if (--a) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:5`
-- `probe/r2/probes3/if-preinc-raw` `@if (++a) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:5`
-- `probe/r2/probes3/interp-dec-all` `<p>{{ a&#45;&#45; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
-- `probe/r2/probes3/interp-dec-dec0` `<p>{{ a&#45;- }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
-- `probe/r2/probes3/interp-dec-dec1` `<p>{{ a-&#45; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
-- `probe/r2/probes3/interp-dec-hex0` `<p>{{ a&#x2d;- }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
-- `probe/r2/probes3/interp-dec-hex1` `<p>{{ a-&#x2d; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
-- `probe/r2/probes3/interp-dec-raw` `<p>{{ a-- }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
-- `probe/r2/probes3/interp-dec-zero0` `<p>{{ a&#0045;- }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
-- `probe/r2/probes3/interp-dec-zero1` `<p>{{ a-&#0045; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-all` `<p>{{ a&plus;&plus; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-dec0` `<p>{{ a&#43;+ }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-dec1` `<p>{{ a+&#43; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-hex0` `<p>{{ a&#x2b;+ }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-hex1` `<p>{{ a+&#x2b; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-name0` `<p>{{ a&plus;+ }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-name1` `<p>{{ a+&plus; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-raw` `<p>{{ a++ }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-zero0` `<p>{{ a&#0043;+ }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-zero1` `<p>{{ a+&#0043; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
-- `probe/r2/probes3/interp-predec-all` `<p>{{ &#45;&#45;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
-- `probe/r2/probes3/interp-predec-dec0` `<p>{{ &#45;-a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
-- `probe/r2/probes3/interp-predec-dec1` `<p>{{ -&#45;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
-- `probe/r2/probes3/interp-predec-hex0` `<p>{{ &#x2d;-a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
-- `probe/r2/probes3/interp-predec-hex1` `<p>{{ -&#x2d;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
-- `probe/r2/probes3/interp-predec-raw` `<p>{{ --a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
-- `probe/r2/probes3/interp-predec-zero0` `<p>{{ &#0045;-a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
-- `probe/r2/probes3/interp-predec-zero1` `<p>{{ -&#0045;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-all` `<p>{{ &plus;&plus;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-dec0` `<p>{{ &#43;+a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-dec1` `<p>{{ +&#43;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-hex0` `<p>{{ &#x2b;+a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-hex1` `<p>{{ +&#x2b;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-name0` `<p>{{ &plus;+a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-name1` `<p>{{ +&plus;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-raw` `<p>{{ ++a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-zero0` `<p>{{ &#0043;+a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-zero1` `<p>{{ +&#0043;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
-- `probe/r2/probes3/let-dec-raw` `@let x = a--;` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:9`
-- `probe/r2/probes3/let-inc-raw` `@let x = a++;` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:9`
-- `probe/r2/probes3/let-predec-raw` `@let x = --a;` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:9`
-- `probe/r2/probes3/let-preinc-raw` `@let x = ++a;` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:9`
-- `probe/r2/probes3/struct-dec-all` `<p *a=\"a&#45;&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
-- `probe/r2/probes3/struct-dec-dec0` `<p *a=\"a&#45;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
-- `probe/r2/probes3/struct-dec-dec1` `<p *a=\"a-&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
-- `probe/r2/probes3/struct-dec-hex0` `<p *a=\"a&#x2d;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
-- `probe/r2/probes3/struct-dec-hex1` `<p *a=\"a-&#x2d;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
-- `probe/r2/probes3/struct-dec-junk0` `<p *a=\"a&#45a;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
-- `probe/r2/probes3/struct-dec-junk1` `<p *a=\"a-&#45a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
-- `probe/r2/probes3/struct-dec-raw` `<p *a=\"a--\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
-- `probe/r2/probes3/struct-dec-zero0` `<p *a=\"a&#0045;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
-- `probe/r2/probes3/struct-dec-zero1` `<p *a=\"a-&#0045;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-all` `<p *a=\"a&plus;&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-dec0` `<p *a=\"a&#43;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-dec1` `<p *a=\"a+&#43;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-hex0` `<p *a=\"a&#x2b;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-hex1` `<p *a=\"a+&#x2b;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-junk0` `<p *a=\"a&#43a;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-junk1` `<p *a=\"a+&#43a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-name0` `<p *a=\"a&plus;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-name1` `<p *a=\"a+&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-raw` `<p *a=\"a++\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-zero0` `<p *a=\"a&#0043;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-inc-zero1` `<p *a=\"a+&#0043;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
-- `probe/r2/probes3/struct-predec-all` `<p *a=\"&#45;&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
-- `probe/r2/probes3/struct-predec-dec0` `<p *a=\"&#45;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
-- `probe/r2/probes3/struct-predec-dec1` `<p *a=\"-&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
-- `probe/r2/probes3/struct-predec-hex0` `<p *a=\"&#x2d;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
-- `probe/r2/probes3/struct-predec-hex1` `<p *a=\"-&#x2d;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
-- `probe/r2/probes3/struct-predec-junk0` `<p *a=\"&#45a;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
-- `probe/r2/probes3/struct-predec-junk1` `<p *a=\"-&#45a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
-- `probe/r2/probes3/struct-predec-raw` `<p *a=\"--a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
-- `probe/r2/probes3/struct-predec-zero0` `<p *a=\"&#0045;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
-- `probe/r2/probes3/struct-predec-zero1` `<p *a=\"-&#0045;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-all` `<p *a=\"&plus;&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-dec0` `<p *a=\"&#43;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-dec1` `<p *a=\"+&#43;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-hex0` `<p *a=\"&#x2b;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-hex1` `<p *a=\"+&#x2b;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-junk0` `<p *a=\"&#43a;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-junk1` `<p *a=\"+&#43a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-name0` `<p *a=\"&plus;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-name1` `<p *a=\"+&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-raw` `<p *a=\"++a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-zero0` `<p *a=\"&#0043;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/struct-preinc-zero1` `<p *a=\"+&#0043;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-dec-all` `<p *a=\"let x of a&#45;&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
-- `probe/r2/probes3/structlet-dec-dec0` `<p *a=\"let x of a&#45;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
-- `probe/r2/probes3/structlet-dec-dec1` `<p *a=\"let x of a-&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
-- `probe/r2/probes3/structlet-dec-hex0` `<p *a=\"let x of a&#x2d;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
-- `probe/r2/probes3/structlet-dec-hex1` `<p *a=\"let x of a-&#x2d;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
-- `probe/r2/probes3/structlet-dec-junk0` `<p *a=\"let x of a&#45a;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
-- `probe/r2/probes3/structlet-dec-junk1` `<p *a=\"let x of a-&#45a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
-- `probe/r2/probes3/structlet-dec-raw` `<p *a=\"let x of a--\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
-- `probe/r2/probes3/structlet-dec-zero0` `<p *a=\"let x of a&#0045;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
-- `probe/r2/probes3/structlet-dec-zero1` `<p *a=\"let x of a-&#0045;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-all` `<p *a=\"let x of a&plus;&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-dec0` `<p *a=\"let x of a&#43;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-dec1` `<p *a=\"let x of a+&#43;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-hex0` `<p *a=\"let x of a&#x2b;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-hex1` `<p *a=\"let x of a+&#x2b;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-junk0` `<p *a=\"let x of a&#43a;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-junk1` `<p *a=\"let x of a+&#43a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-name0` `<p *a=\"let x of a&plus;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-name1` `<p *a=\"let x of a+&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-raw` `<p *a=\"let x of a++\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-zero0` `<p *a=\"let x of a&#0043;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-inc-zero1` `<p *a=\"let x of a+&#0043;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
-- `probe/r2/probes3/structlet-predec-all` `<p *a=\"let x of &#45;&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
-- `probe/r2/probes3/structlet-predec-dec0` `<p *a=\"let x of &#45;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
-- `probe/r2/probes3/structlet-predec-dec1` `<p *a=\"let x of -&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
-- `probe/r2/probes3/structlet-predec-hex0` `<p *a=\"let x of &#x2d;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
-- `probe/r2/probes3/structlet-predec-hex1` `<p *a=\"let x of -&#x2d;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
-- `probe/r2/probes3/structlet-predec-junk0` `<p *a=\"let x of &#45a;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
-- `probe/r2/probes3/structlet-predec-junk1` `<p *a=\"let x of -&#45a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
-- `probe/r2/probes3/structlet-predec-raw` `<p *a=\"let x of --a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
-- `probe/r2/probes3/structlet-predec-zero0` `<p *a=\"let x of &#0045;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
-- `probe/r2/probes3/structlet-predec-zero1` `<p *a=\"let x of -&#0045;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-all` `<p *a=\"let x of &plus;&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-dec0` `<p *a=\"let x of &#43;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-dec1` `<p *a=\"let x of +&#43;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-hex0` `<p *a=\"let x of &#x2b;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-hex1` `<p *a=\"let x of +&#x2b;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-junk0` `<p *a=\"let x of &#43a;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-junk1` `<p *a=\"let x of +&#43a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-name0` `<p *a=\"let x of &plus;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-name1` `<p *a=\"let x of +&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-raw` `<p *a=\"let x of ++a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-zero0` `<p *a=\"let x of &#0043;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/structlet-preinc-zero1` `<p *a=\"let x of +&#0043;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
-- `probe/r2/probes3/svgstyle-dec-raw` `<svg><style>{{ a-- }}</style></svg>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a-- }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-inc-raw` `<svg><style>{{ a++ }}</style></svg>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a++ }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-predec-raw` `<svg><style>{{ --a }}</style></svg>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ --a }}] in template.html@0:12`
-- `probe/r2/probes3/svgstyle-preinc-raw` `<svg><style>{{ ++a }}</style></svg>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ ++a }}] in template.html@0:12`
-- `probe/r2/probes3/textarea-dec-raw` `<textarea>{{ a-- }}</textarea>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a-- }}] in template.html@0:10`
-- `probe/r2/probes3/textarea-inc-raw` `<textarea>{{ a++ }}</textarea>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a++ }}] in template.html@0:10`
-- `probe/r2/probes3/textarea-predec-raw` `<textarea>{{ --a }}</textarea>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ --a }}] in template.html@0:10`
-- `probe/r2/probes3/textarea-preinc-raw` `<textarea>{{ ++a }}</textarea>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ ++a }}] in template.html@0:10`
-- `probe/r2/probes3/title-dec-raw` `<title>{{ a-- }}</title>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a-- }}] in template.html@0:7`
-- `probe/r2/probes3/title-inc-raw` `<title>{{ a++ }}</title>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a++ }}] in template.html@0:7`
-- `probe/r2/probes3/title-predec-raw` `<title>{{ --a }}</title>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ --a }}] in template.html@0:7`
-- `probe/r2/probes3/title-preinc-raw` `<title>{{ ++a }}</title>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ ++a }}] in template.html@0:7`
-- `probe/r2/probes3/unq-arrow-dec0` `<p [a]=a&#61;>b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-arrow-hex0` `<p [a]=a&#x3d;>b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-arrow-junk0` `<p [a]=a&#61a;>b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-arrow-name0` `<p [a]=a&equals;>b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-arrow-zero0` `<p [a]=a&#0061;>b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-dec-all` `<p [a]=a&#45;&#45;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
-- `probe/r2/probes3/unq-dec-dec0` `<p [a]=a&#45;-></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
-- `probe/r2/probes3/unq-dec-dec1` `<p [a]=a-&#45;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
-- `probe/r2/probes3/unq-dec-hex0` `<p [a]=a&#x2d;-></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
-- `probe/r2/probes3/unq-dec-hex1` `<p [a]=a-&#x2d;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
-- `probe/r2/probes3/unq-dec-junk0` `<p [a]=a&#45a;-></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
-- `probe/r2/probes3/unq-dec-junk1` `<p [a]=a-&#45a;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
-- `probe/r2/probes3/unq-dec-raw` `<p [a]=a--></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
-- `probe/r2/probes3/unq-dec-zero0` `<p [a]=a&#0045;-></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
-- `probe/r2/probes3/unq-dec-zero1` `<p [a]=a-&#0045;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
-- `probe/r2/probes3/unq-eq2-dec0` `<p [a]=a&#61;=b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-eq2-hex0` `<p [a]=a&#x3d;=b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-eq2-junk0` `<p [a]=a&#61a;=b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-eq2-name0` `<p [a]=a&equals;=b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-eq2-zero0` `<p [a]=a&#0061;=b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-eq3-dec0` `<p [a]=a&#61;==b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-eq3-hex0` `<p [a]=a&#x3d;==b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-eq3-junk0` `<p [a]=a&#61a;==b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-eq3-name0` `<p [a]=a&equals;==b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-eq3-zero0` `<p [a]=a&#0061;==b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-all` `<p [a]=a&plus;&plus;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-dec0` `<p [a]=a&#43;+></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-dec1` `<p [a]=a+&#43;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-hex0` `<p [a]=a&#x2b;+></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-hex1` `<p [a]=a+&#x2b;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-junk0` `<p [a]=a&#43a;+></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-junk1` `<p [a]=a+&#43a;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-name0` `<p [a]=a&plus;+></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-name1` `<p [a]=a+&plus;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-raw` `<p [a]=a++></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-zero0` `<p [a]=a&#0043;+></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-inc-zero1` `<p [a]=a+&#0043;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
-- `probe/r2/probes3/unq-predec-all` `<p [a]=&#45;&#45;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
-- `probe/r2/probes3/unq-predec-dec0` `<p [a]=&#45;-a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
-- `probe/r2/probes3/unq-predec-dec1` `<p [a]=-&#45;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
-- `probe/r2/probes3/unq-predec-hex0` `<p [a]=&#x2d;-a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
-- `probe/r2/probes3/unq-predec-hex1` `<p [a]=-&#x2d;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
-- `probe/r2/probes3/unq-predec-junk0` `<p [a]=&#45a;-a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
-- `probe/r2/probes3/unq-predec-junk1` `<p [a]=-&#45a;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
-- `probe/r2/probes3/unq-predec-raw` `<p [a]=--a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
-- `probe/r2/probes3/unq-predec-zero0` `<p [a]=&#0045;-a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
-- `probe/r2/probes3/unq-predec-zero1` `<p [a]=-&#0045;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-all` `<p [a]=&plus;&plus;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-dec0` `<p [a]=&#43;+a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-dec1` `<p [a]=+&#43;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-hex0` `<p [a]=&#x2b;+a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-hex1` `<p [a]=+&#x2b;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-junk0` `<p [a]=&#43a;+a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-junk1` `<p [a]=+&#43a;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-name0` `<p [a]=&plus;+a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-name1` `<p [a]=+&plus;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-raw` `<p [a]=++a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-zero0` `<p [a]=&#0043;+a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
-- `probe/r2/probes3/unq-preinc-zero1` `<p [a]=+&#0043;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/attr-dec-all` `<p title=\"{{ a&#45;&#45; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
+- `probes/reference-tokens/attr-dec-dec0` `<p title=\"{{ a&#45;- }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
+- `probes/reference-tokens/attr-dec-dec1` `<p title=\"{{ a-&#45; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
+- `probes/reference-tokens/attr-dec-hex0` `<p title=\"{{ a&#x2d;- }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
+- `probes/reference-tokens/attr-dec-hex1` `<p title=\"{{ a-&#x2d; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
+- `probes/reference-tokens/attr-dec-raw` `<p title=\"{{ a-- }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
+- `probes/reference-tokens/attr-dec-zero0` `<p title=\"{{ a&#0045;- }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
+- `probes/reference-tokens/attr-dec-zero1` `<p title=\"{{ a-&#0045; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-all` `<p title=\"{{ a&plus;&plus; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-dec0` `<p title=\"{{ a&#43;+ }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-dec1` `<p title=\"{{ a+&#43; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-hex0` `<p title=\"{{ a&#x2b;+ }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-hex1` `<p title=\"{{ a+&#x2b; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-name0` `<p title=\"{{ a&plus;+ }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-name1` `<p title=\"{{ a+&plus; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-raw` `<p title=\"{{ a++ }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-zero0` `<p title=\"{{ a&#0043;+ }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-zero1` `<p title=\"{{ a+&#0043; }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:10`
+- `probes/reference-tokens/attr-predec-all` `<p title=\"{{ &#45;&#45;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
+- `probes/reference-tokens/attr-predec-dec0` `<p title=\"{{ &#45;-a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
+- `probes/reference-tokens/attr-predec-dec1` `<p title=\"{{ -&#45;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
+- `probes/reference-tokens/attr-predec-hex0` `<p title=\"{{ &#x2d;-a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
+- `probes/reference-tokens/attr-predec-hex1` `<p title=\"{{ -&#x2d;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
+- `probes/reference-tokens/attr-predec-raw` `<p title=\"{{ --a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
+- `probes/reference-tokens/attr-predec-zero0` `<p title=\"{{ &#0045;-a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
+- `probes/reference-tokens/attr-predec-zero1` `<p title=\"{{ -&#0045;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-all` `<p title=\"{{ &plus;&plus;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-dec0` `<p title=\"{{ &#43;+a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-dec1` `<p title=\"{{ +&#43;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-hex0` `<p title=\"{{ &#x2b;+a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-hex1` `<p title=\"{{ +&#x2b;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-name0` `<p title=\"{{ &plus;+a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-name1` `<p title=\"{{ +&plus;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-raw` `<p title=\"{{ ++a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-zero0` `<p title=\"{{ &#0043;+a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-zero1` `<p title=\"{{ +&#0043;a }}\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:10`
+- `probes/reference-tokens/bind-dec-all` `<p [a]=\"a&#45;&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bind-dec-dec0` `<p [a]=\"a&#45;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bind-dec-dec1` `<p [a]=\"a-&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bind-dec-hex0` `<p [a]=\"a&#x2d;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bind-dec-hex1` `<p [a]=\"a-&#x2d;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bind-dec-junk0` `<p [a]=\"a&#45a;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bind-dec-junk1` `<p [a]=\"a-&#45a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bind-dec-raw` `<p [a]=\"a--\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bind-dec-zero0` `<p [a]=\"a&#0045;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bind-dec-zero1` `<p [a]=\"a-&#0045;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-all` `<p [a]=\"a&plus;&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-dec0` `<p [a]=\"a&#43;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-dec1` `<p [a]=\"a+&#43;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-hex0` `<p [a]=\"a&#x2b;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-hex1` `<p [a]=\"a+&#x2b;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-junk0` `<p [a]=\"a&#43a;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-junk1` `<p [a]=\"a+&#43a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-name0` `<p [a]=\"a&plus;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-name1` `<p [a]=\"a+&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-raw` `<p [a]=\"a++\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-zero0` `<p [a]=\"a&#0043;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-inc-zero1` `<p [a]=\"a+&#0043;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bind-predec-all` `<p [a]=\"&#45;&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bind-predec-dec0` `<p [a]=\"&#45;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bind-predec-dec1` `<p [a]=\"-&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bind-predec-hex0` `<p [a]=\"&#x2d;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bind-predec-hex1` `<p [a]=\"-&#x2d;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bind-predec-junk0` `<p [a]=\"&#45a;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bind-predec-junk1` `<p [a]=\"-&#45a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bind-predec-raw` `<p [a]=\"--a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bind-predec-zero0` `<p [a]=\"&#0045;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bind-predec-zero1` `<p [a]=\"-&#0045;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-all` `<p [a]=\"&plus;&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-dec0` `<p [a]=\"&#43;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-dec1` `<p [a]=\"+&#43;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-hex0` `<p [a]=\"&#x2b;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-hex1` `<p [a]=\"+&#x2b;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-junk0` `<p [a]=\"&#43a;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-junk1` `<p [a]=\"+&#43a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-name0` `<p [a]=\"&plus;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-name1` `<p [a]=\"+&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-raw` `<p [a]=\"++a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-zero0` `<p [a]=\"&#0043;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bind-preinc-zero1` `<p [a]=\"+&#0043;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-dec-all` `<p [a]='a&#45;&#45;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bindsq-dec-dec0` `<p [a]='a&#45;-'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bindsq-dec-dec1` `<p [a]='a-&#45;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bindsq-dec-hex0` `<p [a]='a&#x2d;-'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bindsq-dec-hex1` `<p [a]='a-&#x2d;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bindsq-dec-junk0` `<p [a]='a&#45a;-'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bindsq-dec-junk1` `<p [a]='a-&#45a;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bindsq-dec-raw` `<p [a]='a--'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bindsq-dec-zero0` `<p [a]='a&#0045;-'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bindsq-dec-zero1` `<p [a]='a-&#0045;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-all` `<p [a]='a&plus;&plus;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-dec0` `<p [a]='a&#43;+'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-dec1` `<p [a]='a+&#43;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-hex0` `<p [a]='a&#x2b;+'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-hex1` `<p [a]='a+&#x2b;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-junk0` `<p [a]='a&#43a;+'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-junk1` `<p [a]='a+&#43a;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-name0` `<p [a]='a&plus;+'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-name1` `<p [a]='a+&plus;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-raw` `<p [a]='a++'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-zero0` `<p [a]='a&#0043;+'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-inc-zero1` `<p [a]='a+&#0043;'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/bindsq-predec-all` `<p [a]='&#45;&#45;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-predec-dec0` `<p [a]='&#45;-a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-predec-dec1` `<p [a]='-&#45;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-predec-hex0` `<p [a]='&#x2d;-a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-predec-hex1` `<p [a]='-&#x2d;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-predec-junk0` `<p [a]='&#45a;-a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-predec-junk1` `<p [a]='-&#45a;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-predec-raw` `<p [a]='--a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-predec-zero0` `<p [a]='&#0045;-a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-predec-zero1` `<p [a]='-&#0045;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-all` `<p [a]='&plus;&plus;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-dec0` `<p [a]='&#43;+a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-dec1` `<p [a]='+&#43;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-hex0` `<p [a]='&#x2b;+a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-hex1` `<p [a]='+&#x2b;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-junk0` `<p [a]='&#43a;+a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-junk1` `<p [a]='+&#43a;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-name0` `<p [a]='&plus;+a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-name1` `<p [a]='+&plus;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-raw` `<p [a]='++a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-zero0` `<p [a]='&#0043;+a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/bindsq-preinc-zero1` `<p [a]='+&#0043;a'></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/defer-dec-raw` `@defer (when a--) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:8`
+- `probes/reference-tokens/defer-inc-raw` `@defer (when a++) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:8`
+- `probes/reference-tokens/defer-predec-raw` `@defer (when --a) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:8`
+- `probes/reference-tokens/defer-preinc-raw` `@defer (when ++a) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:8`
+- `probes/reference-tokens/for-dec-raw` `@for (i of a--; track i) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:6`
+- `probes/reference-tokens/for-inc-raw` `@for (i of a++; track i) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:6`
+- `probes/reference-tokens/for-predec-raw` `@for (i of --a; track i) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:6`
+- `probes/reference-tokens/for-preinc-raw` `@for (i of ++a; track i) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:6`
+- `probes/reference-tokens/icu-dec-raw` `{a--, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:1`
+- `probes/reference-tokens/icu-inc-raw` `{a++, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:1`
+- `probes/reference-tokens/icu-predec-raw` `{--a, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:1`
+- `probes/reference-tokens/icu-preinc-raw` `{++a, plural, =0 {x}}` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:1`
+- `probes/reference-tokens/if-dec-raw` `@if (a--) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:5`
+- `probes/reference-tokens/if-inc-raw` `@if (a++) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:5`
+- `probes/reference-tokens/if-predec-raw` `@if (--a) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:5`
+- `probes/reference-tokens/if-preinc-raw` `@if (++a) {}` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:5`
+- `probes/reference-tokens/interp-dec-all` `<p>{{ a&#45;&#45; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
+- `probes/reference-tokens/interp-dec-dec0` `<p>{{ a&#45;- }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
+- `probes/reference-tokens/interp-dec-dec1` `<p>{{ a-&#45; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
+- `probes/reference-tokens/interp-dec-hex0` `<p>{{ a&#x2d;- }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
+- `probes/reference-tokens/interp-dec-hex1` `<p>{{ a-&#x2d; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
+- `probes/reference-tokens/interp-dec-raw` `<p>{{ a-- }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
+- `probes/reference-tokens/interp-dec-zero0` `<p>{{ a&#0045;- }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
+- `probes/reference-tokens/interp-dec-zero1` `<p>{{ a-&#0045; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a-- ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-all` `<p>{{ a&plus;&plus; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-dec0` `<p>{{ a&#43;+ }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-dec1` `<p>{{ a+&#43; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-hex0` `<p>{{ a&#x2b;+ }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-hex1` `<p>{{ a+&#x2b; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-name0` `<p>{{ a&plus;+ }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-name1` `<p>{{ a+&plus; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-raw` `<p>{{ a++ }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-zero0` `<p>{{ a&#0043;+ }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-zero1` `<p>{{ a+&#0043; }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ a++ ] in template.html@0:3`
+- `probes/reference-tokens/interp-predec-all` `<p>{{ &#45;&#45;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
+- `probes/reference-tokens/interp-predec-dec0` `<p>{{ &#45;-a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
+- `probes/reference-tokens/interp-predec-dec1` `<p>{{ -&#45;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
+- `probes/reference-tokens/interp-predec-hex0` `<p>{{ &#x2d;-a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
+- `probes/reference-tokens/interp-predec-hex1` `<p>{{ -&#x2d;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
+- `probes/reference-tokens/interp-predec-raw` `<p>{{ --a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
+- `probes/reference-tokens/interp-predec-zero0` `<p>{{ &#0045;-a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
+- `probes/reference-tokens/interp-predec-zero1` `<p>{{ -&#0045;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ --a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-all` `<p>{{ &plus;&plus;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-dec0` `<p>{{ &#43;+a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-dec1` `<p>{{ +&#43;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-hex0` `<p>{{ &#x2b;+a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-hex1` `<p>{{ +&#x2b;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-name0` `<p>{{ &plus;+a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-name1` `<p>{{ +&plus;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-raw` `<p>{{ ++a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-zero0` `<p>{{ &#0043;+a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-zero1` `<p>{{ +&#0043;a }}</p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [ ++a ] in template.html@0:3`
+- `probes/reference-tokens/let-dec-raw` `@let x = a--;` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:9`
+- `probes/reference-tokens/let-inc-raw` `@let x = a++;` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:9`
+- `probes/reference-tokens/let-predec-raw` `@let x = --a;` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:9`
+- `probes/reference-tokens/let-preinc-raw` `@let x = ++a;` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:9`
+- `probes/reference-tokens/struct-dec-all` `<p *a=\"a&#45;&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
+- `probes/reference-tokens/struct-dec-dec0` `<p *a=\"a&#45;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
+- `probes/reference-tokens/struct-dec-dec1` `<p *a=\"a-&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
+- `probes/reference-tokens/struct-dec-hex0` `<p *a=\"a&#x2d;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
+- `probes/reference-tokens/struct-dec-hex1` `<p *a=\"a-&#x2d;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
+- `probes/reference-tokens/struct-dec-junk0` `<p *a=\"a&#45a;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
+- `probes/reference-tokens/struct-dec-junk1` `<p *a=\"a-&#45a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
+- `probes/reference-tokens/struct-dec-raw` `<p *a=\"a--\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
+- `probes/reference-tokens/struct-dec-zero0` `<p *a=\"a&#0045;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
+- `probes/reference-tokens/struct-dec-zero1` `<p *a=\"a-&#0045;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-all` `<p *a=\"a&plus;&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-dec0` `<p *a=\"a&#43;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-dec1` `<p *a=\"a+&#43;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-hex0` `<p *a=\"a&#x2b;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-hex1` `<p *a=\"a+&#x2b;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-junk0` `<p *a=\"a&#43a;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-junk1` `<p *a=\"a+&#43a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-name0` `<p *a=\"a&plus;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-name1` `<p *a=\"a+&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-raw` `<p *a=\"a++\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-zero0` `<p *a=\"a&#0043;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-inc-zero1` `<p *a=\"a+&#0043;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:3`
+- `probes/reference-tokens/struct-predec-all` `<p *a=\"&#45;&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
+- `probes/reference-tokens/struct-predec-dec0` `<p *a=\"&#45;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
+- `probes/reference-tokens/struct-predec-dec1` `<p *a=\"-&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
+- `probes/reference-tokens/struct-predec-hex0` `<p *a=\"&#x2d;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
+- `probes/reference-tokens/struct-predec-hex1` `<p *a=\"-&#x2d;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
+- `probes/reference-tokens/struct-predec-junk0` `<p *a=\"&#45a;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
+- `probes/reference-tokens/struct-predec-junk1` `<p *a=\"-&#45a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
+- `probes/reference-tokens/struct-predec-raw` `<p *a=\"--a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
+- `probes/reference-tokens/struct-predec-zero0` `<p *a=\"&#0045;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
+- `probes/reference-tokens/struct-predec-zero1` `<p *a=\"-&#0045;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-all` `<p *a=\"&plus;&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-dec0` `<p *a=\"&#43;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-dec1` `<p *a=\"+&#43;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-hex0` `<p *a=\"&#x2b;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-hex1` `<p *a=\"+&#x2b;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-junk0` `<p *a=\"&#43a;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-junk1` `<p *a=\"+&#43a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-name0` `<p *a=\"&plus;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-name1` `<p *a=\"+&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-raw` `<p *a=\"++a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-zero0` `<p *a=\"&#0043;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/struct-preinc-zero1` `<p *a=\"+&#0043;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-dec-all` `<p *a=\"let x of a&#45;&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
+- `probes/reference-tokens/structlet-dec-dec0` `<p *a=\"let x of a&#45;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
+- `probes/reference-tokens/structlet-dec-dec1` `<p *a=\"let x of a-&#45;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
+- `probes/reference-tokens/structlet-dec-hex0` `<p *a=\"let x of a&#x2d;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
+- `probes/reference-tokens/structlet-dec-hex1` `<p *a=\"let x of a-&#x2d;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
+- `probes/reference-tokens/structlet-dec-junk0` `<p *a=\"let x of a&#45a;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
+- `probes/reference-tokens/structlet-dec-junk1` `<p *a=\"let x of a-&#45a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
+- `probes/reference-tokens/structlet-dec-raw` `<p *a=\"let x of a--\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
+- `probes/reference-tokens/structlet-dec-zero0` `<p *a=\"let x of a&#0045;-\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
+- `probes/reference-tokens/structlet-dec-zero1` `<p *a=\"let x of a-&#0045;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a--] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-all` `<p *a=\"let x of a&plus;&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-dec0` `<p *a=\"let x of a&#43;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-dec1` `<p *a=\"let x of a+&#43;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-hex0` `<p *a=\"let x of a&#x2b;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-hex1` `<p *a=\"let x of a+&#x2b;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-junk0` `<p *a=\"let x of a&#43a;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-junk1` `<p *a=\"let x of a+&#43a;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-name0` `<p *a=\"let x of a&plus;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-name1` `<p *a=\"let x of a+&plus;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-raw` `<p *a=\"let x of a++\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-zero0` `<p *a=\"let x of a&#0043;+\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-inc-zero1` `<p *a=\"let x of a+&#0043;\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of a++] in template.html@0:3`
+- `probes/reference-tokens/structlet-predec-all` `<p *a=\"let x of &#45;&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
+- `probes/reference-tokens/structlet-predec-dec0` `<p *a=\"let x of &#45;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
+- `probes/reference-tokens/structlet-predec-dec1` `<p *a=\"let x of -&#45;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
+- `probes/reference-tokens/structlet-predec-hex0` `<p *a=\"let x of &#x2d;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
+- `probes/reference-tokens/structlet-predec-hex1` `<p *a=\"let x of -&#x2d;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
+- `probes/reference-tokens/structlet-predec-junk0` `<p *a=\"let x of &#45a;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
+- `probes/reference-tokens/structlet-predec-junk1` `<p *a=\"let x of -&#45a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
+- `probes/reference-tokens/structlet-predec-raw` `<p *a=\"let x of --a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
+- `probes/reference-tokens/structlet-predec-zero0` `<p *a=\"let x of &#0045;-a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
+- `probes/reference-tokens/structlet-predec-zero1` `<p *a=\"let x of -&#0045;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of --a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-all` `<p *a=\"let x of &plus;&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-dec0` `<p *a=\"let x of &#43;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-dec1` `<p *a=\"let x of +&#43;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-hex0` `<p *a=\"let x of &#x2b;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-hex1` `<p *a=\"let x of +&#x2b;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-junk0` `<p *a=\"let x of &#43a;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-junk1` `<p *a=\"let x of +&#43a;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-name0` `<p *a=\"let x of &plus;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-name1` `<p *a=\"let x of +&plus;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-raw` `<p *a=\"let x of ++a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-zero0` `<p *a=\"let x of &#0043;+a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/structlet-preinc-zero1` `<p *a=\"let x of +&#0043;a\"></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [let x of ++a] in template.html@0:3`
+- `probes/reference-tokens/svgstyle-dec-raw` `<svg><style>{{ a-- }}</style></svg>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a-- }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-inc-raw` `<svg><style>{{ a++ }}</style></svg>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a++ }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-predec-raw` `<svg><style>{{ --a }}</style></svg>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ --a }}] in template.html@0:12`
+- `probes/reference-tokens/svgstyle-preinc-raw` `<svg><style>{{ ++a }}</style></svg>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ ++a }}] in template.html@0:12`
+- `probes/reference-tokens/textarea-dec-raw` `<textarea>{{ a-- }}</textarea>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a-- }}] in template.html@0:10`
+- `probes/reference-tokens/textarea-inc-raw` `<textarea>{{ a++ }}</textarea>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a++ }}] in template.html@0:10`
+- `probes/reference-tokens/textarea-predec-raw` `<textarea>{{ --a }}</textarea>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ --a }}] in template.html@0:10`
+- `probes/reference-tokens/textarea-preinc-raw` `<textarea>{{ ++a }}</textarea>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ ++a }}] in template.html@0:10`
+- `probes/reference-tokens/title-dec-raw` `<title>{{ a-- }}</title>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a-- }}] in template.html@0:7`
+- `probes/reference-tokens/title-inc-raw` `<title>{{ a++ }}</title>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ a++ }}] in template.html@0:7`
+- `probes/reference-tokens/title-predec-raw` `<title>{{ --a }}</title>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ --a }}] in template.html@0:7`
+- `probes/reference-tokens/title-preinc-raw` `<title>{{ ++a }}</title>` `Parser Error: Bindings cannot contain assignments at the end of the expression [{{ ++a }}] in template.html@0:7`
+- `probes/reference-tokens/unq-arrow-dec0` `<p [a]=a&#61;>b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-arrow-hex0` `<p [a]=a&#x3d;>b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-arrow-junk0` `<p [a]=a&#61a;>b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-arrow-name0` `<p [a]=a&equals;>b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-arrow-zero0` `<p [a]=a&#0061;>b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-dec-all` `<p [a]=a&#45;&#45;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
+- `probes/reference-tokens/unq-dec-dec0` `<p [a]=a&#45;-></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
+- `probes/reference-tokens/unq-dec-dec1` `<p [a]=a-&#45;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
+- `probes/reference-tokens/unq-dec-hex0` `<p [a]=a&#x2d;-></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
+- `probes/reference-tokens/unq-dec-hex1` `<p [a]=a-&#x2d;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
+- `probes/reference-tokens/unq-dec-junk0` `<p [a]=a&#45a;-></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
+- `probes/reference-tokens/unq-dec-junk1` `<p [a]=a-&#45a;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
+- `probes/reference-tokens/unq-dec-raw` `<p [a]=a--></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
+- `probes/reference-tokens/unq-dec-zero0` `<p [a]=a&#0045;-></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
+- `probes/reference-tokens/unq-dec-zero1` `<p [a]=a-&#0045;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a--] in template.html@0:7`
+- `probes/reference-tokens/unq-eq2-dec0` `<p [a]=a&#61;=b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-eq2-hex0` `<p [a]=a&#x3d;=b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-eq2-junk0` `<p [a]=a&#61a;=b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-eq2-name0` `<p [a]=a&equals;=b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-eq2-zero0` `<p [a]=a&#0061;=b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-eq3-dec0` `<p [a]=a&#61;==b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-eq3-hex0` `<p [a]=a&#x3d;==b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-eq3-junk0` `<p [a]=a&#61a;==b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-eq3-name0` `<p [a]=a&equals;==b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-eq3-zero0` `<p [a]=a&#0061;==b></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a=] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-all` `<p [a]=a&plus;&plus;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-dec0` `<p [a]=a&#43;+></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-dec1` `<p [a]=a+&#43;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-hex0` `<p [a]=a&#x2b;+></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-hex1` `<p [a]=a+&#x2b;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-junk0` `<p [a]=a&#43a;+></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-junk1` `<p [a]=a+&#43a;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-name0` `<p [a]=a&plus;+></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-name1` `<p [a]=a+&plus;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-raw` `<p [a]=a++></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-zero0` `<p [a]=a&#0043;+></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-inc-zero1` `<p [a]=a+&#0043;></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [a++] in template.html@0:7`
+- `probes/reference-tokens/unq-predec-all` `<p [a]=&#45;&#45;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
+- `probes/reference-tokens/unq-predec-dec0` `<p [a]=&#45;-a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
+- `probes/reference-tokens/unq-predec-dec1` `<p [a]=-&#45;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
+- `probes/reference-tokens/unq-predec-hex0` `<p [a]=&#x2d;-a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
+- `probes/reference-tokens/unq-predec-hex1` `<p [a]=-&#x2d;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
+- `probes/reference-tokens/unq-predec-junk0` `<p [a]=&#45a;-a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
+- `probes/reference-tokens/unq-predec-junk1` `<p [a]=-&#45a;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
+- `probes/reference-tokens/unq-predec-raw` `<p [a]=--a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
+- `probes/reference-tokens/unq-predec-zero0` `<p [a]=&#0045;-a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
+- `probes/reference-tokens/unq-predec-zero1` `<p [a]=-&#0045;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [--a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-all` `<p [a]=&plus;&plus;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-dec0` `<p [a]=&#43;+a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-dec1` `<p [a]=+&#43;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-hex0` `<p [a]=&#x2b;+a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-hex1` `<p [a]=+&#x2b;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-junk0` `<p [a]=&#43a;+a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-junk1` `<p [a]=+&#43a;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-name0` `<p [a]=&plus;+a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-name1` `<p [a]=+&plus;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-raw` `<p [a]=++a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-zero0` `<p [a]=&#0043;+a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
+- `probes/reference-tokens/unq-preinc-zero1` `<p [a]=+&#0043;a></p>` `Parser Error: Bindings cannot contain assignments at the end of the expression [++a] in template.html@0:7`
 
 ### Parser Error: Unexpected token … (281)
 
@@ -1508,869 +1508,869 @@ A cause is Angular's first error message without its names, numbers and source t
 - `ng/expression_parser/parser_spec/0276` `<div (x)=\"foo-----bar\"></div>` `Parser Error: Unexpected token '--' at column 6 in [foo-----bar] in template.html@0:10`
 - `harness/action-empty-in-expression` `<b (click)=\";\"></b>\n` `Parser Error: Unexpected token ; at column 1 in [;] in template.html@0:12`
 - `harness/comment-regex-slash` `{{ /[//]/ }}\n` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 3 in expression [ /[] at column 4 in [ /[//]/ ] in template.html@0:0`
-- `matrix/neon-cases/vg-regex-class-slashes` `<div [a]=\"/[//]/ + 'x'\"></div>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 2 in expression [/[] at column 3 in [/[//]/ + 'x'] in template.html@0:10`
-- `matrix/neon-cases/vg-regex-double-slash` `<div [a]=\"/a//b/ + 'x'\"></div>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 2 in expression [/a] at column 3 in [/a//b/ + 'x'] in template.html@0:10`
-- `matrix/neon-cases2/il-cmt-after-ref-ws-and` `{{ a && &nbsp; b // &rcub;&rcub; }}` `Parser Error: Unexpected token & at column 7 in [ a && &nbsp; b // ] in template.html@0:0`
-- `matrix/neon-cases2/vg-div-after-kw-true-excl` `<div [a]=\"true! / 'b' / 2\"></div>` `Parser Error: Unexpected token ' 'b' ' at column 7 in [true! / 'b' / 2] in template.html@0:10`
-- `matrix/neon-cases3/ref-open-rx-9` `{{ a && &sol;foo/ }}` `Parser Error: Unexpected token & at column 7 in [ a && &sol;foo/ ] in template.html@0:0`
-- `matrix/neon-r4-cases/162-vg-and-kw-let-div` `<p [ok]=\"a &&let / 2 + '/'\"></p>` `Parser Error: Unexpected token let at column 5 in [a &&let / 2 + '/'] in template.html@0:9`
-- `matrix/neon-r4-cases/163-vg-and-kw-as-div` `<p [ok]=\"a &&as / 2 + '/'\"></p>` `Parser Error: Unexpected token as at column 5 in [a &&as / 2 + '/'] in template.html@0:9`
-- `matrix/neon-r5-cases-v2/148-ctrl-00-end-rx-flags` `<svg><style>{{ /a\u0000/g }}</style></svg>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 3 in expression [ /a\u0000/g ] at column 4 in [{{ /a\u0000/g }}] in template.html@0:12`
-- `matrix/neon-r5-cases-v2/153-ctrl-00-before-rx-flag-err` `<svg><style>{{ /a/\u0000g }}</style></svg>` `Parser Error: Unexpected token 'g' at column 6 in [{{ /a/\u0000g }}] in template.html@0:12`
-- `matrix/neon-r5-cases-v2/154-ctrl-01-before-rx-flag-err` `<svg><style>{{ /a/\u0001g }}</style></svg>` `Parser Error: Unexpected token 'g' at column 6 in [{{ /a/\u0001g }}] in template.html@0:12`
-- `matrix/neon-r5-cases-v2/155-ctrl-0e-before-rx-flag-err` `<svg><style>{{ /a/\u000eg }}</style></svg>` `Parser Error: Unexpected token 'g' at column 6 in [{{ /a/\u000eg }}] in template.html@0:12`
-- `matrix/neon-r5-cases-v2/204-ctrl-00-in-rx-after-esc-slash` `<svg><style>{{ /a\\/\u0000/ }}</style></svg>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 5 in expression [ /a\\/\u0000/ ] at column 6 in [{{ /a\\/\u0000/ }}] in template.html@0:12`
-- `matrix/sol-r4/action-extra-12` `<p (click)=\"flag && /[//]/.test(v)\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 10 in expression [flag && /[] at column 11 in [flag && /[//]/.test(v)] in template.html@0:12`
-- `matrix/sol-r4/gate-extra-12` `<p [x]=\"flag && /[//]/.test(v)\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 10 in expression [flag && /[] at column 11 in [flag && /[//]/.test(v)] in template.html@0:8`
-- `matrix/sol-r4/pieces-corner-006` `{{ /x/ / /&apos;/ && &apos;x&apos; }}` `Parser Error: Unexpected token & at column 15 in [ /x/ / /'/ && &apos;x' ] in template.html@0:0`
-- `matrix/sol-r4/pieces-corner-009` `{{ a!&#33; / /'&'/ && 'x&apos;' }}` `Parser Error: Unexpected token ' ' at column 6 in [ a!! / /'&'/ && 'x&apos;' ] in template.html@0:0`
-- `matrix/sol-r4/rx-115` `{{ a!! / /'&'/ && 'x&apos;' }}` `Parser Error: Unexpected token ' ' at column 6 in [ a!! / /'&'/ && 'x&apos;' ] in template.html@0:0`
-- `matrix/sol-r4/space-056` `<p [a]=\"a&#32;&&&#32;b\">{{ a&#32;&&&#32;b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#32;b ] in template.html@0:24`
-- `matrix/sol-r4/space-057` `<p [a]=\"a&Tab;&&&Tab;b\">{{ a&Tab;&&&Tab;b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a\t&&&Tab;b ] in template.html@0:24`
-- `matrix/sol-r4/space-058` `<p [a]=\"a&NonBreakingSpace;&&&NonBreakingSpace;b\">{{ a&NonBreakingSpace;&&&NonBreakingSpace;b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&NonBreakingSpace;b ] in template.html@0:50`
-- `matrix/sol-r4/space-059` `<p [a]=\"a&NewLine;&&&NewLine;b\">{{ a&NewLine;&&&NewLine;b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a\n&&&NewLine;b ] in template.html@0:32`
-- `matrix/sol-r4/space-176` `<p [a]=\"a&#32;+&#32;&#105;f\">{{ a&#32;+&#32;&#105;f }}</p>` `Parser Error: Unexpected token if at column 5 in [a + if] in template.html@0:8`
-- `matrix/sol-r4/space-177` `<p [a]=\"a&Tab;+&Tab;&#105;f\">{{ a&Tab;+&Tab;&#105;f }}</p>` `Parser Error: Unexpected token if at column 5 in [a\t+\tif] in template.html@0:8`
-- `matrix/sol-r4/space-178` `<p [a]=\"a&NonBreakingSpace;+&NonBreakingSpace;&#105;f\">{{ a&NonBreakingSpace;+&NonBreakingSpace;&#10` `Parser Error: Unexpected token if at column 5 in [a + if] in template.html@0:8`
-- `matrix/sol-r4/space-179` `<p [a]=\"a&NewLine;+&NewLine;&#105;f\">{{ a&NewLine;+&NewLine;&#105;f }}</p>` `Parser Error: Unexpected token if at column 5 in [a\n+\nif] in template.html@0:8`
-- `matrix/sol-r4/space-180` `<p [a]=\"a + &#105;f\">{{ a + &#105;f }}</p>` `Parser Error: Unexpected token if at column 5 in [a + if] in template.html@0:8`
-- `matrix/sol/r3-expression-312` `<p [x]=\"a + /&#0;/\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 5 in expression [a + /\u0000/] at column 6 in [a + /\u0000/] in template.html@0:8`
-- `matrix/sol/r3-expression-313` `<p [x]='a + /&#0;/'></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 5 in expression [a + /\u0000/] at column 6 in [a + /\u0000/] in template.html@0:8`
-- `matrix/sol/r3-expression-314` `<p (click)=\"a + /&#0;/\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 5 in expression [a + /\u0000/] at column 6 in [a + /\u0000/] in template.html@0:12`
-- `matrix/sol/r3-expression-315` `{{ a + /&#0;/ }}` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 6 in expression [ a + /\u0000/ ] at column 7 in [ a + /\u0000/ ] in template.html@0:0`
-- `matrix/sol/r3-expression-316` `<p title=\"{{ a + /&#0;/ }}\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 6 in expression [ a + /\u0000/ ] at column 7 in [ a + /\u0000/ ] in template.html@0:10`
-- `probe/r11/council-r5/v5` `<svg><style>{{ /a\u0000/ }}</style></svg>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 3 in expression [ /a\u0000/ ] at column 4 in [{{ /a\u0000/ }}] in template.html@0:12`
-- `probe/r11/expressions-in/i6ab` `<p>{{ a&#32a;+b }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#32a;+b ] in template.html@0:3`
-- `probe/r11/r8-expressions-r8e/e10` `<p>{{ a \u007c\u007c /x&sol;&sol; + 1 }}</p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 8 in expression [ a \u007c\u007c /x] at column 9 in [ a \u007c\u007c /x// + 1 ] in template.html@0:3`
-- `probe/r11/r8-expressions-r8e/e7` `<p>{{ a \u007c\u007c /x// + 1 }}</p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 8 in expression [ a \u007c\u007c /x] at column 9 in [ a \u007c\u007c /x// + 1 ] in template.html@0:3`
-- `probe/r11/r8-expressions-r8e/e8` `<p [x]=\"a \u007c\u007c /x// + 1\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 7 in expression [a \u007c\u007c /x] at column 8 in [a \u007c\u007c /x// + 1] in template.html@0:8`
-- `probe/r11/r8-expressions-r8e/e9` `<p [x]=\"a \u007c\u007c /x&sol;/ + 1\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 7 in expression [a \u007c\u007c /x] at column 8 in [a \u007c\u007c /x// + 1] in template.html@0:8`
-- `probe/r11/r8-expressions-r8g/gd20` `<p title=\"{{ a \u007c\u007c /x&sol;/ + 1 }}\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 8 in expression [ a \u007c\u007c /x] at column 9 in [ a \u007c\u007c /x// + 1 ] in template.html@0:10`
-- `probe/r11/r8-expressions-r8g/gs15` `<p title='{{ a \u007c\u007c /x&sol;/ + 1 }}'></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 8 in expression [ a \u007c\u007c /x] at column 9 in [ a \u007c\u007c /x// + 1 ] in template.html@0:10`
-- `probe/r11/r8-expressions-r8g/gt20` `<p>{{ a \u007c\u007c /x&sol;/ + 1 }}</p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 8 in expression [ a \u007c\u007c /x] at column 9 in [ a \u007c\u007c /x// + 1 ] in template.html@0:3`
-- `probe/r11/r8-interpolation-probes-edge/e1` `{{ a && b &#47;/ c }}\n` `Parser Error: Unexpected token '&' at column 9 in [ a && b &#47;/ c ] in template.html@0:0`
-- `probe/r11/r8-interpolation-probes-edge/e3` `{{ a && b /&#47; c }}\n` `Parser Error: Unexpected token & at column 10 in [ a && b /&#47; c ] in template.html@0:0`
-- `probe/r2/probes3/attr-add-junk0` `<p title=\"{{ a &#43a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#43a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-addeq-junk0` `<p title=\"{{ a &#43a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#43a;= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-addeq-junk1` `<p title=\"{{ a +&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a +&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-and-dec1` `<p title=\"{{ a &&#38; b }}\"></p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#38; b ] at column 6 in [ a &&#38; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-and-junk0` `<p title=\"{{ a &#38a;& b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#38a;& b ] in template.html@0:10`
-- `probe/r2/probes3/attr-and-junk1` `<p title=\"{{ a &&#38a; b }}\"></p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#38a; b ] at column 6 in [ a &&#38a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-and-zero1` `<p title=\"{{ a &&#0038; b }}\"></p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#0038; b ] at column 6 in [ a &&#0038; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-dec2` `<p title=\"{{ a &&&#61; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#61; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-hex2` `<p title=\"{{ a &&&#x3d; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#x3d; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-junk0` `<p title=\"{{ a &#38a;&= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#38a;&= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-junk2` `<p title=\"{{ a &&&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-name2` `<p title=\"{{ a &&&equals; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a &&&equals; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-andeq-zero2` `<p title=\"{{ a &&&#0061; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#0061; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-arr-junk0` `<p title=\"{{ &#91a;1, 2] }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#91a;1, 2] ] in template.html@0:10`
-- `probe/r2/probes3/attr-arrow-junk0` `<p title=\"{{ a &#61a;> b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;> b ] in template.html@0:10`
-- `probe/r2/probes3/attr-assign-junk0` `<p title=\"{{ a &#61a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-dec-junk0` `<p title=\"{{ a&#45a;- }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#45a;- ] in template.html@0:10`
-- `probe/r2/probes3/attr-dec-junk1` `<p title=\"{{ a-&#45a; }}\"></p>` `Parser Error: Unexpected token & at column 4 in [ a-&#45a; ] in template.html@0:10`
-- `probe/r2/probes3/attr-div-junk0` `<p title=\"{{ a &#47a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#47a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-junk0` `<p title=\"{{ a &#47a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#47a;= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-diveq-junk1` `<p title=\"{{ a /&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a /&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-dot-junk0` `<p title=\"{{ a&#46a;b }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#46a;b ] in template.html@0:10`
-- `probe/r2/probes3/attr-eq2-junk0` `<p title=\"{{ a &#61a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-eq3-junk0` `<p title=\"{{ a &#61a;== b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;== b ] in template.html@0:10`
-- `probe/r2/probes3/attr-eq3-junk2` `<p title=\"{{ a ==&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a ==&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-exp-junk0` `<p title=\"{{ a &#42a;* b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;* b ] in template.html@0:10`
-- `probe/r2/probes3/attr-exp-junk1` `<p title=\"{{ a *&#42a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a *&#42a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-junk0` `<p title=\"{{ a &#42a;*= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;*= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-expeq-junk2` `<p title=\"{{ a **&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a **&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-ge-junk0` `<p title=\"{{ a &#62a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#62a;= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-ge-junk1` `<p title=\"{{ a >&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a >&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-gt-junk0` `<p title=\"{{ a &#62a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#62a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-ident-junk0` `<p title=\"{{ &#97a;bc }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#97a;bc ] in template.html@0:10`
-- `probe/r2/probes3/attr-ident-junk2` `<p title=\"{{ ab&#99a; }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ ab&#99a; ] in template.html@0:10`
-- `probe/r2/probes3/attr-ident2-junk0` `<p title=\"{{ x.&#97a;_b }}\"></p>` `Parser Error: Unexpected token &, expected identifier or keyword at column 4 in [ x.&#97a;_b ] in template.html@0:10`
-- `probe/r2/probes3/attr-ident2-junk2` `<p title=\"{{ x.a_&#98a; }}\"></p>` `Parser Error: Unexpected token '&' at column 6 in [ x.a_&#98a; ] in template.html@0:10`
-- `probe/r2/probes3/attr-in-junk0` `<p title=\"{{ a &#105a;n b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#105a;n b ] in template.html@0:10`
-- `probe/r2/probes3/attr-in-junk1` `<p title=\"{{ a i&#110a; b }}\"></p>` `Parser Error: Unexpected token 'i' at column 4 in [ a i&#110a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-junk0` `<p title=\"{{ a&#43a;+ }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#43a;+ ] in template.html@0:10`
-- `probe/r2/probes3/attr-inc-junk1` `<p title=\"{{ a+&#43a; }}\"></p>` `Parser Error: Unexpected token & at column 4 in [ a+&#43a; ] in template.html@0:10`
-- `probe/r2/probes3/attr-instanceof-junk0` `<p title=\"{{ a &#105a;nstanceof b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#105a;nstanceof b ] in template.html@0:10`
-- `probe/r2/probes3/attr-instanceof-junk9` `<p title=\"{{ a instanceo&#102a; b }}\"></p>` `Parser Error: Unexpected token 'instanceo' at column 4 in [ a instanceo&#102a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-lbrace-junk0` `<p title=\"{{ &#123a;a: 1} }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#123a;a: 1} ] in template.html@0:10`
-- `probe/r2/probes3/attr-lbrack-junk0` `<p title=\"{{ a&#91a;0] }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#91a;0] ] in template.html@0:10`
-- `probe/r2/probes3/attr-le-junk0` `<p title=\"{{ a &#60a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#60a;= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-le-junk1` `<p title=\"{{ a <&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a <&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-lparen-junk0` `<p title=\"{{ f&#40a;a) }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ f&#40a;a) ] in template.html@0:10`
-- `probe/r2/probes3/attr-lt-junk0` `<p title=\"{{ a &#60a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#60a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-mod-junk0` `<p title=\"{{ a &#37a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#37a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-junk0` `<p title=\"{{ a &#37a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#37a;= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-modeq-junk1` `<p title=\"{{ a %&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a %&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-mul-junk0` `<p title=\"{{ a &#42a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-junk0` `<p title=\"{{ a &#42a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-muleq-junk1` `<p title=\"{{ a *&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a *&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-ne-junk0` `<p title=\"{{ a &#33a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#33a;= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-ne-junk1` `<p title=\"{{ a !&#61a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 5 in [ a !&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-ne2-junk0` `<p title=\"{{ a &#33a;== b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#33a;== b ] in template.html@0:10`
-- `probe/r2/probes3/attr-ne2-junk2` `<p title=\"{{ a !=&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a !=&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-neg-junk0` `<p title=\"{{ &#45a;a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#45a;a ] in template.html@0:10`
-- `probe/r2/probes3/attr-nonnull-junk0` `<p title=\"{{ a&#33a;.b }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#33a;.b ] in template.html@0:10`
-- `probe/r2/probes3/attr-not-junk0` `<p title=\"{{ &#33a;a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#33a;a ] in template.html@0:10`
-- `probe/r2/probes3/attr-num-junk0` `<p title=\"{{ &#49a;2 }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;2 ] in template.html@0:10`
-- `probe/r2/probes3/attr-num-junk1` `<p title=\"{{ 1&#50a; }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ 1&#50a; ] in template.html@0:10`
-- `probe/r2/probes3/attr-numdot-junk0` `<p title=\"{{ &#49a;.5 }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;.5 ] in template.html@0:10`
-- `probe/r2/probes3/attr-numdot-junk2` `<p title=\"{{ 1.&#53a; }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ 1.&#53a; ] in template.html@0:10`
-- `probe/r2/probes3/attr-numexp-junk0` `<p title=\"{{ &#49a;e3 }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;e3 ] in template.html@0:10`
-- `probe/r2/probes3/attr-numexp-junk2` `<p title=\"{{ 1e&#51a; }}\"></p>` `Parser Error: Unexpected token Lexer Error: Invalid exponent at column 2 in expression [ 1e&#51a; ] at column 3 in [ 1e&#51a; ] in template.html@0:10`
-- `probe/r2/probes3/attr-numsep-junk0` `<p title=\"{{ &#49a;_0 }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;_0 ] in template.html@0:10`
-- `probe/r2/probes3/attr-numsep-junk2` `<p title=\"{{ 1_&#48a; }}\"></p>` `Parser Error: Unexpected token Lexer Error: Invalid numeric separator at column 2 in expression [ 1_&#48a; ] at column 3 in [ 1_&#48a; ] in template.html@0:10`
-- `probe/r2/probes3/attr-or-junk0` `<p title=\"{{ a &#124a;\u007c b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a;\u007c b ] in template.html@0:10`
-- `probe/r2/probes3/attr-or-junk1` `<p title=\"{{ a \u007c&#124a; b }}\"></p>` `Parser Error: Unexpected token &, expected identifier or keyword at column 5 in [ a \u007c&#124a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-junk0` `<p title=\"{{ a &#124a;\u007c= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a;\u007c= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-oreq-junk2` `<p title=\"{{ a \u007c\u007c&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a \u007c\u007c&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-pipe-junk0` `<p title=\"{{ a &#124a; p }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a; p ] in template.html@0:10`
-- `probe/r2/probes3/attr-pipearg-junk0` `<p title=\"{{ a \u007c p&#58a;1 }}\"></p>` `Parser Error: Unexpected token '&' at column 7 in [ a \u007c p&#58a;1 ] in template.html@0:10`
-- `probe/r2/probes3/attr-predec-junk0` `<p title=\"{{ &#45a;-a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#45a;-a ] in template.html@0:10`
-- `probe/r2/probes3/attr-predec-junk1` `<p title=\"{{ -&#45a;a }}\"></p>` `Parser Error: Unexpected token & at column 3 in [ -&#45a;a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-junk0` `<p title=\"{{ &#43a;+a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#43a;+a ] in template.html@0:10`
-- `probe/r2/probes3/attr-preinc-junk1` `<p title=\"{{ +&#43a;a }}\"></p>` `Parser Error: Unexpected token & at column 3 in [ +&#43a;a ] in template.html@0:10`
-- `probe/r2/probes3/attr-qdot-junk0` `<p title=\"{{ a&#63a;.b }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#63a;.b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qdot-junk1` `<p title=\"{{ a?&#46a;b }}\"></p>` `Parser Error: Unexpected token & at column 4 in [ a?&#46a;b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qdotcall-junk0` `<p title=\"{{ a&#63a;.(b) }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#63a;.(b) ] in template.html@0:10`
-- `probe/r2/probes3/attr-qdotcall-junk1` `<p title=\"{{ a?&#46a;(b) }}\"></p>` `Parser Error: Unexpected token & at column 4 in [ a?&#46a;(b) ] in template.html@0:10`
-- `probe/r2/probes3/attr-qq-junk0` `<p title=\"{{ a &#63a;? b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a;? b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qq-junk1` `<p title=\"{{ a ?&#63a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a ?&#63a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-junk0` `<p title=\"{{ a &#63a;?= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a;?= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-qqeq-junk2` `<p title=\"{{ a ??&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a ??&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-regex-junk0` `<p title=\"{{ &#47a;ab/ }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#47a;ab/ ] in template.html@0:10`
-- `probe/r2/probes3/attr-regexafter-junk0` `<p title=\"{{ a + &#47a;b/ }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a + &#47a;b/ ] in template.html@0:10`
-- `probe/r2/probes3/attr-regexflags-junk0` `<p title=\"{{ /ab/&#103a;i }}\"></p>` `Parser Error: Unexpected token '&' at column 6 in [ /ab/&#103a;i ] in template.html@0:10`
-- `probe/r2/probes3/attr-regexflags-junk1` `<p title=\"{{ /ab/g&#105a; }}\"></p>` `Parser Error: Unexpected token '&' at column 7 in [ /ab/g&#105a; ] in template.html@0:10`
-- `probe/r2/probes3/attr-spread-junk0` `<p title=\"{{ f(&#46a;..a) }}\"></p>` `Parser Error: Unexpected token & at column 4 in [ f(&#46a;..a) ] in template.html@0:10`
-- `probe/r2/probes3/attr-spread-junk2` `<p title=\"{{ f(..&#46a;a) }}\"></p>` `Parser Error: Unexpected token Lexer Error: Unexpected character [.] at column 5 in expression [ f(..&#46a;a) ] at column 6 in [ f(..&#46a;a) ] in template.html@0:10`
-- `probe/r2/probes3/attr-sub-junk0` `<p title=\"{{ a &#45a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#45a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-subeq-junk0` `<p title=\"{{ a &#45a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#45a;= b ] in template.html@0:10`
-- `probe/r2/probes3/attr-subeq-junk1` `<p title=\"{{ a -&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a -&#61a; b ] in template.html@0:10`
-- `probe/r2/probes3/attr-tern-junk0` `<p title=\"{{ a &#63a; b : c }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a; b : c ] in template.html@0:10`
-- `probe/r2/probes3/attr-typeof-junk0` `<p title=\"{{ &#116a;ypeof a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#116a;ypeof a ] in template.html@0:10`
-- `probe/r2/probes3/attr-typeof-junk5` `<p title=\"{{ typeo&#102a; a }}\"></p>` `Parser Error: Unexpected token '&' at column 7 in [ typeo&#102a; a ] in template.html@0:10`
-- `probe/r2/probes3/attr-void-junk0` `<p title=\"{{ &#118a;oid a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#118a;oid a ] in template.html@0:10`
-- `probe/r2/probes3/attr-void-junk3` `<p title=\"{{ voi&#100a; a }}\"></p>` `Parser Error: Unexpected token '&' at column 5 in [ voi&#100a; a ] in template.html@0:10`
-- `probe/r2/probes3/interp-add-junk0` `<p>{{ a &#43a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#43a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-addeq-junk0` `<p>{{ a &#43a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#43a;= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-addeq-junk1` `<p>{{ a +&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a +&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-and-dec1` `<p>{{ a &&#38; b }}</p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#38; b ] at column 6 in [ a &&#38; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-and-junk0` `<p>{{ a &#38a;& b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#38a;& b ] in template.html@0:3`
-- `probe/r2/probes3/interp-and-junk1` `<p>{{ a &&#38a; b }}</p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#38a; b ] at column 6 in [ a &&#38a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-and-zero1` `<p>{{ a &&#0038; b }}</p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#0038; b ] at column 6 in [ a &&#0038; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-dec2` `<p>{{ a &&&#61; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#61; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-hex2` `<p>{{ a &&&#x3d; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#x3d; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-junk0` `<p>{{ a &#38a;&= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#38a;&= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-junk2` `<p>{{ a &&&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-name2` `<p>{{ a &&&equals; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&equals; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-andeq-zero2` `<p>{{ a &&&#0061; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#0061; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-arr-junk0` `<p>{{ &#91a;1, 2] }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#91a;1, 2] ] in template.html@0:3`
-- `probe/r2/probes3/interp-arrow-junk0` `<p>{{ a &#61a;> b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;> b ] in template.html@0:3`
-- `probe/r2/probes3/interp-assign-junk0` `<p>{{ a &#61a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-dec-junk0` `<p>{{ a&#45a;- }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#45a;- ] in template.html@0:3`
-- `probe/r2/probes3/interp-dec-junk1` `<p>{{ a-&#45a; }}</p>` `Parser Error: Unexpected token & at column 4 in [ a-&#45a; ] in template.html@0:3`
-- `probe/r2/probes3/interp-div-junk0` `<p>{{ a &#47a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#47a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-junk0` `<p>{{ a &#47a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#47a;= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-diveq-junk1` `<p>{{ a /&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a /&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-dot-junk0` `<p>{{ a&#46a;b }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#46a;b ] in template.html@0:3`
-- `probe/r2/probes3/interp-eq2-junk0` `<p>{{ a &#61a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-eq3-junk0` `<p>{{ a &#61a;== b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;== b ] in template.html@0:3`
-- `probe/r2/probes3/interp-eq3-junk2` `<p>{{ a ==&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a ==&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-exp-junk0` `<p>{{ a &#42a;* b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;* b ] in template.html@0:3`
-- `probe/r2/probes3/interp-exp-junk1` `<p>{{ a *&#42a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a *&#42a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-junk0` `<p>{{ a &#42a;*= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;*= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-expeq-junk2` `<p>{{ a **&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a **&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-ge-junk0` `<p>{{ a &#62a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#62a;= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-ge-junk1` `<p>{{ a >&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a >&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-gt-junk0` `<p>{{ a &#62a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#62a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-ident-junk0` `<p>{{ &#97a;bc }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#97a;bc ] in template.html@0:3`
-- `probe/r2/probes3/interp-ident-junk2` `<p>{{ ab&#99a; }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ ab&#99a; ] in template.html@0:3`
-- `probe/r2/probes3/interp-ident2-junk0` `<p>{{ x.&#97a;_b }}</p>` `Parser Error: Unexpected token &, expected identifier or keyword at column 4 in [ x.&#97a;_b ] in template.html@0:3`
-- `probe/r2/probes3/interp-ident2-junk2` `<p>{{ x.a_&#98a; }}</p>` `Parser Error: Unexpected token '&' at column 6 in [ x.a_&#98a; ] in template.html@0:3`
-- `probe/r2/probes3/interp-in-junk0` `<p>{{ a &#105a;n b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#105a;n b ] in template.html@0:3`
-- `probe/r2/probes3/interp-in-junk1` `<p>{{ a i&#110a; b }}</p>` `Parser Error: Unexpected token 'i' at column 4 in [ a i&#110a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-junk0` `<p>{{ a&#43a;+ }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#43a;+ ] in template.html@0:3`
-- `probe/r2/probes3/interp-inc-junk1` `<p>{{ a+&#43a; }}</p>` `Parser Error: Unexpected token & at column 4 in [ a+&#43a; ] in template.html@0:3`
-- `probe/r2/probes3/interp-instanceof-junk0` `<p>{{ a &#105a;nstanceof b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#105a;nstanceof b ] in template.html@0:3`
-- `probe/r2/probes3/interp-instanceof-junk9` `<p>{{ a instanceo&#102a; b }}</p>` `Parser Error: Unexpected token 'instanceo' at column 4 in [ a instanceo&#102a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-lbrace-junk0` `<p>{{ &#123a;a: 1} }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#123a;a: 1} ] in template.html@0:3`
-- `probe/r2/probes3/interp-lbrack-junk0` `<p>{{ a&#91a;0] }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#91a;0] ] in template.html@0:3`
-- `probe/r2/probes3/interp-le-junk0` `<p>{{ a &#60a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#60a;= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-le-junk1` `<p>{{ a <&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a <&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-lparen-junk0` `<p>{{ f&#40a;a) }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ f&#40a;a) ] in template.html@0:3`
-- `probe/r2/probes3/interp-lt-junk0` `<p>{{ a &#60a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#60a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-mod-junk0` `<p>{{ a &#37a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#37a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-junk0` `<p>{{ a &#37a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#37a;= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-modeq-junk1` `<p>{{ a %&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a %&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-mul-junk0` `<p>{{ a &#42a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-junk0` `<p>{{ a &#42a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-muleq-junk1` `<p>{{ a *&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a *&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-ne-junk0` `<p>{{ a &#33a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#33a;= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-ne-junk1` `<p>{{ a !&#61a; b }}</p>` `Parser Error: Unexpected token '&' at column 5 in [ a !&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-ne2-junk0` `<p>{{ a &#33a;== b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#33a;== b ] in template.html@0:3`
-- `probe/r2/probes3/interp-ne2-junk2` `<p>{{ a !=&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a !=&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-neg-junk0` `<p>{{ &#45a;a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#45a;a ] in template.html@0:3`
-- `probe/r2/probes3/interp-nonnull-junk0` `<p>{{ a&#33a;.b }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#33a;.b ] in template.html@0:3`
-- `probe/r2/probes3/interp-not-junk0` `<p>{{ &#33a;a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#33a;a ] in template.html@0:3`
-- `probe/r2/probes3/interp-num-junk0` `<p>{{ &#49a;2 }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;2 ] in template.html@0:3`
-- `probe/r2/probes3/interp-num-junk1` `<p>{{ 1&#50a; }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ 1&#50a; ] in template.html@0:3`
-- `probe/r2/probes3/interp-numdot-junk0` `<p>{{ &#49a;.5 }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;.5 ] in template.html@0:3`
-- `probe/r2/probes3/interp-numdot-junk2` `<p>{{ 1.&#53a; }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ 1.&#53a; ] in template.html@0:3`
-- `probe/r2/probes3/interp-numexp-junk0` `<p>{{ &#49a;e3 }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;e3 ] in template.html@0:3`
-- `probe/r2/probes3/interp-numexp-junk2` `<p>{{ 1e&#51a; }}</p>` `Parser Error: Unexpected token Lexer Error: Invalid exponent at column 2 in expression [ 1e&#51a; ] at column 3 in [ 1e&#51a; ] in template.html@0:3`
-- `probe/r2/probes3/interp-numsep-junk0` `<p>{{ &#49a;_0 }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;_0 ] in template.html@0:3`
-- `probe/r2/probes3/interp-numsep-junk2` `<p>{{ 1_&#48a; }}</p>` `Parser Error: Unexpected token Lexer Error: Invalid numeric separator at column 2 in expression [ 1_&#48a; ] at column 3 in [ 1_&#48a; ] in template.html@0:3`
-- `probe/r2/probes3/interp-or-junk0` `<p>{{ a &#124a;\u007c b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a;\u007c b ] in template.html@0:3`
-- `probe/r2/probes3/interp-or-junk1` `<p>{{ a \u007c&#124a; b }}</p>` `Parser Error: Unexpected token &, expected identifier or keyword at column 5 in [ a \u007c&#124a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-junk0` `<p>{{ a &#124a;\u007c= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a;\u007c= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-oreq-junk2` `<p>{{ a \u007c\u007c&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a \u007c\u007c&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-pipe-junk0` `<p>{{ a &#124a; p }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a; p ] in template.html@0:3`
-- `probe/r2/probes3/interp-pipearg-junk0` `<p>{{ a \u007c p&#58a;1 }}</p>` `Parser Error: Unexpected token '&' at column 7 in [ a \u007c p&#58a;1 ] in template.html@0:3`
-- `probe/r2/probes3/interp-predec-junk0` `<p>{{ &#45a;-a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#45a;-a ] in template.html@0:3`
-- `probe/r2/probes3/interp-predec-junk1` `<p>{{ -&#45a;a }}</p>` `Parser Error: Unexpected token & at column 3 in [ -&#45a;a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-junk0` `<p>{{ &#43a;+a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#43a;+a ] in template.html@0:3`
-- `probe/r2/probes3/interp-preinc-junk1` `<p>{{ +&#43a;a }}</p>` `Parser Error: Unexpected token & at column 3 in [ +&#43a;a ] in template.html@0:3`
-- `probe/r2/probes3/interp-qdot-junk0` `<p>{{ a&#63a;.b }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#63a;.b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qdot-junk1` `<p>{{ a?&#46a;b }}</p>` `Parser Error: Unexpected token & at column 4 in [ a?&#46a;b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qdotcall-junk0` `<p>{{ a&#63a;.(b) }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#63a;.(b) ] in template.html@0:3`
-- `probe/r2/probes3/interp-qdotcall-junk1` `<p>{{ a?&#46a;(b) }}</p>` `Parser Error: Unexpected token & at column 4 in [ a?&#46a;(b) ] in template.html@0:3`
-- `probe/r2/probes3/interp-qq-junk0` `<p>{{ a &#63a;? b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a;? b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qq-junk1` `<p>{{ a ?&#63a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a ?&#63a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-junk0` `<p>{{ a &#63a;?= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a;?= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-qqeq-junk2` `<p>{{ a ??&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a ??&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-regex-junk0` `<p>{{ &#47a;ab/ }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#47a;ab/ ] in template.html@0:3`
-- `probe/r2/probes3/interp-regexafter-junk0` `<p>{{ a + &#47a;b/ }}</p>` `Parser Error: Unexpected token & at column 6 in [ a + &#47a;b/ ] in template.html@0:3`
-- `probe/r2/probes3/interp-regexflags-junk0` `<p>{{ /ab/&#103a;i }}</p>` `Parser Error: Unexpected token '&' at column 6 in [ /ab/&#103a;i ] in template.html@0:3`
-- `probe/r2/probes3/interp-regexflags-junk1` `<p>{{ /ab/g&#105a; }}</p>` `Parser Error: Unexpected token '&' at column 7 in [ /ab/g&#105a; ] in template.html@0:3`
-- `probe/r2/probes3/interp-spread-junk0` `<p>{{ f(&#46a;..a) }}</p>` `Parser Error: Unexpected token & at column 4 in [ f(&#46a;..a) ] in template.html@0:3`
-- `probe/r2/probes3/interp-spread-junk2` `<p>{{ f(..&#46a;a) }}</p>` `Parser Error: Unexpected token Lexer Error: Unexpected character [.] at column 5 in expression [ f(..&#46a;a) ] at column 6 in [ f(..&#46a;a) ] in template.html@0:3`
-- `probe/r2/probes3/interp-sub-junk0` `<p>{{ a &#45a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#45a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-subeq-junk0` `<p>{{ a &#45a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#45a;= b ] in template.html@0:3`
-- `probe/r2/probes3/interp-subeq-junk1` `<p>{{ a -&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a -&#61a; b ] in template.html@0:3`
-- `probe/r2/probes3/interp-tern-junk0` `<p>{{ a &#63a; b : c }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a; b : c ] in template.html@0:3`
-- `probe/r2/probes3/interp-typeof-junk0` `<p>{{ &#116a;ypeof a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#116a;ypeof a ] in template.html@0:3`
-- `probe/r2/probes3/interp-typeof-junk5` `<p>{{ typeo&#102a; a }}</p>` `Parser Error: Unexpected token '&' at column 7 in [ typeo&#102a; a ] in template.html@0:3`
-- `probe/r2/probes3/interp-void-junk0` `<p>{{ &#118a;oid a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#118a;oid a ] in template.html@0:3`
-- `probe/r2/probes3/interp-void-junk3` `<p>{{ voi&#100a; a }}</p>` `Parser Error: Unexpected token '&' at column 5 in [ voi&#100a; a ] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-all` `<p *a=\"let x of &sol;&#97;&#98;&sol;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-dec0` `<p *a=\"let x of &#47;ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-dec3` `<p *a=\"let x of /ab&#47;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-hex0` `<p *a=\"let x of &#x2f;ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-hex3` `<p *a=\"let x of /ab&#x2f;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-junk0` `<p *a=\"let x of &#47a;ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-junk3` `<p *a=\"let x of /ab&#47a;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-name0` `<p *a=\"let x of &sol;ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-name3` `<p *a=\"let x of /ab&sol;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-raw` `<p *a=\"let x of /ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-zero0` `<p *a=\"let x of &#0047;ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regex-zero3` `<p *a=\"let x of /ab&#0047;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexflags-all` `<p *a=\"let x of /ab/&#103;&#105;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexflags-dec0` `<p *a=\"let x of /ab/&#103;i\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexflags-dec1` `<p *a=\"let x of /ab/g&#105;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexflags-hex0` `<p *a=\"let x of /ab/&#x67;i\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexflags-hex1` `<p *a=\"let x of /ab/g&#x69;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexflags-junk0` `<p *a=\"let x of /ab/&#103a;i\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexflags-junk1` `<p *a=\"let x of /ab/g&#105a;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexflags-raw` `<p *a=\"let x of /ab/gi\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexflags-zero0` `<p *a=\"let x of /ab/&#00103;i\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexflags-zero1` `<p *a=\"let x of /ab/g&#00105;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexin-all` `<p *a=\"let x of /a&amp;b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexin-dec0` `<p *a=\"let x of /a&#38;b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexin-hex0` `<p *a=\"let x of /a&#x26;b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexin-junk0` `<p *a=\"let x of /a&#38a;b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexin-raw` `<p *a=\"let x of /a&b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
-- `probe/r2/probes3/structlet-regexin-zero0` `<p *a=\"let x of /a&#0038;b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
+- `matrix/reference-decoding/vg-regex-class-slashes` `<div [a]=\"/[//]/ + 'x'\"></div>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 2 in expression [/[] at column 3 in [/[//]/ + 'x'] in template.html@0:10`
+- `matrix/reference-decoding/vg-regex-double-slash` `<div [a]=\"/a//b/ + 'x'\"></div>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 2 in expression [/a] at column 3 in [/a//b/ + 'x'] in template.html@0:10`
+- `matrix/reference-decoding-2/il-cmt-after-ref-ws-and` `{{ a && &nbsp; b // &rcub;&rcub; }}` `Parser Error: Unexpected token & at column 7 in [ a && &nbsp; b // ] in template.html@0:0`
+- `matrix/reference-decoding-2/vg-div-after-kw-true-excl` `<div [a]=\"true! / 'b' / 2\"></div>` `Parser Error: Unexpected token ' 'b' ' at column 7 in [true! / 'b' / 2] in template.html@0:10`
+- `matrix/reference-decoding-3/ref-open-rx-9` `{{ a && &sol;foo/ }}` `Parser Error: Unexpected token & at column 7 in [ a && &sol;foo/ ] in template.html@0:0`
+- `matrix/styles-and-namespaces/162-vg-and-kw-let-div` `<p [ok]=\"a &&let / 2 + '/'\"></p>` `Parser Error: Unexpected token let at column 5 in [a &&let / 2 + '/'] in template.html@0:9`
+- `matrix/styles-and-namespaces/163-vg-and-kw-as-div` `<p [ok]=\"a &&as / 2 + '/'\"></p>` `Parser Error: Unexpected token as at column 5 in [a &&as / 2 + '/'] in template.html@0:9`
+- `matrix/controls-and-prefixes-2/148-ctrl-00-end-rx-flags` `<svg><style>{{ /a\u0000/g }}</style></svg>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 3 in expression [ /a\u0000/g ] at column 4 in [{{ /a\u0000/g }}] in template.html@0:12`
+- `matrix/controls-and-prefixes-2/153-ctrl-00-before-rx-flag-err` `<svg><style>{{ /a/\u0000g }}</style></svg>` `Parser Error: Unexpected token 'g' at column 6 in [{{ /a/\u0000g }}] in template.html@0:12`
+- `matrix/controls-and-prefixes-2/154-ctrl-01-before-rx-flag-err` `<svg><style>{{ /a/\u0001g }}</style></svg>` `Parser Error: Unexpected token 'g' at column 6 in [{{ /a/\u0001g }}] in template.html@0:12`
+- `matrix/controls-and-prefixes-2/155-ctrl-0e-before-rx-flag-err` `<svg><style>{{ /a/\u000eg }}</style></svg>` `Parser Error: Unexpected token 'g' at column 6 in [{{ /a/\u000eg }}] in template.html@0:12`
+- `matrix/controls-and-prefixes-2/204-ctrl-00-in-rx-after-esc-slash` `<svg><style>{{ /a\\/\u0000/ }}</style></svg>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 5 in expression [ /a\\/\u0000/ ] at column 6 in [{{ /a\\/\u0000/ }}] in template.html@0:12`
+- `matrix/contexts/action-extra-12` `<p (click)=\"flag && /[//]/.test(v)\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 10 in expression [flag && /[] at column 11 in [flag && /[//]/.test(v)] in template.html@0:12`
+- `matrix/contexts/gate-extra-12` `<p [x]=\"flag && /[//]/.test(v)\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 10 in expression [flag && /[] at column 11 in [flag && /[//]/.test(v)] in template.html@0:8`
+- `matrix/contexts/pieces-corner-006` `{{ /x/ / /&apos;/ && &apos;x&apos; }}` `Parser Error: Unexpected token & at column 15 in [ /x/ / /'/ && &apos;x' ] in template.html@0:0`
+- `matrix/contexts/pieces-corner-009` `{{ a!&#33; / /'&'/ && 'x&apos;' }}` `Parser Error: Unexpected token ' ' at column 6 in [ a!! / /'&'/ && 'x&apos;' ] in template.html@0:0`
+- `matrix/contexts/rx-115` `{{ a!! / /'&'/ && 'x&apos;' }}` `Parser Error: Unexpected token ' ' at column 6 in [ a!! / /'&'/ && 'x&apos;' ] in template.html@0:0`
+- `matrix/contexts/space-056` `<p [a]=\"a&#32;&&&#32;b\">{{ a&#32;&&&#32;b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#32;b ] in template.html@0:24`
+- `matrix/contexts/space-057` `<p [a]=\"a&Tab;&&&Tab;b\">{{ a&Tab;&&&Tab;b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a\t&&&Tab;b ] in template.html@0:24`
+- `matrix/contexts/space-058` `<p [a]=\"a&NonBreakingSpace;&&&NonBreakingSpace;b\">{{ a&NonBreakingSpace;&&&NonBreakingSpace;b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&NonBreakingSpace;b ] in template.html@0:50`
+- `matrix/contexts/space-059` `<p [a]=\"a&NewLine;&&&NewLine;b\">{{ a&NewLine;&&&NewLine;b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a\n&&&NewLine;b ] in template.html@0:32`
+- `matrix/contexts/space-176` `<p [a]=\"a&#32;+&#32;&#105;f\">{{ a&#32;+&#32;&#105;f }}</p>` `Parser Error: Unexpected token if at column 5 in [a + if] in template.html@0:8`
+- `matrix/contexts/space-177` `<p [a]=\"a&Tab;+&Tab;&#105;f\">{{ a&Tab;+&Tab;&#105;f }}</p>` `Parser Error: Unexpected token if at column 5 in [a\t+\tif] in template.html@0:8`
+- `matrix/contexts/space-178` `<p [a]=\"a&NonBreakingSpace;+&NonBreakingSpace;&#105;f\">{{ a&NonBreakingSpace;+&NonBreakingSpace;&#10` `Parser Error: Unexpected token if at column 5 in [a + if] in template.html@0:8`
+- `matrix/contexts/space-179` `<p [a]=\"a&NewLine;+&NewLine;&#105;f\">{{ a&NewLine;+&NewLine;&#105;f }}</p>` `Parser Error: Unexpected token if at column 5 in [a\n+\nif] in template.html@0:8`
+- `matrix/contexts/space-180` `<p [a]=\"a + &#105;f\">{{ a + &#105;f }}</p>` `Parser Error: Unexpected token if at column 5 in [a + if] in template.html@0:8`
+- `matrix/expressions-and-markup/expression-312` `<p [x]=\"a + /&#0;/\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 5 in expression [a + /\u0000/] at column 6 in [a + /\u0000/] in template.html@0:8`
+- `matrix/expressions-and-markup/expression-313` `<p [x]='a + /&#0;/'></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 5 in expression [a + /\u0000/] at column 6 in [a + /\u0000/] in template.html@0:8`
+- `matrix/expressions-and-markup/expression-314` `<p (click)=\"a + /&#0;/\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 5 in expression [a + /\u0000/] at column 6 in [a + /\u0000/] in template.html@0:12`
+- `matrix/expressions-and-markup/expression-315` `{{ a + /&#0;/ }}` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 6 in expression [ a + /\u0000/ ] at column 7 in [ a + /\u0000/ ] in template.html@0:0`
+- `matrix/expressions-and-markup/expression-316` `<p title=\"{{ a + /&#0;/ }}\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 6 in expression [ a + /\u0000/ ] at column 7 in [ a + /\u0000/ ] in template.html@0:10`
+- `probes/reference-tokens/attr-add-junk0` `<p title=\"{{ a &#43a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#43a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-addeq-junk0` `<p title=\"{{ a &#43a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#43a;= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-addeq-junk1` `<p title=\"{{ a +&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a +&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-and-dec1` `<p title=\"{{ a &&#38; b }}\"></p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#38; b ] at column 6 in [ a &&#38; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-and-junk0` `<p title=\"{{ a &#38a;& b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#38a;& b ] in template.html@0:10`
+- `probes/reference-tokens/attr-and-junk1` `<p title=\"{{ a &&#38a; b }}\"></p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#38a; b ] at column 6 in [ a &&#38a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-and-zero1` `<p title=\"{{ a &&#0038; b }}\"></p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#0038; b ] at column 6 in [ a &&#0038; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-dec2` `<p title=\"{{ a &&&#61; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#61; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-hex2` `<p title=\"{{ a &&&#x3d; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#x3d; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-junk0` `<p title=\"{{ a &#38a;&= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#38a;&= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-junk2` `<p title=\"{{ a &&&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-name2` `<p title=\"{{ a &&&equals; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a &&&equals; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-andeq-zero2` `<p title=\"{{ a &&&#0061; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#0061; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-arr-junk0` `<p title=\"{{ &#91a;1, 2] }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#91a;1, 2] ] in template.html@0:10`
+- `probes/reference-tokens/attr-arrow-junk0` `<p title=\"{{ a &#61a;> b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;> b ] in template.html@0:10`
+- `probes/reference-tokens/attr-assign-junk0` `<p title=\"{{ a &#61a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-dec-junk0` `<p title=\"{{ a&#45a;- }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#45a;- ] in template.html@0:10`
+- `probes/reference-tokens/attr-dec-junk1` `<p title=\"{{ a-&#45a; }}\"></p>` `Parser Error: Unexpected token & at column 4 in [ a-&#45a; ] in template.html@0:10`
+- `probes/reference-tokens/attr-div-junk0` `<p title=\"{{ a &#47a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#47a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-junk0` `<p title=\"{{ a &#47a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#47a;= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-diveq-junk1` `<p title=\"{{ a /&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a /&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-dot-junk0` `<p title=\"{{ a&#46a;b }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#46a;b ] in template.html@0:10`
+- `probes/reference-tokens/attr-eq2-junk0` `<p title=\"{{ a &#61a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-eq3-junk0` `<p title=\"{{ a &#61a;== b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;== b ] in template.html@0:10`
+- `probes/reference-tokens/attr-eq3-junk2` `<p title=\"{{ a ==&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a ==&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-exp-junk0` `<p title=\"{{ a &#42a;* b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;* b ] in template.html@0:10`
+- `probes/reference-tokens/attr-exp-junk1` `<p title=\"{{ a *&#42a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a *&#42a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-junk0` `<p title=\"{{ a &#42a;*= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;*= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-expeq-junk2` `<p title=\"{{ a **&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a **&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-ge-junk0` `<p title=\"{{ a &#62a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#62a;= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-ge-junk1` `<p title=\"{{ a >&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a >&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-gt-junk0` `<p title=\"{{ a &#62a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#62a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-ident-junk0` `<p title=\"{{ &#97a;bc }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#97a;bc ] in template.html@0:10`
+- `probes/reference-tokens/attr-ident-junk2` `<p title=\"{{ ab&#99a; }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ ab&#99a; ] in template.html@0:10`
+- `probes/reference-tokens/attr-ident2-junk0` `<p title=\"{{ x.&#97a;_b }}\"></p>` `Parser Error: Unexpected token &, expected identifier or keyword at column 4 in [ x.&#97a;_b ] in template.html@0:10`
+- `probes/reference-tokens/attr-ident2-junk2` `<p title=\"{{ x.a_&#98a; }}\"></p>` `Parser Error: Unexpected token '&' at column 6 in [ x.a_&#98a; ] in template.html@0:10`
+- `probes/reference-tokens/attr-in-junk0` `<p title=\"{{ a &#105a;n b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#105a;n b ] in template.html@0:10`
+- `probes/reference-tokens/attr-in-junk1` `<p title=\"{{ a i&#110a; b }}\"></p>` `Parser Error: Unexpected token 'i' at column 4 in [ a i&#110a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-junk0` `<p title=\"{{ a&#43a;+ }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#43a;+ ] in template.html@0:10`
+- `probes/reference-tokens/attr-inc-junk1` `<p title=\"{{ a+&#43a; }}\"></p>` `Parser Error: Unexpected token & at column 4 in [ a+&#43a; ] in template.html@0:10`
+- `probes/reference-tokens/attr-instanceof-junk0` `<p title=\"{{ a &#105a;nstanceof b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#105a;nstanceof b ] in template.html@0:10`
+- `probes/reference-tokens/attr-instanceof-junk9` `<p title=\"{{ a instanceo&#102a; b }}\"></p>` `Parser Error: Unexpected token 'instanceo' at column 4 in [ a instanceo&#102a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-lbrace-junk0` `<p title=\"{{ &#123a;a: 1} }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#123a;a: 1} ] in template.html@0:10`
+- `probes/reference-tokens/attr-lbrack-junk0` `<p title=\"{{ a&#91a;0] }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#91a;0] ] in template.html@0:10`
+- `probes/reference-tokens/attr-le-junk0` `<p title=\"{{ a &#60a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#60a;= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-le-junk1` `<p title=\"{{ a <&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a <&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-lparen-junk0` `<p title=\"{{ f&#40a;a) }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ f&#40a;a) ] in template.html@0:10`
+- `probes/reference-tokens/attr-lt-junk0` `<p title=\"{{ a &#60a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#60a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-mod-junk0` `<p title=\"{{ a &#37a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#37a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-junk0` `<p title=\"{{ a &#37a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#37a;= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-modeq-junk1` `<p title=\"{{ a %&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a %&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-mul-junk0` `<p title=\"{{ a &#42a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-junk0` `<p title=\"{{ a &#42a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-muleq-junk1` `<p title=\"{{ a *&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a *&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-ne-junk0` `<p title=\"{{ a &#33a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#33a;= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-ne-junk1` `<p title=\"{{ a !&#61a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 5 in [ a !&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-ne2-junk0` `<p title=\"{{ a &#33a;== b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#33a;== b ] in template.html@0:10`
+- `probes/reference-tokens/attr-ne2-junk2` `<p title=\"{{ a !=&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a !=&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-neg-junk0` `<p title=\"{{ &#45a;a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#45a;a ] in template.html@0:10`
+- `probes/reference-tokens/attr-nonnull-junk0` `<p title=\"{{ a&#33a;.b }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#33a;.b ] in template.html@0:10`
+- `probes/reference-tokens/attr-not-junk0` `<p title=\"{{ &#33a;a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#33a;a ] in template.html@0:10`
+- `probes/reference-tokens/attr-num-junk0` `<p title=\"{{ &#49a;2 }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;2 ] in template.html@0:10`
+- `probes/reference-tokens/attr-num-junk1` `<p title=\"{{ 1&#50a; }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ 1&#50a; ] in template.html@0:10`
+- `probes/reference-tokens/attr-numdot-junk0` `<p title=\"{{ &#49a;.5 }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;.5 ] in template.html@0:10`
+- `probes/reference-tokens/attr-numdot-junk2` `<p title=\"{{ 1.&#53a; }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ 1.&#53a; ] in template.html@0:10`
+- `probes/reference-tokens/attr-numexp-junk0` `<p title=\"{{ &#49a;e3 }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;e3 ] in template.html@0:10`
+- `probes/reference-tokens/attr-numexp-junk2` `<p title=\"{{ 1e&#51a; }}\"></p>` `Parser Error: Unexpected token Lexer Error: Invalid exponent at column 2 in expression [ 1e&#51a; ] at column 3 in [ 1e&#51a; ] in template.html@0:10`
+- `probes/reference-tokens/attr-numsep-junk0` `<p title=\"{{ &#49a;_0 }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;_0 ] in template.html@0:10`
+- `probes/reference-tokens/attr-numsep-junk2` `<p title=\"{{ 1_&#48a; }}\"></p>` `Parser Error: Unexpected token Lexer Error: Invalid numeric separator at column 2 in expression [ 1_&#48a; ] at column 3 in [ 1_&#48a; ] in template.html@0:10`
+- `probes/reference-tokens/attr-or-junk0` `<p title=\"{{ a &#124a;\u007c b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a;\u007c b ] in template.html@0:10`
+- `probes/reference-tokens/attr-or-junk1` `<p title=\"{{ a \u007c&#124a; b }}\"></p>` `Parser Error: Unexpected token &, expected identifier or keyword at column 5 in [ a \u007c&#124a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-junk0` `<p title=\"{{ a &#124a;\u007c= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a;\u007c= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-oreq-junk2` `<p title=\"{{ a \u007c\u007c&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a \u007c\u007c&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-pipe-junk0` `<p title=\"{{ a &#124a; p }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a; p ] in template.html@0:10`
+- `probes/reference-tokens/attr-pipearg-junk0` `<p title=\"{{ a \u007c p&#58a;1 }}\"></p>` `Parser Error: Unexpected token '&' at column 7 in [ a \u007c p&#58a;1 ] in template.html@0:10`
+- `probes/reference-tokens/attr-predec-junk0` `<p title=\"{{ &#45a;-a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#45a;-a ] in template.html@0:10`
+- `probes/reference-tokens/attr-predec-junk1` `<p title=\"{{ -&#45a;a }}\"></p>` `Parser Error: Unexpected token & at column 3 in [ -&#45a;a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-junk0` `<p title=\"{{ &#43a;+a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#43a;+a ] in template.html@0:10`
+- `probes/reference-tokens/attr-preinc-junk1` `<p title=\"{{ +&#43a;a }}\"></p>` `Parser Error: Unexpected token & at column 3 in [ +&#43a;a ] in template.html@0:10`
+- `probes/reference-tokens/attr-qdot-junk0` `<p title=\"{{ a&#63a;.b }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#63a;.b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qdot-junk1` `<p title=\"{{ a?&#46a;b }}\"></p>` `Parser Error: Unexpected token & at column 4 in [ a?&#46a;b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qdotcall-junk0` `<p title=\"{{ a&#63a;.(b) }}\"></p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#63a;.(b) ] in template.html@0:10`
+- `probes/reference-tokens/attr-qdotcall-junk1` `<p title=\"{{ a?&#46a;(b) }}\"></p>` `Parser Error: Unexpected token & at column 4 in [ a?&#46a;(b) ] in template.html@0:10`
+- `probes/reference-tokens/attr-qq-junk0` `<p title=\"{{ a &#63a;? b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a;? b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qq-junk1` `<p title=\"{{ a ?&#63a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a ?&#63a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-junk0` `<p title=\"{{ a &#63a;?= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a;?= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-qqeq-junk2` `<p title=\"{{ a ??&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a ??&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-regex-junk0` `<p title=\"{{ &#47a;ab/ }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#47a;ab/ ] in template.html@0:10`
+- `probes/reference-tokens/attr-regexafter-junk0` `<p title=\"{{ a + &#47a;b/ }}\"></p>` `Parser Error: Unexpected token & at column 6 in [ a + &#47a;b/ ] in template.html@0:10`
+- `probes/reference-tokens/attr-regexflags-junk0` `<p title=\"{{ /ab/&#103a;i }}\"></p>` `Parser Error: Unexpected token '&' at column 6 in [ /ab/&#103a;i ] in template.html@0:10`
+- `probes/reference-tokens/attr-regexflags-junk1` `<p title=\"{{ /ab/g&#105a; }}\"></p>` `Parser Error: Unexpected token '&' at column 7 in [ /ab/g&#105a; ] in template.html@0:10`
+- `probes/reference-tokens/attr-spread-junk0` `<p title=\"{{ f(&#46a;..a) }}\"></p>` `Parser Error: Unexpected token & at column 4 in [ f(&#46a;..a) ] in template.html@0:10`
+- `probes/reference-tokens/attr-spread-junk2` `<p title=\"{{ f(..&#46a;a) }}\"></p>` `Parser Error: Unexpected token Lexer Error: Unexpected character [.] at column 5 in expression [ f(..&#46a;a) ] at column 6 in [ f(..&#46a;a) ] in template.html@0:10`
+- `probes/reference-tokens/attr-sub-junk0` `<p title=\"{{ a &#45a; b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#45a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-subeq-junk0` `<p title=\"{{ a &#45a;= b }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#45a;= b ] in template.html@0:10`
+- `probes/reference-tokens/attr-subeq-junk1` `<p title=\"{{ a -&#61a; b }}\"></p>` `Parser Error: Unexpected token & at column 5 in [ a -&#61a; b ] in template.html@0:10`
+- `probes/reference-tokens/attr-tern-junk0` `<p title=\"{{ a &#63a; b : c }}\"></p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a; b : c ] in template.html@0:10`
+- `probes/reference-tokens/attr-typeof-junk0` `<p title=\"{{ &#116a;ypeof a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#116a;ypeof a ] in template.html@0:10`
+- `probes/reference-tokens/attr-typeof-junk5` `<p title=\"{{ typeo&#102a; a }}\"></p>` `Parser Error: Unexpected token '&' at column 7 in [ typeo&#102a; a ] in template.html@0:10`
+- `probes/reference-tokens/attr-void-junk0` `<p title=\"{{ &#118a;oid a }}\"></p>` `Parser Error: Unexpected token & at column 2 in [ &#118a;oid a ] in template.html@0:10`
+- `probes/reference-tokens/attr-void-junk3` `<p title=\"{{ voi&#100a; a }}\"></p>` `Parser Error: Unexpected token '&' at column 5 in [ voi&#100a; a ] in template.html@0:10`
+- `probes/reference-tokens/interp-add-junk0` `<p>{{ a &#43a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#43a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-addeq-junk0` `<p>{{ a &#43a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#43a;= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-addeq-junk1` `<p>{{ a +&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a +&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-and-dec1` `<p>{{ a &&#38; b }}</p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#38; b ] at column 6 in [ a &&#38; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-and-junk0` `<p>{{ a &#38a;& b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#38a;& b ] in template.html@0:3`
+- `probes/reference-tokens/interp-and-junk1` `<p>{{ a &&#38a; b }}</p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#38a; b ] at column 6 in [ a &&#38a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-and-zero1` `<p>{{ a &&#0038; b }}</p>` `Parser Error: Unexpected token Lexer Error: Invalid character [#] at column 5 in expression [ a &&#0038; b ] at column 6 in [ a &&#0038; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-dec2` `<p>{{ a &&&#61; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#61; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-hex2` `<p>{{ a &&&#x3d; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#x3d; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-junk0` `<p>{{ a &#38a;&= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#38a;&= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-junk2` `<p>{{ a &&&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-name2` `<p>{{ a &&&equals; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&equals; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-andeq-zero2` `<p>{{ a &&&#0061; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a &&&#0061; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-arr-junk0` `<p>{{ &#91a;1, 2] }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#91a;1, 2] ] in template.html@0:3`
+- `probes/reference-tokens/interp-arrow-junk0` `<p>{{ a &#61a;> b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;> b ] in template.html@0:3`
+- `probes/reference-tokens/interp-assign-junk0` `<p>{{ a &#61a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-dec-junk0` `<p>{{ a&#45a;- }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#45a;- ] in template.html@0:3`
+- `probes/reference-tokens/interp-dec-junk1` `<p>{{ a-&#45a; }}</p>` `Parser Error: Unexpected token & at column 4 in [ a-&#45a; ] in template.html@0:3`
+- `probes/reference-tokens/interp-div-junk0` `<p>{{ a &#47a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#47a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-junk0` `<p>{{ a &#47a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#47a;= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-diveq-junk1` `<p>{{ a /&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a /&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-dot-junk0` `<p>{{ a&#46a;b }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#46a;b ] in template.html@0:3`
+- `probes/reference-tokens/interp-eq2-junk0` `<p>{{ a &#61a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-eq3-junk0` `<p>{{ a &#61a;== b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#61a;== b ] in template.html@0:3`
+- `probes/reference-tokens/interp-eq3-junk2` `<p>{{ a ==&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a ==&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-exp-junk0` `<p>{{ a &#42a;* b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;* b ] in template.html@0:3`
+- `probes/reference-tokens/interp-exp-junk1` `<p>{{ a *&#42a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a *&#42a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-junk0` `<p>{{ a &#42a;*= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;*= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-expeq-junk2` `<p>{{ a **&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a **&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-ge-junk0` `<p>{{ a &#62a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#62a;= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-ge-junk1` `<p>{{ a >&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a >&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-gt-junk0` `<p>{{ a &#62a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#62a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-ident-junk0` `<p>{{ &#97a;bc }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#97a;bc ] in template.html@0:3`
+- `probes/reference-tokens/interp-ident-junk2` `<p>{{ ab&#99a; }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ ab&#99a; ] in template.html@0:3`
+- `probes/reference-tokens/interp-ident2-junk0` `<p>{{ x.&#97a;_b }}</p>` `Parser Error: Unexpected token &, expected identifier or keyword at column 4 in [ x.&#97a;_b ] in template.html@0:3`
+- `probes/reference-tokens/interp-ident2-junk2` `<p>{{ x.a_&#98a; }}</p>` `Parser Error: Unexpected token '&' at column 6 in [ x.a_&#98a; ] in template.html@0:3`
+- `probes/reference-tokens/interp-in-junk0` `<p>{{ a &#105a;n b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#105a;n b ] in template.html@0:3`
+- `probes/reference-tokens/interp-in-junk1` `<p>{{ a i&#110a; b }}</p>` `Parser Error: Unexpected token 'i' at column 4 in [ a i&#110a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-junk0` `<p>{{ a&#43a;+ }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#43a;+ ] in template.html@0:3`
+- `probes/reference-tokens/interp-inc-junk1` `<p>{{ a+&#43a; }}</p>` `Parser Error: Unexpected token & at column 4 in [ a+&#43a; ] in template.html@0:3`
+- `probes/reference-tokens/interp-instanceof-junk0` `<p>{{ a &#105a;nstanceof b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#105a;nstanceof b ] in template.html@0:3`
+- `probes/reference-tokens/interp-instanceof-junk9` `<p>{{ a instanceo&#102a; b }}</p>` `Parser Error: Unexpected token 'instanceo' at column 4 in [ a instanceo&#102a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-lbrace-junk0` `<p>{{ &#123a;a: 1} }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#123a;a: 1} ] in template.html@0:3`
+- `probes/reference-tokens/interp-lbrack-junk0` `<p>{{ a&#91a;0] }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#91a;0] ] in template.html@0:3`
+- `probes/reference-tokens/interp-le-junk0` `<p>{{ a &#60a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#60a;= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-le-junk1` `<p>{{ a <&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a <&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-lparen-junk0` `<p>{{ f&#40a;a) }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ f&#40a;a) ] in template.html@0:3`
+- `probes/reference-tokens/interp-lt-junk0` `<p>{{ a &#60a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#60a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-mod-junk0` `<p>{{ a &#37a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#37a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-junk0` `<p>{{ a &#37a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#37a;= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-modeq-junk1` `<p>{{ a %&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a %&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-mul-junk0` `<p>{{ a &#42a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-junk0` `<p>{{ a &#42a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#42a;= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-muleq-junk1` `<p>{{ a *&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a *&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-ne-junk0` `<p>{{ a &#33a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#33a;= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-ne-junk1` `<p>{{ a !&#61a; b }}</p>` `Parser Error: Unexpected token '&' at column 5 in [ a !&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-ne2-junk0` `<p>{{ a &#33a;== b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#33a;== b ] in template.html@0:3`
+- `probes/reference-tokens/interp-ne2-junk2` `<p>{{ a !=&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a !=&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-neg-junk0` `<p>{{ &#45a;a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#45a;a ] in template.html@0:3`
+- `probes/reference-tokens/interp-nonnull-junk0` `<p>{{ a&#33a;.b }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#33a;.b ] in template.html@0:3`
+- `probes/reference-tokens/interp-not-junk0` `<p>{{ &#33a;a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#33a;a ] in template.html@0:3`
+- `probes/reference-tokens/interp-num-junk0` `<p>{{ &#49a;2 }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;2 ] in template.html@0:3`
+- `probes/reference-tokens/interp-num-junk1` `<p>{{ 1&#50a; }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ 1&#50a; ] in template.html@0:3`
+- `probes/reference-tokens/interp-numdot-junk0` `<p>{{ &#49a;.5 }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;.5 ] in template.html@0:3`
+- `probes/reference-tokens/interp-numdot-junk2` `<p>{{ 1.&#53a; }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ 1.&#53a; ] in template.html@0:3`
+- `probes/reference-tokens/interp-numexp-junk0` `<p>{{ &#49a;e3 }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;e3 ] in template.html@0:3`
+- `probes/reference-tokens/interp-numexp-junk2` `<p>{{ 1e&#51a; }}</p>` `Parser Error: Unexpected token Lexer Error: Invalid exponent at column 2 in expression [ 1e&#51a; ] at column 3 in [ 1e&#51a; ] in template.html@0:3`
+- `probes/reference-tokens/interp-numsep-junk0` `<p>{{ &#49a;_0 }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#49a;_0 ] in template.html@0:3`
+- `probes/reference-tokens/interp-numsep-junk2` `<p>{{ 1_&#48a; }}</p>` `Parser Error: Unexpected token Lexer Error: Invalid numeric separator at column 2 in expression [ 1_&#48a; ] at column 3 in [ 1_&#48a; ] in template.html@0:3`
+- `probes/reference-tokens/interp-or-junk0` `<p>{{ a &#124a;\u007c b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a;\u007c b ] in template.html@0:3`
+- `probes/reference-tokens/interp-or-junk1` `<p>{{ a \u007c&#124a; b }}</p>` `Parser Error: Unexpected token &, expected identifier or keyword at column 5 in [ a \u007c&#124a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-junk0` `<p>{{ a &#124a;\u007c= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a;\u007c= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-oreq-junk2` `<p>{{ a \u007c\u007c&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a \u007c\u007c&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-pipe-junk0` `<p>{{ a &#124a; p }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#124a; p ] in template.html@0:3`
+- `probes/reference-tokens/interp-pipearg-junk0` `<p>{{ a \u007c p&#58a;1 }}</p>` `Parser Error: Unexpected token '&' at column 7 in [ a \u007c p&#58a;1 ] in template.html@0:3`
+- `probes/reference-tokens/interp-predec-junk0` `<p>{{ &#45a;-a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#45a;-a ] in template.html@0:3`
+- `probes/reference-tokens/interp-predec-junk1` `<p>{{ -&#45a;a }}</p>` `Parser Error: Unexpected token & at column 3 in [ -&#45a;a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-junk0` `<p>{{ &#43a;+a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#43a;+a ] in template.html@0:3`
+- `probes/reference-tokens/interp-preinc-junk1` `<p>{{ +&#43a;a }}</p>` `Parser Error: Unexpected token & at column 3 in [ +&#43a;a ] in template.html@0:3`
+- `probes/reference-tokens/interp-qdot-junk0` `<p>{{ a&#63a;.b }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#63a;.b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qdot-junk1` `<p>{{ a?&#46a;b }}</p>` `Parser Error: Unexpected token & at column 4 in [ a?&#46a;b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qdotcall-junk0` `<p>{{ a&#63a;.(b) }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#63a;.(b) ] in template.html@0:3`
+- `probes/reference-tokens/interp-qdotcall-junk1` `<p>{{ a?&#46a;(b) }}</p>` `Parser Error: Unexpected token & at column 4 in [ a?&#46a;(b) ] in template.html@0:3`
+- `probes/reference-tokens/interp-qq-junk0` `<p>{{ a &#63a;? b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a;? b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qq-junk1` `<p>{{ a ?&#63a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a ?&#63a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-junk0` `<p>{{ a &#63a;?= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a;?= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-qqeq-junk2` `<p>{{ a ??&#61a; b }}</p>` `Parser Error: Unexpected token & at column 6 in [ a ??&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-regex-junk0` `<p>{{ &#47a;ab/ }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#47a;ab/ ] in template.html@0:3`
+- `probes/reference-tokens/interp-regexafter-junk0` `<p>{{ a + &#47a;b/ }}</p>` `Parser Error: Unexpected token & at column 6 in [ a + &#47a;b/ ] in template.html@0:3`
+- `probes/reference-tokens/interp-regexflags-junk0` `<p>{{ /ab/&#103a;i }}</p>` `Parser Error: Unexpected token '&' at column 6 in [ /ab/&#103a;i ] in template.html@0:3`
+- `probes/reference-tokens/interp-regexflags-junk1` `<p>{{ /ab/g&#105a; }}</p>` `Parser Error: Unexpected token '&' at column 7 in [ /ab/g&#105a; ] in template.html@0:3`
+- `probes/reference-tokens/interp-spread-junk0` `<p>{{ f(&#46a;..a) }}</p>` `Parser Error: Unexpected token & at column 4 in [ f(&#46a;..a) ] in template.html@0:3`
+- `probes/reference-tokens/interp-spread-junk2` `<p>{{ f(..&#46a;a) }}</p>` `Parser Error: Unexpected token Lexer Error: Unexpected character [.] at column 5 in expression [ f(..&#46a;a) ] at column 6 in [ f(..&#46a;a) ] in template.html@0:3`
+- `probes/reference-tokens/interp-sub-junk0` `<p>{{ a &#45a; b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#45a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-subeq-junk0` `<p>{{ a &#45a;= b }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#45a;= b ] in template.html@0:3`
+- `probes/reference-tokens/interp-subeq-junk1` `<p>{{ a -&#61a; b }}</p>` `Parser Error: Unexpected token & at column 5 in [ a -&#61a; b ] in template.html@0:3`
+- `probes/reference-tokens/interp-tern-junk0` `<p>{{ a &#63a; b : c }}</p>` `Parser Error: Unexpected token '&' at column 4 in [ a &#63a; b : c ] in template.html@0:3`
+- `probes/reference-tokens/interp-typeof-junk0` `<p>{{ &#116a;ypeof a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#116a;ypeof a ] in template.html@0:3`
+- `probes/reference-tokens/interp-typeof-junk5` `<p>{{ typeo&#102a; a }}</p>` `Parser Error: Unexpected token '&' at column 7 in [ typeo&#102a; a ] in template.html@0:3`
+- `probes/reference-tokens/interp-void-junk0` `<p>{{ &#118a;oid a }}</p>` `Parser Error: Unexpected token & at column 2 in [ &#118a;oid a ] in template.html@0:3`
+- `probes/reference-tokens/interp-void-junk3` `<p>{{ voi&#100a; a }}</p>` `Parser Error: Unexpected token '&' at column 5 in [ voi&#100a; a ] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-all` `<p *a=\"let x of &sol;&#97;&#98;&sol;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-dec0` `<p *a=\"let x of &#47;ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-dec3` `<p *a=\"let x of /ab&#47;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-hex0` `<p *a=\"let x of &#x2f;ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-hex3` `<p *a=\"let x of /ab&#x2f;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-junk0` `<p *a=\"let x of &#47a;ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-junk3` `<p *a=\"let x of /ab&#47a;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-name0` `<p *a=\"let x of &sol;ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-name3` `<p *a=\"let x of /ab&sol;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-raw` `<p *a=\"let x of /ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-zero0` `<p *a=\"let x of &#0047;ab/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regex-zero3` `<p *a=\"let x of /ab&#0047;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexflags-all` `<p *a=\"let x of /ab/&#103;&#105;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexflags-dec0` `<p *a=\"let x of /ab/&#103;i\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexflags-dec1` `<p *a=\"let x of /ab/g&#105;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexflags-hex0` `<p *a=\"let x of /ab/&#x67;i\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexflags-hex1` `<p *a=\"let x of /ab/g&#x69;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexflags-junk0` `<p *a=\"let x of /ab/&#103a;i\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexflags-junk1` `<p *a=\"let x of /ab/g&#105a;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexflags-raw` `<p *a=\"let x of /ab/gi\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexflags-zero0` `<p *a=\"let x of /ab/&#00103;i\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexflags-zero1` `<p *a=\"let x of /ab/g&#00105;\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /ab/gi] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexin-all` `<p *a=\"let x of /a&amp;b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexin-dec0` `<p *a=\"let x of /a&#38;b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexin-hex0` `<p *a=\"let x of /a&#x26;b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexin-junk0` `<p *a=\"let x of /a&#38a;b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexin-raw` `<p *a=\"let x of /a&b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
+- `probes/reference-tokens/structlet-regexin-zero0` `<p *a=\"let x of /a&#0038;b/\"></p>` `Parser Error: Unexpected token / at column 10 in [let x of /a&b/] in template.html@0:3`
+- `probes/prototype-tag-names/v5` `<svg><style>{{ /a\u0000/ }}</style></svg>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 3 in expression [ /a\u0000/ ] at column 4 in [{{ /a\u0000/ }}] in template.html@0:12`
+- `probes/expression-references/i6ab` `<p>{{ a&#32a;+b }}</p>` `Parser Error: Unexpected token '&' at column 3 in [ a&#32a;+b ] in template.html@0:3`
+- `probes/quote-reference-edges/e10` `<p>{{ a \u007c\u007c /x&sol;&sol; + 1 }}</p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 8 in expression [ a \u007c\u007c /x] at column 9 in [ a \u007c\u007c /x// + 1 ] in template.html@0:3`
+- `probes/quote-reference-edges/e7` `<p>{{ a \u007c\u007c /x// + 1 }}</p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 8 in expression [ a \u007c\u007c /x] at column 9 in [ a \u007c\u007c /x// + 1 ] in template.html@0:3`
+- `probes/quote-reference-edges/e8` `<p [x]=\"a \u007c\u007c /x// + 1\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 7 in expression [a \u007c\u007c /x] at column 8 in [a \u007c\u007c /x// + 1] in template.html@0:8`
+- `probes/quote-reference-edges/e9` `<p [x]=\"a \u007c\u007c /x&sol;/ + 1\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 7 in expression [a \u007c\u007c /x] at column 8 in [a \u007c\u007c /x// + 1] in template.html@0:8`
+- `probes/regex-slash-references/gd20` `<p title=\"{{ a \u007c\u007c /x&sol;/ + 1 }}\"></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 8 in expression [ a \u007c\u007c /x] at column 9 in [ a \u007c\u007c /x// + 1 ] in template.html@0:10`
+- `probes/regex-slash-references/gs15` `<p title='{{ a \u007c\u007c /x&sol;/ + 1 }}'></p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 8 in expression [ a \u007c\u007c /x] at column 9 in [ a \u007c\u007c /x// + 1 ] in template.html@0:10`
+- `probes/regex-slash-references/gt20` `<p>{{ a \u007c\u007c /x&sol;/ + 1 }}</p>` `Parser Error: Unexpected token Lexer Error: Unterminated regular expression at column 8 in expression [ a \u007c\u007c /x] at column 9 in [ a \u007c\u007c /x// + 1 ] in template.html@0:3`
+- `probes/comment-slash-references/e1` `{{ a && b &#47;/ c }}\n` `Parser Error: Unexpected token '&' at column 9 in [ a && b &#47;/ c ] in template.html@0:0`
+- `probes/comment-slash-references/e3` `{{ a && b /&#47; c }}\n` `Parser Error: Unexpected token & at column 10 in [ a && b /&#47; c ] in template.html@0:0`
 
 ### Unable to parse entity “…” - decimal character reference entities must end with “…” (242)
 
 - `ng/ml_parser/lexer_spec/0183` `&#3sdf;` `Unable to parse entity \"&#3s\" - decimal character reference entities must end with \";\"`
-- `edit/r3text-lone-run/0035/before` `a &#64 b` `Unable to parse entity \"&#64 \" - decimal character reference entities must end with \";\"`
+- `edit/lone-ampersands/0035/before` `a &#64 b` `Unable to parse entity \"&#64 \" - decimal character reference entities must end with \";\"`
 - `harness/entity-semicolon-numeric` `<p>&#64</p>\n` `Unable to parse entity \"&#64<\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-add-unterminated0` `<textarea>{{ a &#43 b }}</textarea>` `Unable to parse entity \"&#43 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-addeq-unterminated0` `<textarea>{{ a &#43= b }}</textarea>` `Unable to parse entity \"&#43=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-addeq-unterminated1` `<textarea>{{ a +&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-and-unterminated0` `<textarea>{{ a &#38& b }}</textarea>` `Unable to parse entity \"&#38&\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-and-unterminated1` `<textarea>{{ a &&#38 b }}</textarea>` `Unable to parse entity \"&#38 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-andeq-unterminated0` `<textarea>{{ a &#38&= b }}</textarea>` `Unable to parse entity \"&#38&\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-andeq-unterminated2` `<textarea>{{ a &&&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-arr-unterminated0` `<textarea>{{ &#911, 2] }}</textarea>` `Unable to parse entity \"&#911,\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-arrow-unterminated0` `<textarea>{{ a &#61> b }}</textarea>` `Unable to parse entity \"&#61>\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-arrow-unterminated1` `<textarea>{{ a =&#62 b }}</textarea>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-arrowp-unterminated0` `<textarea>{{ (a, b) &#61> a }}</textarea>` `Unable to parse entity \"&#61>\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-arrowp-unterminated1` `<textarea>{{ (a, b) =&#62 a }}</textarea>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-assign-unterminated0` `<textarea>{{ a &#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-cmt-unterminated0` `<textarea>{{ a &#47/ c }}</textarea>` `Unable to parse entity \"&#47/\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-cmt-unterminated1` `<textarea>{{ a /&#47 c }}</textarea>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-cmtonly-unterminated0` `<textarea>{{ &#47/ c }}</textarea>` `Unable to parse entity \"&#47/\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-cmtonly-unterminated1` `<textarea>{{ /&#47 c }}</textarea>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-dec-unterminated0` `<textarea>{{ a&#45- }}</textarea>` `Unable to parse entity \"&#45-\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-dec-unterminated1` `<textarea>{{ a-&#45 }}</textarea>` `Unable to parse entity \"&#45 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-div-unterminated0` `<textarea>{{ a &#47 b }}</textarea>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-diveq-unterminated0` `<textarea>{{ a &#47= b }}</textarea>` `Unable to parse entity \"&#47=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-diveq-unterminated1` `<textarea>{{ a /&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-dot-unterminated0` `<textarea>{{ a&#46b }}</textarea>` `Unable to parse entity \"&#46b \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-eq2-unterminated0` `<textarea>{{ a &#61= b }}</textarea>` `Unable to parse entity \"&#61=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-eq2-unterminated1` `<textarea>{{ a =&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-eq3-unterminated0` `<textarea>{{ a &#61== b }}</textarea>` `Unable to parse entity \"&#61=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-eq3-unterminated2` `<textarea>{{ a ==&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-exp-unterminated0` `<textarea>{{ a &#42* b }}</textarea>` `Unable to parse entity \"&#42*\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-exp-unterminated1` `<textarea>{{ a *&#42 b }}</textarea>` `Unable to parse entity \"&#42 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-expeq-unterminated0` `<textarea>{{ a &#42*= b }}</textarea>` `Unable to parse entity \"&#42*\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-expeq-unterminated2` `<textarea>{{ a **&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-ge-unterminated0` `<textarea>{{ a &#62= b }}</textarea>` `Unable to parse entity \"&#62=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-ge-unterminated1` `<textarea>{{ a >&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-gt-unterminated0` `<textarea>{{ a &#62 b }}</textarea>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-ident-unterminated0` `<textarea>{{ &#97bc }}</textarea>` `Unable to parse entity \"&#97bc \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-ident-unterminated2` `<textarea>{{ ab&#99 }}</textarea>` `Unable to parse entity \"&#99 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-ident2-unterminated0` `<textarea>{{ x.&#97_b }}</textarea>` `Unable to parse entity \"&#97_\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-ident2-unterminated2` `<textarea>{{ x.a_&#98 }}</textarea>` `Unable to parse entity \"&#98 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-in-unterminated0` `<textarea>{{ a &#105n b }}</textarea>` `Unable to parse entity \"&#105n\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-in-unterminated1` `<textarea>{{ a i&#110 b }}</textarea>` `Unable to parse entity \"&#110 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-inc-unterminated0` `<textarea>{{ a&#43+ }}</textarea>` `Unable to parse entity \"&#43+\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-inc-unterminated1` `<textarea>{{ a+&#43 }}</textarea>` `Unable to parse entity \"&#43 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-instanceof-unterminated0` `<textarea>{{ a &#105nstanceof b }}</textarea>` `Unable to parse entity \"&#105n\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-instanceof-unterminated9` `<textarea>{{ a instanceo&#102 b }}</textarea>` `Unable to parse entity \"&#102 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-lbrace-unterminated0` `<textarea>{{ &#123a: 1} }}</textarea>` `Unable to parse entity \"&#123a:\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-lbrack-unterminated0` `<textarea>{{ a&#910] }}</textarea>` `Unable to parse entity \"&#910]\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-le-unterminated0` `<textarea>{{ a &#60= b }}</textarea>` `Unable to parse entity \"&#60=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-le-unterminated1` `<textarea>{{ a <&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-lparen-unterminated0` `<textarea>{{ f&#40a) }}</textarea>` `Unable to parse entity \"&#40a)\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-lt-unterminated0` `<textarea>{{ a &#60 b }}</textarea>` `Unable to parse entity \"&#60 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-mod-unterminated0` `<textarea>{{ a &#37 b }}</textarea>` `Unable to parse entity \"&#37 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-modeq-unterminated0` `<textarea>{{ a &#37= b }}</textarea>` `Unable to parse entity \"&#37=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-modeq-unterminated1` `<textarea>{{ a %&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-mul-unterminated0` `<textarea>{{ a &#42 b }}</textarea>` `Unable to parse entity \"&#42 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-muleq-unterminated0` `<textarea>{{ a &#42= b }}</textarea>` `Unable to parse entity \"&#42=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-muleq-unterminated1` `<textarea>{{ a *&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-ne-unterminated0` `<textarea>{{ a &#33= b }}</textarea>` `Unable to parse entity \"&#33=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-ne-unterminated1` `<textarea>{{ a !&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-ne2-unterminated0` `<textarea>{{ a &#33== b }}</textarea>` `Unable to parse entity \"&#33=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-ne2-unterminated2` `<textarea>{{ a !=&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-neg-unterminated0` `<textarea>{{ &#45a }}</textarea>` `Unable to parse entity \"&#45a \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-nonnull-unterminated0` `<textarea>{{ a&#33.b }}</textarea>` `Unable to parse entity \"&#33.\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-not-unterminated0` `<textarea>{{ &#33a }}</textarea>` `Unable to parse entity \"&#33a \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-num-unterminated0` `<textarea>{{ &#492 }}</textarea>` `Unable to parse entity \"&#492 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-num-unterminated1` `<textarea>{{ 1&#50 }}</textarea>` `Unable to parse entity \"&#50 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-numdot-unterminated0` `<textarea>{{ &#49.5 }}</textarea>` `Unable to parse entity \"&#49.\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-numdot-unterminated2` `<textarea>{{ 1.&#53 }}</textarea>` `Unable to parse entity \"&#53 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-numexp-unterminated0` `<textarea>{{ &#49e3 }}</textarea>` `Unable to parse entity \"&#49e3 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-numexp-unterminated2` `<textarea>{{ 1e&#51 }}</textarea>` `Unable to parse entity \"&#51 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-numsep-unterminated0` `<textarea>{{ &#49_0 }}</textarea>` `Unable to parse entity \"&#49_\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-numsep-unterminated2` `<textarea>{{ 1_&#48 }}</textarea>` `Unable to parse entity \"&#48 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-or-unterminated0` `<textarea>{{ a &#124\u007c b }}</textarea>` `Unable to parse entity \"&#124\u007c\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-or-unterminated1` `<textarea>{{ a \u007c&#124 b }}</textarea>` `Unable to parse entity \"&#124 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-oreq-unterminated0` `<textarea>{{ a &#124\u007c= b }}</textarea>` `Unable to parse entity \"&#124\u007c\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-oreq-unterminated2` `<textarea>{{ a \u007c\u007c&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-pipe-unterminated0` `<textarea>{{ a &#124 p }}</textarea>` `Unable to parse entity \"&#124 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-pipearg-unterminated0` `<textarea>{{ a \u007c p&#581 }}</textarea>` `Unable to parse entity \"&#581 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-predec-unterminated0` `<textarea>{{ &#45-a }}</textarea>` `Unable to parse entity \"&#45-\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-predec-unterminated1` `<textarea>{{ -&#45a }}</textarea>` `Unable to parse entity \"&#45a \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-preinc-unterminated0` `<textarea>{{ &#43+a }}</textarea>` `Unable to parse entity \"&#43+\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-preinc-unterminated1` `<textarea>{{ +&#43a }}</textarea>` `Unable to parse entity \"&#43a \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-qdot-unterminated0` `<textarea>{{ a&#63.b }}</textarea>` `Unable to parse entity \"&#63.\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-qdot-unterminated1` `<textarea>{{ a?&#46b }}</textarea>` `Unable to parse entity \"&#46b \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-qdotcall-unterminated0` `<textarea>{{ a&#63.(b) }}</textarea>` `Unable to parse entity \"&#63.\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-qdotcall-unterminated1` `<textarea>{{ a?&#46(b) }}</textarea>` `Unable to parse entity \"&#46(\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-qq-unterminated0` `<textarea>{{ a &#63? b }}</textarea>` `Unable to parse entity \"&#63?\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-qq-unterminated1` `<textarea>{{ a ?&#63 b }}</textarea>` `Unable to parse entity \"&#63 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-qqeq-unterminated0` `<textarea>{{ a &#63?= b }}</textarea>` `Unable to parse entity \"&#63?\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-qqeq-unterminated2` `<textarea>{{ a ??&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-regex-unterminated0` `<textarea>{{ &#47ab/ }}</textarea>` `Unable to parse entity \"&#47ab/\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-regex-unterminated3` `<textarea>{{ /ab&#47 }}</textarea>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-regexafter-unterminated0` `<textarea>{{ a + &#47b/ }}</textarea>` `Unable to parse entity \"&#47b/\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-regexafter-unterminated2` `<textarea>{{ a + /b&#47 }}</textarea>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-regexflags-unterminated0` `<textarea>{{ /ab/&#103i }}</textarea>` `Unable to parse entity \"&#103i\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-regexflags-unterminated1` `<textarea>{{ /ab/g&#105 }}</textarea>` `Unable to parse entity \"&#105 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-regexin-unterminated0` `<textarea>{{ /a&#38b/ }}</textarea>` `Unable to parse entity \"&#38b/\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-spread-unterminated0` `<textarea>{{ f(&#46..a) }}</textarea>` `Unable to parse entity \"&#46.\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-spread-unterminated2` `<textarea>{{ f(..&#46a) }}</textarea>` `Unable to parse entity \"&#46a)\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-strdq-unterminated0` `<textarea>{{ &#34s\" }}</textarea>` `Unable to parse entity \"&#34s\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-strdq-unterminated2` `<textarea>{{ \"s&#34 }}</textarea>` `Unable to parse entity \"&#34 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-stresc-unterminated0` `<textarea>{{ 'a&#92nb' }}</textarea>` `Unable to parse entity \"&#92n\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-stresc-unterminated1` `<textarea>{{ 'a\\&#110b' }}</textarea>` `Unable to parse entity \"&#110b'\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-strin-unterminated0` `<textarea>{{ 'a&#38b' }}</textarea>` `Unable to parse entity \"&#38b'\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-strinq-unterminated0` `<textarea>{{ 'a&#39b' }}</textarea>` `Unable to parse entity \"&#39b'\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-strsq-unterminated0` `<textarea>{{ &#39s' }}</textarea>` `Unable to parse entity \"&#39s\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-strsq-unterminated2` `<textarea>{{ 's&#39 }}</textarea>` `Unable to parse entity \"&#39 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-sub-unterminated0` `<textarea>{{ a &#45 b }}</textarea>` `Unable to parse entity \"&#45 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-subeq-unterminated0` `<textarea>{{ a &#45= b }}</textarea>` `Unable to parse entity \"&#45=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-subeq-unterminated1` `<textarea>{{ a -&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-tern-unterminated0` `<textarea>{{ a &#63 b : c }}</textarea>` `Unable to parse entity \"&#63 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-tpl-unterminated0` `<textarea>{{ &#96s\u0060 }}</textarea>` `Unable to parse entity \"&#96s\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-tpl-unterminated2` `<textarea>{{ \u0060s&#96 }}</textarea>` `Unable to parse entity \"&#96 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-tplin-unterminated0` `<textarea>{{ \u0060a&#38b\u0060 }}</textarea>` `Unable to parse entity \"&#38b\u0060\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-tplsub-unterminated0` `<textarea>{{ \u0060a&#36{b}\u0060 }}</textarea>` `Unable to parse entity \"&#36{\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-tplsub-unterminated1` `<textarea>{{ \u0060a$&#123b}\u0060 }}</textarea>` `Unable to parse entity \"&#123b}\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-typeof-unterminated0` `<textarea>{{ &#116ypeof a }}</textarea>` `Unable to parse entity \"&#116y\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-typeof-unterminated5` `<textarea>{{ typeo&#102 a }}</textarea>` `Unable to parse entity \"&#102 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-void-unterminated0` `<textarea>{{ &#118oid a }}</textarea>` `Unable to parse entity \"&#118o\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/textarea-void-unterminated3` `<textarea>{{ voi&#100 a }}</textarea>` `Unable to parse entity \"&#100 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-add-unterminated0` `<title>{{ a &#43 b }}</title>` `Unable to parse entity \"&#43 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-addeq-unterminated0` `<title>{{ a &#43= b }}</title>` `Unable to parse entity \"&#43=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-addeq-unterminated1` `<title>{{ a +&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-and-unterminated0` `<title>{{ a &#38& b }}</title>` `Unable to parse entity \"&#38&\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-and-unterminated1` `<title>{{ a &&#38 b }}</title>` `Unable to parse entity \"&#38 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-andeq-unterminated0` `<title>{{ a &#38&= b }}</title>` `Unable to parse entity \"&#38&\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-andeq-unterminated2` `<title>{{ a &&&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-arr-unterminated0` `<title>{{ &#911, 2] }}</title>` `Unable to parse entity \"&#911,\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-arrow-unterminated0` `<title>{{ a &#61> b }}</title>` `Unable to parse entity \"&#61>\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-arrow-unterminated1` `<title>{{ a =&#62 b }}</title>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-arrowp-unterminated0` `<title>{{ (a, b) &#61> a }}</title>` `Unable to parse entity \"&#61>\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-arrowp-unterminated1` `<title>{{ (a, b) =&#62 a }}</title>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-assign-unterminated0` `<title>{{ a &#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-cmt-unterminated0` `<title>{{ a &#47/ c }}</title>` `Unable to parse entity \"&#47/\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-cmt-unterminated1` `<title>{{ a /&#47 c }}</title>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-cmtonly-unterminated0` `<title>{{ &#47/ c }}</title>` `Unable to parse entity \"&#47/\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-cmtonly-unterminated1` `<title>{{ /&#47 c }}</title>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-dec-unterminated0` `<title>{{ a&#45- }}</title>` `Unable to parse entity \"&#45-\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-dec-unterminated1` `<title>{{ a-&#45 }}</title>` `Unable to parse entity \"&#45 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-div-unterminated0` `<title>{{ a &#47 b }}</title>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-diveq-unterminated0` `<title>{{ a &#47= b }}</title>` `Unable to parse entity \"&#47=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-diveq-unterminated1` `<title>{{ a /&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-dot-unterminated0` `<title>{{ a&#46b }}</title>` `Unable to parse entity \"&#46b \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-eq2-unterminated0` `<title>{{ a &#61= b }}</title>` `Unable to parse entity \"&#61=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-eq2-unterminated1` `<title>{{ a =&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-eq3-unterminated0` `<title>{{ a &#61== b }}</title>` `Unable to parse entity \"&#61=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-eq3-unterminated2` `<title>{{ a ==&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-exp-unterminated0` `<title>{{ a &#42* b }}</title>` `Unable to parse entity \"&#42*\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-exp-unterminated1` `<title>{{ a *&#42 b }}</title>` `Unable to parse entity \"&#42 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-expeq-unterminated0` `<title>{{ a &#42*= b }}</title>` `Unable to parse entity \"&#42*\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-expeq-unterminated2` `<title>{{ a **&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-ge-unterminated0` `<title>{{ a &#62= b }}</title>` `Unable to parse entity \"&#62=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-ge-unterminated1` `<title>{{ a >&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-gt-unterminated0` `<title>{{ a &#62 b }}</title>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-ident-unterminated0` `<title>{{ &#97bc }}</title>` `Unable to parse entity \"&#97bc \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-ident-unterminated2` `<title>{{ ab&#99 }}</title>` `Unable to parse entity \"&#99 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-ident2-unterminated0` `<title>{{ x.&#97_b }}</title>` `Unable to parse entity \"&#97_\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-ident2-unterminated2` `<title>{{ x.a_&#98 }}</title>` `Unable to parse entity \"&#98 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-in-unterminated0` `<title>{{ a &#105n b }}</title>` `Unable to parse entity \"&#105n\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-in-unterminated1` `<title>{{ a i&#110 b }}</title>` `Unable to parse entity \"&#110 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-inc-unterminated0` `<title>{{ a&#43+ }}</title>` `Unable to parse entity \"&#43+\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-inc-unterminated1` `<title>{{ a+&#43 }}</title>` `Unable to parse entity \"&#43 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-instanceof-unterminated0` `<title>{{ a &#105nstanceof b }}</title>` `Unable to parse entity \"&#105n\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-instanceof-unterminated9` `<title>{{ a instanceo&#102 b }}</title>` `Unable to parse entity \"&#102 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-lbrace-unterminated0` `<title>{{ &#123a: 1} }}</title>` `Unable to parse entity \"&#123a:\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-lbrack-unterminated0` `<title>{{ a&#910] }}</title>` `Unable to parse entity \"&#910]\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-le-unterminated0` `<title>{{ a &#60= b }}</title>` `Unable to parse entity \"&#60=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-le-unterminated1` `<title>{{ a <&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-lparen-unterminated0` `<title>{{ f&#40a) }}</title>` `Unable to parse entity \"&#40a)\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-lt-unterminated0` `<title>{{ a &#60 b }}</title>` `Unable to parse entity \"&#60 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-mod-unterminated0` `<title>{{ a &#37 b }}</title>` `Unable to parse entity \"&#37 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-modeq-unterminated0` `<title>{{ a &#37= b }}</title>` `Unable to parse entity \"&#37=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-modeq-unterminated1` `<title>{{ a %&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-mul-unterminated0` `<title>{{ a &#42 b }}</title>` `Unable to parse entity \"&#42 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-muleq-unterminated0` `<title>{{ a &#42= b }}</title>` `Unable to parse entity \"&#42=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-muleq-unterminated1` `<title>{{ a *&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-ne-unterminated0` `<title>{{ a &#33= b }}</title>` `Unable to parse entity \"&#33=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-ne-unterminated1` `<title>{{ a !&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-ne2-unterminated0` `<title>{{ a &#33== b }}</title>` `Unable to parse entity \"&#33=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-ne2-unterminated2` `<title>{{ a !=&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-neg-unterminated0` `<title>{{ &#45a }}</title>` `Unable to parse entity \"&#45a \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-nonnull-unterminated0` `<title>{{ a&#33.b }}</title>` `Unable to parse entity \"&#33.\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-not-unterminated0` `<title>{{ &#33a }}</title>` `Unable to parse entity \"&#33a \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-num-unterminated0` `<title>{{ &#492 }}</title>` `Unable to parse entity \"&#492 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-num-unterminated1` `<title>{{ 1&#50 }}</title>` `Unable to parse entity \"&#50 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-numdot-unterminated0` `<title>{{ &#49.5 }}</title>` `Unable to parse entity \"&#49.\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-numdot-unterminated2` `<title>{{ 1.&#53 }}</title>` `Unable to parse entity \"&#53 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-numexp-unterminated0` `<title>{{ &#49e3 }}</title>` `Unable to parse entity \"&#49e3 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-numexp-unterminated2` `<title>{{ 1e&#51 }}</title>` `Unable to parse entity \"&#51 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-numsep-unterminated0` `<title>{{ &#49_0 }}</title>` `Unable to parse entity \"&#49_\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-numsep-unterminated2` `<title>{{ 1_&#48 }}</title>` `Unable to parse entity \"&#48 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-or-unterminated0` `<title>{{ a &#124\u007c b }}</title>` `Unable to parse entity \"&#124\u007c\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-or-unterminated1` `<title>{{ a \u007c&#124 b }}</title>` `Unable to parse entity \"&#124 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-oreq-unterminated0` `<title>{{ a &#124\u007c= b }}</title>` `Unable to parse entity \"&#124\u007c\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-oreq-unterminated2` `<title>{{ a \u007c\u007c&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-pipe-unterminated0` `<title>{{ a &#124 p }}</title>` `Unable to parse entity \"&#124 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-pipearg-unterminated0` `<title>{{ a \u007c p&#581 }}</title>` `Unable to parse entity \"&#581 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-predec-unterminated0` `<title>{{ &#45-a }}</title>` `Unable to parse entity \"&#45-\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-predec-unterminated1` `<title>{{ -&#45a }}</title>` `Unable to parse entity \"&#45a \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-preinc-unterminated0` `<title>{{ &#43+a }}</title>` `Unable to parse entity \"&#43+\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-preinc-unterminated1` `<title>{{ +&#43a }}</title>` `Unable to parse entity \"&#43a \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-qdot-unterminated0` `<title>{{ a&#63.b }}</title>` `Unable to parse entity \"&#63.\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-qdot-unterminated1` `<title>{{ a?&#46b }}</title>` `Unable to parse entity \"&#46b \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-qdotcall-unterminated0` `<title>{{ a&#63.(b) }}</title>` `Unable to parse entity \"&#63.\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-qdotcall-unterminated1` `<title>{{ a?&#46(b) }}</title>` `Unable to parse entity \"&#46(\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-qq-unterminated0` `<title>{{ a &#63? b }}</title>` `Unable to parse entity \"&#63?\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-qq-unterminated1` `<title>{{ a ?&#63 b }}</title>` `Unable to parse entity \"&#63 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-qqeq-unterminated0` `<title>{{ a &#63?= b }}</title>` `Unable to parse entity \"&#63?\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-qqeq-unterminated2` `<title>{{ a ??&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-regex-unterminated0` `<title>{{ &#47ab/ }}</title>` `Unable to parse entity \"&#47ab/\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-regex-unterminated3` `<title>{{ /ab&#47 }}</title>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-regexafter-unterminated0` `<title>{{ a + &#47b/ }}</title>` `Unable to parse entity \"&#47b/\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-regexafter-unterminated2` `<title>{{ a + /b&#47 }}</title>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-regexflags-unterminated0` `<title>{{ /ab/&#103i }}</title>` `Unable to parse entity \"&#103i\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-regexflags-unterminated1` `<title>{{ /ab/g&#105 }}</title>` `Unable to parse entity \"&#105 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-regexin-unterminated0` `<title>{{ /a&#38b/ }}</title>` `Unable to parse entity \"&#38b/\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-spread-unterminated0` `<title>{{ f(&#46..a) }}</title>` `Unable to parse entity \"&#46.\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-spread-unterminated2` `<title>{{ f(..&#46a) }}</title>` `Unable to parse entity \"&#46a)\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-strdq-unterminated0` `<title>{{ &#34s\" }}</title>` `Unable to parse entity \"&#34s\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-strdq-unterminated2` `<title>{{ \"s&#34 }}</title>` `Unable to parse entity \"&#34 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-stresc-unterminated0` `<title>{{ 'a&#92nb' }}</title>` `Unable to parse entity \"&#92n\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-stresc-unterminated1` `<title>{{ 'a\\&#110b' }}</title>` `Unable to parse entity \"&#110b'\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-strin-unterminated0` `<title>{{ 'a&#38b' }}</title>` `Unable to parse entity \"&#38b'\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-strinq-unterminated0` `<title>{{ 'a&#39b' }}</title>` `Unable to parse entity \"&#39b'\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-strsq-unterminated0` `<title>{{ &#39s' }}</title>` `Unable to parse entity \"&#39s\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-strsq-unterminated2` `<title>{{ 's&#39 }}</title>` `Unable to parse entity \"&#39 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-sub-unterminated0` `<title>{{ a &#45 b }}</title>` `Unable to parse entity \"&#45 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-subeq-unterminated0` `<title>{{ a &#45= b }}</title>` `Unable to parse entity \"&#45=\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-subeq-unterminated1` `<title>{{ a -&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-tern-unterminated0` `<title>{{ a &#63 b : c }}</title>` `Unable to parse entity \"&#63 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-tpl-unterminated0` `<title>{{ &#96s\u0060 }}</title>` `Unable to parse entity \"&#96s\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-tpl-unterminated2` `<title>{{ \u0060s&#96 }}</title>` `Unable to parse entity \"&#96 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-tplin-unterminated0` `<title>{{ \u0060a&#38b\u0060 }}</title>` `Unable to parse entity \"&#38b\u0060\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-tplsub-unterminated0` `<title>{{ \u0060a&#36{b}\u0060 }}</title>` `Unable to parse entity \"&#36{\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-tplsub-unterminated1` `<title>{{ \u0060a$&#123b}\u0060 }}</title>` `Unable to parse entity \"&#123b}\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-typeof-unterminated0` `<title>{{ &#116ypeof a }}</title>` `Unable to parse entity \"&#116y\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-typeof-unterminated5` `<title>{{ typeo&#102 a }}</title>` `Unable to parse entity \"&#102 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-void-unterminated0` `<title>{{ &#118oid a }}</title>` `Unable to parse entity \"&#118o\" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/title-void-unterminated3` `<title>{{ voi&#100 a }}</title>` `Unable to parse entity \"&#100 \" - decimal character reference entities must end with \";\"`
-- `probe/r2/probes3/unq-ge-unterminated1` `<p [a]=a>&#61b></p>` `Unable to parse entity \"&#61b>\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-add-unterminated0` `<textarea>{{ a &#43 b }}</textarea>` `Unable to parse entity \"&#43 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-addeq-unterminated0` `<textarea>{{ a &#43= b }}</textarea>` `Unable to parse entity \"&#43=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-addeq-unterminated1` `<textarea>{{ a +&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-and-unterminated0` `<textarea>{{ a &#38& b }}</textarea>` `Unable to parse entity \"&#38&\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-and-unterminated1` `<textarea>{{ a &&#38 b }}</textarea>` `Unable to parse entity \"&#38 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-andeq-unterminated0` `<textarea>{{ a &#38&= b }}</textarea>` `Unable to parse entity \"&#38&\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-andeq-unterminated2` `<textarea>{{ a &&&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-arr-unterminated0` `<textarea>{{ &#911, 2] }}</textarea>` `Unable to parse entity \"&#911,\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-arrow-unterminated0` `<textarea>{{ a &#61> b }}</textarea>` `Unable to parse entity \"&#61>\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-arrow-unterminated1` `<textarea>{{ a =&#62 b }}</textarea>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-arrowp-unterminated0` `<textarea>{{ (a, b) &#61> a }}</textarea>` `Unable to parse entity \"&#61>\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-arrowp-unterminated1` `<textarea>{{ (a, b) =&#62 a }}</textarea>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-assign-unterminated0` `<textarea>{{ a &#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-cmt-unterminated0` `<textarea>{{ a &#47/ c }}</textarea>` `Unable to parse entity \"&#47/\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-cmt-unterminated1` `<textarea>{{ a /&#47 c }}</textarea>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-cmtonly-unterminated0` `<textarea>{{ &#47/ c }}</textarea>` `Unable to parse entity \"&#47/\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-cmtonly-unterminated1` `<textarea>{{ /&#47 c }}</textarea>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-dec-unterminated0` `<textarea>{{ a&#45- }}</textarea>` `Unable to parse entity \"&#45-\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-dec-unterminated1` `<textarea>{{ a-&#45 }}</textarea>` `Unable to parse entity \"&#45 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-div-unterminated0` `<textarea>{{ a &#47 b }}</textarea>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-diveq-unterminated0` `<textarea>{{ a &#47= b }}</textarea>` `Unable to parse entity \"&#47=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-diveq-unterminated1` `<textarea>{{ a /&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-dot-unterminated0` `<textarea>{{ a&#46b }}</textarea>` `Unable to parse entity \"&#46b \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-eq2-unterminated0` `<textarea>{{ a &#61= b }}</textarea>` `Unable to parse entity \"&#61=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-eq2-unterminated1` `<textarea>{{ a =&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-eq3-unterminated0` `<textarea>{{ a &#61== b }}</textarea>` `Unable to parse entity \"&#61=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-eq3-unterminated2` `<textarea>{{ a ==&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-exp-unterminated0` `<textarea>{{ a &#42* b }}</textarea>` `Unable to parse entity \"&#42*\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-exp-unterminated1` `<textarea>{{ a *&#42 b }}</textarea>` `Unable to parse entity \"&#42 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-expeq-unterminated0` `<textarea>{{ a &#42*= b }}</textarea>` `Unable to parse entity \"&#42*\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-expeq-unterminated2` `<textarea>{{ a **&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-ge-unterminated0` `<textarea>{{ a &#62= b }}</textarea>` `Unable to parse entity \"&#62=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-ge-unterminated1` `<textarea>{{ a >&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-gt-unterminated0` `<textarea>{{ a &#62 b }}</textarea>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-ident-unterminated0` `<textarea>{{ &#97bc }}</textarea>` `Unable to parse entity \"&#97bc \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-ident-unterminated2` `<textarea>{{ ab&#99 }}</textarea>` `Unable to parse entity \"&#99 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-ident2-unterminated0` `<textarea>{{ x.&#97_b }}</textarea>` `Unable to parse entity \"&#97_\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-ident2-unterminated2` `<textarea>{{ x.a_&#98 }}</textarea>` `Unable to parse entity \"&#98 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-in-unterminated0` `<textarea>{{ a &#105n b }}</textarea>` `Unable to parse entity \"&#105n\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-in-unterminated1` `<textarea>{{ a i&#110 b }}</textarea>` `Unable to parse entity \"&#110 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-inc-unterminated0` `<textarea>{{ a&#43+ }}</textarea>` `Unable to parse entity \"&#43+\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-inc-unterminated1` `<textarea>{{ a+&#43 }}</textarea>` `Unable to parse entity \"&#43 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-instanceof-unterminated0` `<textarea>{{ a &#105nstanceof b }}</textarea>` `Unable to parse entity \"&#105n\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-instanceof-unterminated9` `<textarea>{{ a instanceo&#102 b }}</textarea>` `Unable to parse entity \"&#102 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-lbrace-unterminated0` `<textarea>{{ &#123a: 1} }}</textarea>` `Unable to parse entity \"&#123a:\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-lbrack-unterminated0` `<textarea>{{ a&#910] }}</textarea>` `Unable to parse entity \"&#910]\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-le-unterminated0` `<textarea>{{ a &#60= b }}</textarea>` `Unable to parse entity \"&#60=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-le-unterminated1` `<textarea>{{ a <&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-lparen-unterminated0` `<textarea>{{ f&#40a) }}</textarea>` `Unable to parse entity \"&#40a)\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-lt-unterminated0` `<textarea>{{ a &#60 b }}</textarea>` `Unable to parse entity \"&#60 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-mod-unterminated0` `<textarea>{{ a &#37 b }}</textarea>` `Unable to parse entity \"&#37 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-modeq-unterminated0` `<textarea>{{ a &#37= b }}</textarea>` `Unable to parse entity \"&#37=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-modeq-unterminated1` `<textarea>{{ a %&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-mul-unterminated0` `<textarea>{{ a &#42 b }}</textarea>` `Unable to parse entity \"&#42 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-muleq-unterminated0` `<textarea>{{ a &#42= b }}</textarea>` `Unable to parse entity \"&#42=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-muleq-unterminated1` `<textarea>{{ a *&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-ne-unterminated0` `<textarea>{{ a &#33= b }}</textarea>` `Unable to parse entity \"&#33=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-ne-unterminated1` `<textarea>{{ a !&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-ne2-unterminated0` `<textarea>{{ a &#33== b }}</textarea>` `Unable to parse entity \"&#33=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-ne2-unterminated2` `<textarea>{{ a !=&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-neg-unterminated0` `<textarea>{{ &#45a }}</textarea>` `Unable to parse entity \"&#45a \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-nonnull-unterminated0` `<textarea>{{ a&#33.b }}</textarea>` `Unable to parse entity \"&#33.\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-not-unterminated0` `<textarea>{{ &#33a }}</textarea>` `Unable to parse entity \"&#33a \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-num-unterminated0` `<textarea>{{ &#492 }}</textarea>` `Unable to parse entity \"&#492 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-num-unterminated1` `<textarea>{{ 1&#50 }}</textarea>` `Unable to parse entity \"&#50 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-numdot-unterminated0` `<textarea>{{ &#49.5 }}</textarea>` `Unable to parse entity \"&#49.\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-numdot-unterminated2` `<textarea>{{ 1.&#53 }}</textarea>` `Unable to parse entity \"&#53 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-numexp-unterminated0` `<textarea>{{ &#49e3 }}</textarea>` `Unable to parse entity \"&#49e3 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-numexp-unterminated2` `<textarea>{{ 1e&#51 }}</textarea>` `Unable to parse entity \"&#51 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-numsep-unterminated0` `<textarea>{{ &#49_0 }}</textarea>` `Unable to parse entity \"&#49_\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-numsep-unterminated2` `<textarea>{{ 1_&#48 }}</textarea>` `Unable to parse entity \"&#48 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-or-unterminated0` `<textarea>{{ a &#124\u007c b }}</textarea>` `Unable to parse entity \"&#124\u007c\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-or-unterminated1` `<textarea>{{ a \u007c&#124 b }}</textarea>` `Unable to parse entity \"&#124 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-oreq-unterminated0` `<textarea>{{ a &#124\u007c= b }}</textarea>` `Unable to parse entity \"&#124\u007c\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-oreq-unterminated2` `<textarea>{{ a \u007c\u007c&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-pipe-unterminated0` `<textarea>{{ a &#124 p }}</textarea>` `Unable to parse entity \"&#124 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-pipearg-unterminated0` `<textarea>{{ a \u007c p&#581 }}</textarea>` `Unable to parse entity \"&#581 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-predec-unterminated0` `<textarea>{{ &#45-a }}</textarea>` `Unable to parse entity \"&#45-\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-predec-unterminated1` `<textarea>{{ -&#45a }}</textarea>` `Unable to parse entity \"&#45a \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-preinc-unterminated0` `<textarea>{{ &#43+a }}</textarea>` `Unable to parse entity \"&#43+\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-preinc-unterminated1` `<textarea>{{ +&#43a }}</textarea>` `Unable to parse entity \"&#43a \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-qdot-unterminated0` `<textarea>{{ a&#63.b }}</textarea>` `Unable to parse entity \"&#63.\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-qdot-unterminated1` `<textarea>{{ a?&#46b }}</textarea>` `Unable to parse entity \"&#46b \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-qdotcall-unterminated0` `<textarea>{{ a&#63.(b) }}</textarea>` `Unable to parse entity \"&#63.\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-qdotcall-unterminated1` `<textarea>{{ a?&#46(b) }}</textarea>` `Unable to parse entity \"&#46(\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-qq-unterminated0` `<textarea>{{ a &#63? b }}</textarea>` `Unable to parse entity \"&#63?\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-qq-unterminated1` `<textarea>{{ a ?&#63 b }}</textarea>` `Unable to parse entity \"&#63 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-qqeq-unterminated0` `<textarea>{{ a &#63?= b }}</textarea>` `Unable to parse entity \"&#63?\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-qqeq-unterminated2` `<textarea>{{ a ??&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-regex-unterminated0` `<textarea>{{ &#47ab/ }}</textarea>` `Unable to parse entity \"&#47ab/\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-regex-unterminated3` `<textarea>{{ /ab&#47 }}</textarea>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-regexafter-unterminated0` `<textarea>{{ a + &#47b/ }}</textarea>` `Unable to parse entity \"&#47b/\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-regexafter-unterminated2` `<textarea>{{ a + /b&#47 }}</textarea>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-regexflags-unterminated0` `<textarea>{{ /ab/&#103i }}</textarea>` `Unable to parse entity \"&#103i\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-regexflags-unterminated1` `<textarea>{{ /ab/g&#105 }}</textarea>` `Unable to parse entity \"&#105 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-regexin-unterminated0` `<textarea>{{ /a&#38b/ }}</textarea>` `Unable to parse entity \"&#38b/\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-spread-unterminated0` `<textarea>{{ f(&#46..a) }}</textarea>` `Unable to parse entity \"&#46.\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-spread-unterminated2` `<textarea>{{ f(..&#46a) }}</textarea>` `Unable to parse entity \"&#46a)\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-strdq-unterminated0` `<textarea>{{ &#34s\" }}</textarea>` `Unable to parse entity \"&#34s\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-strdq-unterminated2` `<textarea>{{ \"s&#34 }}</textarea>` `Unable to parse entity \"&#34 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-stresc-unterminated0` `<textarea>{{ 'a&#92nb' }}</textarea>` `Unable to parse entity \"&#92n\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-stresc-unterminated1` `<textarea>{{ 'a\\&#110b' }}</textarea>` `Unable to parse entity \"&#110b'\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-strin-unterminated0` `<textarea>{{ 'a&#38b' }}</textarea>` `Unable to parse entity \"&#38b'\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-strinq-unterminated0` `<textarea>{{ 'a&#39b' }}</textarea>` `Unable to parse entity \"&#39b'\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-strsq-unterminated0` `<textarea>{{ &#39s' }}</textarea>` `Unable to parse entity \"&#39s\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-strsq-unterminated2` `<textarea>{{ 's&#39 }}</textarea>` `Unable to parse entity \"&#39 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-sub-unterminated0` `<textarea>{{ a &#45 b }}</textarea>` `Unable to parse entity \"&#45 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-subeq-unterminated0` `<textarea>{{ a &#45= b }}</textarea>` `Unable to parse entity \"&#45=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-subeq-unterminated1` `<textarea>{{ a -&#61 b }}</textarea>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-tern-unterminated0` `<textarea>{{ a &#63 b : c }}</textarea>` `Unable to parse entity \"&#63 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-tpl-unterminated0` `<textarea>{{ &#96s\u0060 }}</textarea>` `Unable to parse entity \"&#96s\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-tpl-unterminated2` `<textarea>{{ \u0060s&#96 }}</textarea>` `Unable to parse entity \"&#96 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-tplin-unterminated0` `<textarea>{{ \u0060a&#38b\u0060 }}</textarea>` `Unable to parse entity \"&#38b\u0060\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-tplsub-unterminated0` `<textarea>{{ \u0060a&#36{b}\u0060 }}</textarea>` `Unable to parse entity \"&#36{\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-tplsub-unterminated1` `<textarea>{{ \u0060a$&#123b}\u0060 }}</textarea>` `Unable to parse entity \"&#123b}\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-typeof-unterminated0` `<textarea>{{ &#116ypeof a }}</textarea>` `Unable to parse entity \"&#116y\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-typeof-unterminated5` `<textarea>{{ typeo&#102 a }}</textarea>` `Unable to parse entity \"&#102 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-void-unterminated0` `<textarea>{{ &#118oid a }}</textarea>` `Unable to parse entity \"&#118o\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/textarea-void-unterminated3` `<textarea>{{ voi&#100 a }}</textarea>` `Unable to parse entity \"&#100 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-add-unterminated0` `<title>{{ a &#43 b }}</title>` `Unable to parse entity \"&#43 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-addeq-unterminated0` `<title>{{ a &#43= b }}</title>` `Unable to parse entity \"&#43=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-addeq-unterminated1` `<title>{{ a +&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-and-unterminated0` `<title>{{ a &#38& b }}</title>` `Unable to parse entity \"&#38&\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-and-unterminated1` `<title>{{ a &&#38 b }}</title>` `Unable to parse entity \"&#38 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-andeq-unterminated0` `<title>{{ a &#38&= b }}</title>` `Unable to parse entity \"&#38&\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-andeq-unterminated2` `<title>{{ a &&&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-arr-unterminated0` `<title>{{ &#911, 2] }}</title>` `Unable to parse entity \"&#911,\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-arrow-unterminated0` `<title>{{ a &#61> b }}</title>` `Unable to parse entity \"&#61>\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-arrow-unterminated1` `<title>{{ a =&#62 b }}</title>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-arrowp-unterminated0` `<title>{{ (a, b) &#61> a }}</title>` `Unable to parse entity \"&#61>\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-arrowp-unterminated1` `<title>{{ (a, b) =&#62 a }}</title>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-assign-unterminated0` `<title>{{ a &#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-cmt-unterminated0` `<title>{{ a &#47/ c }}</title>` `Unable to parse entity \"&#47/\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-cmt-unterminated1` `<title>{{ a /&#47 c }}</title>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-cmtonly-unterminated0` `<title>{{ &#47/ c }}</title>` `Unable to parse entity \"&#47/\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-cmtonly-unterminated1` `<title>{{ /&#47 c }}</title>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-dec-unterminated0` `<title>{{ a&#45- }}</title>` `Unable to parse entity \"&#45-\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-dec-unterminated1` `<title>{{ a-&#45 }}</title>` `Unable to parse entity \"&#45 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-div-unterminated0` `<title>{{ a &#47 b }}</title>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-diveq-unterminated0` `<title>{{ a &#47= b }}</title>` `Unable to parse entity \"&#47=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-diveq-unterminated1` `<title>{{ a /&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-dot-unterminated0` `<title>{{ a&#46b }}</title>` `Unable to parse entity \"&#46b \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-eq2-unterminated0` `<title>{{ a &#61= b }}</title>` `Unable to parse entity \"&#61=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-eq2-unterminated1` `<title>{{ a =&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-eq3-unterminated0` `<title>{{ a &#61== b }}</title>` `Unable to parse entity \"&#61=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-eq3-unterminated2` `<title>{{ a ==&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-exp-unterminated0` `<title>{{ a &#42* b }}</title>` `Unable to parse entity \"&#42*\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-exp-unterminated1` `<title>{{ a *&#42 b }}</title>` `Unable to parse entity \"&#42 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-expeq-unterminated0` `<title>{{ a &#42*= b }}</title>` `Unable to parse entity \"&#42*\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-expeq-unterminated2` `<title>{{ a **&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-ge-unterminated0` `<title>{{ a &#62= b }}</title>` `Unable to parse entity \"&#62=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-ge-unterminated1` `<title>{{ a >&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-gt-unterminated0` `<title>{{ a &#62 b }}</title>` `Unable to parse entity \"&#62 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-ident-unterminated0` `<title>{{ &#97bc }}</title>` `Unable to parse entity \"&#97bc \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-ident-unterminated2` `<title>{{ ab&#99 }}</title>` `Unable to parse entity \"&#99 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-ident2-unterminated0` `<title>{{ x.&#97_b }}</title>` `Unable to parse entity \"&#97_\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-ident2-unterminated2` `<title>{{ x.a_&#98 }}</title>` `Unable to parse entity \"&#98 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-in-unterminated0` `<title>{{ a &#105n b }}</title>` `Unable to parse entity \"&#105n\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-in-unterminated1` `<title>{{ a i&#110 b }}</title>` `Unable to parse entity \"&#110 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-inc-unterminated0` `<title>{{ a&#43+ }}</title>` `Unable to parse entity \"&#43+\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-inc-unterminated1` `<title>{{ a+&#43 }}</title>` `Unable to parse entity \"&#43 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-instanceof-unterminated0` `<title>{{ a &#105nstanceof b }}</title>` `Unable to parse entity \"&#105n\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-instanceof-unterminated9` `<title>{{ a instanceo&#102 b }}</title>` `Unable to parse entity \"&#102 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-lbrace-unterminated0` `<title>{{ &#123a: 1} }}</title>` `Unable to parse entity \"&#123a:\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-lbrack-unterminated0` `<title>{{ a&#910] }}</title>` `Unable to parse entity \"&#910]\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-le-unterminated0` `<title>{{ a &#60= b }}</title>` `Unable to parse entity \"&#60=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-le-unterminated1` `<title>{{ a <&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-lparen-unterminated0` `<title>{{ f&#40a) }}</title>` `Unable to parse entity \"&#40a)\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-lt-unterminated0` `<title>{{ a &#60 b }}</title>` `Unable to parse entity \"&#60 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-mod-unterminated0` `<title>{{ a &#37 b }}</title>` `Unable to parse entity \"&#37 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-modeq-unterminated0` `<title>{{ a &#37= b }}</title>` `Unable to parse entity \"&#37=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-modeq-unterminated1` `<title>{{ a %&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-mul-unterminated0` `<title>{{ a &#42 b }}</title>` `Unable to parse entity \"&#42 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-muleq-unterminated0` `<title>{{ a &#42= b }}</title>` `Unable to parse entity \"&#42=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-muleq-unterminated1` `<title>{{ a *&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-ne-unterminated0` `<title>{{ a &#33= b }}</title>` `Unable to parse entity \"&#33=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-ne-unterminated1` `<title>{{ a !&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-ne2-unterminated0` `<title>{{ a &#33== b }}</title>` `Unable to parse entity \"&#33=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-ne2-unterminated2` `<title>{{ a !=&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-neg-unterminated0` `<title>{{ &#45a }}</title>` `Unable to parse entity \"&#45a \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-nonnull-unterminated0` `<title>{{ a&#33.b }}</title>` `Unable to parse entity \"&#33.\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-not-unterminated0` `<title>{{ &#33a }}</title>` `Unable to parse entity \"&#33a \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-num-unterminated0` `<title>{{ &#492 }}</title>` `Unable to parse entity \"&#492 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-num-unterminated1` `<title>{{ 1&#50 }}</title>` `Unable to parse entity \"&#50 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-numdot-unterminated0` `<title>{{ &#49.5 }}</title>` `Unable to parse entity \"&#49.\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-numdot-unterminated2` `<title>{{ 1.&#53 }}</title>` `Unable to parse entity \"&#53 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-numexp-unterminated0` `<title>{{ &#49e3 }}</title>` `Unable to parse entity \"&#49e3 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-numexp-unterminated2` `<title>{{ 1e&#51 }}</title>` `Unable to parse entity \"&#51 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-numsep-unterminated0` `<title>{{ &#49_0 }}</title>` `Unable to parse entity \"&#49_\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-numsep-unterminated2` `<title>{{ 1_&#48 }}</title>` `Unable to parse entity \"&#48 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-or-unterminated0` `<title>{{ a &#124\u007c b }}</title>` `Unable to parse entity \"&#124\u007c\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-or-unterminated1` `<title>{{ a \u007c&#124 b }}</title>` `Unable to parse entity \"&#124 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-oreq-unterminated0` `<title>{{ a &#124\u007c= b }}</title>` `Unable to parse entity \"&#124\u007c\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-oreq-unterminated2` `<title>{{ a \u007c\u007c&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-pipe-unterminated0` `<title>{{ a &#124 p }}</title>` `Unable to parse entity \"&#124 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-pipearg-unterminated0` `<title>{{ a \u007c p&#581 }}</title>` `Unable to parse entity \"&#581 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-predec-unterminated0` `<title>{{ &#45-a }}</title>` `Unable to parse entity \"&#45-\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-predec-unterminated1` `<title>{{ -&#45a }}</title>` `Unable to parse entity \"&#45a \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-preinc-unterminated0` `<title>{{ &#43+a }}</title>` `Unable to parse entity \"&#43+\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-preinc-unterminated1` `<title>{{ +&#43a }}</title>` `Unable to parse entity \"&#43a \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-qdot-unterminated0` `<title>{{ a&#63.b }}</title>` `Unable to parse entity \"&#63.\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-qdot-unterminated1` `<title>{{ a?&#46b }}</title>` `Unable to parse entity \"&#46b \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-qdotcall-unterminated0` `<title>{{ a&#63.(b) }}</title>` `Unable to parse entity \"&#63.\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-qdotcall-unterminated1` `<title>{{ a?&#46(b) }}</title>` `Unable to parse entity \"&#46(\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-qq-unterminated0` `<title>{{ a &#63? b }}</title>` `Unable to parse entity \"&#63?\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-qq-unterminated1` `<title>{{ a ?&#63 b }}</title>` `Unable to parse entity \"&#63 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-qqeq-unterminated0` `<title>{{ a &#63?= b }}</title>` `Unable to parse entity \"&#63?\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-qqeq-unterminated2` `<title>{{ a ??&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-regex-unterminated0` `<title>{{ &#47ab/ }}</title>` `Unable to parse entity \"&#47ab/\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-regex-unterminated3` `<title>{{ /ab&#47 }}</title>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-regexafter-unterminated0` `<title>{{ a + &#47b/ }}</title>` `Unable to parse entity \"&#47b/\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-regexafter-unterminated2` `<title>{{ a + /b&#47 }}</title>` `Unable to parse entity \"&#47 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-regexflags-unterminated0` `<title>{{ /ab/&#103i }}</title>` `Unable to parse entity \"&#103i\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-regexflags-unterminated1` `<title>{{ /ab/g&#105 }}</title>` `Unable to parse entity \"&#105 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-regexin-unterminated0` `<title>{{ /a&#38b/ }}</title>` `Unable to parse entity \"&#38b/\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-spread-unterminated0` `<title>{{ f(&#46..a) }}</title>` `Unable to parse entity \"&#46.\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-spread-unterminated2` `<title>{{ f(..&#46a) }}</title>` `Unable to parse entity \"&#46a)\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-strdq-unterminated0` `<title>{{ &#34s\" }}</title>` `Unable to parse entity \"&#34s\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-strdq-unterminated2` `<title>{{ \"s&#34 }}</title>` `Unable to parse entity \"&#34 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-stresc-unterminated0` `<title>{{ 'a&#92nb' }}</title>` `Unable to parse entity \"&#92n\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-stresc-unterminated1` `<title>{{ 'a\\&#110b' }}</title>` `Unable to parse entity \"&#110b'\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-strin-unterminated0` `<title>{{ 'a&#38b' }}</title>` `Unable to parse entity \"&#38b'\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-strinq-unterminated0` `<title>{{ 'a&#39b' }}</title>` `Unable to parse entity \"&#39b'\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-strsq-unterminated0` `<title>{{ &#39s' }}</title>` `Unable to parse entity \"&#39s\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-strsq-unterminated2` `<title>{{ 's&#39 }}</title>` `Unable to parse entity \"&#39 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-sub-unterminated0` `<title>{{ a &#45 b }}</title>` `Unable to parse entity \"&#45 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-subeq-unterminated0` `<title>{{ a &#45= b }}</title>` `Unable to parse entity \"&#45=\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-subeq-unterminated1` `<title>{{ a -&#61 b }}</title>` `Unable to parse entity \"&#61 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-tern-unterminated0` `<title>{{ a &#63 b : c }}</title>` `Unable to parse entity \"&#63 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-tpl-unterminated0` `<title>{{ &#96s\u0060 }}</title>` `Unable to parse entity \"&#96s\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-tpl-unterminated2` `<title>{{ \u0060s&#96 }}</title>` `Unable to parse entity \"&#96 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-tplin-unterminated0` `<title>{{ \u0060a&#38b\u0060 }}</title>` `Unable to parse entity \"&#38b\u0060\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-tplsub-unterminated0` `<title>{{ \u0060a&#36{b}\u0060 }}</title>` `Unable to parse entity \"&#36{\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-tplsub-unterminated1` `<title>{{ \u0060a$&#123b}\u0060 }}</title>` `Unable to parse entity \"&#123b}\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-typeof-unterminated0` `<title>{{ &#116ypeof a }}</title>` `Unable to parse entity \"&#116y\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-typeof-unterminated5` `<title>{{ typeo&#102 a }}</title>` `Unable to parse entity \"&#102 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-void-unterminated0` `<title>{{ &#118oid a }}</title>` `Unable to parse entity \"&#118o\" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/title-void-unterminated3` `<title>{{ voi&#100 a }}</title>` `Unable to parse entity \"&#100 \" - decimal character reference entities must end with \";\"`
+- `probes/reference-tokens/unq-ge-unterminated1` `<p [a]=a>&#61b></p>` `Unable to parse entity \"&#61b>\" - decimal character reference entities must end with \";\"`
 
 ### Unexpected closing tag … (128)
 
 - `ng/ml_parser/html_parser_spec/0032` `<DiV><P></p></dIv>` `Unexpected closing tag \"p\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
 - `ng/ml_parser/html_parser_spec/0135` `<div><span></div>` `Unexpected closing tag \"div\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `edit/r3text-less-than/0009/after` `<p>a <b></p>` `Unexpected closing tag \"p\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `edit/interp-attr-pending/0012/after` `<p title=\"{{ a //}} \\\" b\">{{ a //}} <b>x</p>` `Unexpected closing tag \"p\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `edit/round-7-text/0037/after` `<ul><li>a<bbr><li>b</ul>` `Unexpected closing tag \"ul\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `edit/round-11-text/0021/after` `<svg><g><constructor><p>a<div>b</div></constructor></svg>` `Unexpected closing tag \":svg:constructor\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-impli`
-- `edit/round-11-text/0024/after` `<svg><g><constructor><style>.a { color: red }</style></constructor></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/neon-cases/ns-div-upper-close` `<div>a</DIV>` `Unexpected closing tag \"DIV\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `matrix/neon-cases2/icu-custom-two-different` `<Foo><Bar>a</Foo>` `Unexpected closing tag \"Foo\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `matrix/neon-cases2/icu-svg-end-tag-mismatch-case` `<svg><G><p>a</G></svg>` `Unexpected closing tag \":svg:G\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tag`
-- `matrix/neon-r4-cases/173-ns-x-a-y-b-close-outer` `<x:a><y:b>z</x:a>` `Unexpected closing tag \":x:a\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `matrix/neon-r4-cases/208-ns-svg-TITLE-lower-end` `<svg:TITLE><b>{{ a }}</b></title>` `Unexpected closing tag \":svg:title\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
-- `matrix/neon-r4-cases/217-ns-svg-DIV-lower-end` `<svg:DIV>x</div>` `Unexpected closing tag \":svg:div\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/neon-r4-cases/219-ns-svg-a-upper-end` `<svg><svg:a>x</A></svg>` `Unexpected closing tag \":svg:A\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tag`
-- `matrix/neon-r4-cases/236-ns-custom-mismatch-ancestor` `<x:a><y:a>1</x:a>` `Unexpected closing tag \":x:a\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `matrix/sol-r4/close-11` `<section><p><p><div><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol-r4/close-12` `<section><p><p><i><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol-r4/close-2` `<section><p><img><div><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol-r4/close-20` `<section><p><br><div><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol-r4/close-21` `<section><p><br><i><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol-r4/close-29` `<section><p><li><div><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol-r4/close-3` `<section><p><img><i><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol-r4/close-30` `<section><p><li><i><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol-r4/html-corner-027` `<table><thead>head<tr><td>x<tbody><tr><td>y</table>` `Unexpected closing tag \"table\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `matrix/sol-r4/implied-016` `<table><thead><tr><td>a<tbody><tr><td>b</table>` `Unexpected closing tag \"table\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `matrix/sol-r4/implied-026` `<DIV><p>one</div>` `Unexpected closing tag \"div\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `matrix/sol-r4/namespace-029` `<svg><foreignObject><style>hello {{name}}</style></svg><foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-030` `<svg><foreignObject><style><b>{{name}}</b></style></svg><foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-031` `<svg><foreignObject><textarea>hello {{name}}</textarea></svg><foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-032` `<svg><foreignObject><textarea><b>{{name}}</b></textarea></svg><foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-037` `<svg><svg:foreignObject><style>hello {{name}}</style></svg><svg:foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-038` `<svg><svg:foreignObject><style><b>{{name}}</b></style></svg><svg:foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-039` `<svg><svg:foreignObject><textarea>hello {{name}}</textarea></svg><svg:foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-040` `<svg><svg:foreignObject><textarea><b>{{name}}</b></textarea></svg><svg:foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-049` `<svg><ng-container><img>hello {{name}}</img></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-050` `<svg><ng-container><img><b>{{name}}</b></img></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-051` `<svg><ng-container><br>hello {{name}}</br></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-052` `<svg><ng-container><br><b>{{name}}</b></br></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-053` `<svg><ng-container><style>hello {{name}}</style></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-054` `<svg><ng-container><style><b>{{name}}</b></style></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-055` `<svg><ng-container><textarea>hello {{name}}</textarea></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-056` `<svg><ng-container><textarea><b>{{name}}</b></textarea></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r4/namespace-065` `<x-a><x-b></x-a>` `Unexpected closing tag \"x-a\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `matrix/sol-r5-focused/0117-inherit-FOREIGNOBJECT-void` `<svg><FOREIGNOBJECT><br><i>next</i></FOREIGNOBJECT><path/></svg><div>after</div>` `Unexpected closing tag \":svg:FOREIGNOBJECT\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-focused/0118-inherit-FOREIGNOBJECT-implicit` `<svg><FOREIGNOBJECT><p><div>next</div></FOREIGNOBJECT><path/></svg><div>after</div>` `Unexpected closing tag \":svg:FOREIGNOBJECT\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-focused/0121-inherit-foreignobject-void` `<svg><foreignobject><br><i>next</i></foreignobject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-focused/0122-inherit-foreignobject-implicit` `<svg><foreignobject><p><div>next</div></foreignobject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-focused/0129-inherit-x9-FOREIGNOBJECT-void` `<svg><x9:FOREIGNOBJECT><br><i>next</i></x9:FOREIGNOBJECT><path/></svg><div>after</div>` `Unexpected closing tag \":x9:FOREIGNOBJECT\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-impl`
-- `matrix/sol-r5-focused/0130-inherit-x9-FOREIGNOBJECT-implicit` `<svg><x9:FOREIGNOBJECT><p><div>next</div></x9:FOREIGNOBJECT><path/></svg><div>after</div>` `Unexpected closing tag \":x9:FOREIGNOBJECT\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-impl`
-- `matrix/sol-r5-focused/0133-inherit-x-9-foreignObject-void` `<svg><x-9:foreignObject><br><i>next</i></x-9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-focused/0134-inherit-x-9-foreignObject-implicit` `<svg><x-9:foreignObject><p><div>next</div></x-9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-focused/0137-inherit-x.9-foreignObject-void` `<svg><x.9:foreignObject><br><i>next</i></x.9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x.9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-focused/0138-inherit-x.9-foreignObject-implicit` `<svg><x.9:foreignObject><p><div>next</div></x.9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x.9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-focused/0141-inherit-x_9-foreignObject-void` `<svg><x_9:foreignObject><br><i>next</i></x_9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x_9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-focused/0142-inherit-x_9-foreignObject-implicit` `<svg><x_9:foreignObject><p><div>next</div></x_9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x_9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-focused/0145-inherit-xé-foreignObject-void` `<svg><xé:foreignObject><br><i>next</i></xé:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:xé:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-`
-- `matrix/sol-r5-focused/0146-inherit-xé-foreignObject-implicit` `<svg><xé:foreignObject><p><div>next</div></xé:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:xé:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-`
-- `matrix/sol-r5-followup/boundary-svg-foreignObject-empty` `<svg><foreignobject><br></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/boundary-svg-foreignObject-implicit-spaced` `<svg><foreignobject><p> <div>x</div></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/boundary-svg-foreignObject-implicit` `<svg><foreignobject><p><div>x</div></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/boundary-svg-foreignObject-nested` `<svg><foreignobject><div><br><i>x</i></div></foreignobject></svg>` `Unexpected closing tag \":svg:div\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r5-followup/boundary-svg-foreignObject-spaced-tag` `<svg><foreignobject><br> <i>x</i></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/boundary-svg-foreignObject-style` `<svg><foreignobject><br><style>.a {color:red}</style></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/boundary-svg-foreignObject-tag-after-text` `<svg><foreignobject><br>x<i>y</i></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/boundary-svg-foreignObject-tag-before-text` `<svg><foreignobject><br><i>x</i>y</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/boundary-svg-foreignObject-tag` `<svg><foreignobject><br><i>x</i></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/boundary-svg-foreignObject-text` `<svg><foreignobject><br>x</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/boundary-svg-x-9-foreignObject-empty` `<svg><x-9:foreignObject><br></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-followup/boundary-svg-x-9-foreignObject-implicit-spaced` `<svg><x-9:foreignObject><p> <div>x</div></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-followup/boundary-svg-x-9-foreignObject-implicit` `<svg><x-9:foreignObject><p><div>x</div></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-followup/boundary-svg-x-9-foreignObject-nested` `<svg><x-9:foreignObject><div><br><i>x</i></div></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:div\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol-r5-followup/boundary-svg-x-9-foreignObject-spaced-tag` `<svg><x-9:foreignObject><br> <i>x</i></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-followup/boundary-svg-x-9-foreignObject-style` `<svg><x-9:foreignObject><br><style>.a {color:red}</style></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-followup/boundary-svg-x-9-foreignObject-tag-after-text` `<svg><x-9:foreignObject><br>x<i>y</i></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-followup/boundary-svg-x-9-foreignObject-tag-before-text` `<svg><x-9:foreignObject><br><i>x</i>y</x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-followup/boundary-svg-x-9-foreignObject-tag` `<svg><x-9:foreignObject><br><i>x</i></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-followup/boundary-svg-x-9-foreignObject-text` `<svg><x-9:foreignObject><br>x</x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
-- `matrix/sol-r5-followup/ending-implicit` `<svg><foreignobject><p><div>x</div></foreignobject></svg>\n` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/ending-tag` `<svg><foreignobject><br><i>x</i></foreignobject></svg>\n` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/ending-text` `<svg><foreignobject><br>x</foreignobject></svg>\n` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/leading-implicit` `\n<svg><foreignobject><p><div>x</div></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/leading-tag` `\n<svg><foreignobject><br><i>x</i></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol-r5-followup/leading-text` `\n<svg><foreignobject><br>x</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol/r3-markup-000` `<svg><p>A<DIV>B</DIV>C</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-001` `<svg><p>A<P>B</P>C</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-002` `<svg><img>A<rect />B</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-003` `<svg><p><img><div>x</div></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-004` `<svg>{n, plural, one {<p><div>x</div>} other {<img><rect />}}<br>tail</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-012` `<svg><p><?p?><?p\u0000text<!d\u0000e><div>next</div></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-013` `<SVG><p>A<DIV>B</DIV>C</SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-014` `<SVG><p>A<P>B</P>C</SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-015` `<SVG><img>A<rect />B</SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-016` `<SVG><p><img><div>x</div></SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-017` `<SVG>{n, plural, one {<p><div>x</div>} other {<img><rect />}}<br>tail</SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-025` `<SVG><p><?p?><?p\u0000text<!d\u0000e><div>next</div></SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `matrix/sol/r3-markup-026` `<math><p>A<DIV>B</DIV>C</math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
-- `matrix/sol/r3-markup-027` `<math><p>A<P>B</P>C</math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
-- `matrix/sol/r3-markup-028` `<math><img>A<rect />B</math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
-- `matrix/sol/r3-markup-029` `<math><p><img><div>x</div></math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
-- `matrix/sol/r3-markup-030` `<math>{n, plural, one {<p><div>x</div>} other {<img><rect />}}<br>tail</math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
-- `matrix/sol/r3-markup-038` `<math><p><?p?><?p\u0000text<!d\u0000e><div>next</div></math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
-- `matrix/sol/r3-markup-039` `<x:root><p>A<DIV>B</DIV>C</x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol/r3-markup-040` `<x:root><p>A<P>B</P>C</x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol/r3-markup-041` `<x:root><img>A<rect />B</x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol/r3-markup-042` `<x:root><p><img><div>x</div></x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol/r3-markup-043` `<x:root>{n, plural, one {<p><div>x</div>} other {<img><rect />}}<br>tail</x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol/r3-markup-051` `<x:root><p><?p?><?p\u0000text<!d\u0000e><div>next</div></x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
-- `matrix/sol/r3-markup-065` `<svg><foreignobject><p>A<DIV>B</DIV>C</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol/r3-markup-066` `<svg><foreignobject><p>A<P>B</P>C</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol/r3-markup-067` `<svg><foreignobject><img>A<rect />B</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol/r3-markup-068` `<svg><foreignobject><p><img><div>x</div></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol/r3-markup-069` `<svg><foreignobject>{n, plural, one {<p><div>x</div>} other {<img><rect />}}<br>tail</foreignobject>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `matrix/sol/r3-markup-077` `<svg><foreignobject><p><?p?><?p\u0000text<!d\u0000e><div>next</div></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
-- `probe/r11/r11-text-ctor-all-ctor/64` `<svg><foreignObject><constructor><svg><g><p>a<div>b</div></g></svg></constructor></svg>` `Unexpected closing tag \":svg:g\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tag`
-- `probe/r11/r11-text-ctor-all-ctor/66` `<svg><foreignObject><constructor></constructor><constructor><p>a<div>b</div></constructor></svg>` `Unexpected closing tag \":svg:constructor\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-impli`
-- `probe/r11/r11-text-ctor-all-ctor/67` `<svg><foreignObject><constructor/><p>a<div>b</div></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `probe/r11/r11-text-ctor-all-ctor/68` `<math><annotation-xml><constructor><p>a<div>b</div></constructor></annotation-xml></math>` `Unexpected closing tag \":math:constructor\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-impl`
-- `probe/r11/r11-text-ctor-all-ctor/71` `<svg><foreignObject><constructor><p>a</constructor><p>b<div>c</div></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `probe/r11/r11-text-ctor-all-ctor/83` `<svg><foreignObject><br><constructor><p>a<div>b</div></constructor></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `probe/r11/r9-text-case/1` `<DIV>x</div>` `Unexpected closing tag \"div\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `probe/r11/r9-text-case/5` `<svg><A>x</a></svg>` `Unexpected closing tag \":svg:a\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tag`
-- `probe/r11/r9-text-ns-end/18` `<svg><g><p>a</g></svg>` `Unexpected closing tag \":svg:g\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tag`
-- `probe/r11/text-probes-all/107` `<table><thead><tr><td>a<tbody><tr><td>b<tfoot><tr><td>c</table>` `Unexpected closing tag \"table\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `probe/r11/text-probes-all/111` `<dl><dt>a<dd>b<dt>c</dl>` `Unexpected closing tag \"dl\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
-- `probe/r11/text-probes-all/112` `<svg><p>a<p>b</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `probe/r11/text-probes-all/116` `<math><li>a<li>b</math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
-- `probe/r11/text-probes-all/59` `<svg><img>a</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
-- `probe/r11/text-repro/10` `<svg><br>a</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `edit/less-than/0009/after` `<p>a <b></p>` `Unexpected closing tag \"p\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `edit/interpolation-attribute-comments/0012/after` `<p title=\"{{ a //}} \\\" b\">{{ a //}} <b>x</p>` `Unexpected closing tag \"p\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `edit/implied-end-tags/0037/after` `<ul><li>a<bbr><li>b</ul>` `Unexpected closing tag \"ul\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `edit/prototype-names/0021/after` `<svg><g><constructor><p>a<div>b</div></constructor></svg>` `Unexpected closing tag \":svg:constructor\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-impli`
+- `edit/prototype-names/0024/after` `<svg><g><constructor><style>.a { color: red }</style></constructor></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/reference-decoding/ns-div-upper-close` `<div>a</DIV>` `Unexpected closing tag \"DIV\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `matrix/reference-decoding-2/icu-custom-two-different` `<Foo><Bar>a</Foo>` `Unexpected closing tag \"Foo\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `matrix/reference-decoding-2/icu-svg-end-tag-mismatch-case` `<svg><G><p>a</G></svg>` `Unexpected closing tag \":svg:G\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tag`
+- `matrix/styles-and-namespaces/173-ns-x-a-y-b-close-outer` `<x:a><y:b>z</x:a>` `Unexpected closing tag \":x:a\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `matrix/styles-and-namespaces/208-ns-svg-TITLE-lower-end` `<svg:TITLE><b>{{ a }}</b></title>` `Unexpected closing tag \":svg:title\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
+- `matrix/styles-and-namespaces/217-ns-svg-DIV-lower-end` `<svg:DIV>x</div>` `Unexpected closing tag \":svg:div\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/styles-and-namespaces/219-ns-svg-a-upper-end` `<svg><svg:a>x</A></svg>` `Unexpected closing tag \":svg:A\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tag`
+- `matrix/styles-and-namespaces/236-ns-custom-mismatch-ancestor` `<x:a><y:a>1</x:a>` `Unexpected closing tag \":x:a\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `matrix/contexts/close-11` `<section><p><p><div><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/contexts/close-12` `<section><p><p><i><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/contexts/close-2` `<section><p><img><div><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/contexts/close-20` `<section><p><br><div><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/contexts/close-21` `<section><p><br><i><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/contexts/close-29` `<section><p><li><div><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/contexts/close-3` `<section><p><img><i><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/contexts/close-30` `<section><p><li><i><div>tail</div></section>` `Unexpected closing tag \"section\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/contexts/html-corner-027` `<table><thead>head<tr><td>x<tbody><tr><td>y</table>` `Unexpected closing tag \"table\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `matrix/contexts/implied-016` `<table><thead><tr><td>a<tbody><tr><td>b</table>` `Unexpected closing tag \"table\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `matrix/contexts/implied-026` `<DIV><p>one</div>` `Unexpected closing tag \"div\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `matrix/contexts/namespace-029` `<svg><foreignObject><style>hello {{name}}</style></svg><foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-030` `<svg><foreignObject><style><b>{{name}}</b></style></svg><foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-031` `<svg><foreignObject><textarea>hello {{name}}</textarea></svg><foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-032` `<svg><foreignObject><textarea><b>{{name}}</b></textarea></svg><foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-037` `<svg><svg:foreignObject><style>hello {{name}}</style></svg><svg:foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-038` `<svg><svg:foreignObject><style><b>{{name}}</b></style></svg><svg:foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-039` `<svg><svg:foreignObject><textarea>hello {{name}}</textarea></svg><svg:foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-040` `<svg><svg:foreignObject><textarea><b>{{name}}</b></textarea></svg><svg:foreignObject><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-049` `<svg><ng-container><img>hello {{name}}</img></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-050` `<svg><ng-container><img><b>{{name}}</b></img></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-051` `<svg><ng-container><br>hello {{name}}</br></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-052` `<svg><ng-container><br><b>{{name}}</b></br></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-053` `<svg><ng-container><style>hello {{name}}</style></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-054` `<svg><ng-container><style><b>{{name}}</b></style></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-055` `<svg><ng-container><textarea>hello {{name}}</textarea></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-056` `<svg><ng-container><textarea><b>{{name}}</b></textarea></svg><ng-container><b>tail</b>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/contexts/namespace-065` `<x-a><x-b></x-a>` `Unexpected closing tag \"x-a\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `matrix/prefixed-elements/0117-inherit-FOREIGNOBJECT-void` `<svg><FOREIGNOBJECT><br><i>next</i></FOREIGNOBJECT><path/></svg><div>after</div>` `Unexpected closing tag \":svg:FOREIGNOBJECT\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/prefixed-elements/0118-inherit-FOREIGNOBJECT-implicit` `<svg><FOREIGNOBJECT><p><div>next</div></FOREIGNOBJECT><path/></svg><div>after</div>` `Unexpected closing tag \":svg:FOREIGNOBJECT\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/prefixed-elements/0121-inherit-foreignobject-void` `<svg><foreignobject><br><i>next</i></foreignobject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/prefixed-elements/0122-inherit-foreignobject-implicit` `<svg><foreignobject><p><div>next</div></foreignobject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/prefixed-elements/0129-inherit-x9-FOREIGNOBJECT-void` `<svg><x9:FOREIGNOBJECT><br><i>next</i></x9:FOREIGNOBJECT><path/></svg><div>after</div>` `Unexpected closing tag \":x9:FOREIGNOBJECT\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-impl`
+- `matrix/prefixed-elements/0130-inherit-x9-FOREIGNOBJECT-implicit` `<svg><x9:FOREIGNOBJECT><p><div>next</div></x9:FOREIGNOBJECT><path/></svg><div>after</div>` `Unexpected closing tag \":x9:FOREIGNOBJECT\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-impl`
+- `matrix/prefixed-elements/0133-inherit-x-9-foreignObject-void` `<svg><x-9:foreignObject><br><i>next</i></x-9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/prefixed-elements/0134-inherit-x-9-foreignObject-implicit` `<svg><x-9:foreignObject><p><div>next</div></x-9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/prefixed-elements/0137-inherit-x.9-foreignObject-void` `<svg><x.9:foreignObject><br><i>next</i></x.9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x.9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/prefixed-elements/0138-inherit-x.9-foreignObject-implicit` `<svg><x.9:foreignObject><p><div>next</div></x.9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x.9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/prefixed-elements/0141-inherit-x_9-foreignObject-void` `<svg><x_9:foreignObject><br><i>next</i></x_9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x_9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/prefixed-elements/0142-inherit-x_9-foreignObject-implicit` `<svg><x_9:foreignObject><p><div>next</div></x_9:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:x_9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/prefixed-elements/0145-inherit-xé-foreignObject-void` `<svg><xé:foreignObject><br><i>next</i></xé:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:xé:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-`
+- `matrix/prefixed-elements/0146-inherit-xé-foreignObject-implicit` `<svg><xé:foreignObject><p><div>next</div></xé:foreignObject><path/></svg><div>after</div>` `Unexpected closing tag \":svg:xé:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-`
+- `matrix/foreign-object-boundaries/boundary-svg-foreignObject-empty` `<svg><foreignobject><br></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/boundary-svg-foreignObject-implicit-spaced` `<svg><foreignobject><p> <div>x</div></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/boundary-svg-foreignObject-implicit` `<svg><foreignobject><p><div>x</div></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/boundary-svg-foreignObject-nested` `<svg><foreignobject><div><br><i>x</i></div></foreignobject></svg>` `Unexpected closing tag \":svg:div\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/foreign-object-boundaries/boundary-svg-foreignObject-spaced-tag` `<svg><foreignobject><br> <i>x</i></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/boundary-svg-foreignObject-style` `<svg><foreignobject><br><style>.a {color:red}</style></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/boundary-svg-foreignObject-tag-after-text` `<svg><foreignobject><br>x<i>y</i></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/boundary-svg-foreignObject-tag-before-text` `<svg><foreignobject><br><i>x</i>y</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/boundary-svg-foreignObject-tag` `<svg><foreignobject><br><i>x</i></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/boundary-svg-foreignObject-text` `<svg><foreignobject><br>x</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/boundary-svg-x-9-foreignObject-empty` `<svg><x-9:foreignObject><br></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/foreign-object-boundaries/boundary-svg-x-9-foreignObject-implicit-spaced` `<svg><x-9:foreignObject><p> <div>x</div></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/foreign-object-boundaries/boundary-svg-x-9-foreignObject-implicit` `<svg><x-9:foreignObject><p><div>x</div></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/foreign-object-boundaries/boundary-svg-x-9-foreignObject-nested` `<svg><x-9:foreignObject><div><br><i>x</i></div></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:div\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/foreign-object-boundaries/boundary-svg-x-9-foreignObject-spaced-tag` `<svg><x-9:foreignObject><br> <i>x</i></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/foreign-object-boundaries/boundary-svg-x-9-foreignObject-style` `<svg><x-9:foreignObject><br><style>.a {color:red}</style></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/foreign-object-boundaries/boundary-svg-x-9-foreignObject-tag-after-text` `<svg><x-9:foreignObject><br>x<i>y</i></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/foreign-object-boundaries/boundary-svg-x-9-foreignObject-tag-before-text` `<svg><x-9:foreignObject><br><i>x</i>y</x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/foreign-object-boundaries/boundary-svg-x-9-foreignObject-tag` `<svg><x-9:foreignObject><br><i>x</i></x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/foreign-object-boundaries/boundary-svg-x-9-foreignObject-text` `<svg><x-9:foreignObject><br>x</x-9:foreignObject></svg>` `Unexpected closing tag \":svg:x-9:foreignObject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have`
+- `matrix/foreign-object-boundaries/ending-implicit` `<svg><foreignobject><p><div>x</div></foreignobject></svg>\n` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/ending-tag` `<svg><foreignobject><br><i>x</i></foreignobject></svg>\n` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/ending-text` `<svg><foreignobject><br>x</foreignobject></svg>\n` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/leading-implicit` `\n<svg><foreignobject><p><div>x</div></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/leading-tag` `\n<svg><foreignobject><br><i>x</i></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/foreign-object-boundaries/leading-text` `\n<svg><foreignobject><br>x</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/expressions-and-markup/markup-000` `<svg><p>A<DIV>B</DIV>C</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-001` `<svg><p>A<P>B</P>C</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-002` `<svg><img>A<rect />B</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-003` `<svg><p><img><div>x</div></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-004` `<svg>{n, plural, one {<p><div>x</div>} other {<img><rect />}}<br>tail</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-012` `<svg><p><?p?><?p\u0000text<!d\u0000e><div>next</div></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-013` `<SVG><p>A<DIV>B</DIV>C</SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-014` `<SVG><p>A<P>B</P>C</SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-015` `<SVG><img>A<rect />B</SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-016` `<SVG><p><img><div>x</div></SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-017` `<SVG>{n, plural, one {<p><div>x</div>} other {<img><rect />}}<br>tail</SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-025` `<SVG><p><?p?><?p\u0000text<!d\u0000e><div>next</div></SVG>` `Unexpected closing tag \":svg:SVG\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `matrix/expressions-and-markup/markup-026` `<math><p>A<DIV>B</DIV>C</math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
+- `matrix/expressions-and-markup/markup-027` `<math><p>A<P>B</P>C</math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
+- `matrix/expressions-and-markup/markup-028` `<math><img>A<rect />B</math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
+- `matrix/expressions-and-markup/markup-029` `<math><p><img><div>x</div></math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
+- `matrix/expressions-and-markup/markup-030` `<math>{n, plural, one {<p><div>x</div>} other {<img><rect />}}<br>tail</math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
+- `matrix/expressions-and-markup/markup-038` `<math><p><?p?><?p\u0000text<!d\u0000e><div>next</div></math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
+- `matrix/expressions-and-markup/markup-039` `<x:root><p>A<DIV>B</DIV>C</x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/expressions-and-markup/markup-040` `<x:root><p>A<P>B</P>C</x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/expressions-and-markup/markup-041` `<x:root><img>A<rect />B</x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/expressions-and-markup/markup-042` `<x:root><p><img><div>x</div></x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/expressions-and-markup/markup-043` `<x:root>{n, plural, one {<p><div>x</div>} other {<img><rect />}}<br>tail</x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/expressions-and-markup/markup-051` `<x:root><p><?p?><?p\u0000text<!d\u0000e><div>next</div></x:root>` `Unexpected closing tag \":x:root\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-ta`
+- `matrix/expressions-and-markup/markup-065` `<svg><foreignobject><p>A<DIV>B</DIV>C</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/expressions-and-markup/markup-066` `<svg><foreignobject><p>A<P>B</P>C</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/expressions-and-markup/markup-067` `<svg><foreignobject><img>A<rect />B</foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/expressions-and-markup/markup-068` `<svg><foreignobject><p><img><div>x</div></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/expressions-and-markup/markup-069` `<svg><foreignobject>{n, plural, one {<p><div>x</div>} other {<img><rect />}}<br>tail</foreignobject>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `matrix/expressions-and-markup/markup-077` `<svg><foreignobject><p><?p?><?p\u0000text<!d\u0000e><div>next</div></foreignobject></svg>` `Unexpected closing tag \":svg:foreignobject\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-imp`
+- `probes/constructor-elements/64` `<svg><foreignObject><constructor><svg><g><p>a<div>b</div></g></svg></constructor></svg>` `Unexpected closing tag \":svg:g\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tag`
+- `probes/constructor-elements/66` `<svg><foreignObject><constructor></constructor><constructor><p>a<div>b</div></constructor></svg>` `Unexpected closing tag \":svg:constructor\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-impli`
+- `probes/constructor-elements/67` `<svg><foreignObject><constructor/><p>a<div>b</div></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `probes/constructor-elements/68` `<math><annotation-xml><constructor><p>a<div>b</div></constructor></annotation-xml></math>` `Unexpected closing tag \":math:constructor\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-impl`
+- `probes/constructor-elements/71` `<svg><foreignObject><constructor><p>a</constructor><p>b<div>c</div></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `probes/constructor-elements/83` `<svg><foreignObject><br><constructor><p>a<div>b</div></constructor></svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `probes/tag-name-case/1` `<DIV>x</div>` `Unexpected closing tag \"div\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `probes/tag-name-case/5` `<svg><A>x</a></svg>` `Unexpected closing tag \":svg:a\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tag`
+- `probes/namespaced-end-tags/18` `<svg><g><p>a</g></svg>` `Unexpected closing tag \":svg:g\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tag`
+- `probes/implied-end-tags/107` `<table><thead><tr><td>a<tbody><tr><td>b<tfoot><tr><td>c</table>` `Unexpected closing tag \"table\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `probes/implied-end-tags/111` `<dl><dt>a<dd>b<dt>c</dl>` `Unexpected closing tag \"dl\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags`
+- `probes/implied-end-tags/112` `<svg><p>a<p>b</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `probes/implied-end-tags/116` `<math><li>a<li>b</math>` `Unexpected closing tag \":math:math\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end`
+- `probes/implied-end-tags/59` `<svg><img>a</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
+- `probes/void-and-paragraph-ends/10` `<svg><br>a</svg>` `Unexpected closing tag \":svg:svg\". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-t`
 
 ### Opening tag “…” not terminated. (96)
 
-- `edit/r4x-edits6/0027/after` `<p [x]=\"'a&#92n'\"></p>` `Opening tag \"p\" not terminated.`
-- `matrix/neon-r4-cases/146-vg-unquoted-and-rx` `<p [ok]=a&&/'/></p>` `Opening tag \"p\" not terminated.`
-- `probe/r11/expressions-nul/z32` `<p title={{a\u0000}}></p>\n` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-colon-nul-0` `<p [a]=a?b\u0000:c></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-colon-nul-1` `<p [a]=a?b\u0000&#58;c></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-colon-nul-2` `<p [a]=a?b\u0000&colon;c></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-comma-nul-0` `<p [a]=f(a\u0000,b)></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-comma-nul-1` `<p [a]=f(a\u0000&#44;b)></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-comma-nul-2` `<p [a]=f(a\u0000&comma;b)></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-end-prestr-c1` `<p [a]=\u0001's'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-end-prestr-c8` `<p [a]=\b 's'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-end-prestr-d9` `<p [a]=&#9;'s'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-end-prestr-nbsp` `<p [a]=&nbsp; 's'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-end-prestr-tab` `<p [a]=&Tab;'s'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-end-prestr-x20` `<p [a]=&#x20;'s'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-rbrace-nul-0` `<p [a]={a:1\u0000}></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-rbrace-nul-1` `<p [a]={a:1\u0000&#125;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-rbrace-nul-2` `<p [a]={a:1\u0000&#x7d;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-rbrace-nul-3` `<p [a]={a:1\u0000&rbrace;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-rbrace-nul-4` `<p [a]={a:1\u0000&rcub;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-rparen-nul-0` `<p [a]=f(a\u0000)></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-rparen-nul-1` `<p [a]=f(a\u0000&#41;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-rparen-nul-2` `<p [a]=f(a\u0000&#x29;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-rparen-nul-3` `<p [a]=f(a\u0000&rpar;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-tsub-nul-0` `<p [a]=\u0060${a\u0000}\u0060></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-tsub-nul-1` `<p [a]=\u0060${a\u0000&#125;\u0060></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes/unq-tsub-nul-2` `<p [a]=\u0060${a\u0000&rcub;\u0060></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bind-regexin-unterminated0` `<p [a]=\"/a&#38b/\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bind-stresc-unterminated0` `<p [a]=\"'a&#92nb'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bind-stresc-unterminated1` `<p [a]=\"'a\\&#110b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bind-strin-unterminated0` `<p [a]=\"'a&#38b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bind-strinq-unterminated0` `<p [a]=\"'a&#39b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bind-tplin-unterminated0` `<p [a]=\"\u0060a&#38b\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bind-tplsub-unterminated0` `<p [a]=\"\u0060a&#36{b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bind-tplsub-unterminated1` `<p [a]=\"\u0060a$&#123b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bindsq-regexin-unterminated0` `<p [a]='/a&#38b/'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bindsq-tplin-unterminated0` `<p [a]='\u0060a&#38b\u0060'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bindsq-tplsub-unterminated0` `<p [a]='\u0060a&#36{b}\u0060'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/bindsq-tplsub-unterminated1` `<p [a]='\u0060a$&#123b}\u0060'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/event-regexin-unterminated0` `<p (a)=\"/a&#38b/\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/event-stresc-unterminated0` `<p (a)=\"'a&#92nb'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/event-stresc-unterminated1` `<p (a)=\"'a\\&#110b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/event-strin-unterminated0` `<p (a)=\"'a&#38b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/event-strinq-unterminated0` `<p (a)=\"'a&#39b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/event-tplin-unterminated0` `<p (a)=\"\u0060a&#38b\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/event-tplsub-unterminated0` `<p (a)=\"\u0060a&#36{b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/event-tplsub-unterminated1` `<p (a)=\"\u0060a$&#123b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-regexin-unterminated0` `<p *a=\"/a&#38b/\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-strdq-dec0` `<p *a=\"&#34;s\"\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-strdq-hex0` `<p *a=\"&#x22;s\"\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-strdq-junk0` `<p *a=\"&#34a;s\"\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-strdq-name0` `<p *a=\"&quot;s\"\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-strdq-zero0` `<p *a=\"&#0034;s\"\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-stresc-unterminated0` `<p *a=\"'a&#92nb'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-stresc-unterminated1` `<p *a=\"'a\\&#110b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-strin-unterminated0` `<p *a=\"'a&#38b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-strinq-unterminated0` `<p *a=\"'a&#39b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-tplin-unterminated0` `<p *a=\"\u0060a&#38b\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-tplsub-unterminated0` `<p *a=\"\u0060a&#36{b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/struct-tplsub-unterminated1` `<p *a=\"\u0060a$&#123b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-regexin-unterminated0` `<p *a=\"let x of /a&#38b/\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-strdq-dec0` `<p *a=\"let x of &#34;s\"\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-strdq-hex0` `<p *a=\"let x of &#x22;s\"\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-strdq-junk0` `<p *a=\"let x of &#34a;s\"\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-strdq-name0` `<p *a=\"let x of &quot;s\"\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-strdq-zero0` `<p *a=\"let x of &#0034;s\"\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-stresc-unterminated0` `<p *a=\"let x of 'a&#92nb'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-stresc-unterminated1` `<p *a=\"let x of 'a\\&#110b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-strin-unterminated0` `<p *a=\"let x of 'a&#38b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-strinq-unterminated0` `<p *a=\"let x of 'a&#39b'\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-tplin-unterminated0` `<p *a=\"let x of \u0060a&#38b\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-tplsub-unterminated0` `<p *a=\"let x of \u0060a&#36{b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/structlet-tplsub-unterminated1` `<p *a=\"let x of \u0060a$&#123b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-arrow-unterminated1` `<p [a]=a=&#62b></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-arrowp-unterminated0` `<p [a]=(a,b)&#61>a></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-eq2-unterminated1` `<p [a]=a=&#61b></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-eq3-unterminated2` `<p [a]=a==&#61b></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-regexafter-dec2` `<p [a]=a+/b&#47;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-regexafter-hex2` `<p [a]=a+/b&#x2f;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-regexafter-junk2` `<p [a]=a+/b&#47a;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-regexafter-name2` `<p [a]=a+/b&sol;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-regexafter-raw` `<p [a]=a+/b/></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-regexafter-zero2` `<p [a]=a+/b&#0047;></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-strdq-dec0` `<p [a]=&#34;s\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-strdq-hex0` `<p [a]=&#x22;s\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-strdq-junk0` `<p [a]=&#34a;s\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-strdq-name0` `<p [a]=&quot;s\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-strdq-zero0` `<p [a]=&#0034;s\"></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-strsq-dec0` `<p [a]=&#39;s'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-strsq-hex0` `<p [a]=&#x27;s'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-strsq-junk0` `<p [a]=&#39a;s'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-strsq-name0` `<p [a]=&apos;s'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-strsq-zero0` `<p [a]=&#0039;s'></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-tplin-unterminated0` `<p [a]=\u0060a&#38b\u0060></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-tplsub-unterminated0` `<p [a]=\u0060a&#36{b}\u0060></p>` `Opening tag \"p\" not terminated.`
-- `probe/r2/probes3/unq-tplsub-unterminated1` `<p [a]=\u0060a$&#123b}\u0060></p>` `Opening tag \"p\" not terminated.`
+- `edit/string-escapes/0027/after` `<p [x]=\"'a&#92n'\"></p>` `Opening tag \"p\" not terminated.`
+- `matrix/styles-and-namespaces/146-vg-unquoted-and-rx` `<p [ok]=a&&/'/></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-colon-nul-0` `<p [a]=a?b\u0000:c></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-colon-nul-1` `<p [a]=a?b\u0000&#58;c></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-colon-nul-2` `<p [a]=a?b\u0000&colon;c></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-comma-nul-0` `<p [a]=f(a\u0000,b)></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-comma-nul-1` `<p [a]=f(a\u0000&#44;b)></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-comma-nul-2` `<p [a]=f(a\u0000&comma;b)></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-end-prestr-c1` `<p [a]=\u0001's'></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-end-prestr-c8` `<p [a]=\b 's'></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-end-prestr-d9` `<p [a]=&#9;'s'></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-end-prestr-nbsp` `<p [a]=&nbsp; 's'></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-end-prestr-tab` `<p [a]=&Tab;'s'></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-end-prestr-x20` `<p [a]=&#x20;'s'></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-rbrace-nul-0` `<p [a]={a:1\u0000}></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-rbrace-nul-1` `<p [a]={a:1\u0000&#125;></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-rbrace-nul-2` `<p [a]={a:1\u0000&#x7d;></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-rbrace-nul-3` `<p [a]={a:1\u0000&rbrace;></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-rbrace-nul-4` `<p [a]={a:1\u0000&rcub;></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-rparen-nul-0` `<p [a]=f(a\u0000)></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-rparen-nul-1` `<p [a]=f(a\u0000&#41;></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-rparen-nul-2` `<p [a]=f(a\u0000&#x29;></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-rparen-nul-3` `<p [a]=f(a\u0000&rpar;></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-tsub-nul-0` `<p [a]=\u0060${a\u0000}\u0060></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-tsub-nul-1` `<p [a]=\u0060${a\u0000&#125;\u0060></p>` `Opening tag \"p\" not terminated.`
+- `probes/closers-after-references/unq-tsub-nul-2` `<p [a]=\u0060${a\u0000&rcub;\u0060></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bind-regexin-unterminated0` `<p [a]=\"/a&#38b/\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bind-stresc-unterminated0` `<p [a]=\"'a&#92nb'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bind-stresc-unterminated1` `<p [a]=\"'a\\&#110b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bind-strin-unterminated0` `<p [a]=\"'a&#38b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bind-strinq-unterminated0` `<p [a]=\"'a&#39b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bind-tplin-unterminated0` `<p [a]=\"\u0060a&#38b\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bind-tplsub-unterminated0` `<p [a]=\"\u0060a&#36{b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bind-tplsub-unterminated1` `<p [a]=\"\u0060a$&#123b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bindsq-regexin-unterminated0` `<p [a]='/a&#38b/'></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bindsq-tplin-unterminated0` `<p [a]='\u0060a&#38b\u0060'></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bindsq-tplsub-unterminated0` `<p [a]='\u0060a&#36{b}\u0060'></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/bindsq-tplsub-unterminated1` `<p [a]='\u0060a$&#123b}\u0060'></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/event-regexin-unterminated0` `<p (a)=\"/a&#38b/\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/event-stresc-unterminated0` `<p (a)=\"'a&#92nb'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/event-stresc-unterminated1` `<p (a)=\"'a\\&#110b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/event-strin-unterminated0` `<p (a)=\"'a&#38b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/event-strinq-unterminated0` `<p (a)=\"'a&#39b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/event-tplin-unterminated0` `<p (a)=\"\u0060a&#38b\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/event-tplsub-unterminated0` `<p (a)=\"\u0060a&#36{b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/event-tplsub-unterminated1` `<p (a)=\"\u0060a$&#123b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-regexin-unterminated0` `<p *a=\"/a&#38b/\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-strdq-dec0` `<p *a=\"&#34;s\"\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-strdq-hex0` `<p *a=\"&#x22;s\"\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-strdq-junk0` `<p *a=\"&#34a;s\"\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-strdq-name0` `<p *a=\"&quot;s\"\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-strdq-zero0` `<p *a=\"&#0034;s\"\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-stresc-unterminated0` `<p *a=\"'a&#92nb'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-stresc-unterminated1` `<p *a=\"'a\\&#110b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-strin-unterminated0` `<p *a=\"'a&#38b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-strinq-unterminated0` `<p *a=\"'a&#39b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-tplin-unterminated0` `<p *a=\"\u0060a&#38b\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-tplsub-unterminated0` `<p *a=\"\u0060a&#36{b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/struct-tplsub-unterminated1` `<p *a=\"\u0060a$&#123b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-regexin-unterminated0` `<p *a=\"let x of /a&#38b/\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-strdq-dec0` `<p *a=\"let x of &#34;s\"\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-strdq-hex0` `<p *a=\"let x of &#x22;s\"\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-strdq-junk0` `<p *a=\"let x of &#34a;s\"\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-strdq-name0` `<p *a=\"let x of &quot;s\"\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-strdq-zero0` `<p *a=\"let x of &#0034;s\"\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-stresc-unterminated0` `<p *a=\"let x of 'a&#92nb'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-stresc-unterminated1` `<p *a=\"let x of 'a\\&#110b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-strin-unterminated0` `<p *a=\"let x of 'a&#38b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-strinq-unterminated0` `<p *a=\"let x of 'a&#39b'\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-tplin-unterminated0` `<p *a=\"let x of \u0060a&#38b\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-tplsub-unterminated0` `<p *a=\"let x of \u0060a&#36{b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/structlet-tplsub-unterminated1` `<p *a=\"let x of \u0060a$&#123b}\u0060\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-arrow-unterminated1` `<p [a]=a=&#62b></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-arrowp-unterminated0` `<p [a]=(a,b)&#61>a></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-eq2-unterminated1` `<p [a]=a=&#61b></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-eq3-unterminated2` `<p [a]=a==&#61b></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-regexafter-dec2` `<p [a]=a+/b&#47;></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-regexafter-hex2` `<p [a]=a+/b&#x2f;></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-regexafter-junk2` `<p [a]=a+/b&#47a;></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-regexafter-name2` `<p [a]=a+/b&sol;></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-regexafter-raw` `<p [a]=a+/b/></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-regexafter-zero2` `<p [a]=a+/b&#0047;></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-strdq-dec0` `<p [a]=&#34;s\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-strdq-hex0` `<p [a]=&#x22;s\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-strdq-junk0` `<p [a]=&#34a;s\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-strdq-name0` `<p [a]=&quot;s\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-strdq-zero0` `<p [a]=&#0034;s\"></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-strsq-dec0` `<p [a]=&#39;s'></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-strsq-hex0` `<p [a]=&#x27;s'></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-strsq-junk0` `<p [a]=&#39a;s'></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-strsq-name0` `<p [a]=&apos;s'></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-strsq-zero0` `<p [a]=&#0039;s'></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-tplin-unterminated0` `<p [a]=\u0060a&#38b\u0060></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-tplsub-unterminated0` `<p [a]=\u0060a&#36{b}\u0060></p>` `Opening tag \"p\" not terminated.`
+- `probes/reference-tokens/unq-tplsub-unterminated1` `<p [a]=\u0060a$&#123b}\u0060></p>` `Opening tag \"p\" not terminated.`
+- `probes/expression-nul/z32` `<p title={{a\u0000}}></p>\n` `Opening tag \"p\" not terminated.`
 
 ### Parser Error: Unexpected end of expression: … (62)
 
-- `probe/r2/probes3/unq-addeq-dec0` `<p [a]=a&#43;=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
-- `probe/r2/probes3/unq-addeq-hex0` `<p [a]=a&#x2b;=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
-- `probe/r2/probes3/unq-addeq-junk0` `<p [a]=a&#43a;=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
-- `probe/r2/probes3/unq-addeq-name0` `<p [a]=a&plus;=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
-- `probe/r2/probes3/unq-addeq-raw` `<p [a]=a+=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
-- `probe/r2/probes3/unq-addeq-zero0` `<p [a]=a&#0043;=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-dec0` `<p [a]=a&#38;&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-hex0` `<p [a]=a&#x26;&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-junk0` `<p [a]=a&#38a;&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-name0` `<p [a]=a&amp;&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-raw` `<p [a]=a&&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
-- `probe/r2/probes3/unq-andeq-zero0` `<p [a]=a&#0038;&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
-- `probe/r2/probes3/unq-diveq-dec0` `<p [a]=a&#47;=b></p>` `Parser Error: Unexpected end of expression: a/ at the end of the expression [a/] in template.html@0:7`
-- `probe/r2/probes3/unq-diveq-hex0` `<p [a]=a&#x2f;=b></p>` `Parser Error: Unexpected end of expression: a/ at the end of the expression [a/] in template.html@0:7`
-- `probe/r2/probes3/unq-diveq-junk0` `<p [a]=a&#47a;=b></p>` `Parser Error: Unexpected end of expression: a/ at the end of the expression [a/] in template.html@0:7`
-- `probe/r2/probes3/unq-diveq-name0` `<p [a]=a&sol;=b></p>` `Parser Error: Unexpected end of expression: a/ at the end of the expression [a/] in template.html@0:7`
-- `probe/r2/probes3/unq-diveq-zero0` `<p [a]=a&#0047;=b></p>` `Parser Error: Unexpected end of expression: a/ at the end of the expression [a/] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-dec0` `<p [a]=a&#42;*=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-hex0` `<p [a]=a&#x2a;*=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-junk0` `<p [a]=a&#42a;*=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-name0` `<p [a]=a&ast;*=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-raw` `<p [a]=a**=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
-- `probe/r2/probes3/unq-expeq-zero0` `<p [a]=a&#0042;*=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
-- `probe/r2/probes3/unq-ge-dec0` `<p [a]=a&#62;=b></p>` `Parser Error: Unexpected end of expression: a> at the end of the expression [a>] in template.html@0:7`
-- `probe/r2/probes3/unq-ge-hex0` `<p [a]=a&#x3e;=b></p>` `Parser Error: Unexpected end of expression: a> at the end of the expression [a>] in template.html@0:7`
-- `probe/r2/probes3/unq-ge-junk0` `<p [a]=a&#62a;=b></p>` `Parser Error: Unexpected end of expression: a> at the end of the expression [a>] in template.html@0:7`
-- `probe/r2/probes3/unq-ge-name0` `<p [a]=a&gt;=b></p>` `Parser Error: Unexpected end of expression: a> at the end of the expression [a>] in template.html@0:7`
-- `probe/r2/probes3/unq-ge-zero0` `<p [a]=a&#0062;=b></p>` `Parser Error: Unexpected end of expression: a> at the end of the expression [a>] in template.html@0:7`
-- `probe/r2/probes3/unq-le-dec0` `<p [a]=a&#60;=b></p>` `Parser Error: Unexpected end of expression: a< at the end of the expression [a<] in template.html@0:7`
-- `probe/r2/probes3/unq-le-hex0` `<p [a]=a&#x3c;=b></p>` `Parser Error: Unexpected end of expression: a< at the end of the expression [a<] in template.html@0:7`
-- `probe/r2/probes3/unq-le-junk0` `<p [a]=a&#60a;=b></p>` `Parser Error: Unexpected end of expression: a< at the end of the expression [a<] in template.html@0:7`
-- `probe/r2/probes3/unq-le-name0` `<p [a]=a&lt;=b></p>` `Parser Error: Unexpected end of expression: a< at the end of the expression [a<] in template.html@0:7`
-- `probe/r2/probes3/unq-le-zero0` `<p [a]=a&#0060;=b></p>` `Parser Error: Unexpected end of expression: a< at the end of the expression [a<] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-dec0` `<p [a]=a&#37;=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-hex0` `<p [a]=a&#x25;=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-junk0` `<p [a]=a&#37a;=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-name0` `<p [a]=a&percnt;=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-raw` `<p [a]=a%=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
-- `probe/r2/probes3/unq-modeq-zero0` `<p [a]=a&#0037;=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-dec0` `<p [a]=a&#42;=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-hex0` `<p [a]=a&#x2a;=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-junk0` `<p [a]=a&#42a;=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-name0` `<p [a]=a&ast;=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-raw` `<p [a]=a*=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
-- `probe/r2/probes3/unq-muleq-zero0` `<p [a]=a&#0042;=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-dec0` `<p [a]=a&#124;\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-hex0` `<p [a]=a&#x7c;\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-junk0` `<p [a]=a&#124a;\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-name0` `<p [a]=a&vert;\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-raw` `<p [a]=a\u007c\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
-- `probe/r2/probes3/unq-oreq-zero0` `<p [a]=a&#00124;\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-dec0` `<p [a]=a&#63;?=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-hex0` `<p [a]=a&#x3f;?=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-junk0` `<p [a]=a&#63a;?=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-name0` `<p [a]=a&quest;?=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-raw` `<p [a]=a??=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
-- `probe/r2/probes3/unq-qqeq-zero0` `<p [a]=a&#0063;?=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
-- `probe/r2/probes3/unq-subeq-dec0` `<p [a]=a&#45;=b></p>` `Parser Error: Unexpected end of expression: a- at the end of the expression [a-] in template.html@0:7`
-- `probe/r2/probes3/unq-subeq-hex0` `<p [a]=a&#x2d;=b></p>` `Parser Error: Unexpected end of expression: a- at the end of the expression [a-] in template.html@0:7`
-- `probe/r2/probes3/unq-subeq-junk0` `<p [a]=a&#45a;=b></p>` `Parser Error: Unexpected end of expression: a- at the end of the expression [a-] in template.html@0:7`
-- `probe/r2/probes3/unq-subeq-raw` `<p [a]=a-=b></p>` `Parser Error: Unexpected end of expression: a- at the end of the expression [a-] in template.html@0:7`
-- `probe/r2/probes3/unq-subeq-zero0` `<p [a]=a&#0045;=b></p>` `Parser Error: Unexpected end of expression: a- at the end of the expression [a-] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-dec0` `<p [a]=a&#43;=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-hex0` `<p [a]=a&#x2b;=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-junk0` `<p [a]=a&#43a;=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-name0` `<p [a]=a&plus;=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-raw` `<p [a]=a+=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
+- `probes/reference-tokens/unq-addeq-zero0` `<p [a]=a&#0043;=b></p>` `Parser Error: Unexpected end of expression: a+ at the end of the expression [a+] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-dec0` `<p [a]=a&#38;&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-hex0` `<p [a]=a&#x26;&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-junk0` `<p [a]=a&#38a;&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-name0` `<p [a]=a&amp;&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-raw` `<p [a]=a&&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
+- `probes/reference-tokens/unq-andeq-zero0` `<p [a]=a&#0038;&=b></p>` `Parser Error: Unexpected end of expression: a&& at the end of the expression [a&&] in template.html@0:7`
+- `probes/reference-tokens/unq-diveq-dec0` `<p [a]=a&#47;=b></p>` `Parser Error: Unexpected end of expression: a/ at the end of the expression [a/] in template.html@0:7`
+- `probes/reference-tokens/unq-diveq-hex0` `<p [a]=a&#x2f;=b></p>` `Parser Error: Unexpected end of expression: a/ at the end of the expression [a/] in template.html@0:7`
+- `probes/reference-tokens/unq-diveq-junk0` `<p [a]=a&#47a;=b></p>` `Parser Error: Unexpected end of expression: a/ at the end of the expression [a/] in template.html@0:7`
+- `probes/reference-tokens/unq-diveq-name0` `<p [a]=a&sol;=b></p>` `Parser Error: Unexpected end of expression: a/ at the end of the expression [a/] in template.html@0:7`
+- `probes/reference-tokens/unq-diveq-zero0` `<p [a]=a&#0047;=b></p>` `Parser Error: Unexpected end of expression: a/ at the end of the expression [a/] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-dec0` `<p [a]=a&#42;*=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-hex0` `<p [a]=a&#x2a;*=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-junk0` `<p [a]=a&#42a;*=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-name0` `<p [a]=a&ast;*=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-raw` `<p [a]=a**=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
+- `probes/reference-tokens/unq-expeq-zero0` `<p [a]=a&#0042;*=b></p>` `Parser Error: Unexpected end of expression: a** at the end of the expression [a**] in template.html@0:7`
+- `probes/reference-tokens/unq-ge-dec0` `<p [a]=a&#62;=b></p>` `Parser Error: Unexpected end of expression: a> at the end of the expression [a>] in template.html@0:7`
+- `probes/reference-tokens/unq-ge-hex0` `<p [a]=a&#x3e;=b></p>` `Parser Error: Unexpected end of expression: a> at the end of the expression [a>] in template.html@0:7`
+- `probes/reference-tokens/unq-ge-junk0` `<p [a]=a&#62a;=b></p>` `Parser Error: Unexpected end of expression: a> at the end of the expression [a>] in template.html@0:7`
+- `probes/reference-tokens/unq-ge-name0` `<p [a]=a&gt;=b></p>` `Parser Error: Unexpected end of expression: a> at the end of the expression [a>] in template.html@0:7`
+- `probes/reference-tokens/unq-ge-zero0` `<p [a]=a&#0062;=b></p>` `Parser Error: Unexpected end of expression: a> at the end of the expression [a>] in template.html@0:7`
+- `probes/reference-tokens/unq-le-dec0` `<p [a]=a&#60;=b></p>` `Parser Error: Unexpected end of expression: a< at the end of the expression [a<] in template.html@0:7`
+- `probes/reference-tokens/unq-le-hex0` `<p [a]=a&#x3c;=b></p>` `Parser Error: Unexpected end of expression: a< at the end of the expression [a<] in template.html@0:7`
+- `probes/reference-tokens/unq-le-junk0` `<p [a]=a&#60a;=b></p>` `Parser Error: Unexpected end of expression: a< at the end of the expression [a<] in template.html@0:7`
+- `probes/reference-tokens/unq-le-name0` `<p [a]=a&lt;=b></p>` `Parser Error: Unexpected end of expression: a< at the end of the expression [a<] in template.html@0:7`
+- `probes/reference-tokens/unq-le-zero0` `<p [a]=a&#0060;=b></p>` `Parser Error: Unexpected end of expression: a< at the end of the expression [a<] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-dec0` `<p [a]=a&#37;=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-hex0` `<p [a]=a&#x25;=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-junk0` `<p [a]=a&#37a;=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-name0` `<p [a]=a&percnt;=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-raw` `<p [a]=a%=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
+- `probes/reference-tokens/unq-modeq-zero0` `<p [a]=a&#0037;=b></p>` `Parser Error: Unexpected end of expression: a% at the end of the expression [a%] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-dec0` `<p [a]=a&#42;=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-hex0` `<p [a]=a&#x2a;=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-junk0` `<p [a]=a&#42a;=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-name0` `<p [a]=a&ast;=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-raw` `<p [a]=a*=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
+- `probes/reference-tokens/unq-muleq-zero0` `<p [a]=a&#0042;=b></p>` `Parser Error: Unexpected end of expression: a* at the end of the expression [a*] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-dec0` `<p [a]=a&#124;\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-hex0` `<p [a]=a&#x7c;\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-junk0` `<p [a]=a&#124a;\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-name0` `<p [a]=a&vert;\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-raw` `<p [a]=a\u007c\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
+- `probes/reference-tokens/unq-oreq-zero0` `<p [a]=a&#00124;\u007c=b></p>` `Parser Error: Unexpected end of expression: a\u007c\u007c at the end of the expression [a\u007c\u007c] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-dec0` `<p [a]=a&#63;?=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-hex0` `<p [a]=a&#x3f;?=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-junk0` `<p [a]=a&#63a;?=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-name0` `<p [a]=a&quest;?=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-raw` `<p [a]=a??=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
+- `probes/reference-tokens/unq-qqeq-zero0` `<p [a]=a&#0063;?=b></p>` `Parser Error: Unexpected end of expression: a?? at the end of the expression [a??] in template.html@0:7`
+- `probes/reference-tokens/unq-subeq-dec0` `<p [a]=a&#45;=b></p>` `Parser Error: Unexpected end of expression: a- at the end of the expression [a-] in template.html@0:7`
+- `probes/reference-tokens/unq-subeq-hex0` `<p [a]=a&#x2d;=b></p>` `Parser Error: Unexpected end of expression: a- at the end of the expression [a-] in template.html@0:7`
+- `probes/reference-tokens/unq-subeq-junk0` `<p [a]=a&#45a;=b></p>` `Parser Error: Unexpected end of expression: a- at the end of the expression [a-] in template.html@0:7`
+- `probes/reference-tokens/unq-subeq-raw` `<p [a]=a-=b></p>` `Parser Error: Unexpected end of expression: a- at the end of the expression [a-] in template.html@0:7`
+- `probes/reference-tokens/unq-subeq-zero0` `<p [a]=a&#0045;=b></p>` `Parser Error: Unexpected end of expression: a- at the end of the expression [a-] in template.html@0:7`
 
 ### Cannot use pipes in track expressions (48)
 
 - `ng/render3/r3_template_transform_spec/0264` `@for (item of items; track item.id \u007c json) {}` `Cannot use pipes in track expressions`
 - `ng/ngtsc/template_typecheck_spec/0275` `@for (item of items; track item \u007c test) {}` `Cannot use pipes in track expressions`
 - `harness/for-track-pipe` `@for (item of items; track item \u007c p) {}\n` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0012` `@for (i of a; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0013` `@for (i of a; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0017` `@for (i of a; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0072` `@for (i of a; let x = $index; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0073` `@for (i of a; let x = $index; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0077` `@for (i of a; let x = $index; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0162` `@for (i of a;; let x = $index;; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0163` `@for (i of a;; let x = $index;; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0167` `@for (i of a;; let x = $index;; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0252` `@for (i of a // c0; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0253` `@for (i of a // c0; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0257` `@for (i of a // c0; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0312` `@for (i of a // c0; let x = $index; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0313` `@for (i of a // c0; let x = $index; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0317` `@for (i of a // c0; let x = $index; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0402` `@for (i of a // c0;; let x = $index;; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0403` `@for (i of a // c0;; let x = $index;; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0407` `@for (i of a // c0;; let x = $index;; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0492` `@for (i of a \u007c p; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0493` `@for (i of a \u007c p; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0497` `@for (i of a \u007c p; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0552` `@for (i of a \u007c p; let x = $index; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0553` `@for (i of a \u007c p; let x = $index; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0557` `@for (i of a \u007c p; let x = $index; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0642` `@for (i of a \u007c p;; let x = $index;; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0643` `@for (i of a \u007c p;; let x = $index;; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0647` `@for (i of a \u007c p;; let x = $index;; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0732` `@for ((i of a); track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0733` `@for ((i of a); track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0737` `@for ((i of a); track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0792` `@for ((i of a); let x = $index; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0793` `@for ((i of a); let x = $index; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0797` `@for ((i of a); let x = $index; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0882` `@for ((i of a);; let x = $index;; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0883` `@for ((i of a);; let x = $index;; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0887` `@for ((i of a);; let x = $index;; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0972` `@for (i of a // c(x)y; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0973` `@for (i of a // c(x)y; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-0977` `@for (i of a // c(x)y; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-1032` `@for (i of a // c(x)y; let x = $index; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-1033` `@for (i of a // c(x)y; let x = $index; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-1037` `@for (i of a // c(x)y; let x = $index; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-1122` `@for (i of a // c(x)y;; let x = $index;; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-1123` `@for (i of a // c(x)y;; let x = $index;; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
-- `probe/r2/probes2/for-1127` `@for (i of a // c(x)y;; let x = $index;; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0012` `@for (i of a; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0013` `@for (i of a; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0017` `@for (i of a; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0072` `@for (i of a; let x = $index; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0073` `@for (i of a; let x = $index; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0077` `@for (i of a; let x = $index; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0162` `@for (i of a;; let x = $index;; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0163` `@for (i of a;; let x = $index;; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0167` `@for (i of a;; let x = $index;; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0252` `@for (i of a // c0; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0253` `@for (i of a // c0; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0257` `@for (i of a // c0; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0312` `@for (i of a // c0; let x = $index; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0313` `@for (i of a // c0; let x = $index; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0317` `@for (i of a // c0; let x = $index; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0402` `@for (i of a // c0;; let x = $index;; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0403` `@for (i of a // c0;; let x = $index;; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0407` `@for (i of a // c0;; let x = $index;; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0492` `@for (i of a \u007c p; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0493` `@for (i of a \u007c p; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0497` `@for (i of a \u007c p; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0552` `@for (i of a \u007c p; let x = $index; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0553` `@for (i of a \u007c p; let x = $index; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0557` `@for (i of a \u007c p; let x = $index; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0642` `@for (i of a \u007c p;; let x = $index;; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0643` `@for (i of a \u007c p;; let x = $index;; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0647` `@for (i of a \u007c p;; let x = $index;; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0732` `@for ((i of a); track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0733` `@for ((i of a); track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0737` `@for ((i of a); track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0792` `@for ((i of a); let x = $index; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0793` `@for ((i of a); let x = $index; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0797` `@for ((i of a); let x = $index; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0882` `@for ((i of a);; let x = $index;; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0883` `@for ((i of a);; let x = $index;; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0887` `@for ((i of a);; let x = $index;; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0972` `@for (i of a // c(x)y; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0973` `@for (i of a // c(x)y; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-0977` `@for (i of a // c(x)y; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-1032` `@for (i of a // c(x)y; let x = $index; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-1033` `@for (i of a // c(x)y; let x = $index; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-1037` `@for (i of a // c(x)y; let x = $index; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-1122` `@for (i of a // c(x)y;; let x = $index;; track i \u007c p // c4) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-1123` `@for (i of a // c(x)y;; let x = $index;; track i \u007c p // c4; let z = $even) {x}` `Cannot use pipes in track expressions`
+- `probes/block-parameter-comments/for-1127` `@for (i of a // c(x)y;; let x = $index;; track i \u007c p // c4;) {x}` `Cannot use pipes in track expressions`
 
 ### Unknown entity … (36)
 
@@ -2379,110 +2379,110 @@ A cause is Angular's first error message without its names, numbers and source t
 - `harness/entity-bad-numeric` `<p>&#x110000;</p>\n` `Unknown entity \"&#x110000;\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
 - `harness/entity-numeric-empty` `<p>&#;</p>\n` `Unknown entity \"&#;\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
 - `harness/entity-unknown` `<p>&missingEntity;</p>\n` `Unknown entity \"missingEntity\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-colon-unk-0` `<title>{{ a ? b &zzz;: c }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-colon-unk-1` `<title>{{ a ? b &zzz;&#58; c }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-colon-unk-2` `<title>{{ a ? b &zzz;&colon; c }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-comma-unk-0` `<title>{{ f(a&zzz;, b) }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-comma-unk-1` `<title>{{ f(a&zzz;&#44; b) }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-comma-unk-2` `<title>{{ f(a&zzz;&comma; b) }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-end-call-unk` `<title>{{ f()&zzz; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-end-cmt-unk` `<title>{{ a &zzz;// c }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-end-id-unk` `<title>{{ a&zzz; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-end-pre-unk` `<title>{{ &zzz;a }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-end-prestr-unk` `<title>{{ &zzz;'s' }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-end-semi-bare` `<title>{{ a&; }}</title>` `Unknown entity \"\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-end-semi-unk` `<title>{{ a&zzz;; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-end-str-unk` `<title>{{ 's'&zzz; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rbrace-unk-0` `<title>{{ {a: 1&zzz;} }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rbrace-unk-1` `<title>{{ {a: 1&zzz;&#125; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rbrace-unk-2` `<title>{{ {a: 1&zzz;&#x7d; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rbrace-unk-3` `<title>{{ {a: 1&zzz;&rbrace; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rbrace-unk-4` `<title>{{ {a: 1&zzz;&rcub; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rbrack-unk-0` `<title>{{ [a&zzz;] }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rbrack-unk-1` `<title>{{ [a&zzz;&#93; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rbrack-unk-2` `<title>{{ [a&zzz;&#x5d; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rbrack-unk-3` `<title>{{ [a&zzz;&rbrack; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rbrack-unk-4` `<title>{{ [a&zzz;&rsqb; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rparen-unk-0` `<title>{{ f(a&zzz;) }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rparen-unk-1` `<title>{{ f(a&zzz;&#41; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rparen-unk-2` `<title>{{ f(a&zzz;&#x29; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-rparen-unk-3` `<title>{{ f(a&zzz;&rpar; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-tsub-unk-0` `<title>{{ \u0060${a&zzz;}\u0060 }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-tsub-unk-1` `<title>{{ \u0060${a&zzz;&#125;\u0060 }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
-- `probe/r2/probes/title-tsub-unk-2` `<title>{{ \u0060${a&zzz;&rcub;\u0060 }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-colon-unk-0` `<title>{{ a ? b &zzz;: c }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-colon-unk-1` `<title>{{ a ? b &zzz;&#58; c }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-colon-unk-2` `<title>{{ a ? b &zzz;&colon; c }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-comma-unk-0` `<title>{{ f(a&zzz;, b) }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-comma-unk-1` `<title>{{ f(a&zzz;&#44; b) }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-comma-unk-2` `<title>{{ f(a&zzz;&comma; b) }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-end-call-unk` `<title>{{ f()&zzz; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-end-cmt-unk` `<title>{{ a &zzz;// c }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-end-id-unk` `<title>{{ a&zzz; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-end-pre-unk` `<title>{{ &zzz;a }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-end-prestr-unk` `<title>{{ &zzz;'s' }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-end-semi-bare` `<title>{{ a&; }}</title>` `Unknown entity \"\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-end-semi-unk` `<title>{{ a&zzz;; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-end-str-unk` `<title>{{ 's'&zzz; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rbrace-unk-0` `<title>{{ {a: 1&zzz;} }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rbrace-unk-1` `<title>{{ {a: 1&zzz;&#125; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rbrace-unk-2` `<title>{{ {a: 1&zzz;&#x7d; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rbrace-unk-3` `<title>{{ {a: 1&zzz;&rbrace; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rbrace-unk-4` `<title>{{ {a: 1&zzz;&rcub; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rbrack-unk-0` `<title>{{ [a&zzz;] }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rbrack-unk-1` `<title>{{ [a&zzz;&#93; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rbrack-unk-2` `<title>{{ [a&zzz;&#x5d; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rbrack-unk-3` `<title>{{ [a&zzz;&rbrack; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rbrack-unk-4` `<title>{{ [a&zzz;&rsqb; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rparen-unk-0` `<title>{{ f(a&zzz;) }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rparen-unk-1` `<title>{{ f(a&zzz;&#41; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rparen-unk-2` `<title>{{ f(a&zzz;&#x29; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-rparen-unk-3` `<title>{{ f(a&zzz;&rpar; }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-tsub-unk-0` `<title>{{ \u0060${a&zzz;}\u0060 }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-tsub-unk-1` `<title>{{ \u0060${a&zzz;&#125;\u0060 }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
+- `probes/closers-after-references/title-tsub-unk-2` `<title>{{ \u0060${a&zzz;&rcub;\u0060 }}</title>` `Unknown entity \"zzz\" - use the \"&#<decimal>;\" or  \"&#x<hex>;\" syntax`
 
 ### Unexpected character … (35)
 
 - `ng/ml_parser/lexer_spec/0185` `&#xABC` `Unexpected character \"EOF\"`
-- `matrix/neon-cases/nul-pi-q-no-gt` `<div><?pi a?b?></div>` `Unexpected character \"b\"`
-- `matrix/neon-cases3/extra-icu-block-else-inside` `{a, plural, other {@if (x) {<p>a} @else {<p>b}}}` `Unexpected character \"EOF\" (Do you have an unescaped \"{\" in your template? Use \"{{ '{' }}\") to escape it.)`
-- `matrix/neon-cases3/extra-svg-style-self-closing` `<svg><style /><rect /></svg>` `Unexpected character \"EOF\"`
-- `matrix/neon-r4-cases/101-rawstyle-selfclosing` `<svg><style /></svg>` `Unexpected character \"EOF\"`
-- `matrix/neon-r4-cases/102-rawstyle-prefixed-selfclosing` `<svg:style />` `Unexpected character \"EOF\"`
-- `matrix/neon-r4-cases/106-x-textarea-selfclosing` `<x:textarea />` `Unexpected character \"EOF\"`
-- `matrix/neon-r4-cases/107-x-title-selfclosing` `<x:title />` `Unexpected character \"EOF\"`
-- `matrix/neon-r4-cases/109-rawstyle-selfclosing-trailing` `<svg><style /><b>x</b></svg>` `Unexpected character \"EOF\"`
-- `matrix/neon-r4-cases/110-rawstyle-prefixed-selfclosing-trailing` `<svg:style /><b>x</b>` `Unexpected character \"EOF\"`
-- `matrix/neon-r4-cases/112-x-textarea-selfclosing-trailing` `<x:textarea /><b>x</b>` `Unexpected character \"EOF\"`
-- `matrix/neon-r4-cases/113-x-title-selfclosing-trailing` `<x:title /><b>x</b>` `Unexpected character \"EOF\"`
-- `matrix/neon-r4-cases/223-ns-colon-trailing` `<a:>x</a:>` `Unexpected character \">\"`
-- `matrix/neon-r5-cases-v2/021-attr-style-self-closing` `<svg><style title=\"{{ a && 'x&apos;' }}\"/></svg>` `Unexpected character \"EOF\"`
-- `matrix/neon-r5-cases-v2/064-pfx-trailing-colon` `<svg:>x</svg:>` `Unexpected character \">\"`
-- `matrix/neon-top/extra-icu-if-else-span` `{n, plural, other {@if (x) {<div>a}<span>b</span>}}` `Unexpected character \"EOF\" (Do you have an unescaped \"{\" in your template? Use \"{{ '{' }}\") to escape it.)`
-- `matrix/sol-r5/0091-end-prefix-no-local` `<svg><abc:></abc:><path/></svg><div>after</div>` `Unexpected character \">\"`
-- `matrix/sol/r3-expression-006` `@if (/'/) { good }` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-007` `@let local = /'/;` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-014` `@if (/'/ + 1) { good }` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-015` `@let local = /'/ + 1;` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-022` `@if (typeof !/'/) { good }` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-023` `@let local = typeof !/'/;` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-030` `@if ([.../'/]) { good }` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-031` `@let local = [.../'/];` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-054` `@if (a + /'/g) { good }` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-055` `@let local = a + /'/g;` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-070` `@if (a++ / /'/) { good }` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-071` `@let local = a++ / /'/;` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-078` `@if (a-- / /'/) { good }` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-079` `@let local = a-- / /'/;` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-262` `@if (a + 'b'! / /'/) { good }` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-263` `@let local = a + 'b'! / /'/;` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-270` `@if (a \u007c f: /'/) { good }` `Unexpected character \"EOF\"`
-- `matrix/sol/r3-expression-271` `@let local = a \u007c f: /'/;` `Unexpected character \"EOF\"`
+- `matrix/reference-decoding/nul-pi-q-no-gt` `<div><?pi a?b?></div>` `Unexpected character \"b\"`
+- `matrix/reference-decoding-3/extra-icu-block-else-inside` `{a, plural, other {@if (x) {<p>a} @else {<p>b}}}` `Unexpected character \"EOF\" (Do you have an unescaped \"{\" in your template? Use \"{{ '{' }}\") to escape it.)`
+- `matrix/reference-decoding-3/extra-svg-style-self-closing` `<svg><style /><rect /></svg>` `Unexpected character \"EOF\"`
+- `matrix/styles-and-namespaces/101-rawstyle-selfclosing` `<svg><style /></svg>` `Unexpected character \"EOF\"`
+- `matrix/styles-and-namespaces/102-rawstyle-prefixed-selfclosing` `<svg:style />` `Unexpected character \"EOF\"`
+- `matrix/styles-and-namespaces/106-x-textarea-selfclosing` `<x:textarea />` `Unexpected character \"EOF\"`
+- `matrix/styles-and-namespaces/107-x-title-selfclosing` `<x:title />` `Unexpected character \"EOF\"`
+- `matrix/styles-and-namespaces/109-rawstyle-selfclosing-trailing` `<svg><style /><b>x</b></svg>` `Unexpected character \"EOF\"`
+- `matrix/styles-and-namespaces/110-rawstyle-prefixed-selfclosing-trailing` `<svg:style /><b>x</b>` `Unexpected character \"EOF\"`
+- `matrix/styles-and-namespaces/112-x-textarea-selfclosing-trailing` `<x:textarea /><b>x</b>` `Unexpected character \"EOF\"`
+- `matrix/styles-and-namespaces/113-x-title-selfclosing-trailing` `<x:title /><b>x</b>` `Unexpected character \"EOF\"`
+- `matrix/styles-and-namespaces/223-ns-colon-trailing` `<a:>x</a:>` `Unexpected character \">\"`
+- `matrix/controls-and-prefixes-2/021-attr-style-self-closing` `<svg><style title=\"{{ a && 'x&apos;' }}\"/></svg>` `Unexpected character \"EOF\"`
+- `matrix/controls-and-prefixes-2/064-pfx-trailing-colon` `<svg:>x</svg:>` `Unexpected character \">\"`
+- `matrix/reference-decoding-extra/extra-icu-if-else-span` `{n, plural, other {@if (x) {<div>a}<span>b</span>}}` `Unexpected character \"EOF\" (Do you have an unescaped \"{\" in your template? Use \"{{ '{' }}\") to escape it.)`
+- `matrix/prefixes-and-controls/0091-end-prefix-no-local` `<svg><abc:></abc:><path/></svg><div>after</div>` `Unexpected character \">\"`
+- `matrix/expressions-and-markup/expression-006` `@if (/'/) { good }` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-007` `@let local = /'/;` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-014` `@if (/'/ + 1) { good }` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-015` `@let local = /'/ + 1;` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-022` `@if (typeof !/'/) { good }` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-023` `@let local = typeof !/'/;` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-030` `@if ([.../'/]) { good }` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-031` `@let local = [.../'/];` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-054` `@if (a + /'/g) { good }` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-055` `@let local = a + /'/g;` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-070` `@if (a++ / /'/) { good }` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-071` `@let local = a++ / /'/;` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-078` `@if (a-- / /'/) { good }` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-079` `@let local = a-- / /'/;` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-262` `@if (a + 'b'! / /'/) { good }` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-263` `@let local = a + 'b'! / /'/;` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-270` `@if (a \u007c f: /'/) { good }` `Unexpected character \"EOF\"`
+- `matrix/expressions-and-markup/expression-271` `@let local = a \u007c f: /'/;` `Unexpected character \"EOF\"`
 
 ### Parser Error: Missing expected … (32)
 
-- `matrix/neon-r4-deep/svg-style-obj-no-space-end` `<svg><style>{{ {a: 1}}}</style></svg>` `Parser Error: Missing expected } at the end of the expression [{{ {a: 1}}}] in template.html@0:12`
-- `matrix/sol-r4-targeted/raw-triple-close` `<svg><style>{{ { foo: 1 }}}</style><g/></svg>` `Parser Error: Missing expected } at the end of the expression [{{ { foo: 1 }}}] in template.html@0:12`
-- `matrix/sol-r4-targeted/two-objects` `<svg><style>{{ fn({ foo: { bar: 1 }}) }}</style></svg>` `Parser Error: Missing expected } at the end of the expression [{{ fn({ foo: { bar: 1 }}) }}] in template.html@0:12`
-- `matrix/sol-r4/style-math-24` `<math><style>pfx {{ f({a: 1, b: {z: 0}}) }} tail</style><mi>x</mi></math>` `Parser Error: Missing expected } at the end of the expression [pfx {{ f({a: 1, b: {z: 0}}) }} tail] in template.html@0:13`
-- `matrix/sol-r4/style-math-25` `<math><style>pfx {{ {a: {b: 0}} }} tail</style><mi>x</mi></math>` `Parser Error: Missing expected } at the end of the expression [pfx {{ {a: {b: 0}} }} tail] in template.html@0:13`
-- `matrix/sol-r4/style-svg-24` `<svg><style>pfx {{ f({a: 1, b: {z: 0}}) }} tail</style><path/></svg>` `Parser Error: Missing expected } at the end of the expression [pfx {{ f({a: 1, b: {z: 0}}) }} tail] in template.html@0:12`
-- `matrix/sol-r4/style-svg-25` `<svg><style>pfx {{ {a: {b: 0}} }} tail</style><path/></svg>` `Parser Error: Missing expected } at the end of the expression [pfx {{ {a: {b: 0}} }} tail] in template.html@0:12`
-- `matrix/sol-r4/style-svg-explicit-24` `<svg:style>pfx {{ f({a: 1, b: {z: 0}}) }} tail</style><custom/>` `Parser Error: Missing expected } at the end of the expression [pfx {{ f({a: 1, b: {z: 0}}) }} tail] in template.html@0:11`
-- `matrix/sol-r4/style-svg-explicit-25` `<svg:style>pfx {{ {a: {b: 0}} }} tail</style><custom/>` `Parser Error: Missing expected } at the end of the expression [pfx {{ {a: {b: 0}} }} tail] in template.html@0:11`
-- `matrix/sol-r4/style-svg-lower-24` `<svg><sTyLe>pfx {{ f({a: 1, b: {z: 0}}) }} tail</STYLE><g/></svg>` `Parser Error: Missing expected } at the end of the expression [pfx {{ f({a: 1, b: {z: 0}}) }} tail] in template.html@0:12`
-- `matrix/sol-r4/style-svg-lower-25` `<svg><sTyLe>pfx {{ {a: {b: 0}} }} tail</STYLE><g/></svg>` `Parser Error: Missing expected } at the end of the expression [pfx {{ {a: {b: 0}} }} tail] in template.html@0:12`
-- `matrix/sol-r4/style-x-explicit-24` `<x:style>pfx {{ f({a: 1, b: {z: 0}}) }} tail</style><custom/>` `Parser Error: Missing expected } at the end of the expression [pfx {{ f({a: 1, b: {z: 0}}) }} tail] in template.html@0:9`
-- `matrix/sol-r4/style-x-explicit-25` `<x:style>pfx {{ {a: {b: 0}} }} tail</style><custom/>` `Parser Error: Missing expected } at the end of the expression [pfx {{ {a: {b: 0}} }} tail] in template.html@0:9`
-- `probe/r2/probes/icu-comma-ce-0` `{f(a\u000e, b), plural, =0 {x}}` `Parser Error: Missing expected ) at the end of the expression [f(a\u000e] in template.html@0:1`
-- `probe/r2/probes/icu-comma-none-0` `{f(a, b), plural, =0 {x}}` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:1`
-- `probe/r2/probes/unq-comma-ce-0` `<p [a]=f(a\u000e,b)></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
-- `probe/r2/probes/unq-comma-ce-1` `<p [a]=f(a\u000e&#44;b)></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
-- `probe/r2/probes/unq-comma-ce-2` `<p [a]=f(a\u000e&comma;b)></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
-- `probe/r2/probes/unq-rbrace-ce-0` `<p [a]={a:1\u000e}></p>` `Parser Error: Missing expected } at the end of the expression [{a:1] in template.html@0:7`
-- `probe/r2/probes/unq-rbrace-ce-1` `<p [a]={a:1\u000e&#125;></p>` `Parser Error: Missing expected } at the end of the expression [{a:1] in template.html@0:7`
-- `probe/r2/probes/unq-rbrace-ce-2` `<p [a]={a:1\u000e&#x7d;></p>` `Parser Error: Missing expected } at the end of the expression [{a:1] in template.html@0:7`
-- `probe/r2/probes/unq-rbrace-ce-3` `<p [a]={a:1\u000e&rbrace;></p>` `Parser Error: Missing expected } at the end of the expression [{a:1] in template.html@0:7`
-- `probe/r2/probes/unq-rbrace-ce-4` `<p [a]={a:1\u000e&rcub;></p>` `Parser Error: Missing expected } at the end of the expression [{a:1] in template.html@0:7`
-- `probe/r2/probes/unq-rbrack-ce-0` `<p [a]=[a\u000e]></p>` `Parser Error: Missing expected ] at the end of the expression [[a] in template.html@0:7`
-- `probe/r2/probes/unq-rparen-ce-0` `<p [a]=f(a\u000e)></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
-- `probe/r2/probes/unq-rparen-ce-1` `<p [a]=f(a\u000e&#41;></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
-- `probe/r2/probes/unq-rparen-ce-2` `<p [a]=f(a\u000e&#x29;></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
-- `probe/r2/probes/unq-rparen-ce-3` `<p [a]=f(a\u000e&rpar;></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
-- `probe/r2/probes/unq-tsub-ce-0` `<p [a]=\u0060${a\u000e}\u0060></p>` `Parser Error: Missing expected } at the end of the expression [\u0060${a] in template.html@0:7`
-- `probe/r2/probes/unq-tsub-ce-1` `<p [a]=\u0060${a\u000e&#125;\u0060></p>` `Parser Error: Missing expected } at the end of the expression [\u0060${a] in template.html@0:7`
-- `probe/r2/probes/unq-tsub-ce-2` `<p [a]=\u0060${a\u000e&rcub;\u0060></p>` `Parser Error: Missing expected } at the end of the expression [\u0060${a] in template.html@0:7`
-- `probe/r2/probes3/icu-arr-raw` `{[1, 2], plural, =0 {x}}` `Parser Error: Missing expected ] at the end of the expression [[1] in template.html@0:1`
+- `matrix/styles-and-namespaces-deep/svg-style-obj-no-space-end` `<svg><style>{{ {a: 1}}}</style></svg>` `Parser Error: Missing expected } at the end of the expression [{{ {a: 1}}}] in template.html@0:12`
+- `matrix/contexts-targeted/raw-triple-close` `<svg><style>{{ { foo: 1 }}}</style><g/></svg>` `Parser Error: Missing expected } at the end of the expression [{{ { foo: 1 }}}] in template.html@0:12`
+- `matrix/contexts-targeted/two-objects` `<svg><style>{{ fn({ foo: { bar: 1 }}) }}</style></svg>` `Parser Error: Missing expected } at the end of the expression [{{ fn({ foo: { bar: 1 }}) }}] in template.html@0:12`
+- `matrix/contexts/style-math-24` `<math><style>pfx {{ f({a: 1, b: {z: 0}}) }} tail</style><mi>x</mi></math>` `Parser Error: Missing expected } at the end of the expression [pfx {{ f({a: 1, b: {z: 0}}) }} tail] in template.html@0:13`
+- `matrix/contexts/style-math-25` `<math><style>pfx {{ {a: {b: 0}} }} tail</style><mi>x</mi></math>` `Parser Error: Missing expected } at the end of the expression [pfx {{ {a: {b: 0}} }} tail] in template.html@0:13`
+- `matrix/contexts/style-svg-24` `<svg><style>pfx {{ f({a: 1, b: {z: 0}}) }} tail</style><path/></svg>` `Parser Error: Missing expected } at the end of the expression [pfx {{ f({a: 1, b: {z: 0}}) }} tail] in template.html@0:12`
+- `matrix/contexts/style-svg-25` `<svg><style>pfx {{ {a: {b: 0}} }} tail</style><path/></svg>` `Parser Error: Missing expected } at the end of the expression [pfx {{ {a: {b: 0}} }} tail] in template.html@0:12`
+- `matrix/contexts/style-svg-explicit-24` `<svg:style>pfx {{ f({a: 1, b: {z: 0}}) }} tail</style><custom/>` `Parser Error: Missing expected } at the end of the expression [pfx {{ f({a: 1, b: {z: 0}}) }} tail] in template.html@0:11`
+- `matrix/contexts/style-svg-explicit-25` `<svg:style>pfx {{ {a: {b: 0}} }} tail</style><custom/>` `Parser Error: Missing expected } at the end of the expression [pfx {{ {a: {b: 0}} }} tail] in template.html@0:11`
+- `matrix/contexts/style-svg-lower-24` `<svg><sTyLe>pfx {{ f({a: 1, b: {z: 0}}) }} tail</STYLE><g/></svg>` `Parser Error: Missing expected } at the end of the expression [pfx {{ f({a: 1, b: {z: 0}}) }} tail] in template.html@0:12`
+- `matrix/contexts/style-svg-lower-25` `<svg><sTyLe>pfx {{ {a: {b: 0}} }} tail</STYLE><g/></svg>` `Parser Error: Missing expected } at the end of the expression [pfx {{ {a: {b: 0}} }} tail] in template.html@0:12`
+- `matrix/contexts/style-x-explicit-24` `<x:style>pfx {{ f({a: 1, b: {z: 0}}) }} tail</style><custom/>` `Parser Error: Missing expected } at the end of the expression [pfx {{ f({a: 1, b: {z: 0}}) }} tail] in template.html@0:9`
+- `matrix/contexts/style-x-explicit-25` `<x:style>pfx {{ {a: {b: 0}} }} tail</style><custom/>` `Parser Error: Missing expected } at the end of the expression [pfx {{ {a: {b: 0}} }} tail] in template.html@0:9`
+- `probes/closers-after-references/icu-comma-ce-0` `{f(a\u000e, b), plural, =0 {x}}` `Parser Error: Missing expected ) at the end of the expression [f(a\u000e] in template.html@0:1`
+- `probes/closers-after-references/icu-comma-none-0` `{f(a, b), plural, =0 {x}}` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:1`
+- `probes/closers-after-references/unq-comma-ce-0` `<p [a]=f(a\u000e,b)></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
+- `probes/closers-after-references/unq-comma-ce-1` `<p [a]=f(a\u000e&#44;b)></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
+- `probes/closers-after-references/unq-comma-ce-2` `<p [a]=f(a\u000e&comma;b)></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
+- `probes/closers-after-references/unq-rbrace-ce-0` `<p [a]={a:1\u000e}></p>` `Parser Error: Missing expected } at the end of the expression [{a:1] in template.html@0:7`
+- `probes/closers-after-references/unq-rbrace-ce-1` `<p [a]={a:1\u000e&#125;></p>` `Parser Error: Missing expected } at the end of the expression [{a:1] in template.html@0:7`
+- `probes/closers-after-references/unq-rbrace-ce-2` `<p [a]={a:1\u000e&#x7d;></p>` `Parser Error: Missing expected } at the end of the expression [{a:1] in template.html@0:7`
+- `probes/closers-after-references/unq-rbrace-ce-3` `<p [a]={a:1\u000e&rbrace;></p>` `Parser Error: Missing expected } at the end of the expression [{a:1] in template.html@0:7`
+- `probes/closers-after-references/unq-rbrace-ce-4` `<p [a]={a:1\u000e&rcub;></p>` `Parser Error: Missing expected } at the end of the expression [{a:1] in template.html@0:7`
+- `probes/closers-after-references/unq-rbrack-ce-0` `<p [a]=[a\u000e]></p>` `Parser Error: Missing expected ] at the end of the expression [[a] in template.html@0:7`
+- `probes/closers-after-references/unq-rparen-ce-0` `<p [a]=f(a\u000e)></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
+- `probes/closers-after-references/unq-rparen-ce-1` `<p [a]=f(a\u000e&#41;></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
+- `probes/closers-after-references/unq-rparen-ce-2` `<p [a]=f(a\u000e&#x29;></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
+- `probes/closers-after-references/unq-rparen-ce-3` `<p [a]=f(a\u000e&rpar;></p>` `Parser Error: Missing expected ) at the end of the expression [f(a] in template.html@0:7`
+- `probes/closers-after-references/unq-tsub-ce-0` `<p [a]=\u0060${a\u000e}\u0060></p>` `Parser Error: Missing expected } at the end of the expression [\u0060${a] in template.html@0:7`
+- `probes/closers-after-references/unq-tsub-ce-1` `<p [a]=\u0060${a\u000e&#125;\u0060></p>` `Parser Error: Missing expected } at the end of the expression [\u0060${a] in template.html@0:7`
+- `probes/closers-after-references/unq-tsub-ce-2` `<p [a]=\u0060${a\u000e&rcub;\u0060></p>` `Parser Error: Missing expected } at the end of the expression [\u0060${a] in template.html@0:7`
+- `probes/reference-tokens/icu-arr-raw` `{[1, 2], plural, =0 {x}}` `Parser Error: Missing expected ] at the end of the expression [[1] in template.html@0:1`
 
 ### Unsupported expression in a two-way binding (25)
 
@@ -2514,30 +2514,30 @@ A cause is Angular's first error message without its names, numbers and source t
 
 ### Parser Error: Binding expression cannot contain chained expression at the end of the expression […] in template.html (24)
 
-- `edit/r4x-edits8/0023/before` `<p [x]=\"'&#92;n';\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression ['\\n';] in template.html@0:8`
-- `probe/r2/probes/bind-end-semi-c1` `<p [a]=\"a\u0001;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u0001;] in template.html@0:8`
-- `probe/r2/probes/bind-end-semi-c8` `<p [a]=\"a\b ;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\b ;] in template.html@0:8`
-- `probe/r2/probes/bind-end-semi-ce` `<p [a]=\"a\u000e;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u000e;] in template.html@0:8`
-- `probe/r2/probes/bind-end-semi-d9` `<p [a]=\"a&#9;;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:8`
-- `probe/r2/probes/bind-end-semi-nbsp` `<p [a]=\"a&nbsp; ;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a  ;] in template.html@0:8`
-- `probe/r2/probes/bind-end-semi-none` `<p [a]=\"a;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a;] in template.html@0:8`
-- `probe/r2/probes/bind-end-semi-nul` `<p [a]=\"a\u0000;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u0000;] in template.html@0:8`
-- `probe/r2/probes/bind-end-semi-tab` `<p [a]=\"a&Tab;;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:8`
-- `probe/r2/probes/bind-end-semi-x20` `<p [a]=\"a&#x20;;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a ;] in template.html@0:8`
-- `probe/r2/probes/bindsq-end-semi-c1` `<p [a]='a\u0001;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u0001;] in template.html@0:8`
-- `probe/r2/probes/bindsq-end-semi-c8` `<p [a]='a\b ;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\b ;] in template.html@0:8`
-- `probe/r2/probes/bindsq-end-semi-ce` `<p [a]='a\u000e;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u000e;] in template.html@0:8`
-- `probe/r2/probes/bindsq-end-semi-d9` `<p [a]='a&#9;;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:8`
-- `probe/r2/probes/bindsq-end-semi-nbsp` `<p [a]='a&nbsp; ;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a  ;] in template.html@0:8`
-- `probe/r2/probes/bindsq-end-semi-none` `<p [a]='a;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a;] in template.html@0:8`
-- `probe/r2/probes/bindsq-end-semi-nul` `<p [a]='a\u0000;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u0000;] in template.html@0:8`
-- `probe/r2/probes/bindsq-end-semi-tab` `<p [a]='a&Tab;;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:8`
-- `probe/r2/probes/bindsq-end-semi-x20` `<p [a]='a&#x20;;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a ;] in template.html@0:8`
-- `probe/r2/probes/unq-end-semi-c1` `<p [a]=a\u0001;></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u0001;] in template.html@0:7`
-- `probe/r2/probes/unq-end-semi-d9` `<p [a]=a&#9;;></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:7`
-- `probe/r2/probes/unq-end-semi-none` `<p [a]=a;></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a;] in template.html@0:7`
-- `probe/r2/probes/unq-end-semi-tab` `<p [a]=a&Tab;;></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:7`
-- `probe/r2/probes/unq-end-semi-x20` `<p [a]=a&#x20;;></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a ;] in template.html@0:7`
+- `edit/punctuation-references/0023/before` `<p [x]=\"'&#92;n';\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression ['\\n';] in template.html@0:8`
+- `probes/closers-after-references/bind-end-semi-c1` `<p [a]=\"a\u0001;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u0001;] in template.html@0:8`
+- `probes/closers-after-references/bind-end-semi-c8` `<p [a]=\"a\b ;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\b ;] in template.html@0:8`
+- `probes/closers-after-references/bind-end-semi-ce` `<p [a]=\"a\u000e;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u000e;] in template.html@0:8`
+- `probes/closers-after-references/bind-end-semi-d9` `<p [a]=\"a&#9;;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:8`
+- `probes/closers-after-references/bind-end-semi-nbsp` `<p [a]=\"a&nbsp; ;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a  ;] in template.html@0:8`
+- `probes/closers-after-references/bind-end-semi-none` `<p [a]=\"a;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a;] in template.html@0:8`
+- `probes/closers-after-references/bind-end-semi-nul` `<p [a]=\"a\u0000;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u0000;] in template.html@0:8`
+- `probes/closers-after-references/bind-end-semi-tab` `<p [a]=\"a&Tab;;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:8`
+- `probes/closers-after-references/bind-end-semi-x20` `<p [a]=\"a&#x20;;\"></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a ;] in template.html@0:8`
+- `probes/closers-after-references/bindsq-end-semi-c1` `<p [a]='a\u0001;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u0001;] in template.html@0:8`
+- `probes/closers-after-references/bindsq-end-semi-c8` `<p [a]='a\b ;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\b ;] in template.html@0:8`
+- `probes/closers-after-references/bindsq-end-semi-ce` `<p [a]='a\u000e;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u000e;] in template.html@0:8`
+- `probes/closers-after-references/bindsq-end-semi-d9` `<p [a]='a&#9;;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:8`
+- `probes/closers-after-references/bindsq-end-semi-nbsp` `<p [a]='a&nbsp; ;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a  ;] in template.html@0:8`
+- `probes/closers-after-references/bindsq-end-semi-none` `<p [a]='a;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a;] in template.html@0:8`
+- `probes/closers-after-references/bindsq-end-semi-nul` `<p [a]='a\u0000;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u0000;] in template.html@0:8`
+- `probes/closers-after-references/bindsq-end-semi-tab` `<p [a]='a&Tab;;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:8`
+- `probes/closers-after-references/bindsq-end-semi-x20` `<p [a]='a&#x20;;'></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a ;] in template.html@0:8`
+- `probes/closers-after-references/unq-end-semi-c1` `<p [a]=a\u0001;></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\u0001;] in template.html@0:7`
+- `probes/closers-after-references/unq-end-semi-d9` `<p [a]=a&#9;;></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:7`
+- `probes/closers-after-references/unq-end-semi-none` `<p [a]=a;></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a;] in template.html@0:7`
+- `probes/closers-after-references/unq-end-semi-tab` `<p [a]=a&Tab;;></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a\t;] in template.html@0:7`
+- `probes/closers-after-references/unq-end-semi-x20` `<p [a]=a&#x20;;></p>` `Parser Error: Binding expression cannot contain chained expression at the end of the expression [a ;] in template.html@0:7`
 
 ### Parser Error: The expression cannot be used in the assignment at the end of the expression […] in template.html (22)
 
@@ -2575,18 +2575,18 @@ A cause is Angular's first error message without its names, numbers and source t
 - `ng/language-service/completions_spec/0073` `<button (cl)=''></button>` `Empty expressions are not allowed`
 - `ng/language-service/completions_spec/0123` `<h1 dir [(mod)]=\"\"></h1>` `Empty expressions are not allowed`
 - `harness/event-empty` `<b (click)=\"\"></b>\n` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-all` `<p (a)=\"&sol;&sol; c\"></p>` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-dec0` `<p (a)=\"&#47;/ c\"></p>` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-dec1` `<p (a)=\"/&#47; c\"></p>` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-hex0` `<p (a)=\"&#x2f;/ c\"></p>` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-hex1` `<p (a)=\"/&#x2f; c\"></p>` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-junk0` `<p (a)=\"&#47a;/ c\"></p>` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-junk1` `<p (a)=\"/&#47a; c\"></p>` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-name0` `<p (a)=\"&sol;/ c\"></p>` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-name1` `<p (a)=\"/&sol; c\"></p>` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-raw` `<p (a)=\"// c\"></p>` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-zero0` `<p (a)=\"&#0047;/ c\"></p>` `Empty expressions are not allowed`
-- `probe/r2/probes3/event-cmtonly-zero1` `<p (a)=\"/&#0047; c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-all` `<p (a)=\"&sol;&sol; c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-dec0` `<p (a)=\"&#47;/ c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-dec1` `<p (a)=\"/&#47; c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-hex0` `<p (a)=\"&#x2f;/ c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-hex1` `<p (a)=\"/&#x2f; c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-junk0` `<p (a)=\"&#47a;/ c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-junk1` `<p (a)=\"/&#47a; c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-name0` `<p (a)=\"&sol;/ c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-name1` `<p (a)=\"/&sol; c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-raw` `<p (a)=\"// c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-zero0` `<p (a)=\"&#0047;/ c\"></p>` `Empty expressions are not allowed`
+- `probes/reference-tokens/event-cmtonly-zero1` `<p (a)=\"/&#0047; c\"></p>` `Empty expressions are not allowed`
 
 ### Parser Error: Cannot have a pipe in an action expression at column N in […] in template.html (21)
 
@@ -2597,20 +2597,20 @@ A cause is Angular's first error message without its names, numbers and source t
 - `harness/arrow-conditional-pipe-invalid` `{{ x => x ? a : b \u007c p }}\n` `Parser Error: Cannot have a pipe in an action expression at column 19 in [ x => x ? a : b \u007c p ] in template.html@0:0`
 - `harness/arrow-pipe-in-parentheses` `{{ x => (x \u007c p) }}\n` `Parser Error: Cannot have a pipe in an action expression at column 12 in [ x => (x \u007c p) ] in template.html@0:0`
 - `harness/pipe-event-invalid` `<b (click)=\"a \u007c p\"></b>\n` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:12`
-- `matrix/sol-r4/action-extra-10` `<p (click)=\"flag && x \u007c fn: /[\\\u0060]/\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 13 in [flag && x \u007c fn: /[\\\u0060]/] in template.html@0:12`
-- `matrix/sol/r3-expression-266` `<p (click)=\"a \u007c f: /'/\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c f: /'/] in template.html@0:12`
-- `probe/r2/probes3/event-pipe-all` `<p (a)=\"a &vert; p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
-- `probe/r2/probes3/event-pipe-dec0` `<p (a)=\"a &#124; p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
-- `probe/r2/probes3/event-pipe-hex0` `<p (a)=\"a &#x7c; p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
-- `probe/r2/probes3/event-pipe-junk0` `<p (a)=\"a &#124a; p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
-- `probe/r2/probes3/event-pipe-raw` `<p (a)=\"a \u007c p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
-- `probe/r2/probes3/event-pipe-zero0` `<p (a)=\"a &#00124; p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
-- `probe/r2/probes3/event-pipearg-all` `<p (a)=\"a \u007c p&colon;1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
-- `probe/r2/probes3/event-pipearg-dec0` `<p (a)=\"a \u007c p&#58;1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
-- `probe/r2/probes3/event-pipearg-hex0` `<p (a)=\"a \u007c p&#x3a;1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
-- `probe/r2/probes3/event-pipearg-junk0` `<p (a)=\"a \u007c p&#58a;1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
-- `probe/r2/probes3/event-pipearg-raw` `<p (a)=\"a \u007c p:1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
-- `probe/r2/probes3/event-pipearg-zero0` `<p (a)=\"a \u007c p&#0058;1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
+- `matrix/contexts/action-extra-10` `<p (click)=\"flag && x \u007c fn: /[\\\u0060]/\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 13 in [flag && x \u007c fn: /[\\\u0060]/] in template.html@0:12`
+- `matrix/expressions-and-markup/expression-266` `<p (click)=\"a \u007c f: /'/\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c f: /'/] in template.html@0:12`
+- `probes/reference-tokens/event-pipe-all` `<p (a)=\"a &vert; p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
+- `probes/reference-tokens/event-pipe-dec0` `<p (a)=\"a &#124; p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
+- `probes/reference-tokens/event-pipe-hex0` `<p (a)=\"a &#x7c; p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
+- `probes/reference-tokens/event-pipe-junk0` `<p (a)=\"a &#124a; p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
+- `probes/reference-tokens/event-pipe-raw` `<p (a)=\"a \u007c p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
+- `probes/reference-tokens/event-pipe-zero0` `<p (a)=\"a &#00124; p\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p] in template.html@0:8`
+- `probes/reference-tokens/event-pipearg-all` `<p (a)=\"a \u007c p&colon;1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
+- `probes/reference-tokens/event-pipearg-dec0` `<p (a)=\"a \u007c p&#58;1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
+- `probes/reference-tokens/event-pipearg-hex0` `<p (a)=\"a \u007c p&#x3a;1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
+- `probes/reference-tokens/event-pipearg-junk0` `<p (a)=\"a \u007c p&#58a;1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
+- `probes/reference-tokens/event-pipearg-raw` `<p (a)=\"a \u007c p:1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
+- `probes/reference-tokens/event-pipearg-zero0` `<p (a)=\"a \u007c p&#0058;1\"></p>` `Parser Error: Cannot have a pipe in an action expression at column 5 in [a \u007c p:1] in template.html@0:8`
 
 ### Only void, custom and foreign elements can be self closed “…” (19)
 
@@ -2620,48 +2620,48 @@ A cause is Angular's first error message without its names, numbers and source t
 - `corpus/arrow-functions/06` `<div [items]=\"list.filter(x => x.visible)\"/>\n` `Only void, custom and foreign elements can be self closed \"div\"`
 - `corpus/arrow-functions/07` `<div (click)=\"items.sort((a, b) => a - b)\"/>\n` `Only void, custom and foreign elements can be self closed \"div\"`
 - `harness/defer-placeholder` `@defer {} @placeholder (minimum 1s) {<b/>} @loading (after 1s; minimum 2s) {} @error {}\n` `Only void, custom and foreign elements can be self closed \"b\"`
-- `matrix/sol-r4/implied-012` `<p><div/>two` `Only void, custom and foreign elements can be self closed \"div\"`
-- `matrix/sol-r4/misc-015` `<span =/>x<br><b>x</b>` `Only void, custom and foreign elements can be self closed \"span\"`
-- `probe/r11/text-cases20/8` `<p [x]=\"a\" />` `Only void, custom and foreign elements can be self closed \"p\"`
-- `probe/r2/probes3/unq-regex-dec0` `<p [a]=&#47;ab/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
-- `probe/r2/probes3/unq-regex-hex0` `<p [a]=&#x2f;ab/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
-- `probe/r2/probes3/unq-regex-junk0` `<p [a]=&#47a;ab/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
-- `probe/r2/probes3/unq-regex-name0` `<p [a]=&sol;ab/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
-- `probe/r2/probes3/unq-regex-zero0` `<p [a]=&#0047;ab/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
-- `probe/r2/probes3/unq-regexafter-dec0` `<p [a]=a+&#47;b/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
-- `probe/r2/probes3/unq-regexafter-hex0` `<p [a]=a+&#x2f;b/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
-- `probe/r2/probes3/unq-regexafter-junk0` `<p [a]=a+&#47a;b/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
-- `probe/r2/probes3/unq-regexafter-name0` `<p [a]=a+&sol;b/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
-- `probe/r2/probes3/unq-regexafter-zero0` `<p [a]=a+&#0047;b/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
+- `matrix/contexts/implied-012` `<p><div/>two` `Only void, custom and foreign elements can be self closed \"div\"`
+- `matrix/contexts/misc-015` `<span =/>x<br><b>x</b>` `Only void, custom and foreign elements can be self closed \"span\"`
+- `probes/reference-tokens/unq-regex-dec0` `<p [a]=&#47;ab/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
+- `probes/reference-tokens/unq-regex-hex0` `<p [a]=&#x2f;ab/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
+- `probes/reference-tokens/unq-regex-junk0` `<p [a]=&#47a;ab/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
+- `probes/reference-tokens/unq-regex-name0` `<p [a]=&sol;ab/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
+- `probes/reference-tokens/unq-regex-zero0` `<p [a]=&#0047;ab/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
+- `probes/reference-tokens/unq-regexafter-dec0` `<p [a]=a+&#47;b/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
+- `probes/reference-tokens/unq-regexafter-hex0` `<p [a]=a+&#x2f;b/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
+- `probes/reference-tokens/unq-regexafter-junk0` `<p [a]=a+&#47a;b/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
+- `probes/reference-tokens/unq-regexafter-name0` `<p [a]=a+&sol;b/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
+- `probes/reference-tokens/unq-regexafter-zero0` `<p [a]=a+&#0047;b/></p>` `Only void, custom and foreign elements can be self closed \"p\"`
+- `probes/stray-closers/8` `<p [x]=\"a\" />` `Only void, custom and foreign elements can be self closed \"p\"`
 
 ### Unexpected closing block. The block may have been closed earlier. Did you forget to close the <…> element? If you meant to write the `}` character, you should u (14)
 
 - `ng/ml_parser/html_parser_spec/0099` `@defer {<strong>hello}` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <strong> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
-- `matrix/sol-r4/blocks-037` `<svg>@if (a) {<p>first}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
-- `matrix/sol-r4/blocks-038` `<svg>@if (a) {<li>{{x}}}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:li> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instea`
-- `matrix/sol-r4/blocks-039` `<svg>@if (a) {<img>{{x}}}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:img> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity inste`
-- `matrix/sol-r4/blocks-040` `<svg>@if (a) {<p>&#125;}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
-- `matrix/sol-r4/blocks-041` `<svg>@if (a) {<p>{{ {x: 1} }}}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
-- `matrix/sol-r4/blocks-042` `<svg>@if (a) {<p>{{ x //}} text}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
-- `matrix/sol-r4/blocks-043` `<svg>@if (a) {<p>&lbrace;{{ } a}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
-- `matrix/sol-r4/blocks-044` `<svg>@if (a) {<p><b>x</b>}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
-- `matrix/sol-r4/blocks-045` `<svg>@if (a) {<p>{n, plural, other {<li>{{x}}}}}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
-- `probe/r11/r8-text-ns-all/11` `<svg>@if (x) {<img><rect />}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:img> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity inste`
-- `probe/r11/text-probes-all/11` `@if(x){<ul><li>a<li>b}` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <li> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead.`
-- `probe/r11/text-probes-all/3` `@if(x){<div>one}` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <div> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead.`
-- `probe/r11/text-probes-all/4` `@if(x){<p><b>one}` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <b> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead.`
+- `matrix/contexts/blocks-037` `<svg>@if (a) {<p>first}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
+- `matrix/contexts/blocks-038` `<svg>@if (a) {<li>{{x}}}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:li> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instea`
+- `matrix/contexts/blocks-039` `<svg>@if (a) {<img>{{x}}}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:img> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity inste`
+- `matrix/contexts/blocks-040` `<svg>@if (a) {<p>&#125;}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
+- `matrix/contexts/blocks-041` `<svg>@if (a) {<p>{{ {x: 1} }}}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
+- `matrix/contexts/blocks-042` `<svg>@if (a) {<p>{{ x //}} text}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
+- `matrix/contexts/blocks-043` `<svg>@if (a) {<p>&lbrace;{{ } a}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
+- `matrix/contexts/blocks-044` `<svg>@if (a) {<p><b>x</b>}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
+- `matrix/contexts/blocks-045` `<svg>@if (a) {<p>{n, plural, other {<li>{{x}}}}}@else {<p>second}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:p> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead`
+- `probes/foreign-content/11` `<svg>@if (x) {<img><rect />}</svg>` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <:svg:img> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity inste`
+- `probes/implied-end-tags/11` `@if(x){<ul><li>a<li>b}` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <li> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead.`
+- `probes/implied-end-tags/3` `@if(x){<div>one}` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <div> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead.`
+- `probes/implied-end-tags/4` `@if(x){<p><b>one}` `Unexpected closing block. The block may have been closed earlier. Did you forget to close the <b> element? If you meant to write the \u0060}\u0060 character, you should use the \"&#125;\" HTML entity instead.`
 
 ### Parser Error: Missing closing parentheses at column N in […] in template.html (9)
 
-- `probe/r2/probes3/attr-arrowp-junk0` `<p title=\"{{ (a, b) &#61a;> a }}\"></p>` `Parser Error: Missing closing parentheses at column 4 in [ (a, b) &#61a;> a ] in template.html@0:10`
-- `probe/r2/probes3/attr-arrowp-junk1` `<p title=\"{{ (a, b) =&#62a; a }}\"></p>` `Parser Error: Missing closing parentheses at column 4 in [ (a, b) =&#62a; a ] in template.html@0:10`
-- `probe/r2/probes3/interp-arrowp-junk0` `<p>{{ (a, b) &#61a;> a }}</p>` `Parser Error: Missing closing parentheses at column 4 in [ (a, b) &#61a;> a ] in template.html@0:3`
-- `probe/r2/probes3/interp-arrowp-junk1` `<p>{{ (a, b) =&#62a; a }}</p>` `Parser Error: Missing closing parentheses at column 4 in [ (a, b) =&#62a; a ] in template.html@0:3`
-- `probe/r2/probes3/unq-arrowp-dec0` `<p [a]=(a,b)&#61;>a></p>` `Parser Error: Missing closing parentheses at column 3 in [(a,b)=] in template.html@0:7`
-- `probe/r2/probes3/unq-arrowp-hex0` `<p [a]=(a,b)&#x3d;>a></p>` `Parser Error: Missing closing parentheses at column 3 in [(a,b)=] in template.html@0:7`
-- `probe/r2/probes3/unq-arrowp-junk0` `<p [a]=(a,b)&#61a;>a></p>` `Parser Error: Missing closing parentheses at column 3 in [(a,b)=] in template.html@0:7`
-- `probe/r2/probes3/unq-arrowp-name0` `<p [a]=(a,b)&equals;>a></p>` `Parser Error: Missing closing parentheses at column 3 in [(a,b)=] in template.html@0:7`
-- `probe/r2/probes3/unq-arrowp-zero0` `<p [a]=(a,b)&#0061;>a></p>` `Parser Error: Missing closing parentheses at column 3 in [(a,b)=] in template.html@0:7`
+- `probes/reference-tokens/attr-arrowp-junk0` `<p title=\"{{ (a, b) &#61a;> a }}\"></p>` `Parser Error: Missing closing parentheses at column 4 in [ (a, b) &#61a;> a ] in template.html@0:10`
+- `probes/reference-tokens/attr-arrowp-junk1` `<p title=\"{{ (a, b) =&#62a; a }}\"></p>` `Parser Error: Missing closing parentheses at column 4 in [ (a, b) =&#62a; a ] in template.html@0:10`
+- `probes/reference-tokens/interp-arrowp-junk0` `<p>{{ (a, b) &#61a;> a }}</p>` `Parser Error: Missing closing parentheses at column 4 in [ (a, b) &#61a;> a ] in template.html@0:3`
+- `probes/reference-tokens/interp-arrowp-junk1` `<p>{{ (a, b) =&#62a; a }}</p>` `Parser Error: Missing closing parentheses at column 4 in [ (a, b) =&#62a; a ] in template.html@0:3`
+- `probes/reference-tokens/unq-arrowp-dec0` `<p [a]=(a,b)&#61;>a></p>` `Parser Error: Missing closing parentheses at column 3 in [(a,b)=] in template.html@0:7`
+- `probes/reference-tokens/unq-arrowp-hex0` `<p [a]=(a,b)&#x3d;>a></p>` `Parser Error: Missing closing parentheses at column 3 in [(a,b)=] in template.html@0:7`
+- `probes/reference-tokens/unq-arrowp-junk0` `<p [a]=(a,b)&#61a;>a></p>` `Parser Error: Missing closing parentheses at column 3 in [(a,b)=] in template.html@0:7`
+- `probes/reference-tokens/unq-arrowp-name0` `<p [a]=(a,b)&equals;>a></p>` `Parser Error: Missing closing parentheses at column 3 in [(a,b)=] in template.html@0:7`
+- `probes/reference-tokens/unq-arrowp-zero0` `<p [a]=(a,b)&#0061;>a></p>` `Parser Error: Missing closing parentheses at column 3 in [(a,b)=] in template.html@0:7`
 
 ### Parser Error: Unary operator used immediately before exponentiation expression. Parenthesis must be used to disambiguate operator precedence at column N in […]  (8)
 
@@ -2679,10 +2679,10 @@ A cause is Angular's first error message without its names, numbers and source t
 - `ng/expression_parser/lexer_spec/0051` `<div [x]=\"a;b;\"></div>` `Parser Error: Binding expression cannot contain chained expression at column 3 in [a;b;] in template.html@0:10`
 - `ng/expression_parser/parser_spec/0587` `<div [x]=\"1;2\"></div>` `Parser Error: Binding expression cannot contain chained expression at column 3 in [1;2] in template.html@0:10`
 - `ng/expression_parser/parser_spec/0671` `<div [x]=\"() => foo(); bar()\"></div>` `Parser Error: Binding expression cannot contain chained expression at column 14 in [() => foo(); bar()] in template.html@0:10`
-- `edit/attributes-r4/0014/before` `<b [x]=a;b></b>` `Parser Error: Binding expression cannot contain chained expression at column 3 in [a;b] in template.html@0:7`
+- `edit/unquoted-actions/0014/before` `<b [x]=a;b></b>` `Parser Error: Binding expression cannot contain chained expression at column 3 in [a;b] in template.html@0:7`
 - `harness/binding-chain` `<b [x]=\"a; b\"></b>\n` `Parser Error: Binding expression cannot contain chained expression at column 4 in [a; b] in template.html@0:8`
-- `probe/r2/probes3/attr-and-name1` `<p title=\"{{ a &&amp; b }}\"></p>` `Parser Error: Binding expression cannot contain chained expression at column 11 in [ a &&amp; b ] in template.html@0:10`
-- `probe/r2/probes3/interp-and-name1` `<p>{{ a &&amp; b }}</p>` `Parser Error: Binding expression cannot contain chained expression at column 11 in [ a &&amp; b ] in template.html@0:3`
+- `probes/reference-tokens/attr-and-name1` `<p title=\"{{ a &&amp; b }}\"></p>` `Parser Error: Binding expression cannot contain chained expression at column 11 in [ a &&amp; b ] in template.html@0:10`
+- `probes/reference-tokens/interp-and-name1` `<p>{{ a &&amp; b }}</p>` `Parser Error: Binding expression cannot contain chained expression at column 11 in [ a &&amp; b ] in template.html@0:3`
 
 ### @for loop item name cannot be one of $index, $first, $last, $even, $odd, $count. (6)
 
@@ -2706,16 +2706,16 @@ A cause is Angular's first error message without its names, numbers and source t
 - `ng/ml_parser/html_parser_spec/0055` `<div :onclick=\"alert(1)\" :[onclick]=\"alert(1)\" :href=\"javascript:alert(1)\"></div>` `Invalid attribute name ':onclick'. Attribute names cannot start with a colon.`
 - `ng/ml_parser/lexer_spec/0143` `<t :a ::b :[c]>` `Invalid attribute name ':a'. Attribute names cannot start with a colon.`
 - `ng/render3/r3_template_transform_spec/0026` `<div :xlink:href=\"val\" :onclick=\"handler\"></div>` `Invalid attribute name ':xlink:href'. Attribute names cannot start with a colon.`
-- `edit/round-7-attributes/0003/before` `<svg bind-attr.xlink :href=\"u\"></svg>` `Invalid attribute name ':href'. Attribute names cannot start with a colon.`
-- `probe/r2/probes/unq-colon-ce-0` `<p [a]=a?b\u000e:c></p>` `Invalid attribute name ':c'. Attribute names cannot start with a colon.`
+- `edit/binding-names-and-switch/0003/before` `<svg bind-attr.xlink :href=\"u\"></svg>` `Invalid attribute name ':href'. Attribute names cannot start with a colon.`
+- `probes/closers-after-references/unq-colon-ce-0` `<p [a]=a?b\u000e:c></p>` `Invalid attribute name ':c'. Attribute names cannot start with a colon.`
 
 ### Unclosed block “…” (5)
 
-- `matrix/neon-cases/ns-html-icu-unclosed-if` `{a, plural, other {@if (x) {<div>hi}}}` `Unclosed block \"if\"`
-- `matrix/neon-cases3/extra-icu-block-inside` `{a, plural, other {@if (x) {<p>hi}}}` `Unclosed block \"if\"`
-- `matrix/neon-top/extra-icu-block-div` `<div>{n, plural, other {@if (x) {<p>a}}}</div>` `Unclosed block \"if\"`
-- `matrix/sol-r4/nest-icu-006` `<p>{n, plural, other {<p>@if(a){<p>x}}}</p>` `Unclosed block \"if\"`
-- `matrix/sol-r4/r3-icu-siblings-block` `<svg>{count, plural, other {@if (a) {<img><rect />}}}<circle /></svg>` `Unclosed block \"if\"`
+- `matrix/reference-decoding/ns-html-icu-unclosed-if` `{a, plural, other {@if (x) {<div>hi}}}` `Unclosed block \"if\"`
+- `matrix/reference-decoding-3/extra-icu-block-inside` `{a, plural, other {@if (x) {<p>hi}}}` `Unclosed block \"if\"`
+- `matrix/reference-decoding-extra/extra-icu-block-div` `<div>{n, plural, other {@if (x) {<p>a}}}</div>` `Unclosed block \"if\"`
+- `matrix/contexts/nest-icu-006` `<p>{n, plural, other {<p>@if(a){<p>x}}}</p>` `Unclosed block \"if\"`
+- `matrix/contexts/icu-siblings-block` `<svg>{count, plural, other {@if (a) {<img><rect />}}}<circle /></svg>` `Unclosed block \"if\"`
 
 ### “…” trigger can only have zero or one parameters (4)
 
@@ -2734,13 +2734,13 @@ A cause is Angular's first error message without its names, numbers and source t
 
 - `ng/render3/r3_template_transform_spec/0170` `@defer {hello} @error (foo) {hi}` `@error block cannot have parameters`
 - `harness/defer-error-param` `@defer {} @error (when x) {}\n` `@error block cannot have parameters`
-- `probe/r2/probes2/other-10` `@defer {} @error (when e // c) {}` `@error block cannot have parameters`
+- `probes/block-parameter-comments/other-10` `@defer {} @error (when e // c) {}` `@error block cannot have parameters`
 
 ### A @case block with no body cannot be followed by a @default block with “…” parameter (3)
 
 - `ng/render3/r3_template_transform_spec/0233` `\n          @switch (cond) {\n            @case (foo)\n            @default never;\n          }\n        ` `A @case block with no body cannot be followed by a @default block with \"never\" parameter`
-- `matrix/sol-r4/rules-corner-005` `@switch(x){@case(a) @default never;}` `A @case block with no body cannot be followed by a @default block with \"never\" parameter`
-- `matrix/sol-r4/rules-corner-006` `@switch(x){@case(a) @default never (x // c\n);}` `A @case block with no body cannot be followed by a @default block with \"never\" parameter`
+- `matrix/contexts/rules-corner-005` `@switch(x){@case(a) @default never;}` `A @case block with no body cannot be followed by a @default block with \"never\" parameter`
+- `matrix/contexts/rules-corner-006` `@switch(x){@case(a) @default never (x // c\n);}` `A @case block with no body cannot be followed by a @default block with \"never\" parameter`
 
 ### Cannot mark an element as translatable inside of a translatable section. Please remove the nested iNn marker. (3)
 
@@ -2843,13 +2843,13 @@ A cause is Angular's first error message without its names, numbers and source t
 
 ### Parser Error: Conditional expression a?b requires all N expressions at the end of the expression […] in template.html (2)
 
-- `probe/r2/probes/unq-colon-ce-1` `<p [a]=a?b\u000e&#58;c></p>` `Parser Error: Conditional expression a?b requires all 3 expressions at the end of the expression [a?b] in template.html@0:7`
-- `probe/r2/probes/unq-colon-ce-2` `<p [a]=a?b\u000e&colon;c></p>` `Parser Error: Conditional expression a?b requires all 3 expressions at the end of the expression [a?b] in template.html@0:7`
+- `probes/closers-after-references/unq-colon-ce-1` `<p [a]=a?b\u000e&#58;c></p>` `Parser Error: Conditional expression a?b requires all 3 expressions at the end of the expression [a?b] in template.html@0:7`
+- `probes/closers-after-references/unq-colon-ce-2` `<p [a]=a?b\u000e&colon;c></p>` `Parser Error: Conditional expression a?b requires all 3 expressions at the end of the expression [a?b] in template.html@0:7`
 
 ### Parser Error: Private identifiers are not supported. Unexpected private identifier: … (2)
 
-- `probe/r2/probes3/attr-and-hex1` `<p title=\"{{ a &&#x26; b }}\"></p>` `Parser Error: Private identifiers are not supported. Unexpected private identifier: #x26 at column 6 in [ a &&#x26; b ] in template.html@0:10`
-- `probe/r2/probes3/interp-and-hex1` `<p>{{ a &&#x26; b }}</p>` `Parser Error: Private identifiers are not supported. Unexpected private identifier: #x26 at column 6 in [ a &&#x26; b ] in template.html@0:3`
+- `probes/reference-tokens/attr-and-hex1` `<p title=\"{{ a &&#x26; b }}\"></p>` `Parser Error: Private identifiers are not supported. Unexpected private identifier: #x26 at column 6 in [ a &&#x26; b ] in template.html@0:10`
+- `probes/reference-tokens/interp-and-hex1` `<p>{{ a &&#x26; b }}</p>` `Parser Error: Private identifiers are not supported. Unexpected private identifier: #x26 at column 6 in [ a &&#x26; b ] in template.html@0:3`
 
 ### Parser Error: The ‘…’ operator cannot be used in the assignment at the end of the expression […]++] in template.html (2)
 
@@ -2938,7 +2938,7 @@ A cause is Angular's first error message without its names, numbers and source t
 
 ### Parser Error: Missing closing parentheses at the end of the expression […] in template.html (1)
 
-- `probe/r2/probes3/icu-arrowp-raw` `{(a, b) => a, plural, =0 {x}}` `Parser Error: Missing closing parentheses at the end of the expression [(a] in template.html@0:1`
+- `probes/reference-tokens/icu-arrowp-raw` `{(a, b) => a, plural, =0 {x}}` `Parser Error: Missing closing parentheses at the end of the expression [(a] in template.html@0:1`
 
 ### Parser Error: The expression cannot be used in the assignment at column N in […] in template.html (1)
 

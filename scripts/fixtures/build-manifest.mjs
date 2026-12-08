@@ -59,7 +59,8 @@ const readers = {
 		}
 	},
 	*edits(file) {
-		for (const { id, origin, template, start, end, insert } of readJsonl(file)) {
+		for (const { id, template, start, end, insert } of readJsonl(file)) {
+			const origin = `${originOf(file)}#${id}`;
 			yield { set: "edit", id: `${id}/before`, source: "edit", origin, template };
 			yield { set: "edit", id: `${id}/after`, source: "edit", origin, template: template.slice(0, start) + insert + template.slice(end) };
 		}

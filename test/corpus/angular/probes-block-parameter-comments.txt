@@ -1,5 +1,5 @@
 ===
-probe/r2/probes2/for-0180
+probes/block-parameter-comments/for-0180
 :error
 ===
 @for (i of a; let x = $index; // c3; track i) {x}
@@ -7,7 +7,7 @@ probe/r2/probes2/for-0180
 
 
 ===
-probe/r2/probes2/other-02
+probes/block-parameter-comments/other-02
 :error
 ===
 @if (a; as b // c) {}
@@ -15,7 +15,7 @@ probe/r2/probes2/other-02
 
 
 ===
-probe/r2/probes2/other-04
+probes/block-parameter-comments/other-04
 :cst
 ===
 @switch (a // c) { @case (1 // d) {} @default never (// e) ; }
@@ -54,7 +54,7 @@ probe/r2/probes2/other-04
 0:61 - 0:62         "}"
 
 ===
-probe/r2/probes2/other-09
+probes/block-parameter-comments/other-09
 :cst
 ===
 @defer (prefetch when a // c; on idle) {}
@@ -82,7 +82,7 @@ probe/r2/probes2/other-09
 0:40 - 0:41         "}"
 
 ===
-probe/r2/probes2/other-13
+probes/block-parameter-comments/other-13
 :error
 ===
 @defer {} @error (// c) {}

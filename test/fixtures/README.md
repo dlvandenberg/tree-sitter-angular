@@ -57,7 +57,7 @@ node scripts/fixtures/build-corpus.mjs
 ```json
 {"id": "harness/args-conditional-pipe",
  "source": "harness",
- "origin": "scratch/perf-neon/inputs/harness/args-conditional-pipe.html",
+ "origin": "harness/args-conditional-pipe",
  "constructs": ["context/interpolation", "expr/call", "expr/conditional", "expr/identifier",
                 "expr/parenthesized", "expr/pipe", "interpolation/text"],
  "template": "{{ f(a ? (b | p) : c) }}\n",
@@ -68,7 +68,7 @@ node scripts/fixtures/build-corpus.mjs
 |---|---|
 | `id` | Stable and unique: `<source prefix>/<file or set>/<index or name>`. |
 | `source` | One of `angular-spec`, `corpus`, `harness`, `shape`, `probe`, `matrix`, `extension`, `edit`. |
-| `origin` | Where the template came from: a path in this repository or in the extension's, a path in the Angular repository with its line, or the file a probe was first written to, outside any repository. |
+| `origin` | Where the template came from: a path in this repository or in the extension's, or a path in the Angular repository with its line. A template written for this set has the name it was collected under, which is its id unless another template with the same text came first. |
 | `also` | The other origins that gave the same text. |
 | `constructs` | The Angular and HTML constructs in the template. `coverage.md` lists every tag. |
 | `template` | The exact text. JSON escapes NUL and the other control characters. |
@@ -80,8 +80,7 @@ Each distinct text has one line. A set is one file, and a template stays in the 
 ## An edit
 
 ```json
-{"id": "edit/r3x-edits2/0001",
- "origin": "scratch/r11i-edit-tools/r3x-edits2.mjs#1",
+{"id": "edit/expressions/0001",
  "template": "{{ tag`a ${b}` }}",
  "start": 3, "end": 6, "insert": "f()"}
 ```
@@ -96,7 +95,3 @@ The edit replaces the text from `start` to `end` with `insert`. Both are indexes
 - Angular rejects it and the tree has an error: an `:error` test.
 
 It picks a small set that still shows every (parent type, field, child type) edge, every unnamed token type and every construct tag of the full set. `coverage.md` gives the counts.
-
-## Probe collectors
-
-`scripts/fixtures/probes/all.py` and `matrices.py` collected the `probe/r11` and `matrix` templates from the files they were first written to. Those files are outside this repository, and the templates are already in `templates/`. The scripts stay as the record of how each list was read.

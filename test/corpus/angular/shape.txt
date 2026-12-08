@@ -1,4 +1,30 @@
 ===
+shape/animation-at-empty
+:cst
+===
+<div @fade=""></div>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:20     element
+0:0  - 0:14       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:13         attribute
+0:5  - 0:13           animation_binding
+0:5  - 0:6              "@"
+0:6  - 0:10             binding_name
+0:6  - 0:10               identifier `fade`
+0:10 - 0:11             "="
+0:11 - 0:13             "\"\""
+0:13 - 0:14         ">"
+0:14 - 0:20       end_tag
+0:14 - 0:16         "</"
+0:16 - 0:19         tag_name `div`
+0:19 - 0:20         ">"
+
+===
 shape/canonical-bind-animation
 :cst
 ===
@@ -28,63 +54,41 @@ shape/canonical-bind-animation
 0:18 - 0:19         ">"
 
 ===
-shape/r3-animation-at-empty
+shape/canonical-class-then-attribute
 :cst
 ===
-<div @fade=""></div>
+<div bind-class.a b="x"></div>
 
 ---
 
 0:0  - 1:0    document
-0:0  - 0:20     element
-0:0  - 0:14       start_tag
+0:0  - 0:30     element
+0:0  - 0:24       start_tag
 0:0  - 0:1          "<"
 0:1  - 0:4          tag_name `div`
-0:5  - 0:13         attribute
-0:5  - 0:13           animation_binding
-0:5  - 0:6              "@"
-0:6  - 0:10             binding_name
-0:6  - 0:10               identifier `fade`
-0:10 - 0:11             "="
-0:11 - 0:13             "\"\""
-0:13 - 0:14         ">"
-0:14 - 0:20       end_tag
-0:14 - 0:16         "</"
-0:16 - 0:19         tag_name `div`
-0:19 - 0:20         ">"
+0:5  - 0:17         attribute
+0:5  - 0:17           property_binding
+0:5  - 0:10             "bind-"
+0:10 - 0:17             class_binding
+0:10 - 0:15               identifier `class`
+0:15 - 0:16               "."
+0:15 - 0:16                 "."
+0:16 - 0:17               class_name `a`
+0:18 - 0:23         attribute
+0:18 - 0:19           attribute_name `b`
+0:19 - 0:20           "="
+0:20 - 0:23           quoted_attribute_value
+0:20 - 0:21             "\""
+0:21 - 0:22             attribute_value `x`
+0:22 - 0:23             "\""
+0:23 - 0:24         ">"
+0:24 - 0:30       end_tag
+0:24 - 0:26         "</"
+0:26 - 0:29         tag_name `div`
+0:29 - 0:30         ">"
 
 ===
-shape/r3-unquoted-bare-key
-:cst
-===
-<b *ngFor=x,y></b>
-
----
-
-0:0  - 1:0    document
-0:0  - 0:18     element
-0:0  - 0:14       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `b`
-0:3  - 0:13         attribute
-0:3  - 0:13           structural_directive
-0:3  - 0:4              "*"
-0:4  - 0:9              identifier `ngFor`
-0:9  - 0:10             "="
-0:10 - 0:13             structural_expression
-0:10 - 0:11               expression
-0:10 - 0:11                 identifier `x`
-0:11 - 0:12               ","
-0:12 - 0:13               structural_assignment
-0:12 - 0:13                 name: identifier `y`
-0:13 - 0:14         ">"
-0:14 - 0:18       end_tag
-0:14 - 0:16         "</"
-0:16 - 0:17         tag_name `b`
-0:17 - 0:18         ">"
-
-===
-shape/r3x-micro-let-string-parts
+shape/micro-let-string-parts
 :cst
 ===
 <div *dir="let 'a'-'b' = c"></div>
@@ -122,36 +126,32 @@ shape/r3x-micro-let-string-parts
 0:33 - 0:34         ">"
 
 ===
-shape/r7a-canonical-class-then-attribute
+shape/unquoted-bare-key
 :cst
 ===
-<div bind-class.a b="x"></div>
+<b *ngFor=x,y></b>
 
 ---
 
 0:0  - 1:0    document
-0:0  - 0:30     element
-0:0  - 0:24       start_tag
+0:0  - 0:18     element
+0:0  - 0:14       start_tag
 0:0  - 0:1          "<"
-0:1  - 0:4          tag_name `div`
-0:5  - 0:17         attribute
-0:5  - 0:17           property_binding
-0:5  - 0:10             "bind-"
-0:10 - 0:17             class_binding
-0:10 - 0:15               identifier `class`
-0:15 - 0:16               "."
-0:15 - 0:16                 "."
-0:16 - 0:17               class_name `a`
-0:18 - 0:23         attribute
-0:18 - 0:19           attribute_name `b`
-0:19 - 0:20           "="
-0:20 - 0:23           quoted_attribute_value
-0:20 - 0:21             "\""
-0:21 - 0:22             attribute_value `x`
-0:22 - 0:23             "\""
-0:23 - 0:24         ">"
-0:24 - 0:30       end_tag
-0:24 - 0:26         "</"
-0:26 - 0:29         tag_name `div`
-0:29 - 0:30         ">"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:13         attribute
+0:3  - 0:13           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:9              identifier `ngFor`
+0:9  - 0:10             "="
+0:10 - 0:13             structural_expression
+0:10 - 0:11               expression
+0:10 - 0:11                 identifier `x`
+0:11 - 0:12               ","
+0:12 - 0:13               structural_assignment
+0:12 - 0:13                 name: identifier `y`
+0:13 - 0:14         ">"
+0:14 - 0:18       end_tag
+0:14 - 0:16         "</"
+0:16 - 0:17         tag_name `b`
+0:17 - 0:18         ">"
 
