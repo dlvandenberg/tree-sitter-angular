@@ -500,6 +500,8 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
 
   bool decode = in_decoded_expr(scanner);
   bool had_ws_prefix = false;
+  bool refs_only = false;
+  bool unquoted_end = valid_symbols[EXPR_END] && scanner->attr_mode == ATTR_UNQUOTED;
   bool first_is_ref = false;
   int32_t first = END_OF_TEXT;
   bool raw_quote_start = false;
@@ -519,6 +521,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
         Reference ref = read_reference(lexer, false);
         if (ref.terminated && ref.character == WHITESPACE_REFERENCE) {
           had_ws_prefix = true;
+          refs_only = true;
           lexer->mark_end(lexer);
         } else if (ref.terminated && ref.character != OTHER_CHARACTER) {
           first = unwrap_ref_char(ref.character);
@@ -538,7 +541,13 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
           break;
         }
         int32_t la = lexer->lookahead;
+        // After references alone, an unquoted value ends before whitespace as written.
+        if (refs_only && unquoted_end && is_unquoted_value_end(la)) {
+          first = la;
+          break;
+        }
         if ((la >= 0 && la <= ' ') || la == 0xA0) {
+          refs_only = false;
           advance(lexer);
           lexer->mark_end(lexer);
           continue;
@@ -580,8 +589,8 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
   }
 
   // Step 2a: Check unquoted value end after whitespace references (raw delimiter wins over operators!).
-  if (had_ws_prefix && valid_symbols[EXPR_END] && scanner->attr_mode == ATTR_UNQUOTED &&
-      !first_is_ref && (first == END_OF_TEXT || is_unquoted_value_end(first))) {
+  if (had_ws_prefix && unquoted_end && !first_is_ref &&
+      (first == END_OF_TEXT || is_unquoted_value_end(first))) {
     scanner->attr_mode = ATTR_NONE;
     lexer->result_symbol = EXPR_END;
     return true;
