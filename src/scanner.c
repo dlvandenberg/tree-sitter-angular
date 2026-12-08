@@ -119,6 +119,7 @@ enum TokenType {
   CANONICAL_CLASS_NAME,
   CANONICAL_DOT,
   CANONICAL_COLON,
+  INVALID_EXPRESSION_CHARACTER,
 };
 
 #define EXPR_TOKEN_FIRST EXPR_EQ2
@@ -2112,6 +2113,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   // Unified expression token scanner (handles both raw and decoded expressions).
   if (!valid_symbols[RAW_TEXT] && !valid_symbols[TEXT_RUN] && !valid_symbols[START_TAG_NAME] &&
       !valid_symbols[END_TAG_NAME] && !valid_symbols[SELF_CLOSING_TAG_DELIMITER] &&
+      !(lexer->lookahead == '@' && valid_symbols[CONTROL_FLOW_START]) &&
       (any_expr_token_valid(valid_symbols) ||
        (in_decoded_expr(scanner) && valid_symbols[RAW_EXPRESSION_SPACE]))) {
     bool ok = scan_expression_token(scanner, lexer, pending, after_whitespace, valid_symbols);

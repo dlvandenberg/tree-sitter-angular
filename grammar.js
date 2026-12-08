@@ -16,19 +16,19 @@ const LBRACE = ($) => alias($._expr_lbrace, '{');
 // Closing/separator delimiters stay internal so LR(1) states across expression contexts merge;
 // expressions accept their single-character reference forms, while raw block/let/ICU headers use
 // plain literals directly.
-const RPAREN_TOK = token(/\)|&#0*41([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*29;|&rpar;/);
-const RBRACK_TOK = token(/\]|&#0*93([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*5[dD];|&(rbrack|rsqb);/);
-const RBRACE_TOK = token(/\}|&#0*125([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*7[dD];|&(rbrace|rcub);/);
-const COMMA_TOK = token(/,|&#0*44([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*2[cC];|&comma;/);
-const COLON_WS_REF =
+const WS_REF =
   '&#0*(0|1|2|3|4|5|6|7|8|9|10|11|12|13|14|15|16|17|18|19|20|21|22|23|24|25|26|27|28|29|30|31|32|160)([a-fA-F][0-9a-fA-F]*)?;|' +
   '&#[xX]0*(0|1|2|3|4|5|6|7|8|9|[aA]|[bB]|[cC]|[dD]|[eE]|[fF]|1[0-9a-fA-F]|20|[aA]0);|' +
   '&(Tab|NewLine|NonBreakingSpace|nbsp);';
-const COLON_WS_PREFIX = `(${COLON_WS_REF}|[\\x00-\\x08])([\\x00-\\x20\\xA0]|${COLON_WS_REF})*`;
-const COLON_TOK = token(
-  new RegExp(`(${COLON_WS_PREFIX})?(:|&#0*58([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*3[aA];|&colon;)`),
-);
-const SEMI_TOK = token(/;|&#0*59([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*3[bB];|&semi;/);
+const WS_PREFIX = `(${WS_REF}|[\\x00-\\x08])([\\x00-\\x20\\xA0]|${WS_REF})*`;
+// A closer after whitespace that references or U+0000 to U+0008 write, which is part of the token.
+const closer = (spellings) => token(new RegExp(`(${WS_PREFIX})?(${spellings.source})`));
+const RPAREN_TOK = closer(/\)|&#0*41([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*29;|&rpar;/);
+const RBRACK_TOK = closer(/\]|&#0*93([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*5[dD];|&(rbrack|rsqb);/);
+const RBRACE_TOK = closer(/\}|&#0*125([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*7[dD];|&(rbrace|rcub);/);
+const COMMA_TOK = closer(/,|&#0*44([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*2[cC];|&comma;/);
+const COLON_TOK = closer(/:|&#0*58([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*3[aA];|&colon;/);
+const SEMI_TOK = closer(/;|&#0*59([a-fA-F][0-9a-fA-F]*)?;|&#[xX]0*3[bB];|&semi;/);
 const RPAREN = () => alias(RPAREN_TOK, ')');
 const RBRACK = () => alias(RBRACK_TOK, ']');
 const RBRACE = () => alias(RBRACE_TOK, '}');
@@ -193,6 +193,8 @@ module.exports = grammar(HTML, {
       $._canonical_class_name,
       $._canonical_dot_token,
       $._canonical_colon_token,
+      // No rule takes this token, so it is an error wherever the scanner returns it.
+      $._invalid_expression_character,
     ]),
 
   rules: {

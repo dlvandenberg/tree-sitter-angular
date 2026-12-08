@@ -877,10 +877,19 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
 
 fallback_ws:
   if (had_ws_prefix && valid_symbols[RAW_EXPRESSION_SPACE] &&
-      (first == ')' || first == ']' || first == '}' || first == ',' ||
-       first == ';' || first == '"' || first == '\'' || first == END_OF_TEXT)) {
-    // mark_end was set at the end of the whitespace prefix; extras skips it before internal delimiters.
+      (first == '"' || first == '\'' || first == END_OF_TEXT ||
+       (first == '}' && valid_symbols[EXPR_END]))) {
+    // The mark is at the end of the whitespace, which stays apart from the quote or the "}}" that
+    // ends the expression. Before any other closer it is part of that closer's token.
     lexer->result_symbol = RAW_EXPRESSION_SPACE;
+    return true;
+  }
+  // Where Angular reads the text as written, a '&' outside "&&" and U+0000 to U+0008 start no
+  // token. The closers' own tokens take references and those characters, for the values Angular
+  // decodes, so the scanner keeps them from reading these.
+  if (!decode && (first == '&' || (first >= 0 && first <= 8))) {
+    lexer->mark_end(lexer);
+    lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
     return true;
   }
   return false;
