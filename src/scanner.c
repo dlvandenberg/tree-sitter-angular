@@ -1845,7 +1845,9 @@ static char keyword_byte(int32_t c) { return c < 0x80 ? (char)c : 0; }
 // of its brackets is open (_consumeAttributeName in ml_parser/lexer.ts). The scanner reads a name
 // as a binding only when its closing bracket is its last character (scan_unbound_attribute_name),
 // so a part ends before a `]`, `)` or `)]` that the end of the name follows. A `]` that closes a `[`
-// of the same part is not that bracket. A part of a dotted name also ends before a `.` or `:`.
+// of the same part is not that bracket. A part of a dotted name also ends before a `.` or `:`, but
+// not while one of its brackets is open, so every part starts with none open: in `[a[.b] c]` the
+// name is `a[.b] c`.
 static unsigned scan_binding_name_part(TSLexer *lexer, bool dotted, char word[6]) {
   unsigned length = 0;
   int open_brackets = 0;
@@ -1853,7 +1855,7 @@ static unsigned scan_binding_name_part(TSLexer *lexer, bool dotted, char word[6]
   for (;;) {
     int32_t c = lexer->lookahead;
     if (lexer->eof(lexer) || c == 0 || c == '\r' || c == '\n' ||
-        (dotted && (c == '.' || c == ':'))) {
+        (dotted && open_brackets <= 0 && (c == '.' || c == ':'))) {
       return length;
     }
     advance(lexer);
