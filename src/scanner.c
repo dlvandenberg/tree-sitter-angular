@@ -2087,8 +2087,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     return true;
   }
 
-  if (in_escapable_raw_text(scanner, valid_symbols) &&
-      (!lexer->eof(lexer) || scanner->tags.size > 1)) {
+  if (in_escapable_raw_text(scanner, valid_symbols)) {
     return scan_escapable_raw_text(scanner, lexer, valid_symbols, false);
   }
 
