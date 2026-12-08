@@ -347,10 +347,26 @@ module.exports = grammar(HTML, {
         ),
       ),
 
+    // A case without a body shares the next case's body, so a case comes after it
+    // (_consumeBlockStart in lexer.ts).
     switch_body: ($) =>
-      seq('{', repeat(choice($.case_statement, $.default_statement)), '}'),
+      seq(
+        '{',
+        repeat(
+          seq(
+            repeat(
+              choice(
+                alias($._case_header, $.case_statement),
+                alias($._default_header, $.default_statement),
+              ),
+            ),
+            choice($.case_statement, $.default_statement),
+          ),
+        ),
+        '}',
+      ),
 
-    case_statement: ($) =>
+    _case_header: ($) =>
       seq(
         alias($._control_flow_start, '@'),
         alias('case', $.control_keyword),
@@ -360,16 +376,23 @@ module.exports = grammar(HTML, {
         optional(alias($._expression_comment, $.comment)),
         optional($._semis),
         ')',
-        optional(field('body', $.statement_block)),
       ),
 
-    default_statement: ($) =>
+    case_statement: ($) => seq($._case_header, field('body', $.statement_block)),
+
+    _default_header: ($) =>
       seq(
         alias($._control_flow_start, '@'),
         alias('default', $.control_keyword),
-        choice(
-          // A header without a body shares the next case's body (_consumeBlockStart in lexer.ts).
-          seq(optional(seq(LPAREN($), optional($._semis), ')')), optional(field('body', $.statement_block))),
+        optional(seq(LPAREN($), optional($._semis), ')')),
+      ),
+
+    default_statement: ($) =>
+      choice(
+        seq($._default_header, field('body', $.statement_block)),
+        seq(
+          alias($._control_flow_start, '@'),
+          alias('default', $.control_keyword),
           seq(
             alias('never', $.special_keyword),
             optional(
@@ -1349,17 +1372,15 @@ module.exports = grammar(HTML, {
 
     _timed_argument: ($) => seq($.number, $.unit),
 
-    // Only a trigger takes a duration, as in `on timer(100ms)` (createTimerTrigger in Angular).
-    _on_trigger: ($) => choice($._primitive, alias($._timed_call, $.call_expression)),
-    _timed_call: ($) =>
-      prec(
-        PREC.MEMBER,
-        seq(
-          field('function', $._primitive),
-          LPAREN($),
-          field('arguments', alias($._timed_argument, $.arguments)),
-          RPAREN($),
-        ),
+    // A trigger is a name, with parameters or without (OnTriggerParser.consumeTrigger in
+    // render3/r3_deferred_triggers.ts). Only a trigger takes a duration, as in `on timer(100ms)`.
+    _on_trigger: ($) => choice($.identifier, alias($._trigger_call, $.call_expression)),
+    _trigger_call: ($) =>
+      seq(
+        field('function', $.identifier),
+        LPAREN($),
+        optional(field('arguments', choice($.arguments, alias($._timed_argument, $.arguments)))),
+        RPAREN($),
       ),
 
     spread: ($) => seq(SPREAD($), $._any_expression),

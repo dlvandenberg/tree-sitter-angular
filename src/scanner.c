@@ -2234,10 +2234,16 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
       advance(lexer);
       lexer->mark_end(lexer);
       lexer->result_symbol = CONTROL_FLOW_START;
-      int kind = block_follows_kind(lexer);
-      if (kind != 0) {
-        scanner->attr_mode =
-            kind == 2 ? EXPR_RAW_LET : kind == 3 ? EXPR_RAW_NO_COMMENT : EXPR_RAW_BLOCK;
+      unsigned length;
+      int block = block_name_follows(lexer, &length);
+      if (block != NO_BLOCK) {
+        if (block_name_is_broken(lexer, block, length)) {
+          lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+          return true;
+        }
+        scanner->attr_mode = block == BLOCK_LET     ? EXPR_RAW_LET
+                             : block == BLOCK_ERROR ? EXPR_RAW_NO_COMMENT
+                                                    : EXPR_RAW_BLOCK;
         return true;
       }
       if (valid_symbols[TEXT_RUN] && !valid_symbols[RAW_TEXT]) {

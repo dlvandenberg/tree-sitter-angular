@@ -173,7 +173,7 @@
 {"id":"harness/icu","error":false,"sha256":"24d051d74244b92326c131a796554f2699a9e80b2fceadd923b5700cac43aeaa"}
 {"id":"harness/if-alias-valid","error":false,"sha256":"d0607276be8ea85006d4e3013869eae4076b9bc5023b55849000a132658aa21a"}
 {"id":"harness/if-as","error":false,"sha256":"2d28754e5f4bc7fd063ed3bfc9b3512b4307d4f1438ecde2fa2a08b7b77f2291"}
-{"id":"harness/if-else-newline","error":false,"sha256":"4737be895ec95aec73cbfac49b15b762ec1287ca8b809109316569db4e270355"}
+{"id":"harness/if-else-newline","error":true,"sha256":"efed84657ed2912fefd68653c2ddd2b9681c8254bc680f85fe5e76fb473ab750"}
 {"id":"harness/if-leading-sep","error":false,"sha256":"f5aec5e81d3a693307ae0db741963d287fb65d62f0e05ac8c92456194d971868"}
 {"id":"harness/if-no-word-space","error":false,"sha256":"fa1dabe6a370a79053d7b59e55aabcdb073923e2aed474d5a77cea507f448415"}
 {"id":"harness/if-orphan","error":false,"sha256":"971faa689fd859137772b794aedfb357e2ec1f7277af91b1c73c9fe0823da513"}
@@ -279,14 +279,14 @@
 {"id":"harness/struct-then-key","error":false,"sha256":"173ef48d46ba2c290b6d38d192ae1de6ad4e6ac8048c22a89e513819839132b1"}
 {"id":"harness/struct-then","error":false,"sha256":"a9d6b73a1949b123c9bfe39bea4b1b02f23b9fb8dc06cdb335996749524b5c68"}
 {"id":"harness/struct-wrong-delimiters","error":true,"sha256":"447bcb09a11e310b87262ed213957b1d67c76fd6147aff60740039e67a90ff38"}
-{"id":"harness/switch-bare-case","error":false,"sha256":"f130463c47d31bfc6390db7ddb4a5d4c4aa8159d10e0da14cb93f4b259d7e8ba"}
+{"id":"harness/switch-bare-case","error":true,"sha256":"80d4b5a4f9ce4b2e1d21ad7027aa2c2b5670886b0688b37c8a5d3d4583da4bd8"}
 {"id":"harness/switch-case-consecutive","error":false,"sha256":"5da0f7b3892df9c70fb081d0c4f61ba508f51ee9270ab033c468d38e462bccb0"}
 {"id":"harness/switch-case-duplicate-default","error":false,"sha256":"62c9041ad40753fae85d87043a4e870e5c1264603ca59f40e66b88f761f27bbc"}
 {"id":"harness/switch-case-pipe","error":false,"sha256":"278879482b707e3eb371b3a965beafe1ccbb3d1ed97d3f3fbc02e4fbf501ef6d"}
-{"id":"harness/switch-case-semicolon-invalid","error":true,"sha256":"023f6224b74439971a435bbe9a66bd8c74849a7301d7f469060365964d74773b"}
+{"id":"harness/switch-case-semicolon-invalid","error":true,"sha256":"9b932e6e66efba8cd5aeed7d59adffaf8612c4bcab499b580df395eadbd7824a"}
 {"id":"harness/switch-case-semicolon","error":true,"sha256":"713ac7734d27197a7b98fd49cbb27c0b234f9c346898f63db988f6dcb76466bf"}
 {"id":"harness/switch-comments","error":false,"sha256":"63d21576e4e6dc98861871ed9917916f29c51be0f028c7af5865f79215042a52"}
-{"id":"harness/switch-default-never-newline","error":false,"sha256":"5b2923500f7b568055e7ce948de13420268448b139df5471dc43c797a4fd3d40"}
+{"id":"harness/switch-default-never-newline","error":true,"sha256":"cb0e20f3e7b993d871b610b0ef1c5ebb4d069cb4a5c8ae2b0657515dbfe2f779"}
 {"id":"harness/switch-empty","error":false,"sha256":"a2bb50c9b72928b371b9df1f714cceeec08e0abd5d8f7967881e6e92b5261490"}
 {"id":"harness/switch-expr","error":false,"sha256":"f5ee5e118dd752929dfc60d034e172a22da280291e62036359ca97946bfde04b"}
 {"id":"harness/switch-long-original","error":true,"sha256":"8cddbda41a0dbecf665f69f9c1448e64699d936029bf8179fcb7a98f64192327"}

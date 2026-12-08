@@ -32,30 +32,63 @@ static bool is_name_end(int32_t c) {
 }
 
 // "@" and the name of a block or "@let" end text (_isBlockStart and _isLetStart compare a prefix).
-// Called after the "@".
-// Returns 0 if no block follows, 2 for "@let", 3 for "@error", 1 for any other block keyword.
-// Called after the "@".
-static int block_follows_kind(TSLexer *lexer) {
+// Called after the "@". Returns NO_BLOCK, or the block whose name the text starts with, and sets
+// `length` to the number of lowercase letters read.
+enum { NO_BLOCK, BLOCK_ELSE = 2, BLOCK_DEFAULT = 6, BLOCK_ERROR = 12, BLOCK_LET = 14 };
+
+static int block_name_follows(TSLexer *lexer, unsigned *length) {
   static const char *const names[] = {
       "if",    "else",        "for",     "switch",   "case",  "default", "empty",
       "defer", "placeholder", "loading", "boundary", "error", "content", "let",
   };
   char name[sizeof("placeholder") - 1];
-  unsigned length = 0;
-  while (length < sizeof(name) && lexer->lookahead >= 'a' && lexer->lookahead <= 'z') {
-    name[length++] = (char)lexer->lookahead;
+  *length = 0;
+  while (*length < sizeof(name) && lexer->lookahead >= 'a' && lexer->lookahead <= 'z') {
+    name[(*length)++] = (char)lexer->lookahead;
     consume(lexer);
   }
   for (unsigned i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
     size_t name_length = strlen(names[i]);
-    if (name_length <= length && strncmp(name, names[i], name_length) == 0) {
-      return i == 13 ? 2 : i == 11 ? 3 : 1;
+    if (name_length <= *length && strncmp(name, names[i], name_length) == 0) {
+      return (int)i + 1;
     }
   }
-  return 0;
+  return NO_BLOCK;
 }
 
-static bool block_follows(TSLexer *lexer) { return block_follows_kind(lexer) != 0; }
+// Whether the block's name, read by block_name_follows, makes no block: `@let` without whitespace
+// after it (_consumeLetDeclaration), or `else` and `if`, or `default` and `never`, on two lines,
+// which Angular joins into one name only on one line (ELSE_IF_PATTERN and DEFAULT_NEVER_PATTERN
+// in ml_parser/lexer.ts).
+static bool block_name_is_broken(TSLexer *lexer, int block, unsigned length) {
+  if (block == BLOCK_LET) {
+    return length != 3 || !((lexer->lookahead >= '\t' && lexer->lookahead <= ' ') || lexer->lookahead == 0xA0);
+  }
+  const char *second = block == BLOCK_ELSE && length == 4      ? "if"
+                       : block == BLOCK_DEFAULT && length == 7 ? "never"
+                                                               : NULL;
+  if (!second) {
+    return false;
+  }
+  bool new_line = false;
+  while ((lexer->lookahead >= '\t' && lexer->lookahead <= ' ') || lexer->lookahead == 0xA0) {
+    new_line = new_line || lexer->lookahead == '\n' || lexer->lookahead == '\r';
+    consume(lexer);
+  }
+  for (; new_line && *second; second++) {
+    if (lexer->lookahead != *second) {
+      return false;
+    }
+    consume(lexer);
+  }
+  int32_t c = lexer->lookahead;
+  return new_line && !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_');
+}
+
+static bool block_follows(TSLexer *lexer) {
+  unsigned length;
+  return block_name_follows(lexer, &length) != NO_BLOCK;
+}
 
 // ---------- Character references ----------
 

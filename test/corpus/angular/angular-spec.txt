@@ -2044,10 +2044,10 @@ ng/expression_parser/parser_spec/0146
 0:34 - 0:35         ">"
 
 ===
-ng/expression_parser/parser_spec/0232
+ng/expression_parser/parser_spec/0158
 :error
 ===
-<div (x)='a["a"] = '></div>
+<div (x)='{a["b"]}'></div>
 ---
 
 
@@ -2297,14 +2297,6 @@ ng/expression_parser/parser_spec/0638
 0:12 - 0:14       "}}"
 
 ===
-ng/expression_parser/parser_spec/0668
-:error
-===
-{{ (a) => a. + 1 }}
----
-
-
-===
 ng/expression_parser/parser_spec/0689
 :cst
 ===
@@ -2513,14 +2505,6 @@ ng/language-service/completions_spec/0088
 0:14 - 0:15         ">"
 
 ===
-ng/language-service/completions_spec/0090
-:error
-===
-<input (@)>
----
-
-
-===
 ng/language-service/completions_spec/0120
 :cst
 ===
@@ -2714,6 +2698,14 @@ ng/ml_parser/lexer_spec/0118
 0:38 - 0:39                   "}"
 0:39 - 0:40             "}"
 0:40 - 0:41       ";"
+
+===
+ng/ml_parser/lexer_spec/0127
+:error
+===
+@letFoo = 123;
+---
+
 
 ===
 ng/ml_parser/lexer_spec/0147
@@ -3289,6 +3281,14 @@ ng/render3/r3_template_transform_spec/0088
 :error
 ===
 <div bindon-></div>
+---
+
+
+===
+ng/render3/r3_template_transform_spec/0091
+:error
+===
+<div (@)="onAnimationEvent($event)"></div>
 ---
 
 

@@ -837,6 +837,14 @@ probes/reference-tokens/let-qq-raw
 0:15 - 0:16       ";"
 
 ===
+probes/reference-tokens/let-regexflags-unterminated0
+:error
+===
+@let x = /ab/&#103i;
+---
+
+
+===
 probes/reference-tokens/let-typeof-raw
 :cst
 ===

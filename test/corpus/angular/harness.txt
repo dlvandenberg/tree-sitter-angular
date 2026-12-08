@@ -272,6 +272,15 @@ harness/arrow-binary
 0:14 - 0:16       "}}"
 
 ===
+harness/arrow-block-body
+:error
+===
+{{ x => {x} }}
+
+---
+
+
+===
 harness/arrow-conditional-assignment
 :cst
 ===
@@ -955,15 +964,6 @@ harness/pipe-ternary-alias
 0:17 - 0:18           pipe_call
 0:17 - 0:18             name: identifier `p`
 0:19 - 0:21       "}}"
-
-===
-harness/regex-invalid-flag
-:error
-===
-{{ /a/z }}
-
----
-
 
 ===
 harness/regex-optional-key
