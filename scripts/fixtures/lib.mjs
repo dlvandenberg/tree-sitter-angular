@@ -1,4 +1,4 @@
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -86,6 +86,48 @@ export function treeRow(parser, { id, template }) {
 	const row = { id, error: tree.rootNode.hasError, sha256: sha256(dump(tree)) };
 	tree.delete();
 	return row;
+}
+
+// The native build's trees come from native-dump.c, linked against the tree-sitter runtime that
+// pkg-config finds. It must be the release of the web-tree-sitter that parses the WASM build.
+function buildNativeDump() {
+	const { version } = JSON.parse(readFileSync(join(import.meta.dirname, "node_modules/web-tree-sitter/package.json"), "utf8"));
+	const found = execFileSync("pkg-config", ["--modversion", "tree-sitter"], { encoding: "utf8" }).trim();
+	if (found !== version) throw new Error(`pkg-config finds tree-sitter ${found}, and web-tree-sitter is ${version}`);
+	const flags = execFileSync("pkg-config", ["--cflags", "--libs", "tree-sitter"], { encoding: "utf8" }).trim().split(/\s+/);
+	const output = join(scratch, "native-dump");
+	mkdirSync(scratch, { recursive: true });
+	execFileSync("cc", ["-O1", "-o", output, join(import.meta.dirname, "native-dump.c"), ...flags]);
+	return output;
+}
+
+// The templates as native-dump.c reads them: UTF-16, as web-tree-sitter gives them to the WASM build,
+// so both builds count their ranges in the same units and a lone surrogate stays what it is.
+export function writeNativeInputs(templates, path) {
+	const records = templates.flatMap((template) => {
+		const length = Buffer.alloc(4);
+		length.writeUInt32LE(template.length);
+		return [length, Buffer.from(template, "utf16le")];
+	});
+	writeFileSync(path, Buffer.concat(records));
+}
+export const runNativeDump = (library, inputs) => spawnSync(buildNativeDump(), [library, "tree_sitter_angular", inputs], { encoding: "utf8", maxBuffer: 2 ** 31 - 1 });
+
+// One { error, sha256 } per template, as treeRow gives for the WASM build. Throws unless the run
+// ended on its own with exit 0 and printed a whole tree for every template, in order.
+export function readNativeDump({ status, signal, stdout, stderr, error }, count) {
+	if (error) throw error;
+	if (signal || status !== 0) throw new Error(`native-dump ${signal ? `was stopped by ${signal}` : `exited with ${status}`}: ${stderr.trim()}`);
+	const parts = stdout.split(/^# end (\d+) ([01])\n/m);
+	const rows = [];
+	for (let index = 0; index * 3 + 2 < parts.length; index++) {
+		const [tree, ended, flag] = parts.slice(index * 3, index * 3 + 3);
+		const start = `# ${index}\n`;
+		if (!tree.startsWith(start) || Number(ended) !== index) throw new Error(`native-dump printed something else where the tree of template ${index} belongs`);
+		rows.push({ error: flag === "1", sha256: sha256(tree.slice(start.length, -1)) });
+	}
+	if (rows.length !== count || parts.at(-1) !== "") throw new Error(`native-dump printed ${rows.length} of ${count} trees`);
+	return rows;
 }
 
 export function write(path, content) {

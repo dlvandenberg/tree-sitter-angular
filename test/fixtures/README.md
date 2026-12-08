@@ -23,12 +23,15 @@ node scripts/fixtures/check.mjs
 - `tree-sitter generate` leaves `src/` unchanged.
 - Every corpus test passes.
 - Every template has a unique id and text, a construct tag, and the verdict Angular gives it today. No fixture file is over 5 MB.
-- Every tree matches `trees/`.
-- The native build and the WASM build print the same `parse --cst` text for every template.
+- Every tree matches `trees/`, by its hash and by its error flag.
+- The native build and the WASM build give the same full tree for every template.
+- The tests in `check.test.mjs` pass. Each one breaks something a check must catch.
 - The generated files are what `build-corpus.mjs` writes.
 - Every edit, parsed incrementally, gives the tree of a fresh parse.
 
 The edit check takes about three minutes.
+
+The native check compiles `scripts/fixtures/native-dump.c` with `cc` against the tree-sitter runtime that `pkg-config` finds. That runtime must be the release of `web-tree-sitter` in `scripts/fixtures/package.json`. The check fails when the native run stops early or prints fewer trees than there are templates.
 
 The tree check compares full trees. A full tree lists every node, named and unnamed, with its field, type, range, and its missing, error, extra and has-error flags. The output of `tree-sitter parse` leaves out the unnamed tokens and some error flags.
 

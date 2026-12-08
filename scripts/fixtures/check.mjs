@@ -2,11 +2,11 @@
 // Runs every check of this checkout against test/fixtures and prints one line for each. A failed
 // check also prints what differs. Exits 1 when a check fails.
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { generated } from "./build-corpus.mjs";
 import { editGate } from "./edit-gate.mjs";
-import { angularVerdict, buildNative, buildWasm, cli, fixtures, parserFor, readSets, root, scratch, sha256, templates } from "./lib.mjs";
+import { angularVerdict, buildNative, buildWasm, cli, fixtures, parserFor, readNativeDump, readSets, root, runNativeDump, scratch, templates, treeRow, writeNativeInputs } from "./lib.mjs";
 import { treeGate } from "./tree-gate.mjs";
 
 const run = (args, options) => spawnSync(cli, args, { cwd: root, encoding: "utf8", maxBuffer: 1 << 30, ...options });
@@ -49,23 +49,31 @@ function manifestIsSound(rows) {
 	return { ok: problems.length === 0, summary: `${problems.length} problems in ${rows.length} templates: each has a unique id and text, a construct tag, Angular's verdict and a tree, in files under 5 MB`, different: problems };
 }
 
-// The native build and the WASM build print the same `parse --cst` text for every template. The
-// tree gate hashes the trees of the WASM build, so this ties the native build to the same trees.
-function nativeMatchesWasm(rows, library, wasm) {
-	const dir = join(scratch, "inputs");
-	rmSync(dir, { recursive: true, force: true });
-	mkdirSync(dir, { recursive: true });
-	const paths = rows.map((row, index) => join(dir, `${index}.html`));
-	rows.forEach((row, index) => writeFileSync(paths[index], row.template));
-	writeFileSync(join(dir, "paths.txt"), paths.join("\n"));
-	const withoutTiming = (text) => text.replace(/\tParse: +[\d.]+ ms\t +\d+ bytes\/ms/g, "");
-	const native = withoutTiming(run(["parse", "--cst", "-l", library, "--lang-name", "angular", "--paths", join(dir, "paths.txt")]).stdout);
-	const wasmLibraries = join(scratch, "wasm-lib");
-	const viaWasm = withoutTiming(run(["parse", "--wasm", "--cst", "--paths", join(dir, "paths.txt")], { env: { ...process.env, TREE_SITTER_LIBDIR: wasmLibraries } }).stdout);
-	const built = join(wasmLibraries, "angular.wasm");
-	const sameBuild = existsSync(built) && sha256(readFileSync(built)) === sha256(readFileSync(wasm));
-	const ok = sameBuild && native.length > 0 && native === viaWasm;
-	return { ok, summary: `native and WASM builds print ${ok ? "the same" : "DIFFERENT"} parse --cst text for ${rows.length} templates (${native.split("\n").length} lines)`, different: sameBuild ? [] : ["the CLI's WASM build is not the build the tree gate parsed with"] };
+// The native build and the WASM build give the same full tree for every template: every node, named
+// and unnamed, with its field, type, range and flags, and the root's error flag. The tree gate hashes
+// the trees of the WASM build, so this ties the native build to the same trees. A native run that
+// stops early or prints fewer trees than there are templates fails, whatever it printed.
+export function nativeMatchesWasm(rows, library, parser) {
+	const inputs = join(scratch, "native-inputs.bin");
+	writeNativeInputs(rows.map((row) => row.template), inputs);
+	let native;
+	try {
+		native = readNativeDump(runNativeDump(library, inputs), rows.length);
+	} catch (error) {
+		return { ok: false, summary: `the native build gave no full tree for each of the ${rows.length} templates`, different: [error.message] };
+	}
+	const different = rows.filter((row, index) => {
+		const viaWasm = treeRow(parser, row);
+		return viaWasm.sha256 !== native[index].sha256 || viaWasm.error !== native[index].error;
+	}).map((row) => row.id);
+	return { ok: different.length === 0, summary: `native and WASM builds give the same full tree for ${rows.length - different.length} of ${rows.length} templates`, different };
+}
+
+// check.test.mjs breaks one thing at a time and expects the check for it to fail.
+function controlsFailTheirCheck() {
+	const { stdout } = spawnSync(process.execPath, ["--test", "--test-reporter=tap", join(import.meta.dirname, "check.test.mjs")], { encoding: "utf8" });
+	const count = (name) => Number(new RegExp(`^# ${name} (\\d+)$`, "m").exec(stdout)?.[1]);
+	return { ok: count("tests") > 0 && count("pass") === count("tests"), summary: `${count("pass")} of ${count("tests")} tests of the checker pass`, different: stdout.split("\n").filter((line) => line.startsWith("not ok")) };
 }
 
 async function generatedFilesAreCurrent() {
@@ -75,24 +83,27 @@ async function generatedFilesAreCurrent() {
 	return { ok: stale.length + extra.length === 0, summary: `${files.size - stale.length} of ${files.size} generated files are what build-corpus.mjs writes`, different: [...stale, ...extra] };
 }
 
-const rows = templates();
-const wasm = buildWasm();
-const library = buildNative();
-const parser = await parserFor(wasm);
-const checks = [
-	generateLeavesSourceUnchanged,
-	() => corpusTestsPass(library),
-	() => manifestIsSound(rows),
-	() => treeGate(parser),
-	() => nativeMatchesWasm(rows, library, wasm),
-	generatedFilesAreCurrent,
-	() => editGate(parser),
-];
-let failed = false;
-for (const check of checks) {
-	const { ok, summary, different = [] } = await check();
-	console.log(`${ok ? "ok  " : "FAIL"} ${summary}`);
-	if (!ok) for (const line of few(different)) console.log(`     ${line}`);
-	failed ||= !ok;
+if (import.meta.main) {
+	const rows = templates();
+	const wasm = buildWasm();
+	const library = buildNative();
+	const parser = await parserFor(wasm);
+	const checks = [
+		generateLeavesSourceUnchanged,
+		() => corpusTestsPass(library),
+		() => manifestIsSound(rows),
+		() => treeGate(parser),
+		() => nativeMatchesWasm(rows, library, parser),
+		controlsFailTheirCheck,
+		generatedFilesAreCurrent,
+		() => editGate(parser),
+	];
+	let failed = false;
+	for (const check of checks) {
+		const { ok, summary, different = [] } = await check();
+		console.log(`${ok ? "ok  " : "FAIL"} ${summary}`);
+		if (!ok) for (const line of few(different)) console.log(`     ${line}`);
+		failed ||= !ok;
+	}
+	process.exit(failed ? 1 : 0);
 }
-process.exit(failed ? 1 : 0);
