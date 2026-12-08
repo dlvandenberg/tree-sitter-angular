@@ -72,40 +72,6 @@ corpus/array-elements/02
 0:45 - 0:46         ">"
 
 ===
-corpus/arrow-functions/09
-:cst
-===
-{{ fn(x => x, y => y + 1) }}
-
----
-
-0:0  - 1:0    document
-0:0  - 0:28     interpolation
-0:0  - 0:2        "{{"
-0:3  - 0:25       expression
-0:3  - 0:25         call_expression
-0:3  - 0:5            function: identifier `fn`
-0:5  - 0:6            "("
-0:6  - 0:24           arguments: arguments
-0:6  - 0:12             arrow_function
-0:6  - 0:7                parameters: identifier `x`
-0:8  - 0:10               "=>"
-0:11 - 0:12               body: expression
-0:11 - 0:12                 identifier `x`
-0:12 - 0:13             ","
-0:14 - 0:24             arrow_function
-0:14 - 0:15               parameters: identifier `y`
-0:16 - 0:18               "=>"
-0:19 - 0:24               body: binary_expression
-0:19 - 0:20                 left: expression
-0:19 - 0:20                   identifier `y`
-0:21 - 0:22                 "+"
-0:23 - 0:24                 right: expression
-0:23 - 0:24                   number `1`
-0:24 - 0:25           ")"
-0:26 - 0:28       "}}"
-
-===
 corpus/call-arguments/01
 :cst
 ===
@@ -276,341 +242,6 @@ corpus/call-arguments/05
 0:16 - 0:18       "}}"
 
 ===
-corpus/canonical-binding/03
-:cst
-===
-<ng-template let-item="x" ref-tpl></ng-template>
-
----
-
-0:0  - 1:0    document
-0:0  - 0:48     element
-0:0  - 0:34       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:12         tag_name `ng-template`
-0:13 - 0:25         attribute
-0:13 - 0:21           attribute_name `let-item`
-0:21 - 0:22           "="
-0:22 - 0:25           quoted_attribute_value
-0:22 - 0:23             "\""
-0:23 - 0:24             attribute_value `x`
-0:24 - 0:25             "\""
-0:26 - 0:33         attribute
-0:26 - 0:33           attribute_name `ref-tpl`
-0:33 - 0:34         ">"
-0:34 - 0:48       end_tag
-0:34 - 0:36         "</"
-0:36 - 0:47         tag_name `ng-template`
-0:47 - 0:48         ">"
-
-===
-corpus/content-statement/01
-:cst
-===
-<react-card>
-  @content(header) {
-    <h2>Header</h2>
-  }
-</react-card>
-
----
-
-0:0  - 5:0    document
-0:0  - 4:13     element
-0:0  - 0:12       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:11         tag_name `react-card`
-0:11 - 0:12         ">"
-1:2  - 3:3        content_statement
-1:2  - 1:3          "@"
-1:3  - 1:10         control_keyword `content`
-1:10 - 1:11         "("
-1:11 - 1:17         name: identifier `header`
-1:17 - 1:18         ")"
-1:19 - 3:3          body: statement_block
-1:19 - 1:20           "{"
-2:4  - 2:19           element
-2:4  - 2:8              start_tag
-2:4  - 2:5                "<"
-2:5  - 2:7                tag_name `h2`
-2:7  - 2:8                ">"
-2:8  - 2:14             text `Header`
-2:14 - 2:19             end_tag
-2:14 - 2:16               "</"
-2:16 - 2:18               tag_name `h2`
-2:18 - 2:19               ">"
-3:2  - 3:3            "}"
-4:0  - 4:13       end_tag
-4:0  - 4:2          "</"
-4:2  - 4:12         tag_name `react-card`
-4:12 - 4:13         ">"
-
-===
-corpus/decoded-expression-tokens/02
-:cst
-===
-<p *ngFor="let i &equals; index"></p>
-<p *ngFor="&#108;et item &#111;f items&semi; let i = index"></p>
-<p *ngFor="let item of items&comma; index as i; trackBy&colon; f"></p>
-<p *ngIf="a&semi; &#101;lse b"></p>
-<p *ngIf="cond; then &#116;hen; else b&semi;&semi;"></p>
-<p *ngIf="a &#97;s b"></p>
-<p *ngFor="let x of xs as &#121;"></p>
-<p *dir="&colon; a"></p>
-<p *dir="&colon;"></p>
-<p *dir="a; k&colon; v"></p>
-
----
-
-0:0  - 10:0   document
-0:0  - 0:37     element
-0:0  - 0:33       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `p`
-0:3  - 0:32         attribute
-0:3  - 0:32           structural_directive
-0:3  - 0:4              "*"
-0:4  - 0:9              identifier `ngFor`
-0:9  - 0:10             "="
-0:10 - 0:11             "\""
-0:11 - 0:31             structural_declaration
-0:11 - 0:14               special_keyword `let`
-0:15 - 0:31               structural_assignment
-0:15 - 0:16                 name: identifier `i`
-0:17 - 0:25                 "="
-0:26 - 0:31                 value: identifier `index`
-0:31 - 0:32             "\""
-0:32 - 0:33         ">"
-0:33 - 0:37       end_tag
-0:33 - 0:35         "</"
-0:35 - 0:36         tag_name `p`
-0:36 - 0:37         ">"
-1:0  - 1:64     element
-1:0  - 1:60       start_tag
-1:0  - 1:1          "<"
-1:1  - 1:2          tag_name `p`
-1:3  - 1:59         attribute
-1:3  - 1:59           structural_directive
-1:3  - 1:4              "*"
-1:4  - 1:9              identifier `ngFor`
-1:9  - 1:10             "="
-1:10 - 1:11             "\""
-1:11 - 1:58             structural_declaration
-1:11 - 1:19               special_keyword `&#108;et`
-1:20 - 1:38               structural_assignment
-1:20 - 1:24                 name: identifier `item`
-1:25 - 1:32                 operator: identifier `&#111;f`
-1:33 - 1:38                 value: expression
-1:33 - 1:38                   identifier `items`
-1:38 - 1:44               ";"
-1:45 - 1:58               structural_assignment
-1:45 - 1:48                 special_keyword `let`
-1:49 - 1:50                 name: identifier `i`
-1:51 - 1:52                 "="
-1:53 - 1:58                 value: identifier `index`
-1:58 - 1:59             "\""
-1:59 - 1:60         ">"
-1:60 - 1:64       end_tag
-1:60 - 1:62         "</"
-1:62 - 1:63         tag_name `p`
-1:63 - 1:64         ">"
-2:0  - 2:70     element
-2:0  - 2:66       start_tag
-2:0  - 2:1          "<"
-2:1  - 2:2          tag_name `p`
-2:3  - 2:65         attribute
-2:3  - 2:65           structural_directive
-2:3  - 2:4              "*"
-2:4  - 2:9              identifier `ngFor`
-2:9  - 2:10             "="
-2:10 - 2:11             "\""
-2:11 - 2:64             structural_declaration
-2:11 - 2:14               special_keyword `let`
-2:15 - 2:28               structural_assignment
-2:15 - 2:19                 name: identifier `item`
-2:20 - 2:22                 operator: identifier `of`
-2:23 - 2:28                 value: expression
-2:23 - 2:28                   identifier `items`
-2:28 - 2:35               ","
-2:36 - 2:46               structural_assignment
-2:36 - 2:41                 name: identifier `index`
-2:42 - 2:44                 special_keyword `as`
-2:45 - 2:46                 alias: identifier `i`
-2:46 - 2:47               ";"
-2:48 - 2:64               structural_assignment
-2:48 - 2:55                 name: identifier `trackBy`
-2:55 - 2:62                 ":"
-2:63 - 2:64                 value: identifier `f`
-2:64 - 2:65             "\""
-2:65 - 2:66         ">"
-2:66 - 2:70       end_tag
-2:66 - 2:68         "</"
-2:68 - 2:69         tag_name `p`
-2:69 - 2:70         ">"
-3:0  - 3:35     element
-3:0  - 3:31       start_tag
-3:0  - 3:1          "<"
-3:1  - 3:2          tag_name `p`
-3:3  - 3:30         attribute
-3:3  - 3:30           structural_directive
-3:3  - 3:4              "*"
-3:4  - 3:8              identifier `ngIf`
-3:8  - 3:9              "="
-3:9  - 3:10             "\""
-3:10 - 3:29             structural_expression
-3:10 - 3:11               expression
-3:10 - 3:11                 identifier `a`
-3:11 - 3:17               ";"
-3:18 - 3:29               structural_assignment
-3:18 - 3:27                 name: special_keyword `&#101;lse`
-3:28 - 3:29                 value: expression
-3:28 - 3:29                   identifier `b`
-3:29 - 3:30             "\""
-3:30 - 3:31         ">"
-3:31 - 3:35       end_tag
-3:31 - 3:33         "</"
-3:33 - 3:34         tag_name `p`
-3:34 - 3:35         ">"
-4:0  - 4:56     element
-4:0  - 4:52       start_tag
-4:0  - 4:1          "<"
-4:1  - 4:2          tag_name `p`
-4:3  - 4:51         attribute
-4:3  - 4:51           structural_directive
-4:3  - 4:4              "*"
-4:4  - 4:8              identifier `ngIf`
-4:8  - 4:9              "="
-4:9  - 4:10             "\""
-4:10 - 4:50             structural_expression
-4:10 - 4:14               expression
-4:10 - 4:14                 identifier `cond`
-4:14 - 4:15               ";"
-4:16 - 4:30               structural_assignment
-4:16 - 4:20                 name: special_keyword `then`
-4:21 - 4:30                 value: expression
-4:21 - 4:30                   identifier `&#116;hen`
-4:30 - 4:31               ";"
-4:32 - 4:38               structural_assignment
-4:32 - 4:36                 name: special_keyword `else`
-4:37 - 4:38                 value: expression
-4:37 - 4:38                   identifier `b`
-4:38 - 4:44               ";"
-4:44 - 4:50               ";"
-4:50 - 4:51             "\""
-4:51 - 4:52         ">"
-4:52 - 4:56       end_tag
-4:52 - 4:54         "</"
-4:54 - 4:55         tag_name `p`
-4:55 - 4:56         ">"
-5:0  - 5:26     element
-5:0  - 5:22       start_tag
-5:0  - 5:1          "<"
-5:1  - 5:2          tag_name `p`
-5:3  - 5:21         attribute
-5:3  - 5:21           structural_directive
-5:3  - 5:4              "*"
-5:4  - 5:8              identifier `ngIf`
-5:8  - 5:9              "="
-5:9  - 5:10             "\""
-5:10 - 5:20             structural_expression
-5:10 - 5:11               expression
-5:10 - 5:11                 identifier `a`
-5:12 - 5:18               special_keyword `&#97;s`
-5:19 - 5:20               alias: identifier `b`
-5:20 - 5:21             "\""
-5:21 - 5:22         ">"
-5:22 - 5:26       end_tag
-5:22 - 5:24         "</"
-5:24 - 5:25         tag_name `p`
-5:25 - 5:26         ">"
-6:0  - 6:38     element
-6:0  - 6:34       start_tag
-6:0  - 6:1          "<"
-6:1  - 6:2          tag_name `p`
-6:3  - 6:33         attribute
-6:3  - 6:33           structural_directive
-6:3  - 6:4              "*"
-6:4  - 6:9              identifier `ngFor`
-6:9  - 6:10             "="
-6:10 - 6:11             "\""
-6:11 - 6:32             structural_declaration
-6:11 - 6:14               special_keyword `let`
-6:15 - 6:32               structural_assignment
-6:15 - 6:16                 name: identifier `x`
-6:17 - 6:19                 operator: identifier `of`
-6:20 - 6:22                 value: expression
-6:20 - 6:22                   identifier `xs`
-6:23 - 6:25                 special_keyword `as`
-6:26 - 6:32                 alias: identifier `&#121;`
-6:32 - 6:33             "\""
-6:33 - 6:34         ">"
-6:34 - 6:38       end_tag
-6:34 - 6:36         "</"
-6:36 - 6:37         tag_name `p`
-6:37 - 6:38         ">"
-7:0  - 7:24     element
-7:0  - 7:20       start_tag
-7:0  - 7:1          "<"
-7:1  - 7:2          tag_name `p`
-7:3  - 7:19         attribute
-7:3  - 7:19           structural_directive
-7:3  - 7:4              "*"
-7:4  - 7:7              identifier `dir`
-7:7  - 7:8              "="
-7:8  - 7:9              "\""
-7:9  - 7:16             ":"
-7:17 - 7:18             structural_expression
-7:17 - 7:18               expression
-7:17 - 7:18                 identifier `a`
-7:18 - 7:19             "\""
-7:19 - 7:20         ">"
-7:20 - 7:24       end_tag
-7:20 - 7:22         "</"
-7:22 - 7:23         tag_name `p`
-7:23 - 7:24         ">"
-8:0  - 8:22     element
-8:0  - 8:18       start_tag
-8:0  - 8:1          "<"
-8:1  - 8:2          tag_name `p`
-8:3  - 8:17         attribute
-8:3  - 8:17           structural_directive
-8:3  - 8:4              "*"
-8:4  - 8:7              identifier `dir`
-8:7  - 8:8              "="
-8:8  - 8:9              "\""
-8:9  - 8:16             ":"
-8:16 - 8:17             "\""
-8:17 - 8:18         ">"
-8:18 - 8:22       end_tag
-8:18 - 8:20         "</"
-8:20 - 8:21         tag_name `p`
-8:21 - 8:22         ">"
-9:0  - 9:28     element
-9:0  - 9:24       start_tag
-9:0  - 9:1          "<"
-9:1  - 9:2          tag_name `p`
-9:3  - 9:23         attribute
-9:3  - 9:23           structural_directive
-9:3  - 9:4              "*"
-9:4  - 9:7              identifier `dir`
-9:7  - 9:8              "="
-9:8  - 9:9              "\""
-9:9  - 9:22             structural_expression
-9:9  - 9:10               expression
-9:9  - 9:10                 identifier `a`
-9:10 - 9:11               ";"
-9:12 - 9:22               structural_assignment
-9:12 - 9:13                 name: identifier `k`
-9:13 - 9:20                 ":"
-9:21 - 9:22                 value: identifier `v`
-9:22 - 9:23             "\""
-9:23 - 9:24         ">"
-9:24 - 9:28       end_tag
-9:24 - 9:26         "</"
-9:26 - 9:27         tag_name `p`
-9:27 - 9:28         ">"
-
-===
 corpus/defer-statement/12
 :cst
 ===
@@ -647,81 +278,43 @@ corpus/defer-statement/12
 4:0  - 4:1          "}"
 
 ===
-corpus/expression-grammar/01
+corpus/defer-statement/18
 :cst
 ===
-<b (click)="a + ++b"></b>
-<b (click)="a++ + b; void a++; (a)++"></b>
+@defer (hydrate on idle, timer(5ms)) {
+  <large-cmp />
+}
 
 ---
 
-0:0  - 2:0    document
-0:0  - 0:25     element
-0:0  - 0:21       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `b`
-0:3  - 0:20         attribute
-0:3  - 0:20           event_binding
-0:3  - 0:4              "("
-0:4  - 0:9              binding_name
-0:4  - 0:9                identifier `click`
-0:9  - 0:10             ")"
-0:10 - 0:11             "="
-0:11 - 0:12             "\""
-0:12 - 0:19             binary_expression
-0:12 - 0:13               left: expression
-0:12 - 0:13                 identifier `a`
-0:14 - 0:15               "+"
-0:16 - 0:19               right: update_expression
-0:16 - 0:18                 "++"
-0:18 - 0:19                 argument: expression
-0:18 - 0:19                   identifier `b`
-0:19 - 0:20             "\""
-0:20 - 0:21         ">"
-0:21 - 0:25       end_tag
-0:21 - 0:23         "</"
-0:23 - 0:24         tag_name `b`
-0:24 - 0:25         ">"
-1:0  - 1:42     element
-1:0  - 1:38       start_tag
-1:0  - 1:1          "<"
-1:1  - 1:2          tag_name `b`
-1:3  - 1:37         attribute
-1:3  - 1:37           event_binding
-1:3  - 1:4              "("
-1:4  - 1:9              binding_name
-1:4  - 1:9                identifier `click`
-1:9  - 1:10             ")"
-1:10 - 1:11             "="
-1:11 - 1:12             "\""
-1:12 - 1:19             binary_expression
-1:12 - 1:15               left: update_expression
-1:12 - 1:13                 argument: identifier `a`
-1:13 - 1:15                 "++"
-1:16 - 1:17               "+"
-1:18 - 1:19               right: expression
-1:18 - 1:19                 identifier `b`
-1:19 - 1:20             ";"
-1:21 - 1:29             unary_expression
-1:21 - 1:25               operator: unary_operator
-1:21 - 1:25                 "void"
-1:26 - 1:29               value: update_expression
-1:26 - 1:27                 argument: identifier `a`
-1:27 - 1:29                 "++"
-1:29 - 1:30             ";"
-1:31 - 1:36             update_expression
-1:31 - 1:34               argument: group
-1:31 - 1:32                 "("
-1:32 - 1:33                 expression
-1:32 - 1:33                   identifier `a`
-1:33 - 1:34                 ")"
-1:34 - 1:36               "++"
-1:36 - 1:37             "\""
-1:37 - 1:38         ">"
-1:38 - 1:42       end_tag
-1:38 - 1:40         "</"
-1:40 - 1:41         tag_name `b`
-1:41 - 1:42         ">"
+0:0  - 3:0    document
+0:0  - 2:1      defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:36       defer_trigger
+0:7  - 0:8          "("
+0:8  - 0:35         condition: defer_trigger_condition
+0:8  - 0:15           hydrate_keyword `hydrate`
+0:16 - 0:18           special_keyword `on`
+0:19 - 0:23           trigger: identifier `idle`
+0:23 - 0:24           ","
+0:25 - 0:35           trigger: call_expression
+0:25 - 0:30             function: identifier `timer`
+0:30 - 0:31             "("
+0:31 - 0:34             arguments: arguments
+0:31 - 0:32               number `5`
+0:32 - 0:34               unit
+0:32 - 0:34                 "ms"
+0:34 - 0:35             ")"
+0:35 - 0:36         ")"
+0:37 - 2:1        body: statement_block
+0:37 - 0:38         "{"
+1:2  - 1:15         element
+1:2  - 1:15           self_closing_tag
+1:2  - 1:3              "<"
+1:3  - 1:12             tag_name `large-cmp`
+1:13 - 1:15             "/>"
+2:0  - 2:1          "}"
 
 ===
 corpus/expression-grammar/04
@@ -793,85 +386,65 @@ corpus/expression-grammar/04
 0:57 - 0:58         ">"
 
 ===
-corpus/expression-grammar/05
+corpus/expression-grammar/16
 :cst
 ===
-{{ a + x => x }} {{ (x => x)(a) }} {{ a ? x => x : y }} {{ a | p:x => x }}
+<p (click)="a!.b = c; f().x = 1; a[0] = 1"></p>
 
 ---
 
 0:0  - 1:0    document
-0:0  - 0:16     interpolation
-0:0  - 0:2        "{{"
-0:3  - 0:13       binary_expression
-0:3  - 0:4          left: expression
-0:3  - 0:4            identifier `a`
-0:5  - 0:6          "+"
-0:7  - 0:13         right: arrow_function
-0:7  - 0:8            parameters: identifier `x`
-0:9  - 0:11           "=>"
-0:12 - 0:13           body: expression
-0:12 - 0:13             identifier `x`
-0:14 - 0:16       "}}"
-0:17 - 0:34     interpolation
-0:17 - 0:19       "{{"
-0:20 - 0:31       expression
-0:20 - 0:31         call_expression
-0:20 - 0:28           function: group
-0:20 - 0:21             "("
-0:21 - 0:27             arrow_function
-0:21 - 0:22               parameters: identifier `x`
-0:23 - 0:25               "=>"
-0:26 - 0:27               body: expression
-0:26 - 0:27                 identifier `x`
-0:27 - 0:28             ")"
-0:28 - 0:29           "("
-0:29 - 0:30           arguments: arguments
-0:29 - 0:30             expression
-0:29 - 0:30               identifier `a`
-0:30 - 0:31           ")"
-0:32 - 0:34       "}}"
-0:35 - 0:55     interpolation
-0:35 - 0:37       "{{"
-0:38 - 0:52       ternary_expression
-0:38 - 0:39         condition: expression
-0:38 - 0:39           identifier `a`
-0:40 - 0:41         ternary_operator `?`
-0:42 - 0:48         consequence: arrow_function
-0:42 - 0:43           parameters: identifier `x`
-0:44 - 0:46           "=>"
-0:47 - 0:48           body: expression
-0:47 - 0:48             identifier `x`
-0:49 - 0:50         ternary_operator `:`
-0:51 - 0:52         alternative: expression
-0:51 - 0:52           identifier `y`
-0:53 - 0:55       "}}"
-0:56 - 0:74     interpolation
-0:56 - 0:58       "{{"
-0:59 - 0:71       expression
-0:59 - 0:60         expression
-0:59 - 0:60           identifier `a`
-0:61 - 0:71         pipes: pipe_sequence
-0:61 - 0:62           pipe_operator `|`
-0:63 - 0:71           pipe_call
-0:63 - 0:64             name: identifier `p`
-0:64 - 0:71             arguments: pipe_arguments
-0:64 - 0:65               ":"
-0:65 - 0:71               arrow_function
-0:65 - 0:66                 parameters: identifier `x`
-0:67 - 0:69                 "=>"
-0:70 - 0:71                 body: expression
-0:70 - 0:71                   identifier `x`
-0:72 - 0:74       "}}"
-
-===
-corpus/expression-grammar/22
-:error
-===
-{{ void /foo/ }}
-
----
-
+0:0  - 0:47     element
+0:0  - 0:43       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:42         attribute
+0:3  - 0:42           event_binding
+0:3  - 0:4              "("
+0:4  - 0:9              binding_name
+0:4  - 0:9                identifier `click`
+0:9  - 0:10             ")"
+0:10 - 0:11             "="
+0:11 - 0:12             "\""
+0:12 - 0:20             assignment_expression
+0:12 - 0:16               name: member_expression
+0:12 - 0:14                 object: non_null_expression
+0:12 - 0:13                   identifier `a`
+0:13 - 0:14                   "!"
+0:14 - 0:15                 "."
+0:15 - 0:16                 property: identifier `b`
+0:17 - 0:18               "="
+0:19 - 0:20               value: expression
+0:19 - 0:20                 identifier `c`
+0:20 - 0:21             ";"
+0:22 - 0:31             assignment_expression
+0:22 - 0:27               name: member_expression
+0:22 - 0:25                 object: call_expression
+0:22 - 0:23                   function: identifier `f`
+0:23 - 0:24                   "("
+0:24 - 0:25                   ")"
+0:25 - 0:26                 "."
+0:26 - 0:27                 property: identifier `x`
+0:28 - 0:29               "="
+0:30 - 0:31               value: expression
+0:30 - 0:31                 number `1`
+0:31 - 0:32             ";"
+0:33 - 0:41             assignment_expression
+0:33 - 0:37               name: bracket_expression
+0:33 - 0:34                 object: identifier `a`
+0:34 - 0:35                 "["
+0:35 - 0:36                 property: expression
+0:35 - 0:36                   number `0`
+0:36 - 0:37                 "]"
+0:38 - 0:39               "="
+0:40 - 0:41               value: expression
+0:40 - 0:41                 number `1`
+0:41 - 0:42             "\""
+0:42 - 0:43         ">"
+0:43 - 0:47       end_tag
+0:43 - 0:45         "</"
+0:45 - 0:46         tag_name `p`
+0:46 - 0:47         ">"
 
 ===
 corpus/for-statement/07
@@ -978,6 +551,42 @@ corpus/for-statement/13
 1:18 - 1:20             tag_name `li`
 1:20 - 1:21             ">"
 2:0  - 2:1          "}"
+
+===
+corpus/html/07
+:cst
+===
+{{ a &lt; b }} {{ c &lt;= d &amp;&amp; e &gt; f }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:14     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:11       binary_expression
+0:3  - 0:4          left: expression
+0:3  - 0:4            identifier `a`
+0:5  - 0:9          "<"
+0:10 - 0:11         right: expression
+0:10 - 0:11           identifier `b`
+0:12 - 0:14       "}}"
+0:15 - 0:50     interpolation
+0:15 - 0:17       "{{"
+0:18 - 0:47       conditional_expression
+0:18 - 0:27         left: binary_expression
+0:18 - 0:19           left: expression
+0:18 - 0:19             identifier `c`
+0:20 - 0:25           "<="
+0:26 - 0:27           right: expression
+0:26 - 0:27             identifier `d`
+0:28 - 0:38         conditional_operator `&amp;&amp;`
+0:39 - 0:47         right: binary_expression
+0:39 - 0:40           left: expression
+0:39 - 0:40             identifier `e`
+0:41 - 0:45           ">"
+0:46 - 0:47           right: expression
+0:46 - 0:47             identifier `f`
+0:48 - 0:50       "}}"
 
 ===
 corpus/if-statement/07
@@ -1091,32 +700,6 @@ corpus/if-statement/15
 4:0  - 4:1          "}"
 
 ===
-corpus/interpolation/12
-:cst
-===
-{{ -num }} {{ +str }}
-
----
-
-0:0  - 1:0    document
-0:0  - 0:10     interpolation
-0:0  - 0:2        "{{"
-0:3  - 0:7        unary_expression
-0:3  - 0:4          operator: unary_operator
-0:3  - 0:4            "-"
-0:4  - 0:7          value: expression
-0:4  - 0:7            identifier `num`
-0:8  - 0:10       "}}"
-0:11 - 0:21     interpolation
-0:11 - 0:13       "{{"
-0:14 - 0:18       unary_expression
-0:14 - 0:15         operator: unary_operator
-0:14 - 0:15           "+"
-0:15 - 0:18         value: expression
-0:15 - 0:18           identifier `str`
-0:19 - 0:21       "}}"
-
-===
 corpus/interpolation/14
 :cst
 ===
@@ -1144,37 +727,6 @@ corpus/interpolation/14
 0:20 - 0:22       "}}"
 
 ===
-corpus/operator-precedence/06
-:cst
-===
-{{ a % 2 === 0 && b > 1 }}
-
----
-
-0:0  - 1:0    document
-0:0  - 0:26     interpolation
-0:0  - 0:2        "{{"
-0:3  - 0:23       conditional_expression
-0:3  - 0:14         left: binary_expression
-0:3  - 0:8            left: binary_expression
-0:3  - 0:4              left: expression
-0:3  - 0:4                identifier `a`
-0:5  - 0:6              "%"
-0:7  - 0:8              right: expression
-0:7  - 0:8                number `2`
-0:9  - 0:12           "==="
-0:13 - 0:14           right: expression
-0:13 - 0:14             number `0`
-0:15 - 0:17         conditional_operator `&&`
-0:18 - 0:23         right: binary_expression
-0:18 - 0:19           left: expression
-0:18 - 0:19             identifier `b`
-0:20 - 0:21           ">"
-0:22 - 0:23           right: expression
-0:22 - 0:23             number `1`
-0:24 - 0:26       "}}"
-
-===
 corpus/operator-precedence/08
 :cst
 ===
@@ -1200,69 +752,6 @@ corpus/operator-precedence/08
 0:17 - 0:18             right: expression
 0:17 - 0:18               identifier `d`
 0:19 - 0:21       "}}"
-
-===
-corpus/operator-precedence/09
-:cst
-===
-{{ a ? b + c : d }}
-
----
-
-0:0  - 1:0    document
-0:0  - 0:19     interpolation
-0:0  - 0:2        "{{"
-0:3  - 0:16       ternary_expression
-0:3  - 0:4          condition: expression
-0:3  - 0:4            identifier `a`
-0:5  - 0:6          ternary_operator `?`
-0:7  - 0:12         consequence: binary_expression
-0:7  - 0:8            left: expression
-0:7  - 0:8              identifier `b`
-0:9  - 0:10           "+"
-0:11 - 0:12           right: expression
-0:11 - 0:12             identifier `c`
-0:13 - 0:14         ternary_operator `:`
-0:15 - 0:16         alternative: expression
-0:15 - 0:16           identifier `d`
-0:17 - 0:19       "}}"
-
-===
-corpus/operator-precedence/10
-:cst
-===
-<button (click)="total += price * count"></button>
-
----
-
-0:0  - 1:0    document
-0:0  - 0:50     element
-0:0  - 0:41       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:7          tag_name `button`
-0:8  - 0:40         attribute
-0:8  - 0:40           event_binding
-0:8  - 0:9              "("
-0:9  - 0:14             binding_name
-0:9  - 0:14               identifier `click`
-0:14 - 0:15             ")"
-0:15 - 0:16             "="
-0:16 - 0:17             "\""
-0:17 - 0:39             binary_expression
-0:17 - 0:22               left: identifier `total`
-0:23 - 0:25               "+="
-0:26 - 0:39               right: binary_expression
-0:26 - 0:31                 left: expression
-0:26 - 0:31                   identifier `price`
-0:32 - 0:33                 "*"
-0:34 - 0:39                 right: expression
-0:34 - 0:39                   identifier `count`
-0:39 - 0:40             "\""
-0:40 - 0:41         ">"
-0:41 - 0:50       end_tag
-0:41 - 0:43         "</"
-0:43 - 0:49         tag_name `button`
-0:49 - 0:50         ">"
 
 ===
 corpus/pipe-precedence/01
@@ -1395,102 +884,6 @@ corpus/pipe-precedence/05
 2:40 - 2:42       "}}"
 
 ===
-corpus/property-binding/05
-:cst
-===
-<element [attr.property]="value"/>
-
----
-
-0:0  - 1:0    document
-0:0  - 0:34     element
-0:0  - 0:34       self_closing_tag
-0:0  - 0:1          "<"
-0:1  - 0:8          tag_name `element`
-0:9  - 0:32         attribute
-0:9  - 0:32           property_binding
-0:9  - 0:10             "["
-0:10 - 0:23             binding_name
-0:10 - 0:14               identifier `attr`
-0:14 - 0:15               "."
-0:14 - 0:15                 "."
-0:15 - 0:23               identifier `property`
-0:23 - 0:24             "]"
-0:24 - 0:25             "="
-0:25 - 0:26             "\""
-0:26 - 0:31             expression
-0:26 - 0:31               identifier `value`
-0:31 - 0:32             "\""
-0:32 - 0:34         "/>"
-
-===
-corpus/property-binding/07
-:cst
-===
-<element [(property)]="value"/>
-
----
-
-0:0  - 1:0    document
-0:0  - 0:31     element
-0:0  - 0:31       self_closing_tag
-0:0  - 0:1          "<"
-0:1  - 0:8          tag_name `element`
-0:9  - 0:29         attribute
-0:9  - 0:29           two_way_binding
-0:9  - 0:11             "[("
-0:11 - 0:19             binding_name
-0:11 - 0:19               identifier `property`
-0:19 - 0:21             ")]"
-0:21 - 0:22             "="
-0:22 - 0:23             "\""
-0:23 - 0:28             expression
-0:23 - 0:28               identifier `value`
-0:28 - 0:29             "\""
-0:29 - 0:31         "/>"
-
-===
-corpus/property-binding/17
-:cst
-===
-<span [property]="form.controls[section].touched"></span>
-
----
-
-0:0  - 1:0    document
-0:0  - 0:57     element
-0:0  - 0:50       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:5          tag_name `span`
-0:6  - 0:49         attribute
-0:6  - 0:49           property_binding
-0:6  - 0:7              "["
-0:7  - 0:15             binding_name
-0:7  - 0:15               identifier `property`
-0:15 - 0:16             "]"
-0:16 - 0:17             "="
-0:17 - 0:18             "\""
-0:18 - 0:48             expression
-0:18 - 0:48               member_expression
-0:18 - 0:40                 object: bracket_expression
-0:18 - 0:31                   object: member_expression
-0:18 - 0:22                     object: identifier `form`
-0:22 - 0:23                     "."
-0:23 - 0:31                     property: identifier `controls`
-0:31 - 0:32                   "["
-0:32 - 0:39                   property: expression
-0:32 - 0:39                     identifier `section`
-0:39 - 0:40                   "]"
-0:40 - 0:41                 "."
-0:41 - 0:48                 property: identifier `touched`
-0:48 - 0:49             "\""
-0:49 - 0:50         ">"
-0:50 - 0:57       end_tag
-0:50 - 0:52         "</"
-0:52 - 0:56         tag_name `span`
-0:56 - 0:57         ">"
-
-===
 corpus/property-binding/25
 :cst
 ===
@@ -1545,122 +938,45 @@ corpus/property-binding/25
 0:100 - 0:101         ">"
 
 ===
-corpus/property-binding/28
+corpus/property-binding/38
 :cst
 ===
-<span [ngStyle]="{ width: someProp + '%' }"></span>
+<element [property]="{ ...obj.props, key: value }"/>
 
 ---
 
 0:0  - 1:0    document
-0:0  - 0:51     element
-0:0  - 0:44       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:5          tag_name `span`
-0:6  - 0:43         attribute
-0:6  - 0:43           property_binding
-0:6  - 0:7              "["
-0:7  - 0:14             binding_name
-0:7  - 0:14               identifier `ngStyle`
-0:14 - 0:15             "]"
-0:15 - 0:16             "="
-0:16 - 0:17             "\""
-0:17 - 0:42             expression
-0:17 - 0:42               object
-0:17 - 0:18                 "{"
-0:19 - 0:40                 pair
-0:19 - 0:24                   key: identifier `width`
-0:24 - 0:25                   ":"
-0:26 - 0:40                   value: binary_expression
-0:26 - 0:34                     left: expression
-0:26 - 0:34                       identifier `someProp`
-0:35 - 0:36                     "+"
-0:37 - 0:40                     right: expression
-0:37 - 0:40                       string
-0:37 - 0:38                         "'"
-0:39 - 0:40                         "'"
-0:41 - 0:42                 "}"
-0:42 - 0:43             "\""
-0:43 - 0:44         ">"
-0:44 - 0:51       end_tag
-0:44 - 0:46         "</"
-0:46 - 0:50         tag_name `span`
-0:50 - 0:51         ">"
-
-===
-corpus/property-binding/33
-:cst
-===
-<element [class.-modifier]="value()"/>
-
----
-
-0:0  - 1:0    document
-0:0  - 0:38     element
-0:0  - 0:38       self_closing_tag
+0:0  - 0:52     element
+0:0  - 0:52       self_closing_tag
 0:0  - 0:1          "<"
 0:1  - 0:8          tag_name `element`
-0:9  - 0:36         attribute
-0:9  - 0:36           property_binding
+0:9  - 0:50         attribute
+0:9  - 0:50           property_binding
 0:9  - 0:10             "["
-0:10 - 0:25             class_binding
-0:10 - 0:15               identifier `class`
-0:15 - 0:16               "."
-0:15 - 0:16                 "."
-0:16 - 0:25               class_name `-modifier`
-0:25 - 0:26             "]"
-0:26 - 0:27             "="
-0:27 - 0:28             "\""
-0:28 - 0:35             expression
-0:28 - 0:35               call_expression
-0:28 - 0:33                 function: identifier `value`
-0:33 - 0:34                 "("
-0:34 - 0:35                 ")"
-0:35 - 0:36             "\""
-0:36 - 0:38         "/>"
-
-===
-corpus/property-binding/45
-:cst
-===
-<button (click)="item.count++; counts[0]--"></button>
-
----
-
-0:0  - 1:0    document
-0:0  - 0:53     element
-0:0  - 0:44       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:7          tag_name `button`
-0:8  - 0:43         attribute
-0:8  - 0:43           event_binding
-0:8  - 0:9              "("
-0:9  - 0:14             binding_name
-0:9  - 0:14               identifier `click`
-0:14 - 0:15             ")"
-0:15 - 0:16             "="
-0:16 - 0:17             "\""
-0:17 - 0:29             update_expression
-0:17 - 0:27               argument: member_expression
-0:17 - 0:21                 object: identifier `item`
-0:21 - 0:22                 "."
-0:22 - 0:27                 property: identifier `count`
-0:27 - 0:29               "++"
-0:29 - 0:30             ";"
-0:31 - 0:42             update_expression
-0:31 - 0:40               argument: bracket_expression
-0:31 - 0:37                 object: identifier `counts`
-0:37 - 0:38                 "["
-0:38 - 0:39                 property: expression
-0:38 - 0:39                   number `0`
-0:39 - 0:40                 "]"
-0:40 - 0:42               "--"
-0:42 - 0:43             "\""
-0:43 - 0:44         ">"
-0:44 - 0:53       end_tag
-0:44 - 0:46         "</"
-0:46 - 0:52         tag_name `button`
-0:52 - 0:53         ">"
+0:10 - 0:18             binding_name
+0:10 - 0:18               identifier `property`
+0:18 - 0:19             "]"
+0:19 - 0:20             "="
+0:20 - 0:21             "\""
+0:21 - 0:49             expression
+0:21 - 0:49               object
+0:21 - 0:22                 "{"
+0:23 - 0:35                 spread
+0:23 - 0:26                   "..."
+0:26 - 0:35                   expression
+0:26 - 0:35                     member_expression
+0:26 - 0:29                       object: identifier `obj`
+0:29 - 0:30                       "."
+0:30 - 0:35                       property: identifier `props`
+0:35 - 0:36                 ","
+0:37 - 0:47                 pair
+0:37 - 0:40                   key: identifier `key`
+0:40 - 0:41                   ":"
+0:42 - 0:47                   value: expression
+0:42 - 0:47                     identifier `value`
+0:48 - 0:49                 "}"
+0:49 - 0:50             "\""
+0:50 - 0:52         "/>"
 
 ===
 corpus/single-quoted-binding/03
@@ -1718,115 +1034,6 @@ corpus/single-quoted-binding/03
 1:20 - 1:24               identifier `name`
 1:24 - 1:25             "'"
 1:26 - 1:28         "/>"
-
-===
-corpus/structural-directives/15
-:cst
-===
-<b *ngIf=""></b>
-
----
-
-0:0  - 1:0    document
-0:0  - 0:16     element
-0:0  - 0:12       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `b`
-0:3  - 0:11         attribute
-0:3  - 0:11           structural_directive
-0:3  - 0:4              "*"
-0:4  - 0:8              identifier `ngIf`
-0:8  - 0:9              "="
-0:9  - 0:11             "\"\""
-0:11 - 0:12         ">"
-0:12 - 0:16       end_tag
-0:12 - 0:14         "</"
-0:14 - 0:15         tag_name `b`
-0:15 - 0:16         ">"
-
-===
-corpus/structural-directives/27
-:cst
-===
-<div *ngFor="let a-b = c-d"></div>
-<div *ngFor="let x = 'y'"></div>
-<div *ngFor="let x = y as z"></div>
-
----
-
-0:0  - 3:0    document
-0:0  - 0:34     element
-0:0  - 0:28       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:4          tag_name `div`
-0:5  - 0:27         attribute
-0:5  - 0:27           structural_directive
-0:5  - 0:6              "*"
-0:6  - 0:11             identifier `ngFor`
-0:11 - 0:12             "="
-0:12 - 0:13             "\""
-0:13 - 0:26             structural_declaration
-0:13 - 0:16               special_keyword `let`
-0:17 - 0:26               structural_assignment
-0:17 - 0:20                 name: identifier `a-b`
-0:21 - 0:22                 "="
-0:23 - 0:26                 value: identifier `c-d`
-0:26 - 0:27             "\""
-0:27 - 0:28         ">"
-0:28 - 0:34       end_tag
-0:28 - 0:30         "</"
-0:30 - 0:33         tag_name `div`
-0:33 - 0:34         ">"
-1:0  - 1:32     element
-1:0  - 1:26       start_tag
-1:0  - 1:1          "<"
-1:1  - 1:4          tag_name `div`
-1:5  - 1:25         attribute
-1:5  - 1:25           structural_directive
-1:5  - 1:6              "*"
-1:6  - 1:11             identifier `ngFor`
-1:11 - 1:12             "="
-1:12 - 1:13             "\""
-1:13 - 1:24             structural_declaration
-1:13 - 1:16               special_keyword `let`
-1:17 - 1:24               structural_assignment
-1:17 - 1:18                 name: identifier `x`
-1:19 - 1:20                 "="
-1:21 - 1:24                 value: string
-1:21 - 1:22                   "'"
-1:23 - 1:24                   "'"
-1:24 - 1:25             "\""
-1:25 - 1:26         ">"
-1:26 - 1:32       end_tag
-1:26 - 1:28         "</"
-1:28 - 1:31         tag_name `div`
-1:31 - 1:32         ">"
-2:0  - 2:35     element
-2:0  - 2:29       start_tag
-2:0  - 2:1          "<"
-2:1  - 2:4          tag_name `div`
-2:5  - 2:28         attribute
-2:5  - 2:28           structural_directive
-2:5  - 2:6              "*"
-2:6  - 2:11             identifier `ngFor`
-2:11 - 2:12             "="
-2:12 - 2:13             "\""
-2:13 - 2:27             structural_declaration
-2:13 - 2:16               special_keyword `let`
-2:17 - 2:22               structural_assignment
-2:17 - 2:18                 name: identifier `x`
-2:19 - 2:20                 "="
-2:21 - 2:22                 value: identifier `y`
-2:23 - 2:27               structural_assignment
-2:23 - 2:25                 name: identifier `as`
-2:26 - 2:27                 value: expression
-2:26 - 2:27                   identifier `z`
-2:27 - 2:28             "\""
-2:28 - 2:29         ">"
-2:29 - 2:35       end_tag
-2:29 - 2:31         "</"
-2:31 - 2:34         tag_name `div`
-2:34 - 2:35         ">"
 
 ===
 corpus/switch-statement/02

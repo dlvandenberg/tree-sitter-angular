@@ -73,6 +73,7 @@ node scripts/fixtures/build-corpus.mjs
 | `constructs` | The Angular and HTML constructs in the template. `coverage.md` lists every tag. |
 | `template` | The exact text. JSON escapes NUL and the other control characters. |
 | `angular` | `parseTemplate` of `@angular/compiler` 22.3.2 with options `{}`. `errors` is the error count, or `-1` when the compiler throws. `first` is the first error message, or `null`. |
+| `helper`, `options` | On `angular-spec` templates: the test helper the text came from, and the parser options the spec passed. The verdict uses `{}` whatever `options` says. |
 
 Each distinct text has one line. A set is one file, and a template stays in the set it was added to. Every file stays under 5 MB.
 

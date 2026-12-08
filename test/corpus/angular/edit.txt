@@ -38,6 +38,37 @@ edit/attributes-r4/0017/before
 0:24 - 0:25         ">"
 
 ===
+edit/attributes-sqb/0014/before
+:cst
+===
+<b *ngIf=a;else:b></b>
+---
+
+0:0  - 0:22   document
+0:0  - 0:22     element
+0:0  - 0:18       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:17         attribute
+0:3  - 0:17           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:8              identifier `ngIf`
+0:8  - 0:9              "="
+0:9  - 0:17             structural_expression
+0:9  - 0:10               expression
+0:9  - 0:10                 identifier `a`
+0:10 - 0:11               ";"
+0:11 - 0:17               structural_assignment
+0:11 - 0:15                 name: special_keyword `else`
+0:15 - 0:16                 ":"
+0:16 - 0:17                 value: identifier `b`
+0:17 - 0:18         ">"
+0:18 - 0:22       end_tag
+0:18 - 0:20         "</"
+0:20 - 0:21         tag_name `b`
+0:21 - 0:22         ">"
+
+===
 edit/attributes-sqb2/0007/before
 :cst
 ===
@@ -61,14 +92,6 @@ edit/attributes-sqb2/0007/before
 0:11 - 0:13         "</"
 0:13 - 0:14         tag_name `b`
 0:14 - 0:15         ">"
-
-===
-edit/interp-attr-pending/0005/after
-:error
-===
-<div title="{{ a }} \" b"></div>
----
-
 
 ===
 edit/interp-r6/0005/before
@@ -95,62 +118,6 @@ edit/interp-r6/0005/before
 0:20 - 0:21         ">"
 
 ===
-edit/interp-strings/0011/before
-:cst
-===
-<p>{{ {&quot;k&quot;: 1} }}</p>
----
-
-0:0  - 0:31   document
-0:0  - 0:31     element
-0:0  - 0:3        start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `p`
-0:2  - 0:3          ">"
-0:3  - 0:27       interpolation
-0:3  - 0:5          "{{"
-0:6  - 0:24         expression
-0:6  - 0:24           object
-0:6  - 0:7              "{"
-0:7  - 0:23             pair
-0:7  - 0:20               key: string `&quot;k&quot;`
-0:20 - 0:21               ":"
-0:22 - 0:23               value: expression
-0:22 - 0:23                 number `1`
-0:23 - 0:24             "}"
-0:25 - 0:27         "}}"
-0:27 - 0:31       end_tag
-0:27 - 0:29         "</"
-0:29 - 0:30         tag_name `p`
-0:30 - 0:31         ">"
-
-===
-edit/r3text-lone-run/0007/after
-:error
-===
-a @else b
----
-
-
-===
-edit/r3text-lone-run/0014/after
-:error
-===
-a &lbrace;{{ x }}
----
-
-
-===
-edit/r3text-lone-run/0019/before
-:cst
-===
-a@b
----
-
-0:0 - 0:3   document
-0:0 - 0:3     text `a@b`
-
-===
 edit/r3text-lone-run/0035/after
 :cst
 ===
@@ -163,55 +130,12 @@ a &#64; b
 0:8 - 0:9     text `b`
 
 ===
-edit/r3text-nul/0004/after
-:cst
-===
-<!-- ab -->
----
-
-0:0  - 0:11   document
-0:0  - 0:11     comment `<!-- ab -->`
-
-===
-edit/r3x-edits2/0006/after
-:error
-===
-<p (click)="(a + c) = b"></p>
----
-
-
-===
 edit/r3x-edits2/0025/after
 :error
 ===
 {{ key in /a/ }}
 ---
 
-
-===
-edit/r3x-edits2/0028/after
-:error
-===
-{{ typeof /a/ }}
----
-
-
-===
-edit/r3x-edits2/0031/before
-:cst
-===
-{{ void x }}
----
-
-0:0  - 0:12   document
-0:0  - 0:12     interpolation
-0:0  - 0:2        "{{"
-0:3  - 0:9        unary_expression
-0:3  - 0:7          operator: unary_operator
-0:3  - 0:7            "void"
-0:8  - 0:9          value: expression
-0:8  - 0:9            identifier `x`
-0:10 - 0:12       "}}"
 
 ===
 edit/r3x-edits2/0032/after
@@ -248,6 +172,32 @@ edit/r3x-edits2/0032/after
 0:31 - 0:32         ">"
 
 ===
+edit/r3x-edits2/0037/after
+:cst
+===
+<div *dir=":"></div>
+---
+
+0:0  - 0:20   document
+0:0  - 0:20     element
+0:0  - 0:14       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:13         attribute
+0:5  - 0:13           structural_directive
+0:5  - 0:6              "*"
+0:6  - 0:9              identifier `dir`
+0:9  - 0:10             "="
+0:10 - 0:11             "\""
+0:11 - 0:12             ":"
+0:12 - 0:13             "\""
+0:13 - 0:14         ">"
+0:14 - 0:20       end_tag
+0:14 - 0:16         "</"
+0:16 - 0:19         tag_name `div`
+0:19 - 0:20         ">"
+
+===
 edit/r4x-edits6/0037/after
 :cst
 ===
@@ -274,14 +224,6 @@ edit/r4x-edits6/0037/after
 0:16 - 0:17         "{"
 0:17 - 0:18         text `x`
 0:18 - 0:19         "}"
-
-===
-edit/r4x-edits8/0001/after
-:error
-===
-@if (a == 'x'') {x}
----
-
 
 ===
 edit/r4x-edits8/0005/after
@@ -377,6 +319,40 @@ edit/round-7-attributes/0009/after
 0:24 - 0:25         ">"
 
 ===
+edit/round-7-attributes/0033/after
+:cst
+===
+<a bind-style.width.%="x"></a>
+---
+
+0:0  - 0:30   document
+0:0  - 0:30     element
+0:0  - 0:26       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `a`
+0:3  - 0:25         attribute
+0:3  - 0:25           property_binding
+0:3  - 0:8              "bind-"
+0:8  - 0:21             binding_name
+0:8  - 0:13               identifier `style`
+0:13 - 0:14               "."
+0:13 - 0:14                 "."
+0:14 - 0:19               identifier `width`
+0:19 - 0:20               "."
+0:19 - 0:20                 "."
+0:20 - 0:21               unit: style_unit `%`
+0:21 - 0:22             "="
+0:22 - 0:23             "\""
+0:23 - 0:24             expression
+0:23 - 0:24               identifier `x`
+0:24 - 0:25             "\""
+0:25 - 0:26         ">"
+0:26 - 0:30       end_tag
+0:26 - 0:28         "</"
+0:28 - 0:29         tag_name `a`
+0:29 - 0:30         ">"
+
+===
 edit/round-7-expressions-8/0008/before
 :cst
 ===
@@ -438,20 +414,4 @@ edit/round-7-interpolation/0019/before
 0:17 - 0:19           "}}"
 0:20 - 0:26         processing_instruction `<?pi?>`
 0:27 - 0:28         "}"
-
-===
-edit/round-8-text/0023/after
-:error
-===
-<p>c<!--x  z>d</p>
----
-
-
-===
-edit/round-9-text/0025/after
-:error
-===
-<svg:scrip>if (a < b) {}</script>
----
-
 

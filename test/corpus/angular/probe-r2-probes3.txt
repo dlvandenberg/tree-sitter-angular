@@ -83,10 +83,10 @@ probe/r2/probes3/defer-arrow-raw
 0:22 - 0:23         "}"
 
 ===
-probe/r2/probes3/defer-le-raw
+probe/r2/probes3/defer-ne-raw
 :cst
 ===
-@defer (when a <= b) {}
+@defer (when a != b) {}
 ---
 
 0:0  - 0:23   document
@@ -100,7 +100,7 @@ probe/r2/probes3/defer-le-raw
 0:13 - 0:19           trigger: binary_expression
 0:13 - 0:14             left: expression
 0:13 - 0:14               identifier `a`
-0:15 - 0:17             "<="
+0:15 - 0:17             "!="
 0:18 - 0:19             right: expression
 0:18 - 0:19               identifier `b`
 0:19 - 0:20         ")"
@@ -160,39 +160,6 @@ probe/r2/probes3/defer-qq-raw
 0:22 - 0:23         "}"
 
 ===
-probe/r2/probes3/event-and-raw
-:cst
-===
-<p (a)="a && b"></p>
----
-
-0:0  - 0:20   document
-0:0  - 0:20     element
-0:0  - 0:16       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `p`
-0:3  - 0:15         attribute
-0:3  - 0:15           event_binding
-0:3  - 0:4              "("
-0:4  - 0:5              binding_name
-0:4  - 0:5                identifier `a`
-0:5  - 0:6              ")"
-0:6  - 0:7              "="
-0:7  - 0:8              "\""
-0:8  - 0:14             conditional_expression
-0:8  - 0:9                left: expression
-0:8  - 0:9                  identifier `a`
-0:10 - 0:12               conditional_operator `&&`
-0:13 - 0:14               right: expression
-0:13 - 0:14                 identifier `b`
-0:14 - 0:15             "\""
-0:15 - 0:16         ">"
-0:16 - 0:20       end_tag
-0:16 - 0:18         "</"
-0:18 - 0:19         tag_name `p`
-0:19 - 0:20         ">"
-
-===
 probe/r2/probes3/event-andeq-raw
 :cst
 ===
@@ -248,38 +215,6 @@ probe/r2/probes3/event-arrow-raw
 0:8  - 0:9                parameters: identifier `a`
 0:10 - 0:12               "=>"
 0:13 - 0:14               body: expression
-0:13 - 0:14                 identifier `b`
-0:14 - 0:15             "\""
-0:15 - 0:16         ">"
-0:16 - 0:20       end_tag
-0:16 - 0:18         "</"
-0:18 - 0:19         tag_name `p`
-0:19 - 0:20         ">"
-
-===
-probe/r2/probes3/event-diveq-raw
-:cst
-===
-<p (a)="a /= b"></p>
----
-
-0:0  - 0:20   document
-0:0  - 0:20     element
-0:0  - 0:16       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `p`
-0:3  - 0:15         attribute
-0:3  - 0:15           event_binding
-0:3  - 0:4              "("
-0:4  - 0:5              binding_name
-0:4  - 0:5                identifier `a`
-0:5  - 0:6              ")"
-0:6  - 0:7              "="
-0:7  - 0:8              "\""
-0:8  - 0:14             binary_expression
-0:8  - 0:9                left: identifier `a`
-0:10 - 0:12               "/="
-0:13 - 0:14               right: expression
 0:13 - 0:14                 identifier `b`
 0:14 - 0:15             "\""
 0:15 - 0:16         ">"
@@ -417,71 +352,6 @@ probe/r2/probes3/event-oreq-raw
 0:20 - 0:21         ">"
 
 ===
-probe/r2/probes3/event-qq-raw
-:cst
-===
-<p (a)="a ?? b"></p>
----
-
-0:0  - 0:20   document
-0:0  - 0:20     element
-0:0  - 0:16       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `p`
-0:3  - 0:15         attribute
-0:3  - 0:15           event_binding
-0:3  - 0:4              "("
-0:4  - 0:5              binding_name
-0:4  - 0:5                identifier `a`
-0:5  - 0:6              ")"
-0:6  - 0:7              "="
-0:7  - 0:8              "\""
-0:8  - 0:14             nullish_coalescing_expression
-0:8  - 0:9                condition: expression
-0:8  - 0:9                  identifier `a`
-0:10 - 0:12               coalescing_operator `??`
-0:13 - 0:14               default: expression
-0:13 - 0:14                 identifier `b`
-0:14 - 0:15             "\""
-0:15 - 0:16         ">"
-0:16 - 0:20       end_tag
-0:16 - 0:18         "</"
-0:18 - 0:19         tag_name `p`
-0:19 - 0:20         ">"
-
-===
-probe/r2/probes3/event-qqeq-raw
-:cst
-===
-<p (a)="a ??= b"></p>
----
-
-0:0  - 0:21   document
-0:0  - 0:21     element
-0:0  - 0:17       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `p`
-0:3  - 0:16         attribute
-0:3  - 0:16           event_binding
-0:3  - 0:4              "("
-0:4  - 0:5              binding_name
-0:4  - 0:5                identifier `a`
-0:5  - 0:6              ")"
-0:6  - 0:7              "="
-0:7  - 0:8              "\""
-0:8  - 0:15             binary_expression
-0:8  - 0:9                left: identifier `a`
-0:10 - 0:13               "??="
-0:14 - 0:15               right: expression
-0:14 - 0:15                 identifier `b`
-0:15 - 0:16             "\""
-0:16 - 0:17         ">"
-0:17 - 0:21       end_tag
-0:17 - 0:19         "</"
-0:19 - 0:20         tag_name `p`
-0:20 - 0:21         ">"
-
-===
 probe/r2/probes3/event-subeq-raw
 :cst
 ===
@@ -514,10 +384,10 @@ probe/r2/probes3/event-subeq-raw
 0:19 - 0:20         ">"
 
 ===
-probe/r2/probes3/for-arrow-raw
+probe/r2/probes3/for-and-raw
 :cst
 ===
-@for (i of a => b; track i) {}
+@for (i of a && b; track i) {}
 ---
 
 0:0  - 0:30   document
@@ -528,10 +398,11 @@ probe/r2/probes3/for-arrow-raw
 0:6  - 0:26       declaration: for_declaration
 0:6  - 0:7          name: identifier `i`
 0:8  - 0:10         special_keyword `of`
-0:11 - 0:17         value: arrow_function
-0:11 - 0:12           parameters: identifier `a`
-0:13 - 0:15           "=>"
-0:16 - 0:17           body: expression
+0:11 - 0:17         value: conditional_expression
+0:11 - 0:12           left: expression
+0:11 - 0:12             identifier `a`
+0:13 - 0:15           conditional_operator `&&`
+0:16 - 0:17           right: expression
 0:16 - 0:17             identifier `b`
 0:17 - 0:18         ";"
 0:19 - 0:24         special_keyword `track`
@@ -543,34 +414,46 @@ probe/r2/probes3/for-arrow-raw
 0:29 - 0:30         "}"
 
 ===
-probe/r2/probes3/for-ne2-raw
+probe/r2/probes3/for-arrowp-raw
 :cst
 ===
-@for (i of a !== b; track i) {}
+@for (i of (a, b) => a; track i) {}
 ---
 
-0:0  - 0:31   document
-0:0  - 0:31     for_statement
+0:0  - 0:35   document
+0:0  - 0:35     for_statement
 0:0  - 0:1        "@"
 0:1  - 0:4        control_keyword `for`
 0:5  - 0:6        "("
-0:6  - 0:27       declaration: for_declaration
+0:6  - 0:31       declaration: for_declaration
 0:6  - 0:7          name: identifier `i`
 0:8  - 0:10         special_keyword `of`
-0:11 - 0:18         value: binary_expression
-0:11 - 0:12           left: expression
-0:11 - 0:12             identifier `a`
-0:13 - 0:16           "!=="
-0:17 - 0:18           right: expression
-0:17 - 0:18             identifier `b`
-0:18 - 0:19         ";"
-0:20 - 0:25         special_keyword `track`
-0:26 - 0:27         track: expression
-0:26 - 0:27           identifier `i`
-0:27 - 0:28       ")"
-0:29 - 0:31       body: statement_block
-0:29 - 0:30         "{"
-0:30 - 0:31         "}"
+0:11 - 0:22         value: arrow_function
+0:11 - 0:17           parameters: arrow_function_parameters
+0:11 - 0:12             "("
+0:12 - 0:13             identifier `a`
+0:13 - 0:14             ","
+0:15 - 0:16             identifier `b`
+0:16 - 0:17             ")"
+0:18 - 0:20           "=>"
+0:21 - 0:22           body: expression
+0:21 - 0:22             identifier `a`
+0:22 - 0:23         ";"
+0:24 - 0:29         special_keyword `track`
+0:30 - 0:31         track: expression
+0:30 - 0:31           identifier `i`
+0:31 - 0:32       ")"
+0:33 - 0:35       body: statement_block
+0:33 - 0:34         "{"
+0:34 - 0:35         "}"
+
+===
+probe/r2/probes3/for-expeq-unterminated2
+:error
+===
+@for (i of a **&#61 b; track i) {}
+---
+
 
 ===
 probe/r2/probes3/for-neg-raw
@@ -632,6 +515,36 @@ probe/r2/probes3/for-qq-raw
 0:29 - 0:30         "}"
 
 ===
+probe/r2/probes3/for-sub-raw
+:cst
+===
+@for (i of a - b; track i) {}
+---
+
+0:0  - 0:29   document
+0:0  - 0:29     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:25       declaration: for_declaration
+0:6  - 0:7          name: identifier `i`
+0:8  - 0:10         special_keyword `of`
+0:11 - 0:16         value: binary_expression
+0:11 - 0:12           left: expression
+0:11 - 0:12             identifier `a`
+0:13 - 0:14           "-"
+0:15 - 0:16           right: expression
+0:15 - 0:16             identifier `b`
+0:16 - 0:17         ";"
+0:18 - 0:23         special_keyword `track`
+0:24 - 0:25         track: expression
+0:24 - 0:25           identifier `i`
+0:25 - 0:26       ")"
+0:27 - 0:29       body: statement_block
+0:27 - 0:28         "{"
+0:28 - 0:29         "}"
+
+===
 probe/r2/probes3/icu-and-raw
 :cst
 ===
@@ -683,38 +596,30 @@ probe/r2/probes3/icu-arrow-raw
 0:23 - 0:24       "}"
 
 ===
-probe/r2/probes3/icu-expeq-unterminated2
-:error
-===
-{a **&#61 b, plural, =0 {x}}
----
-
-
-===
-probe/r2/probes3/icu-ne-raw
+probe/r2/probes3/icu-ne2-raw
 :cst
 ===
-{a != b, plural, =0 {x}}
+{a !== b, plural, =0 {x}}
 ---
 
-0:0  - 0:24   document
-0:0  - 0:24     icu_expression
+0:0  - 0:25   document
+0:0  - 0:25     icu_expression
 0:0  - 0:1        "{"
-0:1  - 0:7        binary_expression
+0:1  - 0:8        binary_expression
 0:1  - 0:2          left: expression
 0:1  - 0:2            identifier `a`
-0:3  - 0:5          "!="
-0:6  - 0:7          right: expression
-0:6  - 0:7            identifier `b`
-0:7  - 0:8        ","
-0:9  - 0:15       icu_clause `plural`
-0:15 - 0:16       ","
-0:17 - 0:23       icu_case
-0:17 - 0:19         icu_category `=0`
-0:20 - 0:21         "{"
-0:21 - 0:22         text `x`
-0:22 - 0:23         "}"
-0:23 - 0:24       "}"
+0:3  - 0:6          "!=="
+0:7  - 0:8          right: expression
+0:7  - 0:8            identifier `b`
+0:8  - 0:9        ","
+0:10 - 0:16       icu_clause `plural`
+0:16 - 0:17       ","
+0:18 - 0:24       icu_case
+0:18 - 0:20         icu_category `=0`
+0:21 - 0:22         "{"
+0:22 - 0:23         text `x`
+0:23 - 0:24         "}"
+0:24 - 0:25       "}"
 
 ===
 probe/r2/probes3/icu-neg-raw
@@ -740,6 +645,35 @@ probe/r2/probes3/icu-neg-raw
 0:17 - 0:18         text `x`
 0:18 - 0:19         "}"
 0:19 - 0:20       "}"
+
+===
+probe/r2/probes3/icu-qdotcall-raw
+:cst
+===
+{a?.(b), plural, =0 {x}}
+---
+
+0:0  - 0:24   document
+0:0  - 0:24     icu_expression
+0:0  - 0:1        "{"
+0:1  - 0:7        expression
+0:1  - 0:7          call_expression
+0:1  - 0:2            function: identifier `a`
+0:2  - 0:4            "?."
+0:4  - 0:5            "("
+0:5  - 0:6            arguments: arguments
+0:5  - 0:6              expression
+0:5  - 0:6                identifier `b`
+0:6  - 0:7            ")"
+0:7  - 0:8        ","
+0:9  - 0:15       icu_clause `plural`
+0:15 - 0:16       ","
+0:17 - 0:23       icu_case
+0:17 - 0:19         icu_category `=0`
+0:20 - 0:21         "{"
+0:21 - 0:22         text `x`
+0:22 - 0:23         "}"
+0:23 - 0:24       "}"
 
 ===
 probe/r2/probes3/icu-qq-raw
@@ -814,14 +748,6 @@ probe/r2/probes3/if-neg-raw
 0:10 - 0:11         "}"
 
 ===
-probe/r2/probes3/if-predec-unterminated1
-:error
-===
-@if (-&#45a) {}
----
-
-
-===
 probe/r2/probes3/if-qq-raw
 :cst
 ===
@@ -867,33 +793,26 @@ probe/r2/probes3/let-arrow-raw
 0:15 - 0:16       ";"
 
 ===
-probe/r2/probes3/let-ne-unterminated1
-:error
-===
-@let x = a !&#61 b;
----
-
-
-===
-probe/r2/probes3/let-neg-raw
+probe/r2/probes3/let-mod-raw
 :cst
 ===
-@let x = -a;
+@let x = a % b;
 ---
 
-0:0  - 0:12   document
-0:0  - 0:12     let_statement
+0:0  - 0:15   document
+0:0  - 0:15     let_statement
 0:0  - 0:1        "@"
 0:1  - 0:4        control_keyword `let`
-0:5  - 0:11       assignment_expression
+0:5  - 0:14       assignment_expression
 0:5  - 0:6          name: identifier `x`
 0:7  - 0:8          "="
-0:9  - 0:11         value: unary_expression
-0:9  - 0:10           operator: unary_operator
-0:9  - 0:10             "-"
-0:10 - 0:11           value: expression
-0:10 - 0:11             identifier `a`
-0:11 - 0:12       ";"
+0:9  - 0:14         value: binary_expression
+0:9  - 0:10           left: expression
+0:9  - 0:10             identifier `a`
+0:11 - 0:12           "%"
+0:13 - 0:14           right: expression
+0:13 - 0:14             identifier `b`
+0:14 - 0:15       ";"
 
 ===
 probe/r2/probes3/let-qq-raw
@@ -916,6 +835,27 @@ probe/r2/probes3/let-qq-raw
 0:14 - 0:15           default: expression
 0:14 - 0:15             identifier `b`
 0:15 - 0:16       ";"
+
+===
+probe/r2/probes3/let-typeof-raw
+:cst
+===
+@let x = typeof a;
+---
+
+0:0  - 0:18   document
+0:0  - 0:18     let_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `let`
+0:5  - 0:17       assignment_expression
+0:5  - 0:6          name: identifier `x`
+0:7  - 0:8          "="
+0:9  - 0:17         value: unary_expression
+0:9  - 0:15           operator: unary_operator
+0:9  - 0:15             "typeof"
+0:16 - 0:17           value: expression
+0:16 - 0:17             identifier `a`
+0:17 - 0:18       ";"
 
 ===
 probe/r2/probes3/struct-and-raw
@@ -979,6 +919,37 @@ probe/r2/probes3/struct-arrow-raw
 0:15 - 0:17         "</"
 0:17 - 0:18         tag_name `p`
 0:18 - 0:19         ">"
+
+===
+probe/r2/probes3/struct-neg-raw
+:cst
+===
+<p *a="-a"></p>
+---
+
+0:0  - 0:15   document
+0:0  - 0:15     element
+0:0  - 0:11       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:10         attribute
+0:3  - 0:10           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:9              structural_expression
+0:7  - 0:9                unary_expression
+0:7  - 0:8                  operator: unary_operator
+0:7  - 0:8                    "-"
+0:8  - 0:9                  value: expression
+0:8  - 0:9                    identifier `a`
+0:9  - 0:10             "\""
+0:10 - 0:11         ">"
+0:11 - 0:15       end_tag
+0:11 - 0:13         "</"
+0:13 - 0:14         tag_name `p`
+0:14 - 0:15         ">"
 
 ===
 probe/r2/probes3/struct-qq-raw
@@ -1085,44 +1056,39 @@ probe/r2/probes3/structlet-and-raw
 0:27 - 0:28         ">"
 
 ===
-probe/r2/probes3/structlet-arrowp-raw
+probe/r2/probes3/structlet-arrow-raw
 :cst
 ===
-<p *a="let x of (a, b) => a"></p>
+<p *a="let x of a => b"></p>
 ---
 
-0:0  - 0:33   document
-0:0  - 0:33     element
-0:0  - 0:29       start_tag
+0:0  - 0:28   document
+0:0  - 0:28     element
+0:0  - 0:24       start_tag
 0:0  - 0:1          "<"
 0:1  - 0:2          tag_name `p`
-0:3  - 0:28         attribute
-0:3  - 0:28           structural_directive
+0:3  - 0:23         attribute
+0:3  - 0:23           structural_directive
 0:3  - 0:4              "*"
 0:4  - 0:5              identifier `a`
 0:5  - 0:6              "="
 0:6  - 0:7              "\""
-0:7  - 0:27             structural_declaration
+0:7  - 0:22             structural_declaration
 0:7  - 0:10               special_keyword `let`
-0:11 - 0:27               structural_assignment
+0:11 - 0:22               structural_assignment
 0:11 - 0:12                 name: identifier `x`
 0:13 - 0:15                 operator: identifier `of`
-0:16 - 0:27                 value: arrow_function
-0:16 - 0:22                   parameters: arrow_function_parameters
-0:16 - 0:17                     "("
-0:17 - 0:18                     identifier `a`
-0:18 - 0:19                     ","
-0:20 - 0:21                     identifier `b`
-0:21 - 0:22                     ")"
-0:23 - 0:25                   "=>"
-0:26 - 0:27                   body: expression
-0:26 - 0:27                     identifier `a`
-0:27 - 0:28             "\""
-0:28 - 0:29         ">"
-0:29 - 0:33       end_tag
-0:29 - 0:31         "</"
-0:31 - 0:32         tag_name `p`
-0:32 - 0:33         ">"
+0:16 - 0:22                 value: arrow_function
+0:16 - 0:17                   parameters: identifier `a`
+0:18 - 0:20                   "=>"
+0:21 - 0:22                   body: expression
+0:21 - 0:22                     identifier `b`
+0:22 - 0:23             "\""
+0:23 - 0:24         ">"
+0:24 - 0:28       end_tag
+0:24 - 0:26         "</"
+0:26 - 0:27         tag_name `p`
+0:27 - 0:28         ">"
 
 ===
 probe/r2/probes3/structlet-not-raw
@@ -1233,36 +1199,6 @@ probe/r2/probes3/structlet-tern-raw
 0:27 - 0:29         "</"
 0:29 - 0:30         tag_name `p`
 0:30 - 0:31         ">"
-
-===
-probe/r2/probes3/unq-arrow-all
-:cst
-===
-<p [a]=a&equals;&gt;b></p>
----
-
-0:0  - 0:26   document
-0:0  - 0:26     element
-0:0  - 0:22       start_tag
-0:0  - 0:1          "<"
-0:1  - 0:2          tag_name `p`
-0:3  - 0:21         attribute
-0:3  - 0:21           property_binding
-0:3  - 0:4              "["
-0:4  - 0:5              binding_name
-0:4  - 0:5                identifier `a`
-0:5  - 0:6              "]"
-0:6  - 0:7              "="
-0:7  - 0:21             arrow_function
-0:7  - 0:8                parameters: identifier `a`
-0:8  - 0:20               "=>"
-0:20 - 0:21               body: expression
-0:20 - 0:21                 identifier `b`
-0:21 - 0:22         ">"
-0:22 - 0:26       end_tag
-0:22 - 0:24         "</"
-0:24 - 0:25         tag_name `p`
-0:25 - 0:26         ">"
 
 ===
 probe/r2/probes3/unq-neg-raw
