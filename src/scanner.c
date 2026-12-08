@@ -211,12 +211,16 @@ static bool in_verbatim_interpolation(Scanner *scanner) {
 // full:
 // - a tag type up to END_, other than CUSTOM, in one byte,
 // - CUSTOM, the name's length in a byte, or 0 and the length in two bytes, then the name,
-// - END_ + n, a custom tag with the same name as the one n levels below it.
+// - END_ + n, a custom tag with the same name as the one n levels below it,
+// - CASED_RECORD, a tag type and two bytes with a bit for each character that is no lower case
+//   letter: an HTML name that is not in lower case, such as `DiV`, which is a custom tag in memory
+//   (tag_for_name).
 // A record for a tag with no_namespace starts with NO_NAMESPACE_RECORD.
 // Tags that don't fit come back as END_, which matches no end tag.
 
 #define NO_NAMESPACE_RECORD UINT8_MAX
-#define MAX_NAME_DISTANCE (NO_NAMESPACE_RECORD - 1 - END_)
+#define CASED_RECORD (NO_NAMESPACE_RECORD - 1)
+#define MAX_NAME_DISTANCE (CASED_RECORD - 1 - END_)
 
 static unsigned write_varint(unsigned char *buffer, unsigned size, uint32_t value) {
   for (; value > 0x7F; value >>= 7) {
@@ -278,8 +282,10 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
     unsigned distance = tag->type == CUSTOM ? same_name_distance(scanner, i) : 0;
     unsigned name_length = tag->custom_tag_name.size;
     bool long_name = name_length > UINT8_MAX;
-    unsigned record_size = tag->no_namespace +
-                           (tag->type != CUSTOM || distance ? 1 : 2 + 2 * long_name + name_length);
+    TagType cased = distance ? CUSTOM : html_type(tag);
+    unsigned record_size = tag->no_namespace + (tag->type != CUSTOM || distance ? 1
+                                                : cased != CUSTOM            ? 4
+                                                                             : 2 + 2 * long_name + name_length);
     if (size + record_size > TREE_SITTER_SERIALIZATION_BUFFER_SIZE) {
       break;
     }
@@ -290,6 +296,15 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
       bytes[size++] = (unsigned char)(END_ + distance);
     } else if (tag->type != CUSTOM) {
       bytes[size++] = (unsigned char)tag->type;
+    } else if (cased != CUSTOM) {
+      unsigned upper_case = 0;
+      for (unsigned j = 0; j < name_length; j++) {
+        upper_case |= (unsigned)(tag->custom_tag_name.contents[j] < 'a') << j;
+      }
+      bytes[size++] = CASED_RECORD;
+      bytes[size++] = (unsigned char)cased;
+      bytes[size++] = (unsigned char)upper_case;
+      bytes[size++] = (unsigned char)(upper_case >> 8);
     } else {
       bytes[size++] = CUSTOM;
       if (long_name) {
@@ -352,7 +367,17 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
     unsigned type = bytes[size++];
     unsigned name_length = 0;
     const char *name = NULL;
-    if (type > END_) {
+    char cased[sizeof(TAG_TYPES_BY_TAG_NAME[0].tag_name)];
+    if (type == CASED_RECORD) {
+      const char *upper = tag_name_for_type(bytes[size]);
+      unsigned upper_case = bytes[size + 1] | bytes[size + 2] << 8;
+      size += 3;
+      for (; upper[name_length]; name_length++) {
+        cased[name_length] = upper_case >> name_length & 1 ? upper[name_length]
+                                                           : (char)(upper[name_length] | 0x20);
+      }
+      name = cased;
+    } else if (type > END_) {
       String *same = &scanner->tags.contents[scanner->tags.size - (type - END_)].custom_tag_name;
       name_length = same->size;
       name = same->contents;

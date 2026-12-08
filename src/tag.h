@@ -300,6 +300,15 @@ static TagType tag_type_for_name(const String *tag_name) {
   return CUSTOM;
 }
 
+// The name of an HTML tag type, in upper case.
+static const char *tag_name_for_type(unsigned type) {
+  const TagMapEntry *entry = TAG_TYPES_BY_TAG_NAME;
+  while (entry->tag_type != type && entry->tag_type != CUSTOM) {
+    entry++;
+  }
+  return entry->tag_name;
+}
+
 static inline Tag tag_new() {
   Tag tag;
   tag.type = END_;
