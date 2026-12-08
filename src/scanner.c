@@ -120,6 +120,7 @@ enum TokenType {
   CANONICAL_DOT,
   CANONICAL_COLON,
   INVALID_EXPRESSION_CHARACTER,
+  AFTER_SPACED_EXPR_END,
 };
 
 #define EXPR_TOKEN_FIRST EXPR_EQ2
@@ -133,6 +134,8 @@ enum AttrMode {
   EXPR_RAW_LET = 4,
   EXPR_RAW_BLOCK = 5,
   EXPR_RAW_NO_COMMENT = 6,
+  // The last token was a value's closing quote with whitespace that references write before it.
+  ATTR_SPACED_END = 7,
 };
 
 typedef struct {
@@ -1795,6 +1798,14 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
 
   bool closed_before_tag = scanner->closed_before_tag;
   scanner->closed_before_tag = false;
+
+  if (scanner->attr_mode == ATTR_SPACED_END) {
+    scanner->attr_mode = ATTR_NONE;
+    if (valid_symbols[AFTER_SPACED_EXPR_END]) {
+      lexer->result_symbol = AFTER_SPACED_EXPR_END;
+      return true;
+    }
+  }
 
   // Clear decoded attribute mode / after_word_op as soon as the parser returns to tag attributes or HTML content.
   if ((scanner->attr_mode != ATTR_NONE || scanner->after_word_op) && !valid_symbols[RAW_TEXT] &&

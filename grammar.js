@@ -35,6 +35,11 @@ const RBRACE = () => alias(RBRACE_TOK, '}');
 const COMMA = () => alias(COMMA_TOK, ',');
 const COLON = () => alias(COLON_TOK, ':');
 const SEMI = () => alias(SEMI_TOK, ';');
+// The quote that ends a binding value or a structural directive. After whitespace that references
+// or U+0000 to U+0008 write, the quote is part of one hidden token with that whitespace, and the
+// scanner marks it with an empty token.
+const quotedEnd = ($, quote) =>
+  choice(alias($._expr_end, quote), seq($._expr_end, $._after_spaced_expr_end));
 const ASSIGN = ($) => alias($._expr_assign, '=');
 const DOT = ($) => alias($._expr_dot, '.');
 const PLUS = ($) => alias($._expr_plus, '+');
@@ -195,6 +200,7 @@ module.exports = grammar(HTML, {
       $._canonical_colon_token,
       // No rule takes this token, so it is an error wherever the scanner returns it.
       $._invalid_expression_character,
+      $._after_spaced_expr_end,
     ]),
 
   rules: {
@@ -793,7 +799,7 @@ module.exports = grammar(HTML, {
               [$._double_quoted_structural_start, '"'],
               [$._single_quoted_structural_start, "'"],
             ].map(([start, quote_text]) =>
-              seq('=', alias(start, quote_text), $._quoted_structural_body, alias($._expr_end, quote_text)),
+              seq('=', alias(start, quote_text), $._quoted_structural_body, quotedEnd($, quote_text)),
             ),
             seq(
               '=',
@@ -953,7 +959,7 @@ module.exports = grammar(HTML, {
           [$._double_quoted_binding_start, '"'],
           [$._single_quoted_binding_start, "'"],
         ].map(([start, quote_text]) =>
-          seq('=', alias(start, quote_text), optional($._quoted_binding_body), alias($._expr_end, quote_text)),
+          seq('=', alias(start, quote_text), optional($._quoted_binding_body), quotedEnd($, quote_text)),
         ),
         // An unquoted value holds actions between `;` too, as in `(click)=a();b()`. Angular rejects
         // a leading `;`, so the first action is required.

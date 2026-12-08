@@ -592,7 +592,15 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
       ((scanner->attr_mode == ATTR_DOUBLE_QUOTED && first == '"') ||
        (scanner->attr_mode == ATTR_SINGLE_QUOTED && first == '\''))) {
     if (had_ws_prefix) {
-      goto fallback_ws;
+      // The quote after whitespace that references or U+0000 to U+0008 write is one hidden token
+      // with it, which an empty token follows (quotedEnd in grammar.js).
+      if (!valid_symbols[EXPR_END]) {
+        goto fallback_ws;
+      }
+      lexer->mark_end(lexer);
+      scanner->attr_mode = ATTR_SPACED_END;
+      lexer->result_symbol = EXPR_END;
+      return true;
     }
     if (valid_symbols[EXPR_END]) {
       lexer->mark_end(lexer);
