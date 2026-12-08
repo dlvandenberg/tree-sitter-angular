@@ -1836,6 +1836,10 @@ static bool scan_unbound_attribute_name(TSLexer *lexer) {
   return true;
 }
 
+// A code point as a byte to compare with a keyword. One above U+007F is in no keyword, whatever its
+// low byte is: `ţlass` is not `class`.
+static char keyword_byte(int32_t c) { return c < 0x80 ? (char)c : 0; }
+
 // Reads one part of a bracketed binding name and returns its length. Angular takes any character
 // into an attribute name, and a name that starts with `[` goes on to the end of the line while one
 // of its brackets is open (_consumeAttributeName in ml_parser/lexer.ts). The scanner reads a name
@@ -1871,7 +1875,7 @@ static unsigned scan_binding_name_part(TSLexer *lexer, bool dotted, char word[6]
       return length;
     }
     if (length < 6) {
-      word[length] = (char)c;
+      word[length] = keyword_byte(c);
     }
     length++;
     lexer->mark_end(lexer);
@@ -2061,7 +2065,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
       while (!lexer->eof(lexer) && lexer->lookahead != 0 && !is_name_end(lexer->lookahead) &&
              lexer->lookahead != '.' && lexer->lookahead != ':') {
         if (len < 6) {
-          buf[len] = (char)lexer->lookahead;
+          buf[len] = keyword_byte(lexer->lookahead);
         }
         advance(lexer);
         len++;
