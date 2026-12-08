@@ -191,8 +191,8 @@ module.exports = grammar(HTML, {
       $._canonical_identifier,
       $._canonical_style_unit,
       $._canonical_class_name,
-      $._canonical_dot,
-      $._canonical_colon,
+      $._canonical_dot_token,
+      $._canonical_colon_token,
     ]),
 
   rules: {
@@ -772,6 +772,9 @@ module.exports = grammar(HTML, {
         alias($._canonical_colon, ':'),
         optional($._canonical_parts),
       ),
+    // Each is a node around its token, as the dot of a bracketed name is (_binding_name_dot).
+    _canonical_dot: ($) => alias($._canonical_dot_token, '.'),
+    _canonical_colon: ($) => alias($._canonical_colon_token, ':'),
     // In bind-attr.x the dot continues the name, ahead of an attribute name that starts with one.
     _binding_name_dot: (_) => token(prec(1, '.')),
 

@@ -5,6 +5,11 @@
     "fields": {}
   },
   {
+    "type": ":",
+    "named": false,
+    "fields": {}
+  },
+  {
     "type": "animation_binding",
     "named": true,
     "fields": {
@@ -4668,10 +4673,6 @@
   },
   {
     "type": "/>",
-    "named": false
-  },
-  {
-    "type": ":",
     "named": false
   },
   {

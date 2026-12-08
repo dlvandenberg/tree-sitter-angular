@@ -3845,6 +3845,24 @@
         }
       ]
     },
+    "_canonical_dot": {
+      "type": "ALIAS",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_canonical_dot_token"
+      },
+      "named": false,
+      "value": "."
+    },
+    "_canonical_colon": {
+      "type": "ALIAS",
+      "content": {
+        "type": "SYMBOL",
+        "name": "_canonical_colon_token"
+      },
+      "named": false,
+      "value": ":"
+    },
     "_binding_name_dot": {
       "type": "TOKEN",
       "content": {
@@ -8283,11 +8301,11 @@
     },
     {
       "type": "SYMBOL",
-      "name": "_canonical_dot"
+      "name": "_canonical_dot_token"
     },
     {
       "type": "SYMBOL",
-      "name": "_canonical_colon"
+      "name": "_canonical_colon_token"
     }
   ],
   "inline": [],
