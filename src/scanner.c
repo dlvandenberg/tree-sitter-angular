@@ -1012,33 +1012,17 @@ static bool scan_self_closing_tag_delimiter(Scanner *scanner, TSLexer *lexer) {
   return false;
 }
 
-// Whether the attribute name at the lexer is one that Angular rejects by its spelling: a name that
-// starts with `:` (_consumeAttr in ml_parser/parser.ts), `#` or `ref-` with no name after it or with
-// a `-` in that name, and `let-` with no name (parseReference and parseVariable in
-// render3/r3_template_transform.ts). Reads the name to its end.
+// Reads an attribute name that starts with `:` to its end, as an error: Angular rejects it by its
+// spelling (_consumeAttr in ml_parser/parser.ts). The names that parseReference and parseVariable in
+// render3/r3_template_transform.ts reject, such as `#a-b` and `let-`, stay plain attributes, since
+// that pass runs after parsing and skips ngNonBindable and the elements Angular drops.
 static bool scan_invalid_attribute_name(TSLexer *lexer) {
-  char start[5] = {0};
-  unsigned length = 0;
-  bool dash = false;
   while (!lexer->eof(lexer) && lexer->lookahead != 0 && !is_name_end(lexer->lookahead)) {
-    if (length < 4) {
-      start[length] = (char)lexer->lookahead;
-    }
-    unsigned prefix = start[0] == '#' ? 1 : 4;
-    dash = dash || (length >= prefix && lexer->lookahead == '-');
-    length++;
     advance(lexer);
   }
   lexer->mark_end(lexer);
   lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
-  if (start[0] == ':') {
-    return true;
-  }
-  if (start[0] == '#') {
-    return length == 1 || dash;
-  }
-  return (memcmp(start, "ref-", 4) == 0 && (length == 4 || dash)) ||
-         (memcmp(start, "let-", 4) == 0 && length == 4);
+  return true;
 }
 
 // After a "{{" in text: an interpolation when the parser finds its end, otherwise the start of text
@@ -2208,9 +2192,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   }
 
   if (valid_symbols[UNBOUND_ATTRIBUTE_NAME] && !valid_symbols[RAW_TEXT] &&
-      !valid_symbols[UNQUOTED_VALUE_START] && after_whitespace &&
-      (lexer->lookahead == '#' || lexer->lookahead == 'r' || lexer->lookahead == 'l' ||
-       lexer->lookahead == ':')) {
+      !valid_symbols[UNQUOTED_VALUE_START] && after_whitespace && lexer->lookahead == ':') {
     return scan_invalid_attribute_name(lexer);
   }
 

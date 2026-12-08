@@ -3269,22 +3269,6 @@ ng/render3/r3_template_transform_spec/0060
 0:33 - 0:34         ">"
 
 ===
-ng/render3/r3_template_transform_spec/0097
-:error
-===
-<ng-template let-><ng-template>
----
-
-
-===
-ng/render3/r3_template_transform_spec/0102
-:error
-===
-<div #></div>
----
-
-
-===
 ng/render3/r3_template_transform_spec/0205
 :error
 ===
@@ -3471,6 +3455,21 @@ ng/render3/r3_template_transform_spec/0310
 :error
 ===
 @content {}
+---
+
+
+===
+ng/schematics/control_flow_migration_spec/0039
+:error
+===
+<div>
+<span *ngIf="show; then thenBlock; else elseBlock">Ignored</span>
+<ng-template #thenBlock><div>THEN Stuff</div></ng-template>
+<ng-template #elseBlock let-ctx>{{ ctx }} Else Content</ng-template>
+</div>
+<ng-container *ngTemplateOutlet="
+              elseBlock;
+              context: $implicit: 'Hello'"></ng-container>
 ---
 
 
