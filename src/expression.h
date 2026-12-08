@@ -412,7 +412,7 @@ static bool scan_plain_string_piece(Scanner *scanner, TSLexer *lexer) {
       lexer->mark_end(lexer);
       scanner->piece = 0;
       scanner->piece_is_ref = false;
-      lexer->result_symbol = STRING_END;
+      lexer->result_symbol = quote == '"' ? STRING_DOUBLE_QUOTE : STRING_SINGLE_QUOTE;
       return true;
     }
     if (raw_c == '\\') {
@@ -444,7 +444,7 @@ static bool scan_plain_string_piece(Scanner *scanner, TSLexer *lexer) {
           lexer->mark_end(lexer);
           scanner->piece = 0;
           scanner->piece_is_ref = false;
-          lexer->result_symbol = STRING_END;
+          lexer->result_symbol = quote == '"' ? STRING_DOUBLE_QUOTE : STRING_SINGLE_QUOTE;
           return true;
         }
         if (dc == '\\') {
@@ -621,7 +621,8 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     }
     scanner->piece = first;
     scanner->piece_is_ref = is_ref_str;
-    lexer->result_symbol = STRING_START;
+    lexer->result_symbol =
+        is_ref_str ? STRING_START : first == '"' ? STRING_DOUBLE_QUOTE : STRING_SINGLE_QUOTE;
     return true;
   }
 

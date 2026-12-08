@@ -7673,8 +7673,36 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "SYMBOL",
-          "name": "_string_start"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_string_double_quote"
+                  },
+                  "named": false,
+                  "value": "\""
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_string_single_quote"
+                  },
+                  "named": false,
+                  "value": "'"
+                }
+              ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_string_start"
+            }
+          ]
         },
         {
           "type": "REPEAT",
@@ -7698,8 +7726,36 @@
           }
         },
         {
-          "type": "SYMBOL",
-          "name": "_string_end"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_string_double_quote"
+                  },
+                  "named": false,
+                  "value": "\""
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "SYMBOL",
+                    "name": "_string_single_quote"
+                  },
+                  "named": false,
+                  "value": "'"
+                }
+              ]
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_string_end"
+            }
+          ]
         }
       ]
     },
@@ -7952,6 +8008,14 @@
     {
       "type": "SYMBOL",
       "name": "_string_end"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_string_double_quote"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "_string_single_quote"
     },
     {
       "type": "SYMBOL",

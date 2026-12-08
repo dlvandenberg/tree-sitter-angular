@@ -123,6 +123,8 @@ module.exports = grammar(HTML, {
       $._string_start,
       $._string_chars,
       $._string_end,
+      $._string_double_quote,
+      $._string_single_quote,
       $._expr_eq2,
       $._expr_eq3,
       $._expr_neq,
@@ -1398,12 +1400,16 @@ module.exports = grammar(HTML, {
 
     _array_element: ($) => choice($._any_expression, $.spread),
 
-    string: ($) =>
-      seq(
-        $._string_start,
+    // The scanner pairs the quotes. A string in an interpolation that holds a '&' has hidden ones,
+    // because the parser may decode none of its references (interpolation.h).
+    string: ($) => {
+      const quote = choice(alias($._string_double_quote, '"'), alias($._string_single_quote, "'"));
+      return seq(
+        choice(quote, $._string_start),
         repeat(choice($._string_chars, alias($._escape, $.escape_sequence))),
-        $._string_end,
-      ),
+        choice(quote, $._string_end),
+      );
+    },
 
     group: ($) => seq(LPAREN($), $._any_expression, RPAREN($)),
 
