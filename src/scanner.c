@@ -970,6 +970,12 @@ static bool scan_start_tag_name(Scanner *scanner, TSLexer *lexer) {
   }
 
   Tag tag = tag_for_name(tag_name);
+  if (prefix_colon(&tag) && local_name(&tag).size == 0) {
+    // A prefix needs a name after its `:` (_consumePrefixAndName in ml_parser/lexer.ts).
+    tag_free(&tag);
+    lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+    return true;
+  }
   tag.no_namespace = scanner->no_namespace_start;
   scanner->no_namespace_start = false;
   array_push(&scanner->tags, tag);

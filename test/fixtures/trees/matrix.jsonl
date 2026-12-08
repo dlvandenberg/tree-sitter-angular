@@ -556,7 +556,7 @@
 {"id":"matrix/styles-and-namespaces/220-ns-colon-multi","error":false,"sha256":"9abab85e91f1a4c6da511ea416ae775429742459e93fd1cd110d44c29823fe9a"}
 {"id":"matrix/styles-and-namespaces/221-ns-colon-multi-unprefixed-end","error":false,"sha256":"71a63a3a586cce7e07001f91928d2938e96376433ebc86290675e5c245f626bc"}
 {"id":"matrix/styles-and-namespaces/222-ns-colon-leading","error":true,"sha256":"65c9da5f12e8209dbf1b772e930e31a164f0f4acd69c9872aab1badc6e19be26"}
-{"id":"matrix/styles-and-namespaces/223-ns-colon-trailing","error":false,"sha256":"dbaf056041fd91d2b56c375faa8f11d55a681fdfa8e0f7478d478cf0ddb3a7df"}
+{"id":"matrix/styles-and-namespaces/223-ns-colon-trailing","error":true,"sha256":"85c6f5d7fdecd51af99e4fcc264294c32aed7fa24f42584f9c07055238c1e6a6"}
 {"id":"matrix/styles-and-namespaces/224-ns-icu-html-style","error":false,"sha256":"30f75150a6a6fce4d5e3370a88a5beb1f2dc4f8520227f73c02402c288b043b2"}
 {"id":"matrix/styles-and-namespaces/225-ns-icu-svg-style","error":false,"sha256":"b0b21cbff9f7ea7ce49389d994e8de11d8ef4328f794a2684938df3fb4e18d85"}
 {"id":"matrix/styles-and-namespaces/226-ns-icu-svg-g","error":false,"sha256":"7a71f1e37a3bd20b0c44b37c9fe9559d5312433b614f4443505346b6e785eeea"}
@@ -683,7 +683,7 @@
 {"id":"matrix/controls-and-prefixes-2/061-pfx-triple-colon-style","error":false,"sha256":"a562022277b34fce252750c60efeb5932145e967883152d748bb5de5d4b17c9c"}
 {"id":"matrix/controls-and-prefixes-2/062-pfx-app-double-colon-style","error":false,"sha256":"5840d8997fc58b483785b8fdd3be6b732923ee493fc736dde9ccaf94e9f839e3"}
 {"id":"matrix/controls-and-prefixes-2/063-pfx-style-colon-foo","error":false,"sha256":"fc5583d9b943bf54ac50c7d9741fdc8e9458cf386694736e61fcee03ceb9d9ea"}
-{"id":"matrix/controls-and-prefixes-2/064-pfx-trailing-colon","error":false,"sha256":"5f9e7577faec9a784bf9d96e1274ec75ba20b4b2cc62e63b1d72cbb6a0f8ed28"}
+{"id":"matrix/controls-and-prefixes-2/064-pfx-trailing-colon","error":true,"sha256":"fe77becf266a681e5d58afa7c261b8c2851a60486b9c6026e8e4752a1406299f"}
 {"id":"matrix/controls-and-prefixes-2/065-pfx-leading-colon","error":true,"sha256":"8011a93ae602054b0ad2c2e40b1082b21ef4a954b089aa3c69e2b969b0e0e5fd"}
 {"id":"matrix/controls-and-prefixes-2/066-pfx-svg-app-demo-g-close-svg","error":false,"sha256":"d955cb600671de8b3201625cefc6e3651806a39570549df40d8eb8554e4c6fce"}
 {"id":"matrix/controls-and-prefixes-2/067-pfx-svg-explicit-ab-g-close-plain","error":false,"sha256":"04a276a04f356f05180c114720d563b11d643b4294ab02217f8048c60f126363"}
@@ -2907,7 +2907,7 @@
 {"id":"matrix/prefixes-and-controls/0088-end-prefix-raw-svg-title","error":false,"sha256":"212b2657d66c7caf84b8a12903660f02e1f20c6ad910a92202d59d981a22d029"}
 {"id":"matrix/prefixes-and-controls/0089-end-prefix-raw-html-title","error":false,"sha256":"4d33d3c0016ba6a9d68a78602817057c8b447b37c2d2f6fd1ad22bb5715f211b"}
 {"id":"matrix/prefixes-and-controls/0090-end-prefix-raw-math-title","error":false,"sha256":"e259a088884709e09c3f30ab1d1d7491539f65484510c6fa99e3f47b55af8186"}
-{"id":"matrix/prefixes-and-controls/0091-end-prefix-no-local","error":false,"sha256":"f28fe89fb1588862c0a7c5bb946530289e0c54b2c5eecad3e5da406938b85775"}
+{"id":"matrix/prefixes-and-controls/0091-end-prefix-no-local","error":true,"sha256":"2138b8747cae74677617ec94e40428304cc22d6d17c160cd83fa50f4c19e7f29"}
 {"id":"matrix/prefixes-and-controls/0092-raw-regex-syntax","error":false,"sha256":"3e6aed153ce0b4d0441f8057674815c0377a3233a8fafd796bd118686bdb3289"}
 {"id":"matrix/prefixes-and-controls/0093-raw-string-template","error":true,"sha256":"f87dd4cd382caa87b3f1fa18c1db262b350d2165863fae6759c8a0c986311214"}
 {"id":"matrix/prefixes-and-controls/0094-raw-comment-attribute","error":false,"sha256":"a82afdcde78b47bccca26d664e82f196ce4f0fbbd5d58b21b72b7275b38f8d06"}
