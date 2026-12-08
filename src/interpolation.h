@@ -163,6 +163,10 @@ typedef struct {
   // Whether a digit that is not decimal follows the decimal digits after "&#", where the lexer
   // decodes the reference and the parser, inside an interpolation, does not.
   bool cut;
+  // Whether Angular's lexer reports an error for it (_consumeEntity): "&#" that hex digits and a
+  // ';' don't follow, digits that give no code point, or a name before a ';' that it doesn't know.
+  // The parser reports none for a reference inside an interpolation.
+  bool invalid;
 } Reference;
 
 // Reads a character reference after its '&': a name, or '#', an optional 'x' and digits, then ';'.
@@ -208,11 +212,17 @@ static Reference read_reference(TSLexer *lexer, bool in_interpolation) {
   name[length] = '\0';
   if (lexer->lookahead != ';') {
     memcpy(reference.name, name, length + 1);
+    reference.invalid = numeric && !in_interpolation;
     return reference;
   }
   consume(lexer);
   reference.terminated = true;
   reference.cut = cut;
+  // The digits end at the first character that is no hex digit, and parseInt reads the decimal
+  // digits at their start.
+  reference.invalid =
+      !in_interpolation &&
+      (numeric ? !hex_digits || digits == 0 || code_point > 0x10FFFF : length == 0);
   // A name holds letters and digits, and digits sort before letters.
   reference.entity = length > 0 && (numeric ? hex_digits && (hex || name[0] <= '9') : name[0] > '9');
 

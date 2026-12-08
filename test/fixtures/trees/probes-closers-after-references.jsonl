@@ -487,7 +487,7 @@
 {"id":"probes/closers-after-references/bind-end-prestr-unk","error":true,"sha256":"3cc9e78ebb63e9843fab43304b23095a321f89d0ee29c67d85736d307578cc2e"}
 {"id":"probes/closers-after-references/bind-end-prestr-x20","error":false,"sha256":"55d66b5471ea09977b0c71869bfb5ff17c5bc4c99daf1fc2b1f0899af52a4a03"}
 {"id":"probes/closers-after-references/bind-end-semi-amp","error":true,"sha256":"065a335fdef615e310c64cc0a6357475b2f72e90b2bbbb51424226602fc79f79"}
-{"id":"probes/closers-after-references/bind-end-semi-bare","error":true,"sha256":"6f1718fa206280d2f9f70bcff292b922ba8c34e520f74fee35020ed368ec1737"}
+{"id":"probes/closers-after-references/bind-end-semi-bare","error":true,"sha256":"f867c38447a9498c4a2cd5937eadc5518ffdf05385b2e4bd2da12d378d8a070f"}
 {"id":"probes/closers-after-references/bind-end-semi-c1","error":false,"sha256":"2cdcbf2739d756d5a2bb4506e99de954a3a775625fd35fae1f90ef9536425d26"}
 {"id":"probes/closers-after-references/bind-end-semi-c8","error":false,"sha256":"5fe45f3dc0718f9ab02edafd0aacf9596f437721b69d63cc581fcbbadaaa7dc2"}
 {"id":"probes/closers-after-references/bind-end-semi-ce","error":false,"sha256":"409eb031c5e64ab8f44ec73da339764a53b7db1582d00acc5f30bda5c871b341"}
@@ -845,7 +845,7 @@
 {"id":"probes/closers-after-references/bindsq-end-prestr-unk","error":true,"sha256":"2b167f4b7a3cff8277be2cc7d4c54b6efe9659f6ca51e776a574215e1846d3be"}
 {"id":"probes/closers-after-references/bindsq-end-prestr-x20","error":true,"sha256":"1e22f13cc93ea27f2794823a07af8c2a4886a6d9ef230b17fc593f1367f8132c"}
 {"id":"probes/closers-after-references/bindsq-end-semi-amp","error":true,"sha256":"3998d7d6dddfae55be47113399b324609415b5872721b9b28a5b7b1dd1664034"}
-{"id":"probes/closers-after-references/bindsq-end-semi-bare","error":true,"sha256":"f45c24fa76e7a6a8b82e50ae77b948af9c455c033e538fbbd88d8fa03be2311d"}
+{"id":"probes/closers-after-references/bindsq-end-semi-bare","error":true,"sha256":"e4e25ea517165a317b339ad4aba91f96655048ee0ba2af047fb4f98d4d70d2de"}
 {"id":"probes/closers-after-references/bindsq-end-semi-c1","error":false,"sha256":"f9b7e67036304b2a09b54d9e6315605273eb7b4449be931704f8800baf90577c"}
 {"id":"probes/closers-after-references/bindsq-end-semi-c8","error":false,"sha256":"8b79fdd4254b9097921ed1bdf05933948df26e9f31a4aaed509ad4e661b2fa5d"}
 {"id":"probes/closers-after-references/bindsq-end-semi-ce","error":false,"sha256":"e75cff561c51ffbba727ef2543b1c33a262e331802ffaba920609cfdc5865f82"}
@@ -1502,7 +1502,7 @@
 {"id":"probes/closers-after-references/event-comma-x20-1","error":false,"sha256":"426a4279f0f70892ba35165765fb0b1a203e80e0ff10ee0c37dc96deff3abcd0"}
 {"id":"probes/closers-after-references/event-comma-x20-2","error":false,"sha256":"7e628cd7f5939536617584fab512c09b2ac12606afe10d94c4aa765f300f02ec"}
 {"id":"probes/closers-after-references/event-end-call-amp","error":true,"sha256":"9f28d4952f47c2d063259969eb5c5285a4f69b0d6aa861e2f0951b14d5579462"}
-{"id":"probes/closers-after-references/event-end-call-bare","error":true,"sha256":"712de84fc3388c66b363f43f9cad11d0277ee21f5f048e5e478de1e928e3f707"}
+{"id":"probes/closers-after-references/event-end-call-bare","error":true,"sha256":"71d57db0f071889b1fb9f822934f537c2d577f0e0acac267c8ec98c700dc61a1"}
 {"id":"probes/closers-after-references/event-end-call-c1","error":false,"sha256":"e9c1a5a8a9ea51ed7d2c4de1f94069a547619a671dcdf64bb6e514a7bc2c5402"}
 {"id":"probes/closers-after-references/event-end-call-c8","error":false,"sha256":"36653e8b613e602896ca820fac15f0e6deddda133baac7fe2b32e65515c3dd6d"}
 {"id":"probes/closers-after-references/event-end-call-ce","error":false,"sha256":"be8c910f37ccd8bebe8da4aa3578092d9c29fed99f436f42db8724421b6690c5"}
@@ -1526,7 +1526,7 @@
 {"id":"probes/closers-after-references/event-end-cmt-unk","error":true,"sha256":"c9225537c904e2e9d944a76dedebd3edacd701dc3da8aec78e7fec3c6fce68a6"}
 {"id":"probes/closers-after-references/event-end-cmt-x20","error":false,"sha256":"2155ff78850055b500a32c6c1e0d6f24f5125524ebd8fe9b4f33261501f0df1d"}
 {"id":"probes/closers-after-references/event-end-id-amp","error":true,"sha256":"93ef93dd7714f11007ee619fb6d1fa0de891384aa7d3855af086a6a8c9a22f2c"}
-{"id":"probes/closers-after-references/event-end-id-bare","error":true,"sha256":"9ade34b5d3bb889899c791982a88a1842ff61a4783508c20194fd480f452fab9"}
+{"id":"probes/closers-after-references/event-end-id-bare","error":true,"sha256":"d7055fa18797a35d95616da475f5ea3c0ddd2785f182a6022f1c3671852ecbd1"}
 {"id":"probes/closers-after-references/event-end-id-c1","error":false,"sha256":"98d852dae4c32b64a2aa3c52b50eef2b76f3ba9870fbc8bd3829231dc337003a"}
 {"id":"probes/closers-after-references/event-end-id-c8","error":false,"sha256":"b52146f0370ef13818e6d393d352bf251b952a0fea1a593ae66519e4bbce6f2e"}
 {"id":"probes/closers-after-references/event-end-id-ce","error":false,"sha256":"2c2854e8a0cccb3ca4db8124671cfb2cfabe54390adf1bbf60efbdc8d0ac3449"}
@@ -1561,7 +1561,7 @@
 {"id":"probes/closers-after-references/event-end-prestr-unk","error":true,"sha256":"b63a1decfb29623be3ee8941f18e4794b3cd95758ac3ab728a31217d28fbdf5a"}
 {"id":"probes/closers-after-references/event-end-prestr-x20","error":false,"sha256":"8bf549208ee428674a839b80f6db4988b9fccf26946751572f7289a576b9fc16"}
 {"id":"probes/closers-after-references/event-end-semi-amp","error":true,"sha256":"808698b6c2d17e81185f0d1f1b258cb1a713a2a69f06789052dacf2272382580"}
-{"id":"probes/closers-after-references/event-end-semi-bare","error":true,"sha256":"c5033d2675d5a948d400d46e10e18603884ba61c6f9d93e1630af9460801b027"}
+{"id":"probes/closers-after-references/event-end-semi-bare","error":true,"sha256":"80f9d85ee3f97317acbeb01b42745f0e7fefce05a94c7a26790a89bd98fba8c0"}
 {"id":"probes/closers-after-references/event-end-semi-c1","error":false,"sha256":"e0dabd6e1d1acf5564d714a73b8b12a265a0a81d46b2ae16d85ed6c94acfd5b2"}
 {"id":"probes/closers-after-references/event-end-semi-c8","error":false,"sha256":"98082cddf32b94a1e0f445b1b4da1afeb6754bb0cf3c9e98a6cd311173d5bc52"}
 {"id":"probes/closers-after-references/event-end-semi-ce","error":false,"sha256":"7c6d3ac47f56fa37a2e1237781d5879086f718abfade2c8c41b27726fe5e04d6"}
@@ -1573,7 +1573,7 @@
 {"id":"probes/closers-after-references/event-end-semi-unk","error":true,"sha256":"808698b6c2d17e81185f0d1f1b258cb1a713a2a69f06789052dacf2272382580"}
 {"id":"probes/closers-after-references/event-end-semi-x20","error":false,"sha256":"e433a37224654388704735b535a2ab53a5ec071fef71c1c74aa401ad7c07097e"}
 {"id":"probes/closers-after-references/event-end-str-amp","error":true,"sha256":"94d3fb0ef9e6e72b8f22b85db1c72d7e7bfdc25cf18080524b2222e5f56b9918"}
-{"id":"probes/closers-after-references/event-end-str-bare","error":true,"sha256":"f9ee6f897ac224c68ee3423b7f5b98b4898e3258dc966e470ecdf7f7a6e12cb3"}
+{"id":"probes/closers-after-references/event-end-str-bare","error":true,"sha256":"7c276a4631f466bbee3b76d6cdb1b8277d992942590d25fbbdda680345406a4a"}
 {"id":"probes/closers-after-references/event-end-str-c1","error":false,"sha256":"81826b035188fb5e587f848437faef583e84560e6ee15d3f6aa4b940cfafbf0e"}
 {"id":"probes/closers-after-references/event-end-str-c8","error":false,"sha256":"da9666e902e7138c7b76de29d71ba8e1aea02756a617cb84f5693474149c34f5"}
 {"id":"probes/closers-after-references/event-end-str-ce","error":false,"sha256":"88e3ec8b80d195fa34beb00e15482e93160eb0debd5e18b3aaae1d6720283e52"}
@@ -3707,7 +3707,7 @@
 {"id":"probes/closers-after-references/struct-end-prestr-unk","error":true,"sha256":"422e0472fbd3b29eea3a762bc34869f3a8f7065e3364bb61cb61431ff4d81cdf"}
 {"id":"probes/closers-after-references/struct-end-prestr-x20","error":false,"sha256":"27314b75bad224f371085babd68a447ac60699c21e8ca7dba263aef58f42b016"}
 {"id":"probes/closers-after-references/struct-end-semi-amp","error":true,"sha256":"4c966ba0d246ddbaf1f6d999403b30dfdb490a7609651778acfdce3ae7808201"}
-{"id":"probes/closers-after-references/struct-end-semi-bare","error":true,"sha256":"808987fe4da6c06a63288dd72011ac279fe7dec723c808776079248865108174"}
+{"id":"probes/closers-after-references/struct-end-semi-bare","error":true,"sha256":"e6b9b925afe4371090407702f9b3eae43f225a278d3182a5e3e8a3d206812292"}
 {"id":"probes/closers-after-references/struct-end-semi-c1","error":false,"sha256":"57926f2848bf9a12d676ac3cc324b5433657aeadf5dba6a71e753835a600076f"}
 {"id":"probes/closers-after-references/struct-end-semi-c8","error":false,"sha256":"1f57a381ed92ff97adc920ab15e340be88a31867a41262c82b0453a2fcb9c813"}
 {"id":"probes/closers-after-references/struct-end-semi-ce","error":false,"sha256":"0617ead1a5e94b42609c2b83071086d46676252b84692c68b7d76634ed43a59f"}
@@ -5131,7 +5131,7 @@
 {"id":"probes/closers-after-references/title-end-prestr-unk","error":false,"sha256":"8556495f17e43e0d5096ada3892d6edb4746342b8591c7f5d8b67c4fe6b82fd6"}
 {"id":"probes/closers-after-references/title-end-prestr-x20","error":false,"sha256":"29c674d205aacacab8a02959e4b4b70860dcdb6238cf461d5c53aa6f98a7db2f"}
 {"id":"probes/closers-after-references/title-end-semi-amp","error":false,"sha256":"6ad7dc798bf492448cdd7a6a1b81d5450ef914b88d78e0d71791b5be40f40ab2"}
-{"id":"probes/closers-after-references/title-end-semi-bare","error":false,"sha256":"b72ff9be1a94565c1085de30af4c0ffc93ab4e9851e224a711c4c9bc061a7e84"}
+{"id":"probes/closers-after-references/title-end-semi-bare","error":true,"sha256":"b110ddee26152aa5e6d5e618f8f9ec5d356ca4b8304cf19ff71c02f5978e0781"}
 {"id":"probes/closers-after-references/title-end-semi-c1","error":true,"sha256":"61354b2df9c755daed5b05a6f6226d39f128c3fe99f20932c246130f0ecb0e2c"}
 {"id":"probes/closers-after-references/title-end-semi-c8","error":true,"sha256":"a712d84bf5c8d702b4ff2d2396403bbc4c9cfd6ccb76110c7aea66ce3843fc86"}
 {"id":"probes/closers-after-references/title-end-semi-ce","error":true,"sha256":"12fd73938dc99b2debad115219e3181d84645020b7012eada249aa599ff1f723"}

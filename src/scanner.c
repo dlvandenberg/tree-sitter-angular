@@ -584,29 +584,6 @@ static bool scan_raw_text(Scanner *scanner, TSLexer *lexer) {
 // token stops before an end tag, a `{{` or a `&`. The lexer ends its token at every `&`, and a `&`
 // that starts no reference that ends in `;` is a token of its own (_consumeEntity). The parser joins
 // no two of these tokens (_consumeText in ml_parser/parser.ts), so such a `&` is a text node.
-static bool reference_follows(TSLexer *lexer) {
-  bool numeric = lexer->lookahead == '#';
-  if (numeric) {
-    advance(lexer);
-    if (lexer->lookahead == 'x' || lexer->lookahead == 'X') {
-      advance(lexer);
-    }
-  } else if (!((lexer->lookahead | 0x20) >= 'a' && (lexer->lookahead | 0x20) <= 'z')) {
-    return false;
-  }
-  unsigned length = 0;
-  for (;; length++) {
-    int32_t c = lexer->lookahead;
-    bool hex = (c >= '0' && c <= '9') || ((c | 0x20) >= 'a' && (c | 0x20) <= 'f');
-    bool letter = (c | 0x20) >= 'a' && (c | 0x20) <= 'z';
-    if (!(numeric ? hex : hex || letter)) {
-      break;
-    }
-    advance(lexer);
-  }
-  return length > 0 && lexer->lookahead == ';';
-}
-
 // A style element is a style_element with raw text only outside a namespace (see
 // scan_start_tag_name), so a style element here is one in svg or math. Angular reads its content
 // as raw text too (TagContentType.RAW_TEXT in ml_parser/html_tags.ts), but compiles it as an
@@ -655,7 +632,13 @@ static bool scan_escapable_raw_text(Scanner *scanner, TSLexer *lexer, const bool
   if (decodes && lexer->lookahead == '&') {
     advance(lexer);
     lexer->mark_end(lexer);
-    return !reference_follows(lexer);
+    Reference reference = read_reference(lexer, false);
+    if (reference.invalid) {
+      lexer->mark_end(lexer);
+      lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+      return true;
+    }
+    return !reference.entity;
   }
   if (unclosed) {
     lexer->result_symbol = INTERPOLATION_TEXT;
@@ -1099,8 +1082,12 @@ static int32_t read_plain_text_character(TemplateLexer *raw, TSLexer *lexer) {
   advance(lexer);
   int32_t c = lexer->lookahead;
   Reference reference = {0};
-  if (c == '#' || ((c | 0x20) >= 'a' && (c | 0x20) <= 'z')) {
+  if (c == '#' || c == ';' || ((c | 0x20) >= 'a' && (c | 0x20) <= 'z')) {
     reference = read_reference(lexer, false);
+  }
+  // A reference that is an error ends the run, and is a token of its own.
+  if (reference.invalid) {
+    return END_OF_TEXT;
   }
   if (!reference.terminated) {
     return '&';
@@ -1543,8 +1530,9 @@ static void value_code_step(ValueCode *code, int32_t c) {
 // Whether the value from here ends at `quote` in code or in a comment. The template lexer decodes
 // every reference in the value (_consumeEntity), and the expression lexer finds strings, template
 // literals and regular expressions in the decoded text as it does in an interpolation (Pieces).
-static bool value_ends_in_code(TSLexer *lexer, int32_t quote) {
+static bool value_ends_in_code(TSLexer *lexer, int32_t quote, bool *invalid_reference) {
   ValueCode code = {0};
+  *invalid_reference = false;
   while (!lexer->eof(lexer) && lexer->lookahead != quote) {
     int32_t c = lexer->lookahead;
     consume(lexer);
@@ -1553,6 +1541,7 @@ static bool value_ends_in_code(TSLexer *lexer, int32_t quote) {
       continue;
     }
     Reference reference = read_reference(lexer, false);
+    *invalid_reference = *invalid_reference || reference.invalid;
     if (reference.terminated) {
       value_code_step(&code, reference.character);
       continue;
@@ -1599,7 +1588,10 @@ static bool scan_quoted_binding_start(Scanner *scanner, TSLexer *lexer, const bo
     return true;
   }
   lexer->result_symbol = quote == '"' ? DOUBLE_QUOTED_BINDING_START : SINGLE_QUOTED_BINDING_START;
-  if (value_ends_in_code(lexer, quote)) {
+  // The template lexer decodes the value before the expression parser reads it, so a reference
+  // that is an error anywhere in it leaves no value.
+  bool invalid_reference;
+  if (value_ends_in_code(lexer, quote, &invalid_reference) && !invalid_reference) {
     scanner->attr_mode = quote == '"' ? ATTR_DOUBLE_QUOTED : ATTR_SINGLE_QUOTED;
     return true;
   }
@@ -1621,20 +1613,24 @@ static bool scan_quoted_structural_start(Scanner *scanner, TSLexer *lexer,
   scanner->attr_mode = quote == '"' ? ATTR_DOUBLE_QUOTED : ATTR_SINGLE_QUOTED;
   lexer->result_symbol =
       quote == '"' ? DOUBLE_QUOTED_STRUCTURAL_START : SINGLE_QUOTED_STRUCTURAL_START;
-  return true;
+  bool invalid_reference;
+  value_ends_in_code(lexer, quote, &invalid_reference);
+  return !invalid_reference;
 }
 
 // Reads the next character of an attribute value as read_character does, and says whether it is a
 // character reference that the lexer makes an entity of: one outside an interpolation token.
+enum { NO_ENTITY, ENTITY, INVALID_ENTITY };
+
 static int32_t read_value_character(TemplateLexer *raw, Context context, TSLexer *lexer,
-                                    bool *entity) {
-  *entity = false;
+                                    int *entity) {
+  *entity = NO_ENTITY;
   if (raw->interpolation || raw->step != RAW_CHECK || lexer->lookahead != '&') {
     return read_character(raw, context, lexer);
   }
   advance(lexer);
   Reference reference = read_reference(lexer, false);
-  *entity = reference.entity;
+  *entity = reference.invalid ? INVALID_ENTITY : reference.entity ? ENTITY : NO_ENTITY;
   return reference.character;
 }
 
@@ -1659,17 +1655,23 @@ static bool scan_attribute_value(Scanner *scanner, TSLexer *lexer, Context conte
   bool text = false;
   for (;;) {
     TemplateLexer before = raw;
-    bool entity;
+    int entity;
     int32_t c = read_value_character(&raw, context, lexer, &entity);
     if (c == END_OF_TEXT) {
       return text;
+    }
+    // A reference that is an error is a token of its own, after the text before it.
+    if (entity == INVALID_ENTITY && !text && pending.kind == NO_PENDING_TEXT) {
+      lexer->mark_end(lexer);
+      lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+      return true;
     }
     if (c == '{' && may_be_brace(lexer)) {
       if (pending.kind == BRACE_TEXT) {
         lexer->mark_end(lexer);
         return true;
       }
-      bool second_entity;
+      int second_entity;
       c = read_value_character(&raw, context, lexer, &second_entity);
       if (!entity && second_entity && pending.kind != BRACE_INTERPOLATION) {
         uint32_t literal_strings;
@@ -1772,6 +1774,11 @@ static bool scan_text_run(Scanner *scanner, TSLexer *lexer, bool lone, const boo
 static bool scan_text_at_ampersand(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   advance(lexer);
   Reference reference = read_reference(lexer, false);
+  if (reference.invalid) {
+    lexer->mark_end(lexer);
+    lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+    return true;
+  }
   if (!reference.terminated) {
     lexer->mark_end(lexer);
     return scan_text_run(scanner, lexer, true, valid_symbols);

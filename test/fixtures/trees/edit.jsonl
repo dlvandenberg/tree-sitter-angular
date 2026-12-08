@@ -153,7 +153,7 @@
 {"id":"edit/template-literal-references/0022/after","error":false,"sha256":"a342e7d6e8b217a2f04e6d0251d22da079cc4fcfd3539c617eaa0580bb504faa"}
 {"id":"edit/template-literal-references/0023/after","error":false,"sha256":"ccc15507e44541b3365a6beecd6ba00b1a086ba5792fa4bae18d10ffd5c6e548"}
 {"id":"edit/template-literal-references/0024/before","error":false,"sha256":"871c22dae0f1435348cc69c0a79543811a8e19dfa3192aa60c6f4a9e3db31625"}
-{"id":"edit/template-literal-references/0026/after","error":true,"sha256":"13ba41acc1d58ab674ecf2729dae39be04d5d5b8abceba621d58ba3573aacdea"}
+{"id":"edit/template-literal-references/0026/after","error":true,"sha256":"2c72364eb7c12c2cb4c1f4c09b865e9dcfeae67afe93e784e6983bf45df9c2e2"}
 {"id":"edit/template-literal-references/0027/before","error":false,"sha256":"8dc53d63c5cc9d407fbef5bd56beb6112b28262cbeb9a37ae0655c45dbfecd77"}
 {"id":"edit/template-literal-references/0027/after","error":true,"sha256":"42cfdf5febf0fb197a6048bedc2ac255439180307eb1e8ae5ede1b59f29b56cb"}
 {"id":"edit/template-literal-references/0028/before","error":false,"sha256":"c8358b3d8f6118bf5c090b06864689fad06859a368ff73f8cc11d587b1278c54"}
@@ -197,7 +197,7 @@
 {"id":"edit/string-escapes/0025/after","error":true,"sha256":"7a53a4b3cc1f1695bca1ffabf6ac4bcd1b1e5905672115cf4fbaf6686c163e2a"}
 {"id":"edit/string-escapes/0026/before","error":false,"sha256":"393c45e69f0e3d6b7aa3a14f815d95c70e73ffe1a7f1498abbbde64b018432c7"}
 {"id":"edit/string-escapes/0026/after","error":false,"sha256":"9f55ea67c6cc5a07aaf90c51bf2095b37109159f5a2c2165e68127722d42bea4"}
-{"id":"edit/string-escapes/0027/after","error":false,"sha256":"28cea09ea011793aac3943f3a45378115073e6807416f5c9ae549f9639f518e2"}
+{"id":"edit/string-escapes/0027/after","error":true,"sha256":"238e61042a58f263b8ab863a6461ce29b7e41f85cc453101123993a95236f983"}
 {"id":"edit/string-escapes/0028/before","error":false,"sha256":"32d6efd6afd135359acbdaca7238678562697232b226a1045194583846f22cae"}
 {"id":"edit/string-escapes/0028/after","error":false,"sha256":"c7ce5590cf924fac5009081721b6351345d46806a49d6fbccce684528439d170"}
 {"id":"edit/string-escapes/0029/before","error":true,"sha256":"238e61042a58f263b8ab863a6461ce29b7e41f85cc453101123993a95236f983"}
@@ -448,7 +448,7 @@
 {"id":"edit/lone-ampersands/0033/before","error":false,"sha256":"fee67599796ac9383b1cbf8d757347ec12b22605af87c3bf7f77405f0769eb18"}
 {"id":"edit/lone-ampersands/0034/before","error":false,"sha256":"d1cf46034454f3bd116e859ab06403aa3c3e750954cf97effaae0e2c85250fd3"}
 {"id":"edit/lone-ampersands/0034/after","error":false,"sha256":"c2429eae45524bcf5405d25b0e808c5ee5ea5ce1d22c7cdb9f6568147ce133d3"}
-{"id":"edit/lone-ampersands/0035/before","error":false,"sha256":"b95c561aadbd5f01faf900554fc4f91a7e011a1db5e65b172ee94a412b320f42"}
+{"id":"edit/lone-ampersands/0035/before","error":true,"sha256":"7bef40685f45b073c4e74cb3226ab854a23ab08eec0067adabe2750b2fe92747"}
 {"id":"edit/lone-ampersands/0035/after","error":false,"sha256":"4331a316d72f81f79561d63775389f819958d93018d58bb853c8034220349d01"}
 {"id":"edit/lone-ampersands/0036/before","error":false,"sha256":"e1d7674a879708d47df7d846c3ea2e0a1c81f48253f6566700e4160db88899bb"}
 {"id":"edit/lone-ampersands/0036/after","error":false,"sha256":"6c85dfbebbc2cc54a524d1aeb6a0c18dd72420d418dea8867093f557ae7dbba1"}
