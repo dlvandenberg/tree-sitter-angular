@@ -1,0 +1,101 @@
+===
+probe/r2/probes2/for-0484
+:error
+===
+@for (i of a | p; track i; let z = $even; // c8) {x}
+---
+
+
+===
+probe/r2/probes2/for-0727
+:cst
+===
+@for ((i of a); track i // c4; let z = $even) {x}
+---
+
+0:0  - 0:49   document
+0:0  - 0:49     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:44       declaration: for_declaration
+0:6  - 0:7          "("
+0:7  - 0:8          name: identifier `i`
+0:9  - 0:11         special_keyword `of`
+0:12 - 0:13         value: expression
+0:12 - 0:13           identifier `a`
+0:13 - 0:14         ")"
+0:14 - 0:15         ";"
+0:16 - 0:21         special_keyword `track`
+0:22 - 0:23         track: expression
+0:22 - 0:23           identifier `i`
+0:24 - 0:29         comment `// c4`
+0:29 - 0:44         reference: for_reference
+0:29 - 0:30           ";"
+0:31 - 0:34           special_keyword `let`
+0:35 - 0:44           alias: assignment_expression
+0:35 - 0:36             name: identifier `z`
+0:37 - 0:38             "="
+0:39 - 0:44             value: expression
+0:39 - 0:44               identifier `$even`
+0:44 - 0:45       ")"
+0:46 - 0:49       body: statement_block
+0:46 - 0:47         "{"
+0:47 - 0:48         text `x`
+0:48 - 0:49         "}"
+
+===
+probe/r2/probes2/other-02
+:error
+===
+@if (a; as b // c) {}
+---
+
+
+===
+probe/r2/probes2/other-04
+:cst
+===
+@switch (a // c) { @case (1 // d) {} @default never (// e) ; }
+---
+
+0:0  - 0:62   document
+0:0  - 0:62     switch_statement
+0:0  - 0:1        "@"
+0:1  - 0:7        control_keyword `switch`
+0:8  - 0:9        "("
+0:9  - 0:10       value: expression
+0:9  - 0:10         identifier `a`
+0:11 - 0:15       comment `// c`
+0:15 - 0:16       ")"
+0:17 - 0:62       body: switch_body
+0:17 - 0:18         "{"
+0:19 - 0:36         case_statement
+0:19 - 0:20           "@"
+0:20 - 0:24           control_keyword `case`
+0:25 - 0:26           "("
+0:26 - 0:27           value: expression
+0:26 - 0:27             number `1`
+0:28 - 0:32           comment `// d`
+0:32 - 0:33           ")"
+0:34 - 0:36           body: statement_block
+0:34 - 0:35             "{"
+0:35 - 0:36             "}"
+0:37 - 0:60         default_statement
+0:37 - 0:38           "@"
+0:38 - 0:45           control_keyword `default`
+0:46 - 0:51           special_keyword `never`
+0:52 - 0:53           "("
+0:53 - 0:57           comment `// e`
+0:57 - 0:58           ")"
+0:59 - 0:60           ";"
+0:61 - 0:62         "}"
+
+===
+probe/r2/probes2/other-13
+:error
+===
+@defer {} @error (// c) {}
+---
+
+

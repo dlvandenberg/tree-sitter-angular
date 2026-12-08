@@ -1,0 +1,399 @@
+===
+shape/canonical-bind-animation
+:cst
+===
+<b bind-@x="y"></b>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:19     element
+0:0  - 0:15       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:14         attribute
+0:3  - 0:14           animation_binding
+0:3  - 0:9              "bind-@"
+0:9  - 0:10             binding_name
+0:9  - 0:10               identifier `x`
+0:10 - 0:11             "="
+0:11 - 0:12             "\""
+0:12 - 0:13             trigger: expression
+0:12 - 0:13               identifier `y`
+0:13 - 0:14             "\""
+0:14 - 0:15         ">"
+0:15 - 0:19       end_tag
+0:15 - 0:17         "</"
+0:17 - 0:18         tag_name `b`
+0:18 - 0:19         ">"
+
+===
+shape/comment-after-attribute-name
+:cst
+===
+<b x/*z*/></b>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:14     element
+0:0  - 0:10       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:4          attribute
+0:3  - 0:4            attribute_name `x`
+0:4  - 0:9          comment `/*z*/`
+0:9  - 0:10         ">"
+0:10 - 0:14       end_tag
+0:10 - 0:12         "</"
+0:12 - 0:13         tag_name `b`
+0:13 - 0:14         ">"
+
+===
+shape/r3-animation-at-empty
+:cst
+===
+<div @fade=""></div>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:20     element
+0:0  - 0:14       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:13         attribute
+0:5  - 0:13           animation_binding
+0:5  - 0:6              "@"
+0:6  - 0:10             binding_name
+0:6  - 0:10               identifier `fade`
+0:10 - 0:11             "="
+0:11 - 0:13             "\"\""
+0:13 - 0:14         ">"
+0:14 - 0:20       end_tag
+0:14 - 0:16         "</"
+0:16 - 0:19         tag_name `div`
+0:19 - 0:20         ">"
+
+===
+shape/r3-nameless-interpolation
+:cst
+===
+<div ={{name}}></div>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:21     element
+0:0  - 0:15       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:14         attribute
+0:5  - 0:6            "="
+0:6  - 0:14           interpolation
+0:6  - 0:8              "{{"
+0:8  - 0:12             expression
+0:8  - 0:12               identifier `name`
+0:12 - 0:14             "}}"
+0:14 - 0:15         ">"
+0:15 - 0:21       end_tag
+0:15 - 0:17         "</"
+0:17 - 0:20         tag_name `div`
+0:20 - 0:21         ">"
+
+===
+shape/r3-unquoted-bare-key
+:cst
+===
+<b *ngFor=x,y></b>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:18     element
+0:0  - 0:14       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:13         attribute
+0:3  - 0:13           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:9              identifier `ngFor`
+0:9  - 0:10             "="
+0:10 - 0:13             structural_expression
+0:10 - 0:11               expression
+0:10 - 0:11                 identifier `x`
+0:11 - 0:12               ","
+0:12 - 0:13               structural_assignment
+0:12 - 0:13                 name: identifier `y`
+0:13 - 0:14         ">"
+0:14 - 0:18       end_tag
+0:14 - 0:16         "</"
+0:16 - 0:17         tag_name `b`
+0:17 - 0:18         ">"
+
+===
+shape/r3x-assign-member-after-call
+:cst
+===
+<p (click)="f().x = 1"></p>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:27     element
+0:0  - 0:23       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:22         attribute
+0:3  - 0:22           event_binding
+0:3  - 0:4              "("
+0:4  - 0:9              binding_name
+0:4  - 0:9                identifier `click`
+0:9  - 0:10             ")"
+0:10 - 0:11             "="
+0:11 - 0:12             "\""
+0:12 - 0:21             assignment_expression
+0:12 - 0:17               name: member_expression
+0:12 - 0:15                 object: call_expression
+0:12 - 0:13                   function: identifier `f`
+0:13 - 0:14                   "("
+0:14 - 0:15                   ")"
+0:15 - 0:16                 "."
+0:16 - 0:17                 property: identifier `x`
+0:18 - 0:19               "="
+0:20 - 0:21               value: expression
+0:20 - 0:21                 number `1`
+0:21 - 0:22             "\""
+0:22 - 0:23         ">"
+0:23 - 0:27       end_tag
+0:23 - 0:25         "</"
+0:25 - 0:26         tag_name `p`
+0:26 - 0:27         ">"
+
+===
+shape/r3x-exponent-separator-sign
+:cst
+===
+{{ 1e+1_0 - 2E-3_4 }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:21     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:18       binary_expression
+0:3  - 0:9          left: expression
+0:3  - 0:9            number `1e+1_0`
+0:10 - 0:11         "-"
+0:12 - 0:18         right: expression
+0:12 - 0:18           number `2E-3_4`
+0:19 - 0:21       "}}"
+
+===
+shape/r3x-micro-colon-let
+:cst
+===
+<div *dir=": let y = z; k: v"></div>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:36     element
+0:0  - 0:30       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:29         attribute
+0:5  - 0:29           structural_directive
+0:5  - 0:6              "*"
+0:6  - 0:9              identifier `dir`
+0:9  - 0:10             "="
+0:10 - 0:11             "\""
+0:11 - 0:12             ":"
+0:13 - 0:28             structural_declaration
+0:13 - 0:16               special_keyword `let`
+0:17 - 0:22               structural_assignment
+0:17 - 0:18                 name: identifier `y`
+0:19 - 0:20                 "="
+0:21 - 0:22                 value: identifier `z`
+0:22 - 0:23               ";"
+0:24 - 0:28               structural_assignment
+0:24 - 0:25                 name: identifier `k`
+0:25 - 0:26                 ":"
+0:27 - 0:28                 value: identifier `v`
+0:28 - 0:29             "\""
+0:29 - 0:30         ">"
+0:30 - 0:36       end_tag
+0:30 - 0:32         "</"
+0:32 - 0:35         tag_name `div`
+0:35 - 0:36         ">"
+
+===
+shape/r3x-micro-context-alias
+:cst
+===
+<ng-container *ngTemplateOutlet="tpl; context: ctx as c"></ng-container>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:72     element
+0:0  - 0:57       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:13         tag_name `ng-container`
+0:14 - 0:56         attribute
+0:14 - 0:56           structural_directive
+0:14 - 0:15             "*"
+0:15 - 0:31             identifier `ngTemplateOutlet`
+0:31 - 0:32             "="
+0:32 - 0:33             "\""
+0:33 - 0:55             structural_expression
+0:33 - 0:36               expression
+0:33 - 0:36                 identifier `tpl`
+0:36 - 0:37               ";"
+0:38 - 0:55               structural_assignment
+0:38 - 0:45                 name: special_keyword `context`
+0:45 - 0:46                 ":"
+0:47 - 0:50                 value: expression
+0:47 - 0:50                   identifier `ctx`
+0:51 - 0:53                 special_keyword `as`
+0:54 - 0:55                 alias: identifier `c`
+0:55 - 0:56             "\""
+0:56 - 0:57         ">"
+0:57 - 0:72       end_tag
+0:57 - 0:59         "</"
+0:59 - 0:71         tag_name `ng-container`
+0:71 - 0:72         ">"
+
+===
+shape/r3x-micro-let-string-parts
+:cst
+===
+<div *dir="let 'a'-'b' = c"></div>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:34     element
+0:0  - 0:28       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:27         attribute
+0:5  - 0:27           structural_directive
+0:5  - 0:6              "*"
+0:6  - 0:9              identifier `dir`
+0:9  - 0:10             "="
+0:10 - 0:11             "\""
+0:11 - 0:26             structural_declaration
+0:11 - 0:14               special_keyword `let`
+0:15 - 0:26               structural_assignment
+0:15 - 0:18                 name: string
+0:15 - 0:16                   "'"
+0:17 - 0:18                   "'"
+0:18 - 0:19                 "-"
+0:19 - 0:22                 name: string
+0:19 - 0:20                   "'"
+0:21 - 0:22                   "'"
+0:23 - 0:24                 "="
+0:25 - 0:26                 value: identifier `c`
+0:26 - 0:27             "\""
+0:27 - 0:28         ">"
+0:28 - 0:34       end_tag
+0:28 - 0:30         "</"
+0:30 - 0:33         tag_name `div`
+0:33 - 0:34         ">"
+
+===
+shape/r3x-tagged-then-call
+:cst
+===
+{{ tag`x`() }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:14     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:11       expression
+0:3  - 0:11         call_expression
+0:3  - 0:9            function: tagged_template
+0:3  - 0:6              tag: identifier `tag`
+0:6  - 0:9              template: template_string
+0:6  - 0:7                "\`"
+0:7  - 0:8                template_chars `x`
+0:8  - 0:9                "\`"
+0:9  - 0:10           "("
+0:10 - 0:11           ")"
+0:12 - 0:14       "}}"
+
+===
+shape/r3x-tagged-then-member
+:cst
+===
+{{ tag`x`.length }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:19     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:16       expression
+0:3  - 0:16         member_expression
+0:3  - 0:9            object: tagged_template
+0:3  - 0:6              tag: identifier `tag`
+0:6  - 0:9              template: template_string
+0:6  - 0:7                "\`"
+0:7  - 0:8                template_chars `x`
+0:8  - 0:9                "\`"
+0:9  - 0:10           "."
+0:10 - 0:16           property: identifier `length`
+0:17 - 0:19       "}}"
+
+===
+shape/r3x-word-typeof-division
+:cst
+===
+{{ typeof a / b }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:18     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:15       binary_expression
+0:3  - 0:11         left: unary_expression
+0:3  - 0:9            operator: unary_operator
+0:3  - 0:9              "typeof"
+0:10 - 0:11           value: expression
+0:10 - 0:11             identifier `a`
+0:12 - 0:13         "/"
+0:14 - 0:15         right: expression
+0:14 - 0:15           identifier `b`
+0:16 - 0:18       "}}"
+
+===
+shape/r6i-value-reference-single-quoted
+:cst
+===
+<p title='&lt;&gt;'></p>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:24     element
+0:0  - 0:20       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:19         attribute
+0:3  - 0:8            attribute_name `title`
+0:8  - 0:9            "="
+0:9  - 0:19           quoted_attribute_value
+0:9  - 0:10             "'"
+0:10 - 0:14             entity `&lt;`
+0:14 - 0:18             entity `&gt;`
+0:18 - 0:19             "'"
+0:19 - 0:20         ">"
+0:20 - 0:24       end_tag
+0:20 - 0:22         "</"
+0:22 - 0:23         tag_name `p`
+0:23 - 0:24         ">"
+

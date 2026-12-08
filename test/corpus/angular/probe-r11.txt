@@ -1,0 +1,446 @@
+===
+probe/r11/expressions-in/i6p
+:cst
+===
+<p (click)='a(); &sol;&sol; note'></p>
+---
+
+0:0  - 0:38   document
+0:0  - 0:38     element
+0:0  - 0:34       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:33         attribute
+0:3  - 0:33           event_binding
+0:3  - 0:4              "("
+0:4  - 0:9              binding_name
+0:4  - 0:9                identifier `click`
+0:9  - 0:10             ")"
+0:10 - 0:11             "="
+0:11 - 0:12             "'"
+0:12 - 0:15             expression
+0:12 - 0:15               call_expression
+0:12 - 0:13                 function: identifier `a`
+0:13 - 0:14                 "("
+0:14 - 0:15                 ")"
+0:15 - 0:16             ";"
+0:17 - 0:32             comment `&sol;&sol; note`
+0:32 - 0:33             "'"
+0:33 - 0:34         ">"
+0:34 - 0:38       end_tag
+0:34 - 0:36         "</"
+0:36 - 0:37         tag_name `p`
+0:37 - 0:38         ">"
+
+===
+probe/r11/expressions-in/i8aa
+:cst
+===
+@let x = a //;
+---
+
+0:0  - 0:14   document
+0:0  - 0:14     let_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `let`
+0:5  - 0:10       assignment_expression
+0:5  - 0:6          name: identifier `x`
+0:7  - 0:8          "="
+0:9  - 0:10         value: expression
+0:9  - 0:10           identifier `a`
+0:11 - 0:13       comment `//`
+0:13 - 0:14       ";"
+
+===
+probe/r11/expressions-in/i8af
+:error
+===
+@content (a // c) {}
+---
+
+
+===
+probe/r11/expressions-in/i8i
+:error
+===
+@defer (on idle // c) {}
+---
+
+
+===
+probe/r11/expressions-in/i8j
+:cst
+===
+@defer (prefetch when a // c) {}
+---
+
+0:0  - 0:32   document
+0:0  - 0:32     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:29       defer_trigger
+0:7  - 0:8          "("
+0:8  - 0:28         condition: defer_trigger_condition
+0:8  - 0:16           prefetch_keyword `prefetch`
+0:17 - 0:21           special_keyword `when`
+0:22 - 0:23           trigger: expression
+0:22 - 0:23             identifier `a`
+0:24 - 0:28           comment `// c`
+0:28 - 0:29         ")"
+0:30 - 0:32       body: statement_block
+0:30 - 0:31         "{"
+0:31 - 0:32         "}"
+
+===
+probe/r11/expressions-in/i8l
+:error
+===
+@defer {} @placeholder (minimum 1s // c) {}
+---
+
+
+===
+probe/r11/expressions-in/i8m
+:error
+===
+@defer {} @loading (after 1s // c) {}
+---
+
+
+===
+probe/r11/expressions-in/i8u
+:cst
+===
+{a // c, select, x {y} other {z}}
+---
+
+0:0  - 0:33   document
+0:0  - 0:33     icu_expression
+0:0  - 0:1        "{"
+0:1  - 0:2        expression
+0:1  - 0:2          identifier `a`
+0:3  - 0:7        comment `// c`
+0:7  - 0:8        ","
+0:9  - 0:15       icu_clause `select`
+0:15 - 0:16       ","
+0:17 - 0:22       icu_case
+0:17 - 0:18         icu_category `x`
+0:19 - 0:20         "{"
+0:20 - 0:21         text `y`
+0:21 - 0:22         "}"
+0:23 - 0:32       icu_case
+0:23 - 0:28         icu_category `other`
+0:29 - 0:30         "{"
+0:30 - 0:31         text `z`
+0:31 - 0:32         "}"
+0:32 - 0:33       "}"
+
+===
+probe/r11/expressions-in67b/k27
+:error
+===
+@if (a) {} @else if (b&nbsp;) {}
+---
+
+
+===
+probe/r11/expressions-in8b/m16
+:cst
+===
+@boundary {} @error (when err // c; let e) {}
+---
+
+0:0  - 0:45   document
+0:0  - 0:12     boundary_statement
+0:0  - 0:1        "@"
+0:1  - 0:9        control_keyword `boundary`
+0:10 - 0:12       body: statement_block
+0:10 - 0:11         "{"
+0:11 - 0:12         "}"
+0:13 - 0:45     error: error_statement
+0:13 - 0:14       "@"
+0:14 - 0:19       control_keyword `error`
+0:20 - 0:42       error_parameters
+0:20 - 0:21         "("
+0:21 - 0:25         special_keyword `when`
+0:26 - 0:29         condition: expression
+0:26 - 0:29           identifier `err`
+0:30 - 0:34         comment `// c`
+0:34 - 0:35         ";"
+0:36 - 0:39         special_keyword `let`
+0:40 - 0:41         alias: identifier `e`
+0:41 - 0:42         ")"
+0:43 - 0:45       body: statement_block
+0:43 - 0:44         "{"
+0:44 - 0:45         "}"
+
+===
+probe/r11/interpolation/c2w
+:cst
+===
+{{ {a: /'&'/}.a && 'x&apos;' }}
+---
+
+0:0  - 0:31   document
+0:0  - 0:31     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:28       conditional_expression
+0:3  - 0:15         left: expression
+0:3  - 0:15           member_expression
+0:3  - 0:13             object: object
+0:3  - 0:4                "{"
+0:4  - 0:12               pair
+0:4  - 0:5                  key: identifier `a`
+0:5  - 0:6                  ":"
+0:7  - 0:12                 value: expression
+0:7  - 0:12                   regular_expression
+0:7  - 0:8                      "/"
+0:8  - 0:11                     pattern: regular_expression_pattern `'&'`
+0:11 - 0:12                     "/"
+0:12 - 0:13               "}"
+0:13 - 0:14             "."
+0:14 - 0:15             property: identifier `a`
+0:16 - 0:18         conditional_operator `&&`
+0:19 - 0:28         right: expression
+0:19 - 0:28           string `'x&apos;'`
+0:29 - 0:31       "}}"
+
+===
+probe/r11/interpolation/c2x
+:cst
+===
+{{ a ?? /'&'/ && 'x&apos;' }}
+---
+
+0:0  - 0:29   document
+0:0  - 0:29     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:26       conditional_expression
+0:3  - 0:13         left: nullish_coalescing_expression
+0:3  - 0:4            condition: expression
+0:3  - 0:4              identifier `a`
+0:5  - 0:7            coalescing_operator `??`
+0:8  - 0:13           default: expression
+0:8  - 0:13             regular_expression
+0:8  - 0:9                "/"
+0:9  - 0:12               pattern: regular_expression_pattern `'&'`
+0:12 - 0:13               "/"
+0:14 - 0:16         conditional_operator `&&`
+0:17 - 0:26         right: expression
+0:17 - 0:26           string `'x&apos;'`
+0:27 - 0:29       "}}"
+
+===
+probe/r11/r8-expressions-r8/ssq170
+:cst
+===
+<p *ngIf='a + "x"'></p>
+---
+
+0:0  - 0:23   document
+0:0  - 0:23     element
+0:0  - 0:19       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:18         attribute
+0:3  - 0:18           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:8              identifier `ngIf`
+0:8  - 0:9              "="
+0:9  - 0:10             "'"
+0:10 - 0:17             structural_expression
+0:10 - 0:17               binary_expression
+0:10 - 0:11                 left: expression
+0:10 - 0:11                   identifier `a`
+0:12 - 0:13                 "+"
+0:14 - 0:17                 right: expression
+0:14 - 0:17                   string
+0:14 - 0:15                     "\""
+0:16 - 0:17                     "\""
+0:17 - 0:18             "'"
+0:18 - 0:19         ">"
+0:19 - 0:23       end_tag
+0:19 - 0:21         "</"
+0:21 - 0:22         tag_name `p`
+0:22 - 0:23         ">"
+
+===
+probe/r11/r8-expressions-r8/tdq171
+:cst
+===
+<p [(x)]="m[a + 'x']"></p>
+---
+
+0:0  - 0:26   document
+0:0  - 0:26     element
+0:0  - 0:22       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:21         attribute
+0:3  - 0:21           two_way_binding
+0:3  - 0:5              "[("
+0:5  - 0:6              binding_name
+0:5  - 0:6                identifier `x`
+0:6  - 0:8              ")]"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:20             expression
+0:10 - 0:20               bracket_expression
+0:10 - 0:11                 object: identifier `m`
+0:11 - 0:12                 "["
+0:12 - 0:19                 property: binary_expression
+0:12 - 0:13                   left: expression
+0:12 - 0:13                     identifier `a`
+0:14 - 0:15                   "+"
+0:16 - 0:19                   right: expression
+0:16 - 0:19                     string
+0:16 - 0:17                       "'"
+0:18 - 0:19                       "'"
+0:19 - 0:20                 "]"
+0:20 - 0:21             "\""
+0:21 - 0:22         ">"
+0:22 - 0:26       end_tag
+0:22 - 0:24         "</"
+0:24 - 0:25         tag_name `p`
+0:25 - 0:26         ">"
+
+===
+probe/r11/r8-expressions-r8g/vp5
+:cst
+===
+<div bind-a="[a, .../'/]"></div>
+---
+
+0:0  - 0:32   document
+0:0  - 0:32     element
+0:0  - 0:26       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:25         attribute
+0:5  - 0:25           property_binding
+0:5  - 0:10             "bind-"
+0:10 - 0:11             binding_name
+0:10 - 0:11               identifier `a`
+0:11 - 0:12             "="
+0:12 - 0:13             "\""
+0:13 - 0:24             expression
+0:13 - 0:24               array
+0:13 - 0:14                 "["
+0:14 - 0:15                 expression
+0:14 - 0:15                   identifier `a`
+0:15 - 0:16                 ","
+0:17 - 0:23                 spread
+0:17 - 0:20                   "..."
+0:20 - 0:23                   expression
+0:20 - 0:23                     regular_expression
+0:20 - 0:21                       "/"
+0:21 - 0:22                       pattern: regular_expression_pattern `'`
+0:22 - 0:23                       "/"
+0:23 - 0:24                 "]"
+0:24 - 0:25             "\""
+0:25 - 0:26         ">"
+0:26 - 0:32       end_tag
+0:26 - 0:28         "</"
+0:28 - 0:31         tag_name `div`
+0:31 - 0:32         ">"
+
+===
+probe/r11/r8-expressions-r8g/vs7
+:cst
+===
+<div *ngIf="typeof !/'/"></div>
+---
+
+0:0  - 0:31   document
+0:0  - 0:31     element
+0:0  - 0:25       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:24         attribute
+0:5  - 0:24           structural_directive
+0:5  - 0:6              "*"
+0:6  - 0:10             identifier `ngIf`
+0:10 - 0:11             "="
+0:11 - 0:12             "\""
+0:12 - 0:23             structural_expression
+0:12 - 0:23               unary_expression
+0:12 - 0:18                 operator: unary_operator
+0:12 - 0:18                   "typeof"
+0:19 - 0:23                 value: unary_expression
+0:19 - 0:20                   operator: unary_operator
+0:19 - 0:20                     "!"
+0:20 - 0:23                   value: expression
+0:20 - 0:23                     regular_expression
+0:20 - 0:21                       "/"
+0:21 - 0:22                       pattern: regular_expression_pattern `'`
+0:22 - 0:23                       "/"
+0:23 - 0:24             "\""
+0:24 - 0:25         ">"
+0:25 - 0:31       end_tag
+0:25 - 0:27         "</"
+0:27 - 0:30         tag_name `div`
+0:30 - 0:31         ">"
+
+===
+probe/r11/r9-text-cross/1
+:error
+===
+<svg:style>{{ '&apos;' }}</svg:style>
+---
+
+
+===
+probe/r11/text-probes-all/19
+:cst
+===
+<ul>@for (i of l; track i) {<li>{{i}}}</ul>
+---
+
+0:0  - 0:43   document
+0:0  - 0:43     element
+0:0  - 0:4        start_tag
+0:0  - 0:1          "<"
+0:1  - 0:3          tag_name `ul`
+0:3  - 0:4          ">"
+0:4  - 0:38       for_statement
+0:4  - 0:5          "@"
+0:5  - 0:8          control_keyword `for`
+0:9  - 0:10         "("
+0:10 - 0:25         declaration: for_declaration
+0:10 - 0:11           name: identifier `i`
+0:12 - 0:14           special_keyword `of`
+0:15 - 0:16           value: expression
+0:15 - 0:16             identifier `l`
+0:16 - 0:17           ";"
+0:18 - 0:23           special_keyword `track`
+0:24 - 0:25           track: expression
+0:24 - 0:25             identifier `i`
+0:25 - 0:26         ")"
+0:27 - 0:38         body: statement_block
+0:27 - 0:28           "{"
+0:28 - 0:37           element
+0:28 - 0:32             start_tag
+0:28 - 0:29               "<"
+0:29 - 0:31               tag_name `li`
+0:31 - 0:32               ">"
+0:32 - 0:37             interpolation
+0:32 - 0:34               "{{"
+0:34 - 0:35               expression
+0:34 - 0:35                 identifier `i`
+0:35 - 0:37               "}}"
+0:37 - 0:38           "}"
+0:38 - 0:43       end_tag
+0:38 - 0:40         "</"
+0:40 - 0:42         tag_name `ul`
+0:42 - 0:43         ">"
+
+===
+probe/r11/text-probes-all/77
+:cst
+===
+<![CDATA[]]>
+---
+
+0:0  - 0:12   document
+0:0  - 0:12     cdata `<![CDATA[]]>`
+
