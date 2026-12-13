@@ -300,6 +300,15 @@ static TagType tag_type_for_name(const String *tag_name) {
   return CUSTOM;
 }
 
+// The name of an HTML tag type, in upper case.
+static const char *tag_name_for_type(unsigned type) {
+  const TagMapEntry *entry = TAG_TYPES_BY_TAG_NAME;
+  while (entry->tag_type != type && entry->tag_type != CUSTOM) {
+    entry++;
+  }
+  return entry->tag_name;
+}
+
 static inline Tag tag_new() {
   Tag tag;
   tag.type = END_;
@@ -308,9 +317,17 @@ static inline Tag tag_new() {
   return tag;
 }
 
+// Angular matches an end tag to its element by the name as written (_popContainer in
+// ml_parser/parser.ts), so an HTML name that is not in lower case keeps its spelling, as a custom
+// tag does. html_type gives its tag type.
 static inline Tag tag_for_name(String name) {
   Tag tag = tag_new();
   tag.type = tag_type_for_name(&name);
+  for (unsigned i = 0; i < name.size && tag.type != CUSTOM; i++) {
+    if (name.contents[i] >= 'A' && name.contents[i] <= 'Z') {
+      tag.type = CUSTOM;
+    }
+  }
 
   if (tag.type == CUSTOM) {
     tag.custom_tag_name = name;
@@ -361,6 +378,24 @@ static TagType local_type(const Tag *tag) {
   return tag_type_for_name(&local);
 }
 
+// The tag type that Angular's tag definition gives the element: the one of its name in any case,
+// and none for a name with a prefix, which has the default definition (getHtmlTagDefinition).
+static TagType html_type(const Tag *tag) {
+  if (tag->type != CUSTOM) {
+    return tag->type;
+  }
+  // Only a name with an upper case letter in it is a custom tag with an HTML name (tag_for_name).
+  bool upper_case = false;
+  for (unsigned i = 0; i < tag->custom_tag_name.size; i++) {
+    char c = tag->custom_tag_name.contents[i];
+    if (c == ':') {
+      return CUSTOM;
+    }
+    upper_case = upper_case || (c >= 'A' && c <= 'Z');
+  }
+  return upper_case ? tag_type_for_name(&tag->custom_tag_name) : CUSTOM;
+}
+
 // The prefixes as written that make a title's content markup. Angular reads the content type from
 // the plain object {default: ESCAPABLE_RAW_TEXT, svg: PARSABLE_DATA} by the prefix, and the members
 // that object inherits from Object.prototype aren't raw text types either. A prefix of ASCII
@@ -390,7 +425,7 @@ static TagType tag_content_type(const Tag *tag) {
 }
 
 static inline bool tag_is_void(const Tag *self) {
-  return self->type < END_OF_VOID_TAGS;
+  return html_type(self) < END_OF_VOID_TAGS;
 }
 
 static bool tag_eq(const Tag *self, const Tag *other) {
@@ -416,9 +451,9 @@ static bool tag_eq(const Tag *self, const Tag *other) {
 // Whether an open element stays open when a child starts in it: Angular closes it when its tag
 // definition lists the child in closedByChildren (getHtmlTagDefinition in ml_parser/html_tags.ts).
 static bool tag_can_contain(Tag *self, const Tag *other) {
-  TagType child = other->type;
+  TagType child = html_type(other);
 
-  switch (self->type) {
+  switch (html_type(self)) {
   case P:
     for (size_t i = 0; i < sizeof(TAG_TYPES_THAT_CLOSE_PARAGRAPHS) / sizeof(TagType); i++) {
       if (child == TAG_TYPES_THAT_CLOSE_PARAGRAPHS[i]) {

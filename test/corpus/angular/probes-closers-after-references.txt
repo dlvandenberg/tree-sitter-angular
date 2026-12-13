@@ -1,0 +1,331 @@
+===
+probes/closers-after-references/defer-colon-none-0
+:cst
+===
+@defer (when a ? b : c) {}
+---
+
+0:0  - 0:26   document
+0:0  - 0:26     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:23       defer_trigger
+0:7  - 0:8          "("
+0:8  - 0:22         condition: defer_trigger_condition
+0:8  - 0:12           special_keyword `when`
+0:13 - 0:22           trigger: ternary_expression
+0:13 - 0:14             condition: expression
+0:13 - 0:14               identifier `a`
+0:15 - 0:16             ternary_operator `?`
+0:17 - 0:18             consequence: expression
+0:17 - 0:18               identifier `b`
+0:19 - 0:20             ternary_operator `:`
+0:21 - 0:22             alternative: expression
+0:21 - 0:22               identifier `c`
+0:22 - 0:23         ")"
+0:24 - 0:26       body: statement_block
+0:24 - 0:25         "{"
+0:25 - 0:26         "}"
+
+===
+probes/closers-after-references/defer-end-semi-ce
+:cst
+===
+@defer (when a;) {}
+---
+
+0:0  - 0:20   document
+0:0  - 0:20     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:17       defer_trigger
+0:7  - 0:8          "("
+0:8  - 0:14         condition: defer_trigger_condition
+0:8  - 0:12           special_keyword `when`
+0:13 - 0:14           trigger: expression
+0:13 - 0:14             identifier `a`
+0:15 - 0:16         ";"
+0:16 - 0:17         ")"
+0:18 - 0:20       body: statement_block
+0:18 - 0:19         "{"
+0:19 - 0:20         "}"
+
+===
+probes/closers-after-references/defer-rparen-c8-1
+:error
+===
+@defer (when f(a &#41;) {}
+---
+
+
+===
+probes/closers-after-references/for-colon-none-0
+:cst
+===
+@for (i of a ? b : c; track i) {}
+---
+
+0:0  - 0:33   document
+0:0  - 0:33     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:29       declaration: for_declaration
+0:6  - 0:7          name: identifier `i`
+0:8  - 0:10         special_keyword `of`
+0:11 - 0:20         value: ternary_expression
+0:11 - 0:12           condition: expression
+0:11 - 0:12             identifier `a`
+0:13 - 0:14           ternary_operator `?`
+0:15 - 0:16           consequence: expression
+0:15 - 0:16             identifier `b`
+0:17 - 0:18           ternary_operator `:`
+0:19 - 0:20           alternative: expression
+0:19 - 0:20             identifier `c`
+0:20 - 0:21         ";"
+0:22 - 0:27         special_keyword `track`
+0:28 - 0:29         track: expression
+0:28 - 0:29           identifier `i`
+0:29 - 0:30       ")"
+0:31 - 0:33       body: statement_block
+0:31 - 0:32         "{"
+0:32 - 0:33         "}"
+
+===
+probes/closers-after-references/for-end-cmt-none
+:cst
+===
+@for (i of a // c; track i) {}
+---
+
+0:0  - 0:30   document
+0:0  - 0:30     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:26       declaration: for_declaration
+0:6  - 0:7          name: identifier `i`
+0:8  - 0:10         special_keyword `of`
+0:11 - 0:12         value: expression
+0:11 - 0:12           identifier `a`
+0:13 - 0:17         comment `// c`
+0:17 - 0:18         ";"
+0:19 - 0:24         special_keyword `track`
+0:25 - 0:26         track: expression
+0:25 - 0:26           identifier `i`
+0:26 - 0:27       ")"
+0:28 - 0:30       body: statement_block
+0:28 - 0:29         "{"
+0:29 - 0:30         "}"
+
+===
+probes/closers-after-references/icu-colon-none-0
+:cst
+===
+{a ? b : c, plural, =0 {x}}
+---
+
+0:0  - 0:27   document
+0:0  - 0:27     icu_expression
+0:0  - 0:1        "{"
+0:1  - 0:10       ternary_expression
+0:1  - 0:2          condition: expression
+0:1  - 0:2            identifier `a`
+0:3  - 0:4          ternary_operator `?`
+0:5  - 0:6          consequence: expression
+0:5  - 0:6            identifier `b`
+0:7  - 0:8          ternary_operator `:`
+0:9  - 0:10         alternative: expression
+0:9  - 0:10           identifier `c`
+0:10 - 0:11       ","
+0:12 - 0:18       icu_clause `plural`
+0:18 - 0:19       ","
+0:20 - 0:26       icu_case
+0:20 - 0:22         icu_category `=0`
+0:23 - 0:24         "{"
+0:24 - 0:25         text `x`
+0:25 - 0:26         "}"
+0:26 - 0:27       "}"
+
+===
+probes/closers-after-references/if-colon-none-0
+:cst
+===
+@if (a ? b : c) {}
+---
+
+0:0  - 0:18   document
+0:0  - 0:18     if_statement
+0:0  - 0:1        "@"
+0:1  - 0:3        control_keyword `if`
+0:4  - 0:5        "("
+0:5  - 0:14       condition: if_condition
+0:5  - 0:14         ternary_expression
+0:5  - 0:6            condition: expression
+0:5  - 0:6              identifier `a`
+0:7  - 0:8            ternary_operator `?`
+0:9  - 0:10           consequence: expression
+0:9  - 0:10             identifier `b`
+0:11 - 0:12           ternary_operator `:`
+0:13 - 0:14           alternative: expression
+0:13 - 0:14             identifier `c`
+0:14 - 0:15       ")"
+0:16 - 0:18       consequence: statement_block
+0:16 - 0:17         "{"
+0:17 - 0:18         "}"
+
+===
+probes/closers-after-references/if-end-semi-none
+:cst
+===
+@if (a;) {}
+---
+
+0:0  - 0:11   document
+0:0  - 0:11     if_statement
+0:0  - 0:1        "@"
+0:1  - 0:3        control_keyword `if`
+0:4  - 0:5        "("
+0:5  - 0:6        condition: if_condition
+0:5  - 0:6          expression
+0:5  - 0:6            identifier `a`
+0:6  - 0:7        ";"
+0:7  - 0:8        ")"
+0:9  - 0:11       consequence: statement_block
+0:9  - 0:10         "{"
+0:10 - 0:11         "}"
+
+===
+probes/closers-after-references/let-colon-none-0
+:cst
+===
+@let x = a ? b : c;
+---
+
+0:0  - 0:19   document
+0:0  - 0:19     let_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `let`
+0:5  - 0:18       assignment_expression
+0:5  - 0:6          name: identifier `x`
+0:7  - 0:8          "="
+0:9  - 0:18         value: ternary_expression
+0:9  - 0:10           condition: expression
+0:9  - 0:10             identifier `a`
+0:11 - 0:12           ternary_operator `?`
+0:13 - 0:14           consequence: expression
+0:13 - 0:14             identifier `b`
+0:15 - 0:16           ternary_operator `:`
+0:17 - 0:18           alternative: expression
+0:17 - 0:18             identifier `c`
+0:18 - 0:19       ";"
+
+===
+probes/closers-after-references/struct-colon-none-0
+:cst
+===
+<p *a="a ? b : c"></p>
+---
+
+0:0  - 0:22   document
+0:0  - 0:22     element
+0:0  - 0:18       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:17         attribute
+0:3  - 0:17           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:16             structural_expression
+0:7  - 0:16               ternary_expression
+0:7  - 0:8                  condition: expression
+0:7  - 0:8                    identifier `a`
+0:9  - 0:10                 ternary_operator `?`
+0:11 - 0:12                 consequence: expression
+0:11 - 0:12                   identifier `b`
+0:13 - 0:14                 ternary_operator `:`
+0:15 - 0:16                 alternative: expression
+0:15 - 0:16                   identifier `c`
+0:16 - 0:17             "\""
+0:17 - 0:18         ">"
+0:18 - 0:22       end_tag
+0:18 - 0:20         "</"
+0:20 - 0:21         tag_name `p`
+0:21 - 0:22         ">"
+
+===
+probes/closers-after-references/switch-colon-none-0
+:cst
+===
+@switch (a ? b : c) {}
+---
+
+0:0  - 0:22   document
+0:0  - 0:22     switch_statement
+0:0  - 0:1        "@"
+0:1  - 0:7        control_keyword `switch`
+0:8  - 0:9        "("
+0:9  - 0:18       value: ternary_expression
+0:9  - 0:10         condition: expression
+0:9  - 0:10           identifier `a`
+0:11 - 0:12         ternary_operator `?`
+0:13 - 0:14         consequence: expression
+0:13 - 0:14           identifier `b`
+0:15 - 0:16         ternary_operator `:`
+0:17 - 0:18         alternative: expression
+0:17 - 0:18           identifier `c`
+0:18 - 0:19       ")"
+0:20 - 0:22       body: switch_body
+0:20 - 0:21         "{"
+0:21 - 0:22         "}"
+
+===
+probes/closers-after-references/switch-end-semi-none
+:cst
+===
+@switch (a;) {}
+---
+
+0:0  - 0:15   document
+0:0  - 0:15     switch_statement
+0:0  - 0:1        "@"
+0:1  - 0:7        control_keyword `switch`
+0:8  - 0:9        "("
+0:9  - 0:10       value: expression
+0:9  - 0:10         identifier `a`
+0:10 - 0:11       ";"
+0:11 - 0:12       ")"
+0:13 - 0:15       body: switch_body
+0:13 - 0:14         "{"
+0:14 - 0:15         "}"
+
+===
+probes/closers-after-references/unq-end-semi-c8
+:cst
+===
+<p [a]=a ;></p>
+---
+
+0:0  - 0:16   document
+0:0  - 0:16     element
+0:0  - 0:12       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:11         attribute
+0:3  - 0:11           property_binding
+0:3  - 0:4              "["
+0:4  - 0:5              binding_name
+0:4  - 0:5                identifier `a`
+0:5  - 0:6              "]"
+0:6  - 0:7              "="
+0:7  - 0:8              expression
+0:7  - 0:8                identifier `a`
+0:8  - 0:11             ";"
+0:11 - 0:12         ">"
+0:12 - 0:16       end_tag
+0:12 - 0:14         "</"
+0:14 - 0:15         tag_name `p`
+0:15 - 0:16         ">"
+

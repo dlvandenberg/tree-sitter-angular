@@ -32,25 +32,62 @@ static bool is_name_end(int32_t c) {
 }
 
 // "@" and the name of a block or "@let" end text (_isBlockStart and _isLetStart compare a prefix).
-// Called after the "@".
-static bool block_follows(TSLexer *lexer) {
+// Called after the "@". Returns NO_BLOCK, or the block whose name the text starts with, and sets
+// `length` to the number of lowercase letters read.
+enum { NO_BLOCK, BLOCK_ELSE = 2, BLOCK_DEFAULT = 6, BLOCK_ERROR = 12, BLOCK_LET = 14 };
+
+static int block_name_follows(TSLexer *lexer, unsigned *length) {
   static const char *const names[] = {
       "if",    "else",        "for",     "switch",   "case",  "default", "empty",
       "defer", "placeholder", "loading", "boundary", "error", "content", "let",
   };
   char name[sizeof("placeholder") - 1];
-  unsigned length = 0;
-  while (length < sizeof(name) && lexer->lookahead >= 'a' && lexer->lookahead <= 'z') {
-    name[length++] = (char)lexer->lookahead;
+  *length = 0;
+  while (*length < sizeof(name) && lexer->lookahead >= 'a' && lexer->lookahead <= 'z') {
+    name[(*length)++] = (char)lexer->lookahead;
     consume(lexer);
   }
   for (unsigned i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
     size_t name_length = strlen(names[i]);
-    if (name_length <= length && strncmp(name, names[i], name_length) == 0) {
-      return true;
+    if (name_length <= *length && strncmp(name, names[i], name_length) == 0) {
+      return (int)i + 1;
     }
   }
-  return false;
+  return NO_BLOCK;
+}
+
+// Whether the block's name, read by block_name_follows, makes no block: `@let` without whitespace
+// after it (_consumeLetDeclaration), or `else` and `if`, or `default` and `never`, on two lines,
+// which Angular joins into one name only on one line (ELSE_IF_PATTERN and DEFAULT_NEVER_PATTERN
+// in ml_parser/lexer.ts).
+static bool block_name_is_broken(TSLexer *lexer, int block, unsigned length) {
+  if (block == BLOCK_LET) {
+    return length != 3 || !((lexer->lookahead >= '\t' && lexer->lookahead <= ' ') || lexer->lookahead == 0xA0);
+  }
+  const char *second = block == BLOCK_ELSE && length == 4      ? "if"
+                       : block == BLOCK_DEFAULT && length == 7 ? "never"
+                                                               : NULL;
+  if (!second) {
+    return false;
+  }
+  bool new_line = false;
+  while ((lexer->lookahead >= '\t' && lexer->lookahead <= ' ') || lexer->lookahead == 0xA0) {
+    new_line = new_line || lexer->lookahead == '\n' || lexer->lookahead == '\r';
+    consume(lexer);
+  }
+  for (; new_line && *second; second++) {
+    if (lexer->lookahead != *second) {
+      return false;
+    }
+    consume(lexer);
+  }
+  int32_t c = lexer->lookahead;
+  return new_line && !((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_');
+}
+
+static bool block_follows(TSLexer *lexer) {
+  unsigned length;
+  return block_name_follows(lexer, &length) != NO_BLOCK;
 }
 
 // ---------- Character references ----------
@@ -123,6 +160,13 @@ typedef struct {
   // they fit. An attribute value's '&' that no ';' ends is text, and the template lexer goes back to
   // read them after it (_consumeEntity).
   char name[sizeof("DiacriticalGrave")];
+  // Whether a digit that is not decimal follows the decimal digits after "&#", where the lexer
+  // decodes the reference and the parser, inside an interpolation, does not.
+  bool cut;
+  // Whether Angular's lexer reports an error for it (_consumeEntity): "&#" that hex digits and a
+  // ';' don't follow, digits that give no code point, or a name before a ';' that it doesn't know.
+  // The parser reports none for a reference inside an interpolation.
+  bool invalid;
 } Reference;
 
 // Reads a character reference after its '&': a name, or '#', an optional 'x' and digits, then ';'.
@@ -168,10 +212,17 @@ static Reference read_reference(TSLexer *lexer, bool in_interpolation) {
   name[length] = '\0';
   if (lexer->lookahead != ';') {
     memcpy(reference.name, name, length + 1);
+    reference.invalid = numeric && !in_interpolation;
     return reference;
   }
   consume(lexer);
   reference.terminated = true;
+  reference.cut = cut;
+  // The digits end at the first character that is no hex digit, and parseInt reads the decimal
+  // digits at their start.
+  reference.invalid =
+      !in_interpolation &&
+      (numeric ? !hex_digits || digits == 0 || code_point > 0x10FFFF : length == 0);
   // A name holds letters and digits, and digits sort before letters.
   reference.entity = length > 0 && (numeric ? hex_digits && (hex || name[0] <= '9') : name[0] > '9');
 

@@ -910,7 +910,7 @@
       },
       "value": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "arrow_function",
@@ -1307,10 +1307,6 @@
         "required": false,
         "types": [
           {
-            "type": "array",
-            "named": true
-          },
-          {
             "type": "arrow_function",
             "named": true
           },
@@ -1320,10 +1316,6 @@
           },
           {
             "type": "binary_expression",
-            "named": true
-          },
-          {
-            "type": "bracket_expression",
             "named": true
           },
           {
@@ -1339,47 +1331,11 @@
             "named": true
           },
           {
-            "type": "group",
-            "named": true
-          },
-          {
             "type": "identifier",
             "named": true
           },
           {
-            "type": "member_expression",
-            "named": true
-          },
-          {
-            "type": "non_null_expression",
-            "named": true
-          },
-          {
             "type": "nullish_coalescing_expression",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "object",
-            "named": true
-          },
-          {
-            "type": "regular_expression",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "tagged_template",
-            "named": true
-          },
-          {
-            "type": "template_string",
             "named": true
           },
           {
@@ -1838,7 +1794,7 @@
     "fields": {},
     "children": {
       "multiple": false,
-      "required": true,
+      "required": false,
       "types": [
         {
           "type": "erroneous_end_tag_name",
@@ -3794,8 +3750,12 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": true,
+      "required": false,
       "types": [
+        {
+          "type": "comment",
+          "named": true
+        },
         {
           "type": "identifier",
           "named": true
@@ -3947,7 +3907,7 @@
       },
       "value": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "arrow_function",
