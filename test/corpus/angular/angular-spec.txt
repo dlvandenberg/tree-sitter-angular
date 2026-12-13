@@ -1241,41 +1241,6 @@ ng/core/acceptance/integration_spec/0132
 0:40 - 0:42       "}}"
 
 ===
-ng/core/acceptance/integration_spec/0141
-:cst
-===
-Result: {{ ((a) => a + b)(1) }}
----
-
-0:0  - 0:31   document
-0:0  - 0:7      text `Result:`
-0:8  - 0:31     interpolation
-0:8  - 0:10       "{{"
-0:11 - 0:28       expression
-0:11 - 0:28         call_expression
-0:11 - 0:25           function: group
-0:11 - 0:12             "("
-0:12 - 0:24             arrow_function
-0:12 - 0:15               parameters: arrow_function_parameters
-0:12 - 0:13                 "("
-0:13 - 0:14                 identifier `a`
-0:14 - 0:15                 ")"
-0:16 - 0:18               "=>"
-0:19 - 0:24               body: binary_expression
-0:19 - 0:20                 left: expression
-0:19 - 0:20                   identifier `a`
-0:21 - 0:22                 "+"
-0:23 - 0:24                 right: expression
-0:23 - 0:24                   identifier `b`
-0:24 - 0:25             ")"
-0:25 - 0:26           "("
-0:26 - 0:27           arguments: arguments
-0:26 - 0:27             expression
-0:26 - 0:27               number `1`
-0:27 - 0:28           ")"
-0:29 - 0:31       "}}"
-
-===
 ng/core/acceptance/integration_spec/0148
 :cst
 ===
@@ -1436,6 +1401,26 @@ ng/expression_parser/lexer_spec/0158
 {{ a+++=b }}
 ---
 
+
+===
+ng/expression_parser/lexer_spec/0160
+:cst
+===
+{{ {...foo} }}
+---
+
+0:0  - 0:14   document
+0:0  - 0:14     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:11       expression
+0:3  - 0:11         object
+0:3  - 0:4            "{"
+0:4  - 0:10           spread
+0:4  - 0:7              "..."
+0:7  - 0:10             expression
+0:7  - 0:10               identifier `foo`
+0:10 - 0:11           "}"
+0:12 - 0:14       "}}"
 
 ===
 ng/expression_parser/lexer_spec/0174
@@ -1974,42 +1959,53 @@ ng/expression_parser/parser_spec/0142
 0:26 - 0:27         ">"
 
 ===
-ng/expression_parser/parser_spec/0147
+ng/expression_parser/parser_spec/0146
 :cst
 ===
-<div (x)='{}["a"]'></div>
+<div (x)='{a: 1, "b": 2}[2]'></div>
 ---
 
-0:0  - 0:25   document
-0:0  - 0:25     element
-0:0  - 0:19       start_tag
+0:0  - 0:35   document
+0:0  - 0:35     element
+0:0  - 0:29       start_tag
 0:0  - 0:1          "<"
 0:1  - 0:4          tag_name `div`
-0:5  - 0:18         attribute
-0:5  - 0:18           event_binding
+0:5  - 0:28         attribute
+0:5  - 0:28           event_binding
 0:5  - 0:6              "("
 0:6  - 0:7              binding_name
 0:6  - 0:7                identifier `x`
 0:7  - 0:8              ")"
 0:8  - 0:9              "="
 0:9  - 0:10             "'"
-0:10 - 0:17             expression
-0:10 - 0:17               bracket_expression
-0:10 - 0:12                 object: object
+0:10 - 0:27             expression
+0:10 - 0:27               bracket_expression
+0:10 - 0:24                 object: object
 0:10 - 0:11                   "{"
-0:11 - 0:12                   "}"
-0:12 - 0:13                 "["
-0:13 - 0:16                 property: expression
-0:13 - 0:16                   string
-0:13 - 0:14                     "\""
-0:15 - 0:16                     "\""
-0:16 - 0:17                 "]"
-0:17 - 0:18             "'"
-0:18 - 0:19         ">"
-0:19 - 0:25       end_tag
-0:19 - 0:21         "</"
-0:21 - 0:24         tag_name `div`
-0:24 - 0:25         ">"
+0:11 - 0:15                   pair
+0:11 - 0:12                     key: identifier `a`
+0:12 - 0:13                     ":"
+0:14 - 0:15                     value: expression
+0:14 - 0:15                       number `1`
+0:15 - 0:16                   ","
+0:17 - 0:23                   pair
+0:17 - 0:20                     key: string
+0:17 - 0:18                       "\""
+0:19 - 0:20                       "\""
+0:20 - 0:21                     ":"
+0:22 - 0:23                     value: expression
+0:22 - 0:23                       number `2`
+0:23 - 0:24                   "}"
+0:24 - 0:25                 "["
+0:25 - 0:26                 property: expression
+0:25 - 0:26                   number `2`
+0:26 - 0:27                 "]"
+0:27 - 0:28             "'"
+0:28 - 0:29         ">"
+0:29 - 0:35       end_tag
+0:29 - 0:31         "</"
+0:31 - 0:34         tag_name `div`
+0:34 - 0:35         ">"
 
 ===
 ng/expression_parser/parser_spec/0232
@@ -2216,81 +2212,68 @@ ng/expression_parser/parser_spec/0503
 0:13 - 0:15       "}}"
 
 ===
-ng/expression_parser/parser_spec/0519
-:cst
-===
-{{ {one: 1, two: "the number two", three, "four": 4, ...five} }}
----
-
-0:0  - 0:64   document
-0:0  - 0:64     interpolation
-0:0  - 0:2        "{{"
-0:3  - 0:61       expression
-0:3  - 0:61         object
-0:3  - 0:4            "{"
-0:4  - 0:10           pair
-0:4  - 0:7              key: identifier `one`
-0:7  - 0:8              ":"
-0:9  - 0:10             value: expression
-0:9  - 0:10               number `1`
-0:10 - 0:11           ","
-0:12 - 0:33           pair
-0:12 - 0:15             key: identifier `two`
-0:15 - 0:16             ":"
-0:17 - 0:33             value: expression
-0:17 - 0:33               string
-0:17 - 0:18                 "\""
-0:32 - 0:33                 "\""
-0:33 - 0:34           ","
-0:35 - 0:40           identifier `three`
-0:40 - 0:41           ","
-0:42 - 0:51           pair
-0:42 - 0:48             key: string
-0:42 - 0:43               "\""
-0:47 - 0:48               "\""
-0:48 - 0:49             ":"
-0:50 - 0:51             value: expression
-0:50 - 0:51               number `4`
-0:51 - 0:52           ","
-0:53 - 0:60           spread
-0:53 - 0:56             "..."
-0:56 - 0:60             expression
-0:56 - 0:60               identifier `five`
-0:60 - 0:61           "}"
-0:62 - 0:64       "}}"
-
-===
-ng/expression_parser/parser_spec/0523
-:cst
-===
-{{ fn(1, ...foo) }}
----
-
-0:0  - 0:19   document
-0:0  - 0:19     interpolation
-0:0  - 0:2        "{{"
-0:3  - 0:16       expression
-0:3  - 0:16         call_expression
-0:3  - 0:5            function: identifier `fn`
-0:5  - 0:6            "("
-0:6  - 0:15           arguments: arguments
-0:6  - 0:7              expression
-0:6  - 0:7                number `1`
-0:7  - 0:8              ","
-0:9  - 0:15             spread
-0:9  - 0:12               "..."
-0:12 - 0:15               expression
-0:12 - 0:15                 identifier `foo`
-0:15 - 0:16           ")"
-0:17 - 0:19       "}}"
-
-===
 ng/expression_parser/parser_spec/0558
 :error
 ===
 {{ a | b: (a | ) + | c }}
 ---
 
+
+===
+ng/expression_parser/parser_spec/0614
+:cst
+===
+{{ {bla} }}
+---
+
+0:0  - 0:11   document
+0:0  - 0:11     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:8        expression
+0:3  - 0:8          object
+0:3  - 0:4            "{"
+0:4  - 0:7            identifier `bla`
+0:7  - 0:8            "}"
+0:9  - 0:11       "}}"
+
+===
+ng/expression_parser/parser_spec/0624
+:cst
+===
+{{ ((a, b) => a + b)(1, 2) }}
+---
+
+0:0  - 0:29   document
+0:0  - 0:29     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:26       expression
+0:3  - 0:26         call_expression
+0:3  - 0:20           function: group
+0:3  - 0:4              "("
+0:4  - 0:19             arrow_function
+0:4  - 0:10               parameters: arrow_function_parameters
+0:4  - 0:5                  "("
+0:5  - 0:6                  identifier `a`
+0:6  - 0:7                  ","
+0:8  - 0:9                  identifier `b`
+0:9  - 0:10                 ")"
+0:11 - 0:13               "=>"
+0:14 - 0:19               body: binary_expression
+0:14 - 0:15                 left: expression
+0:14 - 0:15                   identifier `a`
+0:16 - 0:17                 "+"
+0:18 - 0:19                 right: expression
+0:18 - 0:19                   identifier `b`
+0:19 - 0:20             ")"
+0:20 - 0:21           "("
+0:21 - 0:25           arguments: arguments
+0:21 - 0:22             expression
+0:21 - 0:22               number `1`
+0:22 - 0:23             ","
+0:24 - 0:25             expression
+0:24 - 0:25               number `2`
+0:25 - 0:26           ")"
+0:27 - 0:29       "}}"
 
 ===
 ng/expression_parser/parser_spec/0630
@@ -2565,6 +2548,42 @@ ng/ml_parser/html_parser_spec/0083
 {a, select, b {foo} % { bar {% bar}}
 ---
 
+
+===
+ng/ml_parser/html_parser_spec/0095
+:cst
+===
+@switch (expr) {@case ('foo') {} @default never;}
+---
+
+0:0  - 0:49   document
+0:0  - 0:49     switch_statement
+0:0  - 0:1        "@"
+0:1  - 0:7        control_keyword `switch`
+0:8  - 0:9        "("
+0:9  - 0:13       value: expression
+0:9  - 0:13         identifier `expr`
+0:13 - 0:14       ")"
+0:15 - 0:49       body: switch_body
+0:15 - 0:16         "{"
+0:16 - 0:32         case_statement
+0:16 - 0:17           "@"
+0:17 - 0:21           control_keyword `case`
+0:22 - 0:23           "("
+0:23 - 0:28           value: expression
+0:23 - 0:28             string
+0:23 - 0:24               "'"
+0:27 - 0:28               "'"
+0:28 - 0:29           ")"
+0:30 - 0:32           body: statement_block
+0:30 - 0:31             "{"
+0:31 - 0:32             "}"
+0:33 - 0:48         default_statement
+0:33 - 0:34           "@"
+0:34 - 0:41           control_keyword `default`
+0:42 - 0:47           special_keyword `never`
+0:47 - 0:48           ";"
+0:48 - 0:49         "}"
 
 ===
 ng/ml_parser/html_parser_spec/0106
@@ -2930,57 +2949,31 @@ ng/ngtsc-src/typecheck/extended/test/checks/unparenthesized_nullish_coalescing/u
 0:15 - 0:17       "}}"
 
 ===
-ng/ngtsc-src/typecheck/extended/test/checks/unparenthesized_nullish_coalescing/unparenthesized_nullish_coalescing_spec/0003
+ng/ngtsc/template_typecheck_spec/0112
 :cst
 ===
-{{ a ?? (b || c) }}
+<FancyButton> @content (icon) {} </FancyButton>
 ---
 
-0:0  - 0:19   document
-0:0  - 0:19     interpolation
-0:0  - 0:2        "{{"
-0:3  - 0:16       nullish_coalescing_expression
-0:3  - 0:4          condition: expression
-0:3  - 0:4            identifier `a`
-0:5  - 0:7          coalescing_operator `??`
-0:8  - 0:16         default: expression
-0:8  - 0:16           group
-0:8  - 0:9              "("
-0:9  - 0:15             conditional_expression
-0:9  - 0:10               left: expression
-0:9  - 0:10                 identifier `b`
-0:11 - 0:13               conditional_operator `||`
-0:14 - 0:15               right: expression
-0:14 - 0:15                 identifier `c`
-0:15 - 0:16             ")"
-0:17 - 0:19       "}}"
-
-===
-ng/ngtsc/template_typecheck_spec/0113
-:cst
-===
-<div> @content (icon) {} </div>
----
-
-0:0  - 0:31   document
-0:0  - 0:31     element
-0:0  - 0:5        start_tag
+0:0  - 0:47   document
+0:0  - 0:47     element
+0:0  - 0:13       start_tag
 0:0  - 0:1          "<"
-0:1  - 0:4          tag_name `div`
-0:4  - 0:5          ">"
-0:6  - 0:24       content_statement
-0:6  - 0:7          "@"
-0:7  - 0:14         control_keyword `content`
-0:15 - 0:16         "("
-0:16 - 0:20         name: identifier `icon`
-0:20 - 0:21         ")"
-0:22 - 0:24         body: statement_block
-0:22 - 0:23           "{"
-0:23 - 0:24           "}"
-0:25 - 0:31       end_tag
-0:25 - 0:27         "</"
-0:27 - 0:30         tag_name `div`
-0:30 - 0:31         ">"
+0:1  - 0:12         tag_name `FancyButton`
+0:12 - 0:13         ">"
+0:14 - 0:32       content_statement
+0:14 - 0:15         "@"
+0:15 - 0:22         control_keyword `content`
+0:23 - 0:24         "("
+0:24 - 0:28         name: identifier `icon`
+0:28 - 0:29         ")"
+0:30 - 0:32         body: statement_block
+0:30 - 0:31           "{"
+0:31 - 0:32           "}"
+0:33 - 0:47       end_tag
+0:33 - 0:35         "</"
+0:35 - 0:46         tag_name `FancyButton`
+0:46 - 0:47         ">"
 
 ===
 ng/ngtsc/template_typecheck_spec/0115
@@ -3278,56 +3271,6 @@ ng/render3/r3_template_transform_spec/0206
 @defer (hydrate never, and thank you) {hello}
 ---
 
-
-===
-ng/render3/r3_template_transform_spec/0218
-:cst
-===
-
-          @switch (cond.kind) {
-            <!-- X case -->
-            @case (x) { X case }
-
-            <!-- default case -->
-            @default { No case matched }
-          }
-        
----
-
-1:10 - 8:8    document
-1:10 - 7:11     switch_statement
-1:10 - 1:11       "@"
-1:11 - 1:17       control_keyword `switch`
-1:18 - 1:19       "("
-1:19 - 1:28       value: expression
-1:19 - 1:28         member_expression
-1:19 - 1:23           object: identifier `cond`
-1:23 - 1:24           "."
-1:24 - 1:28           property: identifier `kind`
-1:28 - 1:29       ")"
-1:30 - 7:11       body: switch_body
-1:30 - 1:31         "{"
-2:12 - 2:27         comment `<!-- X case -->`
-3:12 - 3:32         case_statement
-3:12 - 3:13           "@"
-3:13 - 3:17           control_keyword `case`
-3:18 - 3:19           "("
-3:19 - 3:20           value: expression
-3:19 - 3:20             identifier `x`
-3:20 - 3:21           ")"
-3:22 - 3:32           body: statement_block
-3:22 - 3:23             "{"
-3:24 - 3:30             text `X case`
-3:31 - 3:32             "}"
-5:12 - 5:33         comment `<!-- default case -->`
-6:12 - 6:40         default_statement
-6:12 - 6:13           "@"
-6:13 - 6:20           control_keyword `default`
-6:21 - 6:40           body: statement_block
-6:21 - 6:22             "{"
-6:23 - 6:38             text `No case matched`
-6:39 - 6:40             "}"
-7:10 - 7:11         "}"
 
 ===
 ng/render3/r3_template_transform_spec/0261

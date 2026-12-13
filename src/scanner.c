@@ -196,6 +196,8 @@ static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
 // POSIX C-locale ASCII whitespace; avoids locale/libc divergence (e.g. U+0085 in WASI musl iswspace).
 static inline bool is_ascii_space(int32_t c) { return (c >= '\t' && c <= '\r') || c == ' '; }
 
+static inline bool is_line_break(int32_t c) { return c == '\n' || c == '\r'; }
+
 // chars.isWhitespace in Angular's packages/compiler/src/chars.ts, which its HTML lexer uses.
 static bool is_html_whitespace(int32_t c) { return (c >= '\t' && c <= ' ') || c == 0xA0; }
 
@@ -1203,12 +1205,17 @@ static bool scan_interpolation_token_text(Scanner *scanner, TSLexer *lexer, Temp
   }
 }
 
-// The text after a "{{" that the parser finds no end for. The parser leaves the rest of the text as
-// text.
+// The text after a "{{" that the parser finds no end for. The parser leaves the rest of the text up
+// to the next tag as text, and reports the first `}` of a block in it. Here that text ends at the
+// end of the line of the "{{", so the lines below keep their blocks and elements while the
+// interpolation is unfinished.
 static bool scan_unclosed_text(TSLexer *lexer, TemplateLexer raw, bool text) {
   lexer->result_symbol = INTERPOLATION_TEXT;
-  for (int32_t c = read_character(&raw, IN_TEXT, lexer); c != END_OF_TEXT;
-       c = read_character(&raw, IN_TEXT, lexer)) {
+  while (!(raw.interpolation && is_line_break(lexer->lookahead))) {
+    int32_t c = read_character(&raw, IN_TEXT, lexer);
+    if (c == END_OF_TEXT) {
+      break;
+    }
     if (!is_ascii_space(c)) {
       lexer->mark_end(lexer);
       text = true;
@@ -1985,12 +1992,17 @@ static bool take_pending(Scanner *scanner, TSLexer *lexer, const bool *valid_sym
       !valid_symbols[INTERPOLATION_TEXT]) {
     return false;
   }
-  while (is_ascii_space(lexer->lookahead) || lexer->lookahead == 0xA0) {
+  bool escapable = in_escapable_raw_text(scanner, valid_symbols);
+  // The text after a "{{" without an end stops at the end of its line (scan_unclosed_text).
+  bool to_line_end =
+      pending.kind == AFTER_UNCLOSED_START && pending.lexer.interpolation && !escapable;
+  while ((is_ascii_space(lexer->lookahead) || lexer->lookahead == 0xA0) &&
+         !(to_line_end && is_line_break(lexer->lookahead))) {
     skip(lexer);
   }
   lexer->mark_end(lexer);
   // A `&` in textarea or title content starts a token of its own, while style text decodes none.
-  if (in_escapable_raw_text(scanner, valid_symbols)) {
+  if (escapable) {
     return pending.kind == AFTER_UNCLOSED_START &&
            (lexer->lookahead != '&' || tag_content_type(array_back(&scanner->tags)) == STYLE) &&
            scan_escapable_raw_text(scanner, lexer, valid_symbols, true);

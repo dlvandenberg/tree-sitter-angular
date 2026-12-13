@@ -163,3 +163,11 @@
 {"id":"probes/review-regressions/unfinished-interpolation-member-in-binding","error":true,"sha256":"e543818fe8163b3b3f6ae312e6f1f0608cae5f60180cc75e2d0ecafdfe93d626"}
 {"id":"probes/review-regressions/unfinished-interpolation-empty-in-svg-style","error":true,"sha256":"95c39781272598cd13d1d79cb3cfab19f54da1ebb8402158f7d5a9de7401a3da"}
 {"id":"probes/review-regressions/unfinished-interpolation-braces-in-backticks","error":false,"sha256":"e5d3dc5e001cd6907dd9b2cdb76587bc5f7277b65e09bf44f072715ee8634cd0"}
+{"id":"probes/review-regressions/unclosed-interpolation-line-member-brace","error":false,"sha256":"5a0c1f913915ad3b4a4c51b3b7ebd33b7fb95ff167eaf06f0b3e005ae2612861"}
+{"id":"probes/review-regressions/unclosed-interpolation-line-member","error":false,"sha256":"7669a4403f43dadd1342bea6d3a84e6b2fd76fbe9af8e78c1f2eca11618c0db6"}
+{"id":"probes/review-regressions/unclosed-interpolation-line-name","error":false,"sha256":"0e032bf39575b7791be58e8de88bd419b2615cb8dce3c253d43c00262d2b6fb4"}
+{"id":"probes/review-regressions/unclosed-interpolation-line-bare","error":false,"sha256":"6036289b569a5fcfde99812db617e0d0a0e3329cd1be5495fb7b79f988e5af06"}
+{"id":"probes/review-regressions/unclosed-interpolation-text-before","error":false,"sha256":"407a98f2534e9c3fd5961c200381ff83070b0e05ff910699277520957c4c986d"}
+{"id":"probes/review-regressions/unclosed-interpolation-block-in-element","error":false,"sha256":"d37a1cd08903a26c63ed741844c3d9fffa8bea0c748b6811ab54e9c9944b3c84"}
+{"id":"probes/review-regressions/unclosed-interpolation-brace-below","error":true,"sha256":"147e46e528717456a640bce1ba31dbb6b8b39ed98da8aeebc90335b94e5cec8a"}
+{"id":"probes/review-regressions/unclosed-interpolation-quoted-braces-below","error":true,"sha256":"833f0bec3e6250ec8def7a8102ad75cddd05fd00391dfd500edcf6cccdd2e50a"}

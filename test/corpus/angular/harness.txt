@@ -34,6 +34,37 @@ harness/animation-prefixed
 0:26 - 0:27         ">"
 
 ===
+harness/args-spread-control
+:cst
+===
+{{ f(...(a || b)) }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:20     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:17       expression
+0:3  - 0:17         call_expression
+0:3  - 0:4            function: identifier `f`
+0:4  - 0:5            "("
+0:5  - 0:16           arguments: arguments
+0:5  - 0:16             spread
+0:5  - 0:8                "..."
+0:8  - 0:16               expression
+0:8  - 0:16                 group
+0:8  - 0:9                    "("
+0:9  - 0:15                   conditional_expression
+0:9  - 0:10                     left: expression
+0:9  - 0:10                       identifier `a`
+0:11 - 0:13                     conditional_operator `||`
+0:14 - 0:15                     right: expression
+0:14 - 0:15                       identifier `b`
+0:15 - 0:16                   ")"
+0:16 - 0:17           ")"
+0:18 - 0:20       "}}"
+
+===
 harness/array
 :cst
 ===
@@ -983,6 +1014,37 @@ harness/single-animation
 0:41 - 0:42         ">"
 
 ===
+harness/switch-comments
+:cst
+===
+@switch (x) { <!-- hi --> @case (1) {} }
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:40     switch_statement
+0:0  - 0:1        "@"
+0:1  - 0:7        control_keyword `switch`
+0:8  - 0:9        "("
+0:9  - 0:10       value: expression
+0:9  - 0:10         identifier `x`
+0:10 - 0:11       ")"
+0:12 - 0:40       body: switch_body
+0:12 - 0:13         "{"
+0:14 - 0:25         comment `<!-- hi -->`
+0:26 - 0:38         case_statement
+0:26 - 0:27           "@"
+0:27 - 0:31           control_keyword `case`
+0:32 - 0:33           "("
+0:33 - 0:34           value: expression
+0:33 - 0:34             number `1`
+0:34 - 0:35           ")"
+0:36 - 0:38           body: statement_block
+0:36 - 0:37             "{"
+0:37 - 0:38             "}"
+0:39 - 0:40         "}"
+
+===
 harness/switch-expr
 :cst
 ===
@@ -1033,6 +1095,50 @@ harness/tag-self-close-comment
 0:11 - 0:13         "/>"
 
 ===
+harness/tagged-after-call
+:cst
+===
+{{ f()`x` }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:12     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:9        expression
+0:3  - 0:9          tagged_template
+0:3  - 0:6            tag: call_expression
+0:3  - 0:4              function: identifier `f`
+0:4  - 0:5              "("
+0:5  - 0:6              ")"
+0:6  - 0:9            template: template_string
+0:6  - 0:7              "\`"
+0:7  - 0:8              template_chars `x`
+0:8  - 0:9              "\`"
+0:10 - 0:12       "}}"
+
+===
+harness/tagged-after-postfix
+:cst
+===
+{{ a!`` }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:10     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:7        expression
+0:3  - 0:7          tagged_template
+0:3  - 0:5            tag: non_null_expression
+0:3  - 0:4              identifier `a`
+0:4  - 0:5              "!"
+0:5  - 0:7            template: template_string
+0:5  - 0:6              "\`"
+0:6  - 0:7              "\`"
+0:8  - 0:10       "}}"
+
+===
 harness/tagged-key
 :cst
 ===
@@ -1056,6 +1162,29 @@ harness/tagged-key
 0:8  - 0:9              template_chars `x`
 0:9  - 0:10             "\`"
 0:11 - 0:13       "}}"
+
+===
+harness/tagged-member
+:cst
+===
+{{ a.b`x` }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:12     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:9        expression
+0:3  - 0:9          tagged_template
+0:3  - 0:6            tag: member_expression
+0:3  - 0:4              object: identifier `a`
+0:4  - 0:5              "."
+0:5  - 0:6              property: identifier `b`
+0:6  - 0:9            template: template_string
+0:6  - 0:7              "\`"
+0:7  - 0:8              template_chars `x`
+0:8  - 0:9              "\`"
+0:10 - 0:12       "}}"
 
 ===
 harness/ternary-assoc
