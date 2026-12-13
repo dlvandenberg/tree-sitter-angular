@@ -4898,7 +4898,7 @@
 {"id":"probes/reference-tokens/icu-cmtonly-junk1","error":true,"sha256":"e7776e67a653216d55ab20c1c17523bd09f78fd665364f0865331fcde2f87d23"}
 {"id":"probes/reference-tokens/icu-cmtonly-name0","error":true,"sha256":"2be9f8cad33e2534be65736cbe362a644118e1f227518615c1651c5d9397b010"}
 {"id":"probes/reference-tokens/icu-cmtonly-name1","error":true,"sha256":"7ec393b714541e544c2dc657e043934d7f68ecd6bb515979bd88848402262e87"}
-{"id":"probes/reference-tokens/icu-cmtonly-raw","error":true,"sha256":"80d90433b0140dc5217b57fec879ddd2f65df1570a082920fc0f76d412c89ff3"}
+{"id":"probes/reference-tokens/icu-cmtonly-raw","error":false,"sha256":"a629290475891e8a95358036cd6a95a3102a7e0bbbdf9f2d96778ec7747c8919"}
 {"id":"probes/reference-tokens/icu-cmtonly-unterminated0","error":true,"sha256":"a959deee01b18a5e169c56b7467ec1bb8692e3d5216679276326cb21de725327"}
 {"id":"probes/reference-tokens/icu-cmtonly-unterminated1","error":true,"sha256":"b533c78eae39071f21cc090ae0d1cf4cc4d8a7a12449f0aded395f30b85a34df"}
 {"id":"probes/reference-tokens/icu-cmtonly-zero0","error":true,"sha256":"7a51578b6e5037e37fec8639b690645dac6291ad44312f308bc83f092e8dd61d"}

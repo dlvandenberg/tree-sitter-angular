@@ -434,6 +434,24 @@ probes/review-regressions/colon-attribute-names-04
 0:10 - 0:11         ">"
 
 ===
+probes/review-regressions/comment-only-parameters-02
+:cst
+===
+@switch (// c) {}
+---
+
+0:0  - 0:17   document
+0:0  - 0:17     switch_statement
+0:0  - 0:1        "@"
+0:1  - 0:7        control_keyword `switch`
+0:8  - 0:9        "("
+0:9  - 0:13       comment `// c`
+0:13 - 0:14       ")"
+0:15 - 0:17       body: switch_body
+0:15 - 0:16         "{"
+0:16 - 0:17         "}"
+
+===
 probes/review-regressions/comment-only-parameters-04
 :cst
 ===

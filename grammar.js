@@ -329,6 +329,9 @@ module.exports = grammar(HTML, {
     // ---------- Content Statement ----------
 
     content_statement: ($) =>
+      seq($._content_header, field('body', $.statement_block)),
+
+    _content_header: ($) =>
       seq(
         alias($._control_flow_start, '@'),
         alias('content', $.control_keyword),
@@ -337,7 +340,6 @@ module.exports = grammar(HTML, {
         field('name', $.identifier),
         repeat(choice(';', field('reference', $.content_reference))),
         ')',
-        field('body', $.statement_block),
       ),
 
     content_reference: ($) =>
@@ -350,24 +352,13 @@ module.exports = grammar(HTML, {
 
     // ---------- Switch Statement ----------
     //
-    switch_statement: ($) =>
-      prec.right(seq($._switch_start_expression, $._switch_body_expression)),
+    switch_statement: ($) => seq($._switch_header, field('body', $.switch_body)),
 
-    _switch_start_expression: ($) =>
-      seq(alias($._control_flow_start, '@'), alias('switch', $.control_keyword)),
+    _switch_header: ($) =>
+      seq(alias($._control_flow_start, '@'), alias('switch', $.control_keyword), $._switch_parameter),
 
-    _switch_body_expression: ($) =>
-      prec.left(
-        seq(
-          LPAREN($),
-          optional($._semis),
-          field('value', $._any_expression),
-          optional(alias($._expression_comment, $.comment)),
-          optional($._semis),
-          ')',
-          field('body', $.switch_body),
-        ),
-      ),
+    _switch_parameter: ($) =>
+      seq(LPAREN($), optional($._semis), $._switch_value, optional($._semis), ')'),
 
     // A case without a body shares the next case's body, so a case comes after it
     // (_consumeBlockStart in lexer.ts).
@@ -389,16 +380,7 @@ module.exports = grammar(HTML, {
       ),
 
     _case_header: ($) =>
-      seq(
-        alias($._control_flow_start, '@'),
-        alias('case', $.control_keyword),
-        LPAREN($),
-        optional($._semis),
-        field('value', $._any_expression),
-        optional(alias($._expression_comment, $.comment)),
-        optional($._semis),
-        ')',
-      ),
+      seq(alias($._control_flow_start, '@'), alias('case', $.control_keyword), $._switch_parameter),
 
     case_statement: ($) => seq($._case_header, field('body', $.statement_block)),
 
@@ -420,8 +402,8 @@ module.exports = grammar(HTML, {
             optional(
               seq(
                 LPAREN($),
-                optional($._default_never_parameter),
-                repeat(seq(';', optional($._default_never_parameter))),
+                optional($._switch_value),
+                repeat(seq(';', optional($._switch_value))),
                 ')',
               ),
             ),
@@ -430,7 +412,7 @@ module.exports = grammar(HTML, {
         ),
       ),
 
-    _default_never_parameter: ($) =>
+    _switch_value: ($) =>
       choice(
         seq(field('value', $._any_expression), optional(alias($._expression_comment, $.comment))),
         alias($._expression_comment, $.comment),
@@ -563,20 +545,16 @@ module.exports = grammar(HTML, {
 
     // ---------- For Statement ----------
     for_statement: ($) =>
-      prec.right(seq($._for_start_expression, $._for_body_expression)),
+      seq($._for_header, field('body', $.statement_block)),
 
-    _for_start_expression: ($) =>
-      seq(alias($._control_flow_start, '@'), alias('for', $.control_keyword)),
-
-    _for_body_expression: ($) =>
-      prec.left(
-        seq(
-          LPAREN($),
-          optional($._semis),
-          field('declaration', $.for_declaration),
-          ')',
-          field('body', $.statement_block),
-        ),
+    _for_header: ($) =>
+      seq(
+        alias($._control_flow_start, '@'),
+        alias('for', $.control_keyword),
+        LPAREN($),
+        optional($._semis),
+        field('declaration', $.for_declaration),
+        ')',
       ),
 
     empty_statement: ($) =>
@@ -623,10 +601,16 @@ module.exports = grammar(HTML, {
       ),
 
     // ---------- If Statement ----------
-    if_statement: ($) => prec.right(seq($._if_start_expression, $._if_body_expression)),
+    if_statement: ($) =>
+      seq(alias($._control_flow_start, '@'), alias('if', $.control_keyword), $._if_body_expression),
 
     else_if_statement: ($) =>
-      prec.right(seq($._else_if_start_expression, $._if_body_expression)),
+      seq(
+        alias($._control_flow_start, '@'),
+        alias('else', $.control_keyword),
+        alias('if', $.control_keyword),
+        $._if_body_expression,
+      ),
 
     else_statement: ($) =>
       prec.right(
@@ -637,17 +621,10 @@ module.exports = grammar(HTML, {
         ),
       ),
 
-    _if_start_expression: ($) =>
-      seq(alias($._control_flow_start, '@'), alias('if', $.control_keyword)),
-
-    _else_if_start_expression: ($) =>
-      seq(
-        alias($._control_flow_start, '@'),
-        alias('else', $.control_keyword),
-        alias('if', $.control_keyword),
-      ),
-
     _if_body_expression: ($) =>
+      seq($._if_header, field('consequence', $.statement_block)),
+
+    _if_header: ($) =>
       prec.left(
         seq(
           LPAREN($),
@@ -655,7 +632,6 @@ module.exports = grammar(HTML, {
           field('condition', $.if_condition),
           repeat(choice(';', field('reference', $.if_reference))),
           ')',
-          field('consequence', $.statement_block),
         ),
       ),
 
@@ -672,11 +648,16 @@ module.exports = grammar(HTML, {
     if_reference: ($) => seq(';', alias($._expr_as, $.special_keyword), $.identifier),
 
     // -------- ICU expressions ---------
+    _icu_value: ($) =>
+      choice(
+        seq($._any_expression, optional(alias($._expression_comment, $.comment))),
+        alias($._expression_comment, $.comment),
+      ),
+
     icu_expression: ($) =>
       seq(
         '{',
-        $._any_expression,
-        optional(alias($._expression_comment, $.comment)),
+        $._icu_value,
         ',',
         optional($.icu_clause),
         ',',

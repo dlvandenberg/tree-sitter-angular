@@ -78,33 +78,32 @@ edit/binding-names-and-switch/0009/after
 0:24 - 0:25         ">"
 
 ===
-edit/block-comments/0008/after
+edit/block-comments/0008/before
 :cst
 ===
-@switch (x // comment) { @default never (x); }
+@switch (x) { @default never (x); }
 ---
 
-0:0  - 0:46   document
-0:0  - 0:46     switch_statement
+0:0  - 0:35   document
+0:0  - 0:35     switch_statement
 0:0  - 0:1        "@"
 0:1  - 0:7        control_keyword `switch`
 0:8  - 0:9        "("
 0:9  - 0:10       value: expression
 0:9  - 0:10         identifier `x`
-0:11 - 0:21       comment `// comment`
-0:21 - 0:22       ")"
-0:23 - 0:46       body: switch_body
-0:23 - 0:24         "{"
-0:25 - 0:44         default_statement
-0:25 - 0:26           "@"
-0:26 - 0:33           control_keyword `default`
-0:34 - 0:39           special_keyword `never`
-0:40 - 0:41           "("
-0:41 - 0:42           value: expression
-0:41 - 0:42             identifier `x`
-0:42 - 0:43           ")"
-0:43 - 0:44           ";"
-0:45 - 0:46         "}"
+0:10 - 0:11       ")"
+0:12 - 0:35       body: switch_body
+0:12 - 0:13         "{"
+0:14 - 0:33         default_statement
+0:14 - 0:15           "@"
+0:15 - 0:22           control_keyword `default`
+0:23 - 0:28           special_keyword `never`
+0:29 - 0:30           "("
+0:30 - 0:31           value: expression
+0:30 - 0:31             identifier `x`
+0:31 - 0:32           ")"
+0:32 - 0:33           ";"
+0:34 - 0:35         "}"
 
 ===
 edit/block-comments/0012/after

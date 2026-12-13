@@ -172,6 +172,11 @@ typedef struct {
   // The parser skips that token and asks for every token, and the scanner then reads the first
   // token of the operand, so the parser goes on with the expression where the operator stood.
   bool operand_follows;
+  // Whether the last token was a `{` that the scanner gave as BLOCK_START to a parser that had just
+  // met an error. The block's barrier goes on the stack at the next token if the parser took it.
+  bool block_start_pending;
+  // Whether the scanner gave the last token to a parser that recovers from an error.
+  bool recovering;
 } Scanner;
 
 // The pieces in the serialized state, by their number there.
@@ -207,12 +212,12 @@ static bool in_verbatim_interpolation(Scanner *scanner) {
 
 // ---------- Serialized state ----------
 //
-// The pending text in two bytes, then a varint that holds the number of tags shifted left by nine,
-// a bit for operand_follows, a bit for no_namespace_start, a bit for an open interpolation in style
-// text, a bit for closed_before_tag, the piece's number in PIECES in two bits, a bit for
-// piece_literal, a bit for an open interpolation, whose tag is always the last one, and a bit for
-// the literal_strings that follow in four bytes. Then one record per tag from the bottom of the
-// stack, until the buffer is full:
+// The pending text in two bytes, then a varint that holds the number of tags shifted left by 11, a
+// bit for recovering, a bit for block_start_pending, a bit for operand_follows, a bit for
+// no_namespace_start, a bit for an open interpolation in style text, a bit for closed_before_tag,
+// the piece's number in PIECES in two bits, a bit for piece_literal, a bit for an open
+// interpolation, whose tag is always the last one, and a bit for the literal_strings that follow in
+// four bytes. Then one record per tag from the bottom of the stack, until the buffer is full:
 // - a tag type up to END_, other than CUSTOM, in one byte,
 // - CUSTOM, the name's length in a byte, or 0 and the length in two bytes, then the name,
 // - END_ + n, a custom tag with the same name as the one n levels below it,
@@ -273,7 +278,8 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
   }
   unsigned size = write_varint(
       bytes, 2,
-      tag_count << 9 | scanner->operand_follows << 8 | scanner->no_namespace_start << 7 |
+      tag_count << 11 | scanner->recovering << 10 | scanner->block_start_pending << 9 |
+          scanner->operand_follows << 8 | scanner->no_namespace_start << 7 |
           in_verbatim_interpolation(scanner) << 6 | scanner->closed_before_tag << 5 | piece << 3 |
           scanner->piece_literal << 2 | interpolation << 1 | literal_strings);
   if (literal_strings) {
@@ -340,6 +346,8 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   scanner->after_word_op = false;
   scanner->piece_is_ref = false;
   scanner->operand_follows = false;
+  scanner->block_start_pending = false;
+  scanner->recovering = false;
   if (length == 0) {
     return;
   }
@@ -363,7 +371,9 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   TagType interpolation_type = header >> 6 & 1 ? RAW_INTERPOLATION : INTERPOLATION;
   scanner->no_namespace_start = header >> 7 & 1;
   scanner->operand_follows = header >> 8 & 1;
-  unsigned tag_count = header >> 9;
+  scanner->block_start_pending = header >> 9 & 1;
+  scanner->recovering = header >> 10 & 1;
+  unsigned tag_count = header >> 11;
   array_reserve(&scanner->tags, tag_count + interpolation);
 
   while (size < length) {
@@ -2010,6 +2020,22 @@ static bool scan_pending(Scanner *scanner, TSLexer *lexer, const bool *valid_sym
 #include "expression.h"
 
 static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
+  // While the parser recovers from an error it asks for every token.
+  bool in_error_recovery =
+      valid_symbols[RAW_TEXT] && valid_symbols[START_TAG_NAME] && valid_symbols[END_TAG_NAME];
+
+  // After a `{` given as BLOCK_START to a parser that recovers, the parser asks for fewer tokens
+  // exactly when it took the `{`. An empty extra token keeps the answer, whatever token follows.
+  if (scanner->block_start_pending) {
+    scanner->block_start_pending = false;
+    if (!in_error_recovery && scanner->tags.size > 0) {
+      array_push(&scanner->tags, ((Tag){.type = CONTROL_FLOW}));
+    }
+    lexer->mark_end(lexer);
+    lexer->result_symbol = PENDING_END;
+    return true;
+  }
+
   bool operand_follows = scanner->operand_follows;
   scanner->operand_follows = false;
   PendingText pending = scanner->text;
@@ -2022,10 +2048,6 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
 
   bool closed_before_tag = scanner->closed_before_tag;
   scanner->closed_before_tag = false;
-
-  // While the parser recovers from an error it asks for every token.
-  bool in_error_recovery =
-      valid_symbols[RAW_TEXT] && valid_symbols[START_TAG_NAME] && valid_symbols[END_TAG_NAME];
 
   if (operand_follows && in_error_recovery) {
     return scan_operand_start(scanner, lexer, pending);
@@ -2254,9 +2276,18 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     return true;
   }
 
-  if (valid_symbols[BLOCK_START] && !valid_symbols[RAW_TEXT] && lexer->lookahead == '{') {
+  // A parser that has just met an error in a block parameter, such as one without its `)`, gets the
+  // `{` that starts the block too, and inserts the `)` when that lets it go on. Later in the
+  // recovery it could take the `{` for a block whose `{` it took before, and the block's barrier
+  // would be on the stack twice.
+  bool recovering_block =
+      in_error_recovery && !scanner->recovering && scanner->attr_mode == EXPR_RAW_BLOCK;
+  if (valid_symbols[BLOCK_START] && (!valid_symbols[RAW_TEXT] || recovering_block) &&
+      lexer->lookahead == '{') {
     advance(lexer);
-    if (scanner->tags.size > 0) {
+    if (recovering_block) {
+      scanner->block_start_pending = true;
+    } else if (scanner->tags.size > 0) {
       array_push(&scanner->tags, ((Tag){.type = CONTROL_FLOW}));
     }
     lexer->result_symbol = BLOCK_START;
@@ -2511,7 +2542,13 @@ void *tree_sitter_angular_external_scanner_create() {
 
 bool tree_sitter_angular_external_scanner_scan(void *payload, TSLexer *lexer, const bool *valid_symbols) {
   Scanner *scanner = (Scanner *)payload;
-  return scan(scanner, lexer, valid_symbols);
+  bool recovering =
+      valid_symbols[RAW_TEXT] && valid_symbols[START_TAG_NAME] && valid_symbols[END_TAG_NAME];
+  if (!scan(scanner, lexer, valid_symbols)) {
+    return false;
+  }
+  scanner->recovering = recovering;
+  return true;
 }
 
 unsigned tree_sitter_angular_external_scanner_serialize(void *payload, char *buffer) {
