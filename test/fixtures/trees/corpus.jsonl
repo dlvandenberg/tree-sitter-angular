@@ -575,3 +575,5 @@
 {"id":"corpus/block-parameter-recovery/02","error":true,"sha256":"dea7dd729cf5c4e9f51f91d047242fce02fb0ad93eedc8816917b12e8c04f536"}
 {"id":"corpus/block-parameter-recovery/03","error":true,"sha256":"dd90463d6c9b75e234b45f99b2d12184a802210e36af2ed4bbe3bd6af2d16319"}
 {"id":"corpus/block-parameter-recovery/04","error":true,"sha256":"a1a46a7f7d7a93681a4da3f12b566fa256ef420f231884fa045607462790313d"}
+{"id":"corpus/block-end/07","error":false,"sha256":"4996e7814c2ca51f91577affe31361e72e7dc9129c72025f2a7255a0c76d1688"}
+{"id":"corpus/block-end/08","error":false,"sha256":"fa0c438f190c356eeaada62b51f99d6d9b3b65f69edca6f73b5e7c7f5ca50bfb"}

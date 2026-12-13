@@ -208,11 +208,14 @@ module.exports = grammar(HTML, {
       // The name of an end tag that closes its element and, with it, an element that its parent
       // does not close.
       $._unexpected_end_tag_name,
+      // The end of an element that the `}` of its block closes, which Angular reports when the
+      // element's parent does not close it (_consumeBlockClose in ml_parser/parser.ts).
+      $._block_closed_end_tag,
     ]),
 
   rules: {
     // ---------- Root ---------
-    document: ($) => seq(repeat($._node), optional($._implicit_end_tag)),
+    document: ($) => seq(repeat($._node), optional($._implied_end_tag)),
 
     _node: ($, original) =>
       choice(
@@ -256,12 +259,15 @@ module.exports = grammar(HTML, {
           repeat($._node),
           choice(
             $.end_tag,
-            $._implicit_end_tag,
+            $._implied_end_tag,
             alias($._unexpected_end_tag, $.erroneous_end_tag),
           ),
         ),
         $.self_closing_tag,
       ),
+    // One rule for every end that no end tag writes, so that the states of _node stay shared.
+    _implied_end_tag: ($) =>
+      choice($._implicit_end_tag, alias($._block_closed_end_tag, $.erroneous_end_tag)),
     _unexpected_end_tag: ($) =>
       seq('</', alias($._unexpected_end_tag_name, $.erroneous_end_tag_name), '>'),
 
@@ -285,7 +291,7 @@ module.exports = grammar(HTML, {
 
     // ----------- Statement block --------
     statement_block: ($) =>
-      prec.right(seq(alias($._block_start, '{'), repeat($._node), optional($._implicit_end_tag), '}')),
+      prec.right(seq(alias($._block_start, '{'), repeat($._node), optional($._implied_end_tag), '}')),
     _semis: () => repeat1(';'),
 
     // ---------- Statements ----------
@@ -676,7 +682,7 @@ module.exports = grammar(HTML, {
         $.icu_category,
         alias($._icu_case_start, '{'),
         repeat($._node),
-        optional($._implicit_end_tag),
+        optional($._implied_end_tag),
         '}',
       ),
 

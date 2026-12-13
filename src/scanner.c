@@ -122,6 +122,7 @@ enum TokenType {
   AFTER_SPACED_EXPR_END,
   ARROW_FUNCTION_BLOCK,
   UNEXPECTED_END_TAG_NAME,
+  BLOCK_CLOSED_END_TAG,
 };
 
 #define EXPR_TOKEN_FIRST EXPR_EQ2
@@ -2028,7 +2029,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   // exactly when it took the `{`. An empty extra token keeps the answer, whatever token follows.
   if (scanner->block_start_pending) {
     scanner->block_start_pending = false;
-    if (!in_error_recovery && scanner->tags.size > 0) {
+    if (!in_error_recovery) {
       array_push(&scanner->tags, ((Tag){.type = CONTROL_FLOW}));
     }
     lexer->mark_end(lexer);
@@ -2287,7 +2288,7 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     advance(lexer);
     if (recovering_block) {
       scanner->block_start_pending = true;
-    } else if (scanner->tags.size > 0) {
+    } else {
       array_push(&scanner->tags, ((Tag){.type = CONTROL_FLOW}));
     }
     lexer->result_symbol = BLOCK_START;
@@ -2457,18 +2458,24 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
       // trailing optional($._implicit_end_tag) right before '}'. The `}` of a block is an error
       // when it closes an element that its parent does not close (_consumeBlockClose in
       // ml_parser/parser.ts). An ICU case has a tree builder of its own, which reports none.
+      lexer->result_symbol = IMPLICIT_END_TAG;
       if (can_implicit_end(scanner) && !closed_by_parent(scanner, scanner->tags.size - 1)) {
         unsigned below = scanner->tags.size - 1;
         while (below > 0 && scanner->tags.contents[below].type != ICU_CASE &&
                scanner->tags.contents[below].type != CONTROL_FLOW) {
           below--;
         }
-        if (scanner->tags.contents[below].type != ICU_CASE) {
+        // Right after a recovery the element can be one whose start tag the parser dropped, and the
+        // `}` then closes none, so that the block's barrier stays in step with the parser.
+        if (scanner->tags.contents[below].type == CONTROL_FLOW && !in_interpolation(scanner) &&
+            !scanner->recovering) {
+          // The `}` still closes the element, so the rest of the template keeps its tree.
+          lexer->result_symbol = BLOCK_CLOSED_END_TAG;
+        } else if (scanner->tags.contents[below].type != ICU_CASE) {
           return false;
         }
       }
       pop_tag(scanner);
-      lexer->result_symbol = IMPLICIT_END_TAG;
       return true;
     }
     break;

@@ -1333,3 +1333,11 @@
 {"id":"edit/block-parameter-recovery/0026/after","error":true,"sha256":"d3e46bb72bd48a084ea9e2836414d39504756cd6d466262b0400bdcc21f338ca"}
 {"id":"edit/block-parameter-recovery/0028/after","error":true,"sha256":"9077aebb53942a1b7568326997a3785537410d0ade46d14067dbf483de86ba0e"}
 {"id":"edit/block-parameter-recovery/0030/after","error":true,"sha256":"960ac2a0e211ecd87dc20199c4b113c0370a05c3605b45d954499d895bc34f69"}
+{"id":"edit/block-end/0001/before","error":false,"sha256":"f2ac7960f289fbd6f46f459eaf7e2c46193e4c3689a490923d841ebd54e2894c"}
+{"id":"edit/block-end/0001/after","error":false,"sha256":"e76f1cb7d54fe592f54ac4f76588ccd9e797de05bc5f66bc80437db404a03f2a"}
+{"id":"edit/block-end/0002/after","error":false,"sha256":"a9cf971608a249701cc3d4879416c155dfec6a29bbdb20a92d3dce787927cba0"}
+{"id":"edit/block-end/0003/after","error":false,"sha256":"16f5181b8fe0cdb271544be22706998fe4da95657551fff7a3923162dac9f61f"}
+{"id":"edit/block-end/0004/before","error":false,"sha256":"e83a54d6821e1b03707a05c7cb4f5c00edba6d196d171fd2cdadc3ef661be387"}
+{"id":"edit/block-end/0004/after","error":false,"sha256":"d56297ef59a0a1e5ea154ac430ebde784eb6779fc8a0a0755c4750f376449721"}
+{"id":"edit/block-end/0005/after","error":false,"sha256":"bcbfa3fba422713126d7ae2b122771dcb0a68612a18dbeac8776df651ed4e5f5"}
+{"id":"edit/block-end/0006/after","error":false,"sha256":"99be30f6f9ded5a08eed9126a06f6e779825eba04aa62f01ffbc78e3ef35b9dd"}

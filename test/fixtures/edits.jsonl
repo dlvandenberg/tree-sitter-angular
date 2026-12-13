@@ -1270,3 +1270,15 @@
 {"id":"edit/block-parameter-recovery/0028","template":"  @if (a.b) {\n    <div><img /></div>\n  } @else if (c) {\n    <p>c</p>\n  }\n  @for (x of xs; track x.id) {<i>{{ x }}</i>}\n  @switch (m) {\n    @case (1) {<b>1</b>}\n    @default {<b>d</b>}\n  }\n  <span>z</span>\n","start":158,"end":159,"insert":""}
 {"id":"edit/block-parameter-recovery/0029","template":"  @if (a.b) {\n    <div><img /></div>\n  } @else if (c) {\n    <p>c</p>\n  }\n  @for (x of xs; track x.id) {<i>{{ x }}</i>}\n  @switch (m) {\n    @case (1) {<b>1</b>\n    @default {<b>d</b>}\n  }\n  <span>z</span>\n","start":158,"end":158,"insert":"}"}
 {"id":"edit/block-parameter-recovery/0030","template":"  @if (a.b) {\n    <div><img /></div>\n  } @else if (c) {\n    <p>c</p>\n  }\n  @for (x of xs; track x.id) {<i>{{ x }}</i>}\n  @switch (m) {\n    @case (1) {<b>1</b>}\n    @default {<b>d</b>}\n  }\n  <span>z</span>\n","start":10,"end":10,"insert":"{"}
+{"id":"edit/block-end/0001","template":"<section>\n  @if (x) {\n    <div><img /></div>\n  }\n  @if (y) {<p>{{ v }}</p>}\n  <span>a</span>\n</section>\n","start":38,"end":39,"insert":""}
+{"id":"edit/block-end/0002","template":"<section>\n  @if (x) {\n    <div><img /></div>\n  }\n  @if (y) {<p>{{ v }}</p>}\n  <span>a</span>\n</section>\n","start":39,"end":40,"insert":""}
+{"id":"edit/block-end/0003","template":"<section>\n  @if (x) {\n    <div><img /></div>\n  }\n  @if (y) {<p>{{ v }}</p>}\n  <span>a</span>\n</section>\n","start":40,"end":41,"insert":""}
+{"id":"edit/block-end/0004","template":"@if (x) {\n  <div><img /></div>\n}\n@if (y) {<p>{{ v }}</p>}\n<span>a</span>\n","start":24,"end":25,"insert":""}
+{"id":"edit/block-end/0005","template":"@if (x) {\n  <div><img /></div>\n}\n@if (y) {<p>{{ v }}</p>}\n<span>a</span>\n","start":25,"end":26,"insert":""}
+{"id":"edit/block-end/0006","template":"@if (x) {\n  <div><img /></div>\n}\n@if (y) {<p>{{ v }}</p>}\n<span>a</span>\n","start":26,"end":27,"insert":""}
+{"id":"edit/block-end/0007","template":"<section>\n  @if (x) {\n    <div><img />/div>\n  }\n  @if (y) {<p>{{ v }}</p>}\n  <span>a</span>\n</section>\n","start":38,"end":38,"insert":"<"}
+{"id":"edit/block-end/0008","template":"<section>\n  @if (x) {\n    <div><img /><div>\n  }\n  @if (y) {<p>{{ v }}</p>}\n  <span>a</span>\n</section>\n","start":39,"end":39,"insert":"/"}
+{"id":"edit/block-end/0009","template":"<section>\n  @if (x) {\n    <div><img /></iv>\n  }\n  @if (y) {<p>{{ v }}</p>}\n  <span>a</span>\n</section>\n","start":40,"end":40,"insert":"d"}
+{"id":"edit/block-end/0010","template":"@if (x) {\n  <div><img />/div>\n}\n@if (y) {<p>{{ v }}</p>}\n<span>a</span>\n","start":24,"end":24,"insert":"<"}
+{"id":"edit/block-end/0011","template":"@if (x) {\n  <div><img /><div>\n}\n@if (y) {<p>{{ v }}</p>}\n<span>a</span>\n","start":25,"end":25,"insert":"/"}
+{"id":"edit/block-end/0012","template":"@if (x) {\n  <div><img /></iv>\n}\n@if (y) {<p>{{ v }}</p>}\n<span>a</span>\n","start":26,"end":26,"insert":"d"}

@@ -97,7 +97,7 @@
 {"id":"ng/ml_parser/html_parser_spec/0096","error":false,"sha256":"98266e93ba56b26fd34ea5053f1c0f587a8d13502103830378bcde34f8024181"}
 {"id":"ng/ml_parser/html_parser_spec/0097","error":true,"sha256":"1701786da09100bd32322c87f1d66576d07262a491d18b7f58ecfa96e3f38f83"}
 {"id":"ng/ml_parser/html_parser_spec/0098","error":true,"sha256":"00b64fd9e2ba81f4c6e645cc4ac3b71e2b333635ded936f9c26623f51f573e6f"}
-{"id":"ng/ml_parser/html_parser_spec/0099","error":true,"sha256":"b11c4a67f5319a4bc8d7213e091fd033c716dbc4cc2cb00a663f3331dd740460"}
+{"id":"ng/ml_parser/html_parser_spec/0099","error":false,"sha256":"223390270590df1c6bbfd765600b5335721a87d0321bdad282c78e89fc0535e3"}
 {"id":"ng/ml_parser/html_parser_spec/0100","error":true,"sha256":"4ec8b2c2d580a7a34af754de749cf8aab8b74da630dbbd3f5e8155bb20393a18"}
 {"id":"ng/ml_parser/html_parser_spec/0101","error":true,"sha256":"6e422afc1f99c089d6507d525c42d8d3e2ed5408b11f285dbdbbc5ca9d219bd0"}
 {"id":"ng/ml_parser/html_parser_spec/0102","error":false,"sha256":"41aec78be4728b0d4ab8d0517ba1135e4ff288cadc5c5cbd577ac06d6927ad5c"}

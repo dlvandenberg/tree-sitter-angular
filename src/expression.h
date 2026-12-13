@@ -1097,7 +1097,7 @@ static bool scan_operand_start(Scanner *scanner, TSLexer *lexer, PendingText pen
       EXPR_PLUS,   EXPR_MINUS,  EXPR_BANG,   EXPR_TYPEOF,  EXPR_VOID,     EXPR_NUMBER, EXPR_DOT,
       EXPR_LPAREN, EXPR_LBRACK, EXPR_LBRACE, STRING_START, EXPR_BACKTICK, EXPR_IDENTIFIER,
   };
-  bool valid_symbols[UNEXPECTED_END_TAG_NAME + 1] = {false};
+  bool valid_symbols[BLOCK_CLOSED_END_TAG + 1] = {false};
   for (unsigned i = 0; i < sizeof(STARTS); i++) {
     valid_symbols[STARTS[i]] = true;
   }
