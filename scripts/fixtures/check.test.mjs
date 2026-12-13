@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, readFileSync, rmSync, statSync, truncateSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { nativeMatchesWasm } from "./check.mjs";
+import { checkSize, nativeMatchesWasm } from "./check.mjs";
 import { buildNative, buildWasm, cli, parserFor, readNativeDump, readSets, root, runNativeDump, scratch, writeNativeInputs } from "./lib.mjs";
 import { treeGate } from "./tree-gate.mjs";
 
@@ -13,6 +13,20 @@ const rows = ["{{ a &plus; b }}", '<p [a]="x">\u{1f600}</p>', "<p", "@if (a) {"]
 const parser = await parserFor(buildWasm());
 const library = buildNative();
 const inputs = join(scratch, "control-inputs.bin");
+
+test("an extra parser or lexer state, a missing count or a large WASM fails the size check", () => {
+	const source = readFileSync(join(root, "src/parser.c"), "utf8");
+	const bytes = 240 * 1024;
+	assert.equal(checkSize(source, bytes).ok, true);
+	for (const changed of [
+		source.replace(/#define STATE_COUNT \d+/, "#define STATE_COUNT 1389"),
+		source.replace(/#define LARGE_STATE_COUNT \d+/, "#define LARGE_STATE_COUNT 3"),
+		source.replace("case 0:", "case 342:\n    case 0:"),
+		source.replace("#define STATE_COUNT", "#define OTHER"),
+		source.replace("ts_lex(", "other("),
+	]) assert.equal(checkSize(changed, bytes).ok, false);
+	assert.equal(checkSize(source, bytes + 1).ok, false);
+});
 
 function nativeRun() {
 	writeNativeInputs(rows.map((row) => row.template), inputs);

@@ -2,27 +2,46 @@
 // Runs every check of this checkout against test/fixtures and prints one line for each. A failed
 // check also prints what differs. Exits 1 when a check fails.
 import { execFileSync, spawnSync } from "node:child_process";
-import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { generated } from "./build-corpus.mjs";
 import { editGate } from "./edit-gate.mjs";
 import { angularVerdict, buildNative, buildWasm, cli, fixtures, parserFor, readNativeDump, readSets, root, runNativeDump, scratch, templates, treeRow, writeNativeInputs } from "./lib.mjs";
 import { treeGate } from "./tree-gate.mjs";
 
-const run = (args, options) => spawnSync(cli, args, { cwd: root, encoding: "utf8", maxBuffer: 1 << 30, ...options });
 const few = (items) => [...items.slice(0, 20), ...(items.length > 20 ? [`and ${items.length - 20} more`] : [])];
 
 function generateLeavesSourceUnchanged() {
-	const { status } = run(["generate"]);
-	const changed = execFileSync("git", ["status", "--porcelain", "--", "src"], { cwd: root, encoding: "utf8" }).split("\n").filter(Boolean);
-	return { ok: status === 0 && changed.length === 0, summary: `generate leaves ${changed.length} files of src/ changed`, different: changed };
+	const output = join(scratch, "generated");
+	rmSync(output, { recursive: true, force: true });
+	execFileSync(cli, ["generate", "-o", output], { cwd: root });
+	const files = readdirSync(output, { recursive: true }).filter((name) => statSync(join(output, name)).isFile());
+	const different = files.filter((name) => {
+		const source = join(root, "src", name);
+		return !existsSync(source) || !readFileSync(source).equals(readFileSync(join(output, name)));
+	});
+	return { ok: files.includes("parser.c") && !different.length, summary: `${files.length - different.length} of ${files.length} generated files match src/`, different };
+}
+
+export function checkSize(source, bytes) {
+	const count = (name) => Number(new RegExp(`^#define ${name} (\\d+)$`, "m").exec(source)?.[1]);
+	const lexer = /^static bool ts_lex\([^)]*\) \{[^]*?^\}/m.exec(source)?.[0];
+	const sizes = [
+		["parser states", count("STATE_COUNT"), 1388],
+		["large states", count("LARGE_STATE_COUNT"), 2],
+		["lexer states", lexer?.match(/^\s*case \d+:/gm)?.length, 342],
+		["WASM bytes", bytes, 240 * 1024],
+	];
+	const describe = ([name, actual, limit]) => `${name} ${actual}/${limit}`;
+	const different = sizes.filter(([name, actual, limit]) => !Number.isInteger(actual) || actual < (name === "large states" ? 0 : 1) || actual > limit).map(describe);
+	return { ok: !different.length, summary: sizes.map(describe).join(", "), different };
 }
 
 function corpusTestsPass(library) {
-	const { stdout } = run(["test", "-l", library, "--lang-name", "angular"]);
+	const { stdout, status, stderr } = spawnSync(cli, ["test", "-l", library, "--lang-name", "angular"], { cwd: root, encoding: "utf8", maxBuffer: 1 << 30 });
 	const plain = stdout.replace(/\x1b\[[0-9;]*m/g, "");
 	const [, total, passed] = /Total parses: (\d+); successful parses: (\d+)/.exec(plain) ?? [];
-	return { ok: total > 0 && total === passed, summary: `${passed} of ${total} corpus tests pass`, different: plain.split("\n").filter((line) => line.includes("✗")) };
+	return { ok: status === 0 && total > 0 && total === passed, summary: `${passed} of ${total} corpus tests pass`, different: [stderr, ...plain.split("\n").filter((line) => line.includes("✗"))].filter(Boolean) };
 }
 
 function manifestIsSound(rows) {
@@ -71,9 +90,9 @@ export function nativeMatchesWasm(rows, library, parser) {
 
 // check.test.mjs breaks one thing at a time and expects the check for it to fail.
 function controlsFailTheirCheck() {
-	const { stdout } = spawnSync(process.execPath, ["--test", "--test-reporter=tap", join(import.meta.dirname, "check.test.mjs")], { encoding: "utf8" });
+	const { stdout, status } = spawnSync(process.execPath, ["--test", "--test-reporter=tap", join(import.meta.dirname, "check.test.mjs")], { encoding: "utf8" });
 	const count = (name) => Number(new RegExp(`^# ${name} (\\d+)$`, "m").exec(stdout)?.[1]);
-	return { ok: count("tests") > 0 && count("pass") === count("tests"), summary: `${count("pass")} of ${count("tests")} tests of the checker pass`, different: stdout.split("\n").filter((line) => line.startsWith("not ok")) };
+	return { ok: status === 0 && count("tests") > 0 && count("pass") === count("tests"), summary: `${count("pass")} of ${count("tests")} tests of the checker pass`, different: stdout.split("\n").filter((line) => line.startsWith("not ok")) };
 }
 
 async function generatedFilesAreCurrent() {
@@ -90,6 +109,7 @@ if (import.meta.main) {
 	const parser = await parserFor(wasm);
 	const checks = [
 		generateLeavesSourceUnchanged,
+		() => checkSize(readFileSync(join(root, "src/parser.c"), "utf8"), statSync(wasm).size),
 		() => corpusTestsPass(library),
 		() => manifestIsSound(rows),
 		() => treeGate(parser),

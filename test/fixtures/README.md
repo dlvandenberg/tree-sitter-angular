@@ -2,6 +2,9 @@
 
 One set of Angular templates that this grammar and the editor extensions built on it test against.
 
+`angular-spec` includes examples extracted from the [Angular 22.3.2 tests](https://github.com/angular/angular/tree/a16abcc45717019eeac3dbac099ed79a5fc5847d/packages).
+Each row records the source file and line. The [Angular MIT license](LICENSE.angular) covers those examples, including copies in the generated corpus.
+
 | Path | Holds |
 |---|---|
 | `templates/<set>.jsonl` | The templates, one per line. |
@@ -14,13 +17,15 @@ One set of Angular templates that this grammar and the editor extensions built o
 ## Check a change
 
 ```sh
+npm ci --ignore-scripts
 npm ci --prefix scripts/fixtures
 node scripts/fixtures/check.mjs
 ```
 
 `check.mjs` builds the grammar and prints one line for each check:
 
-- `tree-sitter generate` leaves `src/` unchanged.
+- `tree-sitter generate` in a temporary directory reproduces the files in `src/`.
+- The generated parser stays within 1,388 parser states, 2 large states and 342 lexer states. The WASM build must fit in 240 KiB.
 - Every corpus test passes.
 - Every template has a unique id and text, a construct tag, and the verdict Angular gives it today. No fixture file is over 5 MB.
 - Every tree matches `trees/`, by its hash and by its error flag.
