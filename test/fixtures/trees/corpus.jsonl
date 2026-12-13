@@ -564,3 +564,10 @@
 {"id":"corpus/void-elements/11","error":false,"sha256":"c56c2cb7c1c3ac59dfe6a005849cb9129c86154babf3b2878aeefe339301b0dc"}
 {"id":"corpus/void-elements/12","error":false,"sha256":"2d63910e4f8db227fd1d432fd91bccf6201150c93e3060d77f9da5521f8353de"}
 {"id":"corpus/void-elements/13","error":false,"sha256":"7de298ef04f6bb8cb00bea879163d3599f0afa9d4b499edd71e0c4d53170db35"}
+{"id":"corpus/unary-exponent-recovery/01","error":true,"sha256":"c816671d887e4ae1b62d69f775b62c193cf5aada2970700f9ab91dc7b3cd1412"}
+{"id":"corpus/unary-exponent-recovery/02","error":true,"sha256":"c0b08abf5410b99be12d78e0bb9e16b9444985ef0552805e3f0635a38302e360"}
+{"id":"corpus/unary-exponent-recovery/03","error":true,"sha256":"dfef69267f56a4d4325425f371096f5d943ce2e2bda266f49eb2742ed1bc85e4"}
+{"id":"corpus/unary-exponent-recovery/04","error":true,"sha256":"f8a8299e41adb1a326a5f74ea8e994ef7f3f4e2fc85b291f8d620b9a80681b71"}
+{"id":"corpus/unary-exponent-recovery/05","error":true,"sha256":"f50c5a12e681b50f27f003a0d4d5e724a31a7b80e6b5100b3c2465ca9d781138"}
+{"id":"corpus/unary-exponent-recovery/06","error":true,"sha256":"b634d587aa6c5c4b030f5091378bc606ebadae136df9e0f640ec71e440da7ed7"}
+{"id":"corpus/unary-exponent-recovery/07","error":true,"sha256":"76555d108e15963bd5e51bf2f01a56318038984b3d352ef5143a1fe828519f84"}

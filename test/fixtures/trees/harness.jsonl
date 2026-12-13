@@ -326,11 +326,11 @@
 {"id":"harness/ternary-assoc","error":false,"sha256":"1caf5db5759818647d551e6683820cafedcd26e0b531cbf43e41ef18407ca6ab"}
 {"id":"harness/text-comment","error":false,"sha256":"b978422af769a602dc397cbcdd7e50b682a815663ece0d3d7729d7a8d157e133"}
 {"id":"harness/unary-bang","error":false,"sha256":"b02e634b35d3469d961fbf3cdf006bfa4e2769c1c7f797429c4a79e48cdb5ec3"}
-{"id":"harness/unary-exponent","error":true,"sha256":"e618b9706dd2f678cae4b02fcdff8d6f07e7a83a74af98b17370ebd5655295d3"}
+{"id":"harness/unary-exponent","error":true,"sha256":"8d89932131e39cbfbbe2951d27e446265794412e690a8230cf07cd69930a3379"}
 {"id":"harness/unary-minus","error":false,"sha256":"abb4f27938989879093b996a5cba5c1d6cbb62d9ed495164235ab41e696c5482"}
 {"id":"harness/unary-power-right","error":false,"sha256":"4d29c1529d62ee6f347f6c8e4b84d88f32ffd0c95f97b856179633c5ab8e759b"}
 {"id":"harness/unary-regex","error":false,"sha256":"cbe96890ad434a64ae3793ef66ed7efce507983ab3cfeabfd65ba3bb3fd0fe02"}
-{"id":"harness/unary-typeof-exponent","error":true,"sha256":"fa64bcfa2af5f07665c16f55d41c8e4d62925403cd3c7c354eb7e2c5b007d5a1"}
+{"id":"harness/unary-typeof-exponent","error":true,"sha256":"d5444a7615fe6c375228d3804d6b86f276e5801768670351bd067b2022a88570"}
 {"id":"harness/unary-typeof","error":false,"sha256":"aa4f1ac07f1b5b69900099b9ab1a570878a735bdf92acb892864d7bb0de273d9"}
 {"id":"harness/unary-update","error":false,"sha256":"d57381e19ddb58d5ccbb160490bc8254717de975b3b35421048e44a8b09ef5fa"}
 {"id":"harness/unary-void","error":false,"sha256":"40ab601d8a3d1a7b692aa7eaf4332c15a169d2fc56528bbeb2d15478d1ca1933"}

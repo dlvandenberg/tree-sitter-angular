@@ -168,6 +168,10 @@ typedef struct {
   bool after_word_op;
   // Whether `piece` ('"' or '\'') is a reference-containing interpolation string (bit 15 of bytes[0..1]).
   bool piece_is_ref;
+  // Whether the last token was a unary operator that is an error for the `**` after its operand.
+  // The parser skips that token and asks for every token, and the scanner then reads the first
+  // token of the operand, so the parser goes on with the expression where the operator stood.
+  bool operand_follows;
 } Scanner;
 
 // The pieces in the serialized state, by their number there.
@@ -203,12 +207,12 @@ static bool in_verbatim_interpolation(Scanner *scanner) {
 
 // ---------- Serialized state ----------
 //
-// The pending text in two bytes, then a varint that holds the number of tags shifted left by eight,
-// a bit for no_namespace_start, a bit for an open interpolation in style text, a bit for
-// closed_before_tag, the piece's number in PIECES in two bits, a bit for piece_literal, a bit for an
-// open interpolation, whose tag is always the last one, and a bit for the literal_strings that
-// follow in four bytes. Then one record per tag from the bottom of the stack, until the buffer is
-// full:
+// The pending text in two bytes, then a varint that holds the number of tags shifted left by nine,
+// a bit for operand_follows, a bit for no_namespace_start, a bit for an open interpolation in style
+// text, a bit for closed_before_tag, the piece's number in PIECES in two bits, a bit for
+// piece_literal, a bit for an open interpolation, whose tag is always the last one, and a bit for
+// the literal_strings that follow in four bytes. Then one record per tag from the bottom of the
+// stack, until the buffer is full:
 // - a tag type up to END_, other than CUSTOM, in one byte,
 // - CUSTOM, the name's length in a byte, or 0 and the length in two bytes, then the name,
 // - END_ + n, a custom tag with the same name as the one n levels below it,
@@ -269,9 +273,9 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
   }
   unsigned size = write_varint(
       bytes, 2,
-      tag_count << 8 | scanner->no_namespace_start << 7 | in_verbatim_interpolation(scanner) << 6 |
-          scanner->closed_before_tag << 5 | piece << 3 | scanner->piece_literal << 2 |
-          interpolation << 1 | literal_strings);
+      tag_count << 9 | scanner->operand_follows << 8 | scanner->no_namespace_start << 7 |
+          in_verbatim_interpolation(scanner) << 6 | scanner->closed_before_tag << 5 | piece << 3 |
+          scanner->piece_literal << 2 | interpolation << 1 | literal_strings);
   if (literal_strings) {
     memcpy(&bytes[size], &scanner->literal_strings, sizeof(scanner->literal_strings));
     size += sizeof(scanner->literal_strings);
@@ -335,6 +339,7 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   scanner->piece_literal = false;
   scanner->after_word_op = false;
   scanner->piece_is_ref = false;
+  scanner->operand_follows = false;
   if (length == 0) {
     return;
   }
@@ -357,7 +362,8 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   scanner->closed_before_tag = header >> 5 & 1;
   TagType interpolation_type = header >> 6 & 1 ? RAW_INTERPOLATION : INTERPOLATION;
   scanner->no_namespace_start = header >> 7 & 1;
-  unsigned tag_count = header >> 8;
+  scanner->operand_follows = header >> 8 & 1;
+  unsigned tag_count = header >> 9;
   array_reserve(&scanner->tags, tag_count + interpolation);
 
   while (size < length) {
@@ -2004,6 +2010,8 @@ static bool scan_pending(Scanner *scanner, TSLexer *lexer, const bool *valid_sym
 #include "expression.h"
 
 static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
+  bool operand_follows = scanner->operand_follows;
+  scanner->operand_follows = false;
   PendingText pending = scanner->text;
   // Only AFTER_EXPRESSION lasts past the next token, up to the end of its interpolation.
   bool to_interpolation_end = pending.kind == AFTER_EXPRESSION && in_interpolation(scanner);
@@ -2018,6 +2026,10 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   // While the parser recovers from an error it asks for every token.
   bool in_error_recovery =
       valid_symbols[RAW_TEXT] && valid_symbols[START_TAG_NAME] && valid_symbols[END_TAG_NAME];
+
+  if (operand_follows && in_error_recovery) {
+    return scan_operand_start(scanner, lexer, pending);
+  }
 
   // A parser that recovers takes no empty token here, and one would lose what attr_mode says before
   // the parser is back at the `=` and asks for a value.

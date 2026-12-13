@@ -17,7 +17,7 @@ function varintLength(value) {
 
 // The bytes a stack of [name, no_namespace] entries takes when no buffer limits it.
 function serializedSize(stack) {
-	let size = 2 + varintLength(stack.length << 8);
+	let size = 2 + varintLength(stack.length << 9);
 	for (const [index, [name, noNamespace]] of stack.entries()) {
 		const repeats = stack.slice(Math.max(0, index - MAX_NAME_DISTANCE), index).some(([earlier]) => earlier === name);
 		const record = KNOWN.has(name) || repeats ? 1 : 2 + 2 * (name.length > 255) + name.length;

@@ -294,7 +294,7 @@ static enum TokenType match_expr_keyword(const Scanner *scanner, const char *wor
 }
 
 // Scans identifier, keyword, or _hyphenated_key after consuming `first`.
-static bool scan_expr_word(const Scanner *scanner, TSLexer *lexer, int decode, int32_t first,
+static bool scan_expr_word(Scanner *scanner, TSLexer *lexer, int decode, int32_t first,
                            const bool *valid_symbols) {
   char word[12];
   unsigned len = 0;
@@ -356,9 +356,8 @@ static bool scan_expr_word(const Scanner *scanner, TSLexer *lexer, int decode, i
   enum TokenType kw = match_expr_keyword(scanner, word, len, valid_symbols);
   if (kw) {
     bool unary = kw == EXPR_TYPEOF || kw == EXPR_VOID;
-    lexer->result_symbol = unary && unary_operand_before_exponent(lexer, decode, c)
-                               ? INVALID_EXPRESSION_CHARACTER
-                               : kw;
+    scanner->operand_follows = unary && unary_operand_before_exponent(lexer, decode, c);
+    lexer->result_symbol = scanner->operand_follows ? INVALID_EXPRESSION_CHARACTER : kw;
     return true;
   }
   // Where a value starts, which is where a number can stand, these keywords are no value
@@ -1058,9 +1057,9 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
       if (have1) {
         // A unary operator stands where a number can, and one right before `**` is an error.
         bool unary = (first == '+' || first == '-' || first == '!') && valid_symbols[EXPR_NUMBER];
-        lexer->result_symbol = unary && unary_operand_before_exponent(lexer, decode, c2)
-                                   ? INVALID_EXPRESSION_CHARACTER
-                                   : MULTI_OPS[i].s1;
+        scanner->operand_follows = unary && unary_operand_before_exponent(lexer, decode, c2);
+        lexer->result_symbol =
+            scanner->operand_follows ? INVALID_EXPRESSION_CHARACTER : MULTI_OPS[i].s1;
         return true;
       }
       break;
@@ -1087,6 +1086,25 @@ fallback_ws:
     return true;
   }
   return false;
+}
+
+// The token after a unary operator that was an error (operand_follows), read while the parser asks
+// for every token: one that unary_operand_before_exponent takes at the start of an operand, so the
+// parser goes on with the expression. Any other text there is one more error token, and the parser
+// recovers as it does from any error.
+static bool scan_operand_start(Scanner *scanner, TSLexer *lexer, PendingText pending) {
+  static const uint8_t STARTS[] = {
+      EXPR_PLUS,   EXPR_MINUS,  EXPR_BANG,   EXPR_TYPEOF,  EXPR_VOID,     EXPR_NUMBER, EXPR_DOT,
+      EXPR_LPAREN, EXPR_LBRACK, EXPR_LBRACE, STRING_START, EXPR_BACKTICK, EXPR_IDENTIFIER,
+  };
+  bool valid_symbols[UNEXPECTED_END_TAG_NAME + 1] = {false};
+  for (unsigned i = 0; i < sizeof(STARTS); i++) {
+    valid_symbols[STARTS[i]] = true;
+  }
+  if (!scan_expression_token(scanner, lexer, pending, false, valid_symbols)) {
+    lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+  }
+  return true;
 }
 
 #endif // TREE_SITTER_ANGULAR_EXPRESSION_H_
