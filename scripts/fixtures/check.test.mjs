@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, readFileSync, rmSync, statSync, truncateSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkSize, LIMITS, nativeMatchesWasm } from "./check.mjs";
+import { checkSize, LIMITS, nativeMatchesWasm, unfinishedInterpolationsStayLocal } from "./check.mjs";
 import { buildNative, buildWasm, cli, parserFor, readNativeDump, readSets, root, runNativeDump, scratch, writeNativeInputs } from "./lib.mjs";
 import { treeGate } from "./tree-gate.mjs";
 
@@ -86,4 +86,17 @@ test("a recorded error flag that is not the tree's fails the tree check with the
 	const { ok, different } = treeGate(parser, few, [[set, flipped]]);
 	assert.equal(ok, false);
 	assert.deepEqual(different, [`wrong recorded error flag ${templates[0].id}`]);
+});
+
+test("a scanner that ends an interpolation only where the parser expects its end fails the interpolation check", async () => {
+	assert.deepEqual(unfinishedInterpolationsStayLocal(parser).different, []);
+	const variant = join(scratch, "interpolation-end-control");
+	rmSync(variant, { recursive: true, force: true });
+	cpSync(join(root, "src"), join(variant, "src"), { recursive: true });
+	const expression = readFileSync(join(variant, "src/expression.h"), "utf8");
+	const end = "(valid_symbols[EXPR_END] || !scanner->in_backticks)";
+	assert.ok(expression.includes(end));
+	writeFileSync(join(variant, "src/expression.h"), expression.replace(end, "valid_symbols[EXPR_END]"));
+	execFileSync(cli, ["build", "--wasm", "-o", join(variant, "angular.wasm"), variant], { stdio: "ignore" });
+	assert.equal(unfinishedInterpolationsStayLocal(await parserFor(join(variant, "angular.wasm"))).ok, false);
 });

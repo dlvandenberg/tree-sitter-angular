@@ -5,11 +5,14 @@ One set of Angular templates that this grammar and the editor extensions built o
 `angular-spec` includes examples extracted from the [Angular 22.3.2 tests](https://github.com/angular/angular/tree/a16abcc45717019eeac3dbac099ed79a5fc5847d/packages).
 Each row records the source file and line. The [Angular MIT license](LICENSE.angular) covers those examples, including copies in the generated corpus.
 
+`ng-new.html` is the template that `ng new` of Angular CLI 22.3.0 writes for an application without routing. The [Angular CLI MIT license](LICENSE.angular-cli) covers it.
+
 | Path | Holds |
 |---|---|
 | `templates/<set>.jsonl` | The templates, one per line. |
 | `trees/<set>.jsonl` | The tree this grammar gives each template: `id`, the root's `error` flag, and the `sha256` of the full tree. |
 | `edits.jsonl` | Edits for the incremental parse check. `scripts/fixtures/constructor-edits.mjs` generates 2,880 more. |
+| `ng-new.html` | A template of the size and shape of a real one, for the check of unfinished interpolations. |
 | `known-differences.md` | Every template Angular and the grammar give different verdicts on. Generated. |
 | `coverage.md` | What the tests in `test/corpus/angular` cover. Generated. |
 | `../corpus/angular/<set>.txt` | A small set of corpus tests picked from the templates. Generated. |
@@ -30,6 +33,7 @@ node scripts/fixtures/check.mjs
 - Every template has a unique id and text, a construct tag, and the verdict Angular gives it today. No fixture file is over 5 MB.
 - Every tree matches `trees/`, by its hash and by its error flag.
 - The native build and the WASM build give the same full tree for every template.
+- `{{ }}` and `{{ a. }}`, each inserted as a line of its own before each line of `ng-new.html` where Angular reads it as an interpolation, leave no ERROR node over half of the template.
 - The tests in `check.test.mjs` pass. Each one breaks something a check must catch.
 - The generated files are what `build-corpus.mjs` writes.
 - Every edit, parsed incrementally, gives the tree of a fresh parse.

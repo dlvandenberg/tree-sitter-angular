@@ -194,6 +194,52 @@ shape/raw-icu-string-reference
 0:56 - 0:57         ">"
 
 ===
+shape/tagged-then-call
+:cst
+===
+{{ tag`x`() }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:14     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:11       expression
+0:3  - 0:11         call_expression
+0:3  - 0:9            function: tagged_template
+0:3  - 0:6              tag: identifier `tag`
+0:6  - 0:9              template: template_string
+0:6  - 0:7                "\`"
+0:7  - 0:8                template_chars `x`
+0:8  - 0:9                "\`"
+0:9  - 0:10           "("
+0:10 - 0:11           ")"
+0:12 - 0:14       "}}"
+
+===
+shape/tagged-then-member
+:cst
+===
+{{ tag`x`.length }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:19     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:16       expression
+0:3  - 0:16         member_expression
+0:3  - 0:9            object: tagged_template
+0:3  - 0:6              tag: identifier `tag`
+0:6  - 0:9              template: template_string
+0:6  - 0:7                "\`"
+0:7  - 0:8                template_chars `x`
+0:8  - 0:9                "\`"
+0:9  - 0:10           "."
+0:10 - 0:16           property: identifier `length`
+0:17 - 0:19       "}}"
+
+===
 shape/value-reference-unquoted-alone
 :cst
 ===

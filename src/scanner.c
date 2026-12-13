@@ -178,6 +178,10 @@ typedef struct {
   bool block_start_pending;
   // Whether the scanner gave the last token to a parser that recovers from an error.
   bool recovering;
+  // Whether the open interpolation holds an odd number of backticks so far. Angular's lexer reads
+  // the text after one as quoted, where a "}}" does not end the interpolation (_consumeInterpolation
+  // in ml_parser/lexer.ts).
+  bool in_backticks;
 } Scanner;
 
 // The pieces in the serialized state, by their number there.
@@ -191,6 +195,8 @@ static inline void skip(TSLexer *lexer) { lexer->advance(lexer, true); }
 
 // POSIX C-locale ASCII whitespace; avoids locale/libc divergence (e.g. U+0085 in WASI musl iswspace).
 static inline bool is_ascii_space(int32_t c) { return (c >= '\t' && c <= '\r') || c == ' '; }
+
+static inline bool is_line_break(int32_t c) { return c == '\n' || c == '\r'; }
 
 // chars.isWhitespace in Angular's packages/compiler/src/chars.ts, which its HTML lexer uses.
 static bool is_html_whitespace(int32_t c) { return (c >= '\t' && c <= ' ') || c == 0xA0; }
@@ -218,7 +224,8 @@ static bool in_verbatim_interpolation(Scanner *scanner) {
 // no_namespace_start, a bit for an open interpolation in style text, a bit for closed_before_tag,
 // the piece's number in PIECES in two bits, a bit for piece_literal, a bit for an open
 // interpolation, whose tag is always the last one, and a bit for the literal_strings that follow in
-// four bytes. Then one record per tag from the bottom of the stack, until the buffer is full:
+// four bytes. In an open interpolation, the bit for closed_before_tag, which is false there, is
+// in_backticks. Then one record per tag from the bottom of the stack, until the buffer is full:
 // - a tag type up to END_, other than CUSTOM, in one byte,
 // - CUSTOM, the name's length in a byte, or 0 and the length in two bytes, then the name,
 // - END_ + n, a custom tag with the same name as the one n levels below it,
@@ -281,7 +288,8 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
       bytes, 2,
       tag_count << 11 | scanner->recovering << 10 | scanner->block_start_pending << 9 |
           scanner->operand_follows << 8 | scanner->no_namespace_start << 7 |
-          in_verbatim_interpolation(scanner) << 6 | scanner->closed_before_tag << 5 | piece << 3 |
+          in_verbatim_interpolation(scanner) << 6 |
+          (interpolation ? scanner->in_backticks : scanner->closed_before_tag) << 5 | piece << 3 |
           scanner->piece_literal << 2 | interpolation << 1 | literal_strings);
   if (literal_strings) {
     memcpy(&bytes[size], &scanner->literal_strings, sizeof(scanner->literal_strings));
@@ -349,6 +357,7 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   scanner->operand_follows = false;
   scanner->block_start_pending = false;
   scanner->recovering = false;
+  scanner->in_backticks = false;
   if (length == 0) {
     return;
   }
@@ -368,12 +377,13 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   bool interpolation = header >> 1 & 1;
   scanner->piece_literal = header >> 2 & 1;
   scanner->piece = PIECES[header >> 3 & 3];
-  scanner->closed_before_tag = header >> 5 & 1;
   TagType interpolation_type = header >> 6 & 1 ? RAW_INTERPOLATION : INTERPOLATION;
   scanner->no_namespace_start = header >> 7 & 1;
   scanner->operand_follows = header >> 8 & 1;
   scanner->block_start_pending = header >> 9 & 1;
   scanner->recovering = header >> 10 & 1;
+  scanner->in_backticks = interpolation && header >> 5 & 1;
+  scanner->closed_before_tag = !interpolation && header >> 5 & 1;
   unsigned tag_count = header >> 11;
   array_reserve(&scanner->tags, tag_count + interpolation);
 
@@ -1195,12 +1205,17 @@ static bool scan_interpolation_token_text(Scanner *scanner, TSLexer *lexer, Temp
   }
 }
 
-// The text after a "{{" that the parser finds no end for. The parser leaves the rest of the text as
-// text.
+// The text after a "{{" that the parser finds no end for. The parser leaves the rest of the text up
+// to the next tag as text, and reports the first `}` of a block in it. Here that text ends at the
+// end of the line of the "{{", so the lines below keep their blocks and elements while the
+// interpolation is unfinished.
 static bool scan_unclosed_text(TSLexer *lexer, TemplateLexer raw, bool text) {
   lexer->result_symbol = INTERPOLATION_TEXT;
-  for (int32_t c = read_character(&raw, IN_TEXT, lexer); c != END_OF_TEXT;
-       c = read_character(&raw, IN_TEXT, lexer)) {
+  while (!(raw.interpolation && is_line_break(lexer->lookahead))) {
+    int32_t c = read_character(&raw, IN_TEXT, lexer);
+    if (c == END_OF_TEXT) {
+      break;
+    }
     if (!is_ascii_space(c)) {
       lexer->mark_end(lexer);
       text = true;
@@ -1977,12 +1992,17 @@ static bool take_pending(Scanner *scanner, TSLexer *lexer, const bool *valid_sym
       !valid_symbols[INTERPOLATION_TEXT]) {
     return false;
   }
-  while (is_ascii_space(lexer->lookahead) || lexer->lookahead == 0xA0) {
+  bool escapable = in_escapable_raw_text(scanner, valid_symbols);
+  // The text after a "{{" without an end stops at the end of its line (scan_unclosed_text).
+  bool to_line_end =
+      pending.kind == AFTER_UNCLOSED_START && pending.lexer.interpolation && !escapable;
+  while ((is_ascii_space(lexer->lookahead) || lexer->lookahead == 0xA0) &&
+         !(to_line_end && is_line_break(lexer->lookahead))) {
     skip(lexer);
   }
   lexer->mark_end(lexer);
   // A `&` in textarea or title content starts a token of its own, while style text decodes none.
-  if (in_escapable_raw_text(scanner, valid_symbols)) {
+  if (escapable) {
     return pending.kind == AFTER_UNCLOSED_START &&
            (lexer->lookahead != '&' || tag_content_type(array_back(&scanner->tags)) == STYLE) &&
            scan_escapable_raw_text(scanner, lexer, valid_symbols, true);
@@ -2555,6 +2575,11 @@ bool tree_sitter_angular_external_scanner_scan(void *payload, TSLexer *lexer, co
     return false;
   }
   scanner->recovering = recovering;
+  if (lexer->result_symbol == INTERPOLATION_START) {
+    scanner->in_backticks = false;
+  } else if (lexer->result_symbol == EXPR_BACKTICK && in_interpolation(scanner)) {
+    scanner->in_backticks = !scanner->in_backticks;
+  }
   return true;
 }
 

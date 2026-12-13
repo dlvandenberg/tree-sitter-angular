@@ -6,6 +6,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { HtmlParser } from "@angular/compiler";
 import { buildNative, buildWasm, cli, parserFor, readSets, root, scratch, typeOf, walk, write } from "./lib.mjs";
 
 const corpus = join(root, "test/corpus/angular");
@@ -37,14 +38,25 @@ function firstError(tree) {
 	return found ?? "an error flag with no ERROR or MISSING node";
 }
 
+// Whether Angular's lexer reads an interpolation in text that no "}}" ends on past the end of its
+// line: an interpolation token without its end, with more text on a later line.
+function unclosedPastItsLine(template) {
+	const nodes = new HtmlParser().parse(template, "template.html", { tokenizeExpansionForms: true }).rootNodes;
+	for (const node of nodes) {
+		if (node.tokens?.some(({ parts }) => parts.length === 2 && parts[0] === "{{" && /[\n\r]\s*\S/.test(parts[1]))) return true;
+		nodes.push(...(node.children ?? []), ...(node.cases?.flatMap((icuCase) => icuCase.expression) ?? []));
+	}
+	return false;
+}
+
 // The differences the grammar leaves on purpose, each with its reason as the cause.
 const NAMED_CAUSES = [
-	[/ngNonBindable/, null, "An expression in an `ngNonBindable` element. The grammar does not track `ngNonBindable`, so it reads the attributes and text inside as bindings"],
-	[null, /^Unknown entity/, "A character reference with a name Angular does not know. The grammar holds no table of the names"],
-	[null, /Reference does not have a name|Variable does not have a name|is not allowed in (reference|variable) names/, "A reference or variable name that Angular rejects after parsing, in `parseReference` and `parseVariable`. The grammar reads it as a plain attribute, as Angular does in `ngNonBindable` and in the elements it drops"],
+	[({ template, angular }) => angular.errors === 0 && /ngNonBindable/.test(template), "An expression in an `ngNonBindable` element. The grammar does not track `ngNonBindable`, so it reads the attributes and text inside as bindings"],
+	[({ angular }) => /^Unknown entity/.test(angular.first ?? ""), "A character reference with a name Angular does not know. The grammar holds no table of the names"],
+	[({ angular }) => /Reference does not have a name|Variable does not have a name|is not allowed in (reference|variable) names/.test(angular.first ?? ""), "A reference or variable name that Angular rejects after parsing, in `parseReference` and `parseVariable`. The grammar reads it as a plain attribute, as Angular does in `ngNonBindable` and in the elements it drops"],
+	[({ template }) => unclosedPastItsLine(template), "An interpolation that no `}}` ends. Angular reads the text up to the next tag as the interpolation and reports the first `}` of a block in it. The grammar ends that text at the end of the line, so the lines below keep their blocks and elements while the interpolation is unfinished"],
 ];
-const namedCause = ({ template, angular }) =>
-	NAMED_CAUSES.find(([inTemplate, inMessage]) => (inTemplate ? angular.errors === 0 && inTemplate.test(template) : inMessage.test(angular.first ?? "")))?.[2];
+const namedCause = (row) => NAMED_CAUSES.find(([applies]) => applies(row))?.[1];
 
 // Angular's message without the names, numbers and source text that differ from template to template.
 const messageKind = (message) =>

@@ -91,6 +91,29 @@ export function nativeMatchesWasm(rows, library, parser) {
 	return { ok: different.length === 0, summary: `native and WASM builds give the same full tree for ${rows.length - different.length} of ${rows.length} templates`, different };
 }
 
+// The two unfinished interpolations an editor shows most while `{{` is typed, which Angular reads as
+// an interpolation with an error. Inserted as a line of their own before each line of a larger
+// template where Angular reads them that way, neither may leave an ERROR node over half of the
+// template, which would leave the rest of it with no structure.
+export function unfinishedInterpolationsStayLocal(parser, template = readFileSync(join(fixtures, "ng-new.html"), "utf8")) {
+	const lines = template.split("\n");
+	const wide = [];
+	let places = 0;
+	for (const insert of ["{{ }}", "{{ a. }}"]) {
+		const errors = angularVerdict(insert).errors;
+		for (let line = 0; line <= lines.length; line++) {
+			const edited = [...lines.slice(0, line), insert, ...lines.slice(line)].join("\n");
+			if (angularVerdict(edited).errors !== errors) continue;
+			places++;
+			const tree = parser.parse(edited);
+			const widest = Math.max(0, ...tree.rootNode.descendantsOfType("ERROR").map((node) => node.endIndex - node.startIndex));
+			tree.delete();
+			if (widest * 2 > edited.length) wide.push(`${insert} before line ${line + 1}: an ERROR over ${widest} of ${edited.length} characters`);
+		}
+	}
+	return { ok: places > 0 && !wide.length, summary: `${places - wide.length} of ${places} unfinished interpolations in test/fixtures/ng-new.html keep every ERROR under half of the template`, different: wide };
+}
+
 // check.test.mjs breaks one thing at a time and expects the check for it to fail.
 function controlsFailTheirCheck() {
 	const { stdout, status } = spawnSync(process.execPath, ["--test", "--test-reporter=tap", join(import.meta.dirname, "check.test.mjs")], { encoding: "utf8" });
@@ -117,6 +140,7 @@ if (import.meta.main) {
 		() => manifestIsSound(rows),
 		() => treeGate(parser),
 		() => nativeMatchesWasm(rows, library, parser),
+		() => unfinishedInterpolationsStayLocal(parser),
 		controlsFailTheirCheck,
 		generatedFilesAreCurrent,
 		() => editGate(parser),
