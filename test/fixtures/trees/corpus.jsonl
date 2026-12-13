@@ -300,7 +300,7 @@
 {"id":"corpus/interpolation-regular-expression-references/03","error":false,"sha256":"c56adc2a2ca63560d768f7a127778467cfda2400516caceb3bbc6fab64587b23"}
 {"id":"corpus/interpolation-regular-expression-references/04","error":false,"sha256":"51616062b1056b5e331fda8bd125355e2d450c151adfe09d1478bc8cfabd6878"}
 {"id":"corpus/interpolation-regular-expression-references/05","error":false,"sha256":"22778e86893657c33f298379f3dd665ee3187babdfd34e8b70fa82cdd9b45dde"}
-{"id":"corpus/interpolation-regular-expression-references/06","error":true,"sha256":"72887647c4a94ed57dae4e1a04f330c927c50961c93f853b3b158f395a69d22a"}
+{"id":"corpus/interpolation-regular-expression-references/06","error":true,"sha256":"7fe97940df2039c6ea6a83abd456b4b44da2b670a27ef2cb4571095b36f79e80"}
 {"id":"corpus/interpolation-regular-expressions/01","error":false,"sha256":"f931c07fd95b29673657af7250ff58296d7191f1f8eb511fd33e7938af3428fa"}
 {"id":"corpus/interpolation-regular-expressions/02","error":false,"sha256":"5ccb6f17e133e731a2ea4e56cbdf08f7c387d09e5601dc40889c3b6958524fa1"}
 {"id":"corpus/interpolation-regular-expressions/03","error":false,"sha256":"528dc19c1e30f38eda097f8228bcac5b61c332b1cf8863c19e952662c65db94d"}

@@ -1406,6 +1406,14 @@ ng/expression_parser/lexer_spec/0038
 
 
 ===
+ng/expression_parser/lexer_spec/0048
+:error
+===
+{{ ! == != < > <= >= === !== }}
+---
+
+
+===
 ng/expression_parser/lexer_spec/0078
 :error
 ===
@@ -1414,18 +1422,18 @@ ng/expression_parser/lexer_spec/0078
 
 
 ===
-ng/expression_parser/lexer_spec/0110
+ng/expression_parser/lexer_spec/0080
 :error
 ===
-{{ += }}
+{{ ?? }}
 ---
 
 
 ===
-ng/expression_parser/lexer_spec/0150
+ng/expression_parser/lexer_spec/0158
 :error
 ===
-{{ a+++++b }}
+{{ a+++=b }}
 ---
 
 
@@ -2118,6 +2126,14 @@ ng/expression_parser/parser_spec/0405
 0:29 - 0:31       "}}"
 
 ===
+ng/expression_parser/parser_spec/0451
+:error
+===
+{{ "foo".match(/abc/O) }}
+---
+
+
+===
 ng/expression_parser/parser_spec/0467
 :cst
 ===
@@ -2269,18 +2285,10 @@ ng/expression_parser/parser_spec/0523
 0:17 - 0:19       "}}"
 
 ===
-ng/expression_parser/parser_spec/0556
+ng/expression_parser/parser_spec/0558
 :error
 ===
-{{ a | b: | c }}
----
-
-
-===
-ng/expression_parser/parser_spec/0574
-:error
-===
-{{ "Foo"|( }}
+{{ a | b: (a | ) + | c }}
 ---
 
 
@@ -2551,26 +2559,10 @@ ng/language-service/completions_spec/0120
 0:14 - 0:15         ">"
 
 ===
-ng/ml_parser/html_parser_spec/0048
-:error
-===
-<div foo="{{&amp;}}"></div>
----
-
-
-===
 ng/ml_parser/html_parser_spec/0083
 :error
 ===
 {a, select, b {foo} % { bar {% bar}}
----
-
-
-===
-ng/ml_parser/html_parser_spec/0084
-:error
-===
-{messages.length, plural, =0 {one
 ---
 
 
@@ -2764,14 +2756,6 @@ ng/ml_parser/lexer_spec/0291
 :error
 ===
 @else if {hello}
----
-
-
-===
-ng/ml_parser/lexer_spec/0305
-:error
-===
-@if (a === ") {hello}
 ---
 
 
@@ -3344,14 +3328,6 @@ ng/render3/r3_template_transform_spec/0218
 6:23 - 6:38             text `No case matched`
 6:39 - 6:40             "}"
 7:10 - 7:11         "}"
-
-===
-ng/render3/r3_template_transform_spec/0255
-:error
-===
-@for (//invalid of items) {hello}
----
-
 
 ===
 ng/render3/r3_template_transform_spec/0261

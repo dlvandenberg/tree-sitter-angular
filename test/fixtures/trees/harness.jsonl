@@ -238,8 +238,8 @@
 {"id":"harness/pipe-ternary-alias","error":false,"sha256":"3bff112ef953cafef9f0de86587c74692013f052fe25d99e608a746468927566"}
 {"id":"harness/pipe-ternary-grouped","error":false,"sha256":"910bfb9b1b49541219de4b48c1763a19ae9f5863f9347c343ad92f24db540fbe"}
 {"id":"harness/pipe-ternary-transform","error":false,"sha256":"648edde96f6556598e16e5299852d181e8cba9beb39363396d65adfd5631bdbe"}
-{"id":"harness/pipe-true-both","error":true,"sha256":"1fc8672426bf217bcb0b7b827e5cc48aa89441f5fcc8fd0b43a7525ee00904c2"}
-{"id":"harness/pipe-true-branch","error":true,"sha256":"bcaccebfff97cd02ef08ec63f35eaf8aa4e310193987d92f88bc7d4b8e56e602"}
+{"id":"harness/pipe-true-both","error":true,"sha256":"951b262d5782a4f12b159ab260f75057927e349ca2b7e3cc203e17594c009c80"}
+{"id":"harness/pipe-true-branch","error":true,"sha256":"7d989a1fcae236ce0719dc47f1ea4e808058d12e176bc90ef03786b1226a9774"}
 {"id":"harness/precedence-mixed-text","error":false,"sha256":"26434cc7d2a9156f4e6b17d9dce0248ce966dfad6d6eb1713a1d19ed095c7f06"}
 {"id":"harness/precedence","error":false,"sha256":"3f65ebbff4ac01b2fc3972cd4605f814bc8049dd2fd47ec9d6d59e255c5fa302"}
 {"id":"harness/property-trailing-comment","error":false,"sha256":"b37c97589a7627c2ed985575aec153c3656daa4b3e6c99926e6597c824ebcea7"}

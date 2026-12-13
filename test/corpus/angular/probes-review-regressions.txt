@@ -691,6 +691,14 @@ probes/review-regressions/inert-markup-09
 0:40 - 0:41         ">"
 
 ===
+probes/review-regressions/interpolation-end-01
+:error
+===
+{{ {a: 1}}}
+---
+
+
+===
 probes/review-regressions/interpolation-end-03
 :cst
 ===
@@ -3296,6 +3304,99 @@ probes/review-regressions/unary-before-exponent-34
 :error
 ===
 <b (x)=-a**2></b>
+---
+
+
+===
+probes/review-regressions/unfinished-interpolation-braces-in-backticks
+:cst
+===
+{{ `${ {a: `${b}`}}` }}
+---
+
+0:0  - 0:23   document
+0:0  - 0:23     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:20       expression
+0:3  - 0:20         template_string
+0:3  - 0:4            "\`"
+0:4  - 0:19           template_substitution
+0:4  - 0:6              "${"
+0:7  - 0:18             expression
+0:7  - 0:18               object
+0:7  - 0:8                  "{"
+0:8  - 0:17                 pair
+0:8  - 0:9                    key: identifier `a`
+0:9  - 0:10                   ":"
+0:11 - 0:17                   value: expression
+0:11 - 0:17                     template_string
+0:11 - 0:12                       "\`"
+0:12 - 0:16                       template_substitution
+0:12 - 0:14                         "${"
+0:14 - 0:15                         expression
+0:14 - 0:15                           identifier `b`
+0:15 - 0:16                         "}"
+0:16 - 0:17                       "\`"
+0:17 - 0:18                 "}"
+0:18 - 0:19             "}"
+0:19 - 0:20           "\`"
+0:21 - 0:23       "}}"
+
+===
+probes/review-regressions/unfinished-interpolation-empty-in-attribute
+:error
+===
+@if (a) {
+<a title="{{ }}">t</a>
+<b>c</b>
+}
+
+---
+
+
+===
+probes/review-regressions/unfinished-interpolation-empty-in-block
+:error
+===
+@if (a) {
+{{ }}
+<a x="1">x</a>
+}
+
+---
+
+
+===
+probes/review-regressions/unfinished-interpolation-empty-in-svg-style
+:error
+===
+<svg><style>{{ }}</style></svg>
+<p>x</p>
+
+---
+
+
+===
+probes/review-regressions/unfinished-interpolation-member-in-binding
+:error
+===
+@if (a) {
+<a [x]="a." y="1">t</a>
+<b>c</b>
+}
+
+---
+
+
+===
+probes/review-regressions/unfinished-interpolation-member-in-block
+:error
+===
+@if (a) {
+{{ a. }}
+<a x="1">x</a>
+}
+
 ---
 
 

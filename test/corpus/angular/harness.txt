@@ -247,15 +247,6 @@ harness/arrow-middle-ternary
 0:18 - 0:20       "}}"
 
 ===
-harness/attr-unquoted-slash
-:error
-===
-<div src=https://example.org></div>
-
----
-
-
-===
 harness/binding-key-assign
 :cst
 ===

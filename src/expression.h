@@ -759,13 +759,12 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
       lexer->result_symbol = EXPR_END;
       return true;
     }
-    if (valid_symbols[EXPR_END]) {
-      lexer->mark_end(lexer);
-      scanner->attr_mode = ATTR_NONE;
-      lexer->result_symbol = EXPR_END;
-      return true;
-    }
-    return false;
+    // Angular's lexer ends the value at this quote whatever it holds (_consumeAttributeValue in
+    // ml_parser/lexer.ts), so the quote ends it also where the expression is unfinished.
+    lexer->mark_end(lexer);
+    scanner->attr_mode = ATTR_NONE;
+    lexer->result_symbol = EXPR_END;
+    return true;
   }
 
   // Step 3: Check string start (including interpolation reference strings that contain '&').
@@ -791,17 +790,11 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
     return true;
   }
 
-  // Where Angular reads the text as written, the first "}}" ends the interpolation, also where the
-  // expression still has a `{` open, as in `{{ {a: 1}}}` (_consumeInterpolation in
-  // ml_parser/lexer.ts). That `}` closes nothing.
-  if (first == '}' && in_verbatim_interpolation(scanner) && !valid_symbols[EXPR_END] &&
-      lexer->lookahead == '}') {
-    lexer->mark_end(lexer);
-    lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
-    return true;
-  }
-  // Step 4: Check interpolation close "}}" (only without leading whitespace prefix!).
-  if (first == '}' && !had_ws_prefix && valid_symbols[EXPR_END] &&
+  // Step 4: Check interpolation close "}}" (only without leading whitespace prefix!). Angular's
+  // lexer ends the interpolation at its first "}}" outside quotes before the expression is parsed
+  // (_consumeInterpolation in ml_parser/lexer.ts), so the "}}" ends it also where the expression is
+  // unfinished, as in `{{ a. }}`, or has a `{` open, as in `{{ {a: 1}}}`.
+  if (first == '}' && !had_ws_prefix && (valid_symbols[EXPR_END] || !scanner->in_backticks) &&
       in_interpolation(scanner)) {
     bool verbatim = in_verbatim_interpolation(scanner);
     return scan_interpolation_end(scanner, lexer, pending, verbatim);
