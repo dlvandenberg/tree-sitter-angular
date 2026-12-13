@@ -23,15 +23,18 @@ function generateLeavesSourceUnchanged() {
 	return { ok: files.includes("parser.c") && !different.length, summary: `${files.length - different.length} of ${files.length} generated files match src/`, different };
 }
 
+// The counts of the generated parser, and its WASM build with room for another toolchain's output.
+export const LIMITS = { "parser states": 1343, "large states": 2, "lexer states": 342, "WASM bytes": 228 * 1024 };
+
 export function checkSize(source, bytes) {
 	const count = (name) => Number(new RegExp(`^#define ${name} (\\d+)$`, "m").exec(source)?.[1]);
 	const lexer = /^static bool ts_lex\([^)]*\) \{[^]*?^\}/m.exec(source)?.[0];
 	const sizes = [
-		["parser states", count("STATE_COUNT"), 1388],
-		["large states", count("LARGE_STATE_COUNT"), 2],
-		["lexer states", lexer?.match(/^\s*case \d+:/gm)?.length, 342],
-		["WASM bytes", bytes, 240 * 1024],
-	];
+		["parser states", count("STATE_COUNT")],
+		["large states", count("LARGE_STATE_COUNT")],
+		["lexer states", lexer?.match(/^\s*case \d+:/gm)?.length],
+		["WASM bytes", bytes],
+	].map(([name, actual]) => [name, actual, LIMITS[name]]);
 	const describe = ([name, actual, limit]) => `${name} ${actual}/${limit}`;
 	const different = sizes.filter(([name, actual, limit]) => !Number.isInteger(actual) || actual < (name === "large states" ? 0 : 1) || actual > limit).map(describe);
 	return { ok: !different.length, summary: sizes.map(describe).join(", "), different };

@@ -25,7 +25,7 @@ node scripts/fixtures/check.mjs
 `check.mjs` builds the grammar and prints one line for each check:
 
 - `tree-sitter generate` in a temporary directory reproduces the files in `src/`.
-- The generated parser stays within 1,388 parser states, 2 large states and 342 lexer states. The WASM build must fit in 240 KiB.
+- The generated parser stays within 1,343 parser states, 2 large states and 342 lexer states. The WASM build must fit in 228 KiB.
 - Every corpus test passes.
 - Every template has a unique id and text, a construct tag, and the verdict Angular gives it today. No fixture file is over 5 MB.
 - Every tree matches `trees/`, by its hash and by its error flag.
