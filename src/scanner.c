@@ -169,10 +169,16 @@ typedef struct {
   bool after_word_op;
   // Whether `piece` ('"' or '\'') is a reference-containing interpolation string (bit 15 of bytes[0..1]).
   bool piece_is_ref;
-  // Whether the last token was a unary operator that is an error for the `**` after its operand.
-  // The parser skips that token and asks for every token, and the scanner then reads the first
-  // token of the operand, so the parser goes on with the expression where the operator stood.
+  // Whether the last token was an error token where a value starts, after which the operand of the
+  // value follows: a unary operator that is an error for the `**` after its operand, or a `.` that
+  // starts no number. The parser skips that token and asks for every token, and an empty name takes
+  // it back to the state where the token stood, so the expression goes on there.
   bool operand_follows;
+  // Whether the last token was a keyword that is no value where a value starts, as in `in.a` while
+  // `input.a` is typed. As after operand_follows, the parser goes back to the state where the
+  // keyword stood, and there an empty name takes the keyword's place, so that what follows reads as
+  // it does after a name.
+  bool name_follows;
   // Whether the last token was a `{` that the scanner gave as BLOCK_START to a parser that had just
   // met an error. The block's barrier goes on the stack at the next token if the parser took it.
   bool block_start_pending;
@@ -220,7 +226,8 @@ static bool in_verbatim_interpolation(Scanner *scanner) {
 // ---------- Serialized state ----------
 //
 // The pending text in two bytes, then a varint that holds the number of tags shifted left by 11, a
-// bit for recovering, a bit for block_start_pending, a bit for operand_follows, a bit for
+// bit for recovering, two bits for operand_follows (1), block_start_pending (2) or name_follows
+// (3), which only the last token sets, so that one at most is true, a bit for
 // no_namespace_start, a bit for an open interpolation in style text, a bit for closed_before_tag,
 // the piece's number in PIECES in two bits, a bit for piece_literal, a bit for an open
 // interpolation, whose tag is always the last one, and a bit for the literal_strings that follow in
@@ -284,11 +291,12 @@ static unsigned serialize(Scanner *scanner, char *buffer) {
   while (PIECES[piece] != scanner->piece) {
     piece++;
   }
+  unsigned last_token =
+      scanner->name_follows ? 3 : scanner->block_start_pending << 1 | scanner->operand_follows;
   unsigned size = write_varint(
       bytes, 2,
-      tag_count << 11 | scanner->recovering << 10 | scanner->block_start_pending << 9 |
-          scanner->operand_follows << 8 | scanner->no_namespace_start << 7 |
-          in_verbatim_interpolation(scanner) << 6 |
+      tag_count << 11 | scanner->recovering << 10 | last_token << 8 |
+          scanner->no_namespace_start << 7 | in_verbatim_interpolation(scanner) << 6 |
           (interpolation ? scanner->in_backticks : scanner->closed_before_tag) << 5 | piece << 3 |
           scanner->piece_literal << 2 | interpolation << 1 | literal_strings);
   if (literal_strings) {
@@ -355,6 +363,7 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   scanner->after_word_op = false;
   scanner->piece_is_ref = false;
   scanner->operand_follows = false;
+  scanner->name_follows = false;
   scanner->block_start_pending = false;
   scanner->recovering = false;
   scanner->in_backticks = false;
@@ -379,8 +388,10 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
   scanner->piece = PIECES[header >> 3 & 3];
   TagType interpolation_type = header >> 6 & 1 ? RAW_INTERPOLATION : INTERPOLATION;
   scanner->no_namespace_start = header >> 7 & 1;
-  scanner->operand_follows = header >> 8 & 1;
-  scanner->block_start_pending = header >> 9 & 1;
+  unsigned last_token = header >> 8 & 3;
+  scanner->operand_follows = last_token == 1;
+  scanner->block_start_pending = last_token == 2;
+  scanner->name_follows = last_token == 3;
   scanner->recovering = header >> 10 & 1;
   scanner->in_backticks = interpolation && header >> 5 & 1;
   scanner->closed_before_tag = !interpolation && header >> 5 & 1;
@@ -2058,7 +2069,9 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   }
 
   bool operand_follows = scanner->operand_follows;
+  bool name_follows = scanner->name_follows;
   scanner->operand_follows = false;
+  scanner->name_follows = false;
   PendingText pending = scanner->text;
   // Only AFTER_EXPRESSION lasts past the next token, up to the end of its interpolation.
   bool to_interpolation_end = pending.kind == AFTER_EXPRESSION && in_interpolation(scanner);
@@ -2070,8 +2083,13 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   bool closed_before_tag = scanner->closed_before_tag;
   scanner->closed_before_tag = false;
 
-  if (operand_follows && in_error_recovery) {
-    return scan_operand_start(scanner, lexer, pending);
+  // After an error token where a value starts, the parser skips it and asks for every token. An
+  // empty name, which the state where the token stood takes, sends the parser back there. After a
+  // keyword, that state then takes the empty name in the keyword's place.
+  if ((operand_follows && in_error_recovery) || (name_follows && valid_symbols[EXPR_IDENTIFIER])) {
+    lexer->mark_end(lexer);
+    lexer->result_symbol = EXPR_IDENTIFIER;
+    return true;
   }
 
   // A parser that recovers takes no empty token here, and one would lose what attr_mode says before

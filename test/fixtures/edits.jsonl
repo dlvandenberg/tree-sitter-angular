@@ -1282,3 +1282,234 @@
 {"id":"edit/block-end/0010","template":"@if (x) {\n  <div><img />/div>\n}\n@if (y) {<p>{{ v }}</p>}\n<span>a</span>\n","start":24,"end":24,"insert":"<"}
 {"id":"edit/block-end/0011","template":"@if (x) {\n  <div><img /><div>\n}\n@if (y) {<p>{{ v }}</p>}\n<span>a</span>\n","start":25,"end":25,"insert":"/"}
 {"id":"edit/block-end/0012","template":"@if (x) {\n  <div><img /></iv>\n}\n@if (y) {<p>{{ v }}</p>}\n<span>a</span>\n","start":26,"end":26,"insert":"d"}
+{"id":"edit/keyword-prefix/0001","template":"@if () { <b>ok</b> } <i>after</i>","start":5,"end":5,"insert":"i"}
+{"id":"edit/keyword-prefix/0002","template":"@if (i) { <b>ok</b> } <i>after</i>","start":6,"end":6,"insert":"n"}
+{"id":"edit/keyword-prefix/0003","template":"@if (in) { <b>ok</b> } <i>after</i>","start":7,"end":7,"insert":"p"}
+{"id":"edit/keyword-prefix/0004","template":"@if (inp) { <b>ok</b> } <i>after</i>","start":8,"end":8,"insert":"u"}
+{"id":"edit/keyword-prefix/0005","template":"@if (inpu) { <b>ok</b> } <i>after</i>","start":9,"end":9,"insert":"t"}
+{"id":"edit/keyword-prefix/0006","template":"@if (input) { <b>ok</b> } <i>after</i>","start":10,"end":10,"insert":"."}
+{"id":"edit/keyword-prefix/0007","template":"@if (input.) { <b>ok</b> } <i>after</i>","start":11,"end":11,"insert":"v"}
+{"id":"edit/keyword-prefix/0008","template":"@if (input.v) { <b>ok</b> } <i>after</i>","start":12,"end":12,"insert":"a"}
+{"id":"edit/keyword-prefix/0009","template":"@if (input.va) { <b>ok</b> } <i>after</i>","start":13,"end":13,"insert":"l"}
+{"id":"edit/keyword-prefix/0010","template":"@if (input.val) { <b>ok</b> } <i>after</i>","start":14,"end":14,"insert":"u"}
+{"id":"edit/keyword-prefix/0011","template":"@if (input.valu) { <b>ok</b> } <i>after</i>","start":15,"end":15,"insert":"e"}
+{"id":"edit/keyword-prefix/0012","template":"@if (a) { <b>x</b> } @else if () { <b>ok</b> } <i>after</i>","start":31,"end":31,"insert":"l"}
+{"id":"edit/keyword-prefix/0013","template":"@if (a) { <b>x</b> } @else if (l) { <b>ok</b> } <i>after</i>","start":32,"end":32,"insert":"e"}
+{"id":"edit/keyword-prefix/0014","template":"@if (a) { <b>x</b> } @else if (le) { <b>ok</b> } <i>after</i>","start":33,"end":33,"insert":"t"}
+{"id":"edit/keyword-prefix/0015","template":"@if (a) { <b>x</b> } @else if (let) { <b>ok</b> } <i>after</i>","start":34,"end":34,"insert":"t"}
+{"id":"edit/keyword-prefix/0016","template":"@if (a) { <b>x</b> } @else if (lett) { <b>ok</b> } <i>after</i>","start":35,"end":35,"insert":"e"}
+{"id":"edit/keyword-prefix/0017","template":"@if (a) { <b>x</b> } @else if (lette) { <b>ok</b> } <i>after</i>","start":36,"end":36,"insert":"r"}
+{"id":"edit/keyword-prefix/0018","template":"@if (a) { <b>x</b> } @else if (letter) { <b>ok</b> } <i>after</i>","start":37,"end":37,"insert":"."}
+{"id":"edit/keyword-prefix/0019","template":"@if (a) { <b>x</b> } @else if (letter.) { <b>ok</b> } <i>after</i>","start":38,"end":38,"insert":"v"}
+{"id":"edit/keyword-prefix/0020","template":"@if (a) { <b>x</b> } @else if (letter.v) { <b>ok</b> } <i>after</i>","start":39,"end":39,"insert":"a"}
+{"id":"edit/keyword-prefix/0021","template":"@if (a) { <b>x</b> } @else if (letter.va) { <b>ok</b> } <i>after</i>","start":40,"end":40,"insert":"l"}
+{"id":"edit/keyword-prefix/0022","template":"@if (a) { <b>x</b> } @else if (letter.val) { <b>ok</b> } <i>after</i>","start":41,"end":41,"insert":"u"}
+{"id":"edit/keyword-prefix/0023","template":"@if (a) { <b>x</b> } @else if (letter.valu) { <b>ok</b> } <i>after</i>","start":42,"end":42,"insert":"e"}
+{"id":"edit/keyword-prefix/0024","template":"@for (item of ; track item) { <b>ok</b> } <i>after</i>","start":14,"end":14,"insert":"a"}
+{"id":"edit/keyword-prefix/0025","template":"@for (item of a; track item) { <b>ok</b> } <i>after</i>","start":15,"end":15,"insert":"s"}
+{"id":"edit/keyword-prefix/0026","template":"@for (item of as; track item) { <b>ok</b> } <i>after</i>","start":16,"end":16,"insert":"s"}
+{"id":"edit/keyword-prefix/0027","template":"@for (item of ass; track item) { <b>ok</b> } <i>after</i>","start":17,"end":17,"insert":"e"}
+{"id":"edit/keyword-prefix/0028","template":"@for (item of asse; track item) { <b>ok</b> } <i>after</i>","start":18,"end":18,"insert":"t"}
+{"id":"edit/keyword-prefix/0029","template":"@for (item of asset; track item) { <b>ok</b> } <i>after</i>","start":19,"end":19,"insert":"."}
+{"id":"edit/keyword-prefix/0030","template":"@for (item of asset.; track item) { <b>ok</b> } <i>after</i>","start":20,"end":20,"insert":"v"}
+{"id":"edit/keyword-prefix/0031","template":"@for (item of asset.v; track item) { <b>ok</b> } <i>after</i>","start":21,"end":21,"insert":"a"}
+{"id":"edit/keyword-prefix/0032","template":"@for (item of asset.va; track item) { <b>ok</b> } <i>after</i>","start":22,"end":22,"insert":"l"}
+{"id":"edit/keyword-prefix/0033","template":"@for (item of asset.val; track item) { <b>ok</b> } <i>after</i>","start":23,"end":23,"insert":"u"}
+{"id":"edit/keyword-prefix/0034","template":"@for (item of asset.valu; track item) { <b>ok</b> } <i>after</i>","start":24,"end":24,"insert":"e"}
+{"id":"edit/keyword-prefix/0035","template":"@for (item of items; track ) { <b>ok</b> } <i>after</i>","start":27,"end":27,"insert":"i"}
+{"id":"edit/keyword-prefix/0036","template":"@for (item of items; track i) { <b>ok</b> } <i>after</i>","start":28,"end":28,"insert":"f"}
+{"id":"edit/keyword-prefix/0037","template":"@for (item of items; track if) { <b>ok</b> } <i>after</i>","start":29,"end":29,"insert":"f"}
+{"id":"edit/keyword-prefix/0038","template":"@for (item of items; track iff) { <b>ok</b> } <i>after</i>","start":30,"end":30,"insert":"y"}
+{"id":"edit/keyword-prefix/0039","template":"@for (item of items; track iffy) { <b>ok</b> } <i>after</i>","start":31,"end":31,"insert":"."}
+{"id":"edit/keyword-prefix/0040","template":"@for (item of items; track iffy.) { <b>ok</b> } <i>after</i>","start":32,"end":32,"insert":"v"}
+{"id":"edit/keyword-prefix/0041","template":"@for (item of items; track iffy.v) { <b>ok</b> } <i>after</i>","start":33,"end":33,"insert":"a"}
+{"id":"edit/keyword-prefix/0042","template":"@for (item of items; track iffy.va) { <b>ok</b> } <i>after</i>","start":34,"end":34,"insert":"l"}
+{"id":"edit/keyword-prefix/0043","template":"@for (item of items; track iffy.val) { <b>ok</b> } <i>after</i>","start":35,"end":35,"insert":"u"}
+{"id":"edit/keyword-prefix/0044","template":"@for (item of items; track iffy.valu) { <b>ok</b> } <i>after</i>","start":36,"end":36,"insert":"e"}
+{"id":"edit/keyword-prefix/0045","template":"@switch () { @case (1) { <b>ok</b> } } <i>after</i>","start":9,"end":9,"insert":"e"}
+{"id":"edit/keyword-prefix/0046","template":"@switch (e) { @case (1) { <b>ok</b> } } <i>after</i>","start":10,"end":10,"insert":"l"}
+{"id":"edit/keyword-prefix/0047","template":"@switch (el) { @case (1) { <b>ok</b> } } <i>after</i>","start":11,"end":11,"insert":"s"}
+{"id":"edit/keyword-prefix/0048","template":"@switch (els) { @case (1) { <b>ok</b> } } <i>after</i>","start":12,"end":12,"insert":"e"}
+{"id":"edit/keyword-prefix/0049","template":"@switch (else) { @case (1) { <b>ok</b> } } <i>after</i>","start":13,"end":13,"insert":"w"}
+{"id":"edit/keyword-prefix/0050","template":"@switch (elsew) { @case (1) { <b>ok</b> } } <i>after</i>","start":14,"end":14,"insert":"h"}
+{"id":"edit/keyword-prefix/0051","template":"@switch (elsewh) { @case (1) { <b>ok</b> } } <i>after</i>","start":15,"end":15,"insert":"e"}
+{"id":"edit/keyword-prefix/0052","template":"@switch (elsewhe) { @case (1) { <b>ok</b> } } <i>after</i>","start":16,"end":16,"insert":"r"}
+{"id":"edit/keyword-prefix/0053","template":"@switch (elsewher) { @case (1) { <b>ok</b> } } <i>after</i>","start":17,"end":17,"insert":"e"}
+{"id":"edit/keyword-prefix/0054","template":"@switch (elsewhere) { @case (1) { <b>ok</b> } } <i>after</i>","start":18,"end":18,"insert":"."}
+{"id":"edit/keyword-prefix/0055","template":"@switch (elsewhere.) { @case (1) { <b>ok</b> } } <i>after</i>","start":19,"end":19,"insert":"v"}
+{"id":"edit/keyword-prefix/0056","template":"@switch (elsewhere.v) { @case (1) { <b>ok</b> } } <i>after</i>","start":20,"end":20,"insert":"a"}
+{"id":"edit/keyword-prefix/0057","template":"@switch (elsewhere.va) { @case (1) { <b>ok</b> } } <i>after</i>","start":21,"end":21,"insert":"l"}
+{"id":"edit/keyword-prefix/0058","template":"@switch (elsewhere.val) { @case (1) { <b>ok</b> } } <i>after</i>","start":22,"end":22,"insert":"u"}
+{"id":"edit/keyword-prefix/0059","template":"@switch (elsewhere.valu) { @case (1) { <b>ok</b> } } <i>after</i>","start":23,"end":23,"insert":"e"}
+{"id":"edit/keyword-prefix/0060","template":"@switch (a) { @case () { <b>ok</b> } } <i>after</i>","start":21,"end":21,"insert":"v"}
+{"id":"edit/keyword-prefix/0061","template":"@switch (a) { @case (v) { <b>ok</b> } } <i>after</i>","start":22,"end":22,"insert":"a"}
+{"id":"edit/keyword-prefix/0062","template":"@switch (a) { @case (va) { <b>ok</b> } } <i>after</i>","start":23,"end":23,"insert":"r"}
+{"id":"edit/keyword-prefix/0063","template":"@switch (a) { @case (var) { <b>ok</b> } } <i>after</i>","start":24,"end":24,"insert":"i"}
+{"id":"edit/keyword-prefix/0064","template":"@switch (a) { @case (vari) { <b>ok</b> } } <i>after</i>","start":25,"end":25,"insert":"a"}
+{"id":"edit/keyword-prefix/0065","template":"@switch (a) { @case (varia) { <b>ok</b> } } <i>after</i>","start":26,"end":26,"insert":"n"}
+{"id":"edit/keyword-prefix/0066","template":"@switch (a) { @case (varian) { <b>ok</b> } } <i>after</i>","start":27,"end":27,"insert":"t"}
+{"id":"edit/keyword-prefix/0067","template":"@switch (a) { @case (variant) { <b>ok</b> } } <i>after</i>","start":28,"end":28,"insert":"."}
+{"id":"edit/keyword-prefix/0068","template":"@switch (a) { @case (variant.) { <b>ok</b> } } <i>after</i>","start":29,"end":29,"insert":"v"}
+{"id":"edit/keyword-prefix/0069","template":"@switch (a) { @case (variant.v) { <b>ok</b> } } <i>after</i>","start":30,"end":30,"insert":"a"}
+{"id":"edit/keyword-prefix/0070","template":"@switch (a) { @case (variant.va) { <b>ok</b> } } <i>after</i>","start":31,"end":31,"insert":"l"}
+{"id":"edit/keyword-prefix/0071","template":"@switch (a) { @case (variant.val) { <b>ok</b> } } <i>after</i>","start":32,"end":32,"insert":"u"}
+{"id":"edit/keyword-prefix/0072","template":"@switch (a) { @case (variant.valu) { <b>ok</b> } } <i>after</i>","start":33,"end":33,"insert":"e"}
+{"id":"edit/keyword-prefix/0073","template":"@defer (when ) { <b>ok</b> } <i>after</i>","start":13,"end":13,"insert":"i"}
+{"id":"edit/keyword-prefix/0074","template":"@defer (when i) { <b>ok</b> } <i>after</i>","start":14,"end":14,"insert":"n"}
+{"id":"edit/keyword-prefix/0075","template":"@defer (when in) { <b>ok</b> } <i>after</i>","start":15,"end":15,"insert":"s"}
+{"id":"edit/keyword-prefix/0076","template":"@defer (when ins) { <b>ok</b> } <i>after</i>","start":16,"end":16,"insert":"t"}
+{"id":"edit/keyword-prefix/0077","template":"@defer (when inst) { <b>ok</b> } <i>after</i>","start":17,"end":17,"insert":"a"}
+{"id":"edit/keyword-prefix/0078","template":"@defer (when insta) { <b>ok</b> } <i>after</i>","start":18,"end":18,"insert":"n"}
+{"id":"edit/keyword-prefix/0079","template":"@defer (when instan) { <b>ok</b> } <i>after</i>","start":19,"end":19,"insert":"c"}
+{"id":"edit/keyword-prefix/0080","template":"@defer (when instanc) { <b>ok</b> } <i>after</i>","start":20,"end":20,"insert":"e"}
+{"id":"edit/keyword-prefix/0081","template":"@defer (when instance) { <b>ok</b> } <i>after</i>","start":21,"end":21,"insert":"o"}
+{"id":"edit/keyword-prefix/0082","template":"@defer (when instanceo) { <b>ok</b> } <i>after</i>","start":22,"end":22,"insert":"f"}
+{"id":"edit/keyword-prefix/0083","template":"@defer (when instanceof) { <b>ok</b> } <i>after</i>","start":23,"end":23,"insert":"s"}
+{"id":"edit/keyword-prefix/0084","template":"@defer (when instanceofs) { <b>ok</b> } <i>after</i>","start":24,"end":24,"insert":"."}
+{"id":"edit/keyword-prefix/0085","template":"@defer (when instanceofs.) { <b>ok</b> } <i>after</i>","start":25,"end":25,"insert":"v"}
+{"id":"edit/keyword-prefix/0086","template":"@defer (when instanceofs.v) { <b>ok</b> } <i>after</i>","start":26,"end":26,"insert":"a"}
+{"id":"edit/keyword-prefix/0087","template":"@defer (when instanceofs.va) { <b>ok</b> } <i>after</i>","start":27,"end":27,"insert":"l"}
+{"id":"edit/keyword-prefix/0088","template":"@defer (when instanceofs.val) { <b>ok</b> } <i>after</i>","start":28,"end":28,"insert":"u"}
+{"id":"edit/keyword-prefix/0089","template":"@defer (when instanceofs.valu) { <b>ok</b> } <i>after</i>","start":29,"end":29,"insert":"e"}
+{"id":"edit/keyword-prefix/0090","template":"@defer (on idle; prefetch when ) { <b>ok</b> } <i>after</i>","start":31,"end":31,"insert":"t"}
+{"id":"edit/keyword-prefix/0091","template":"@defer (on idle; prefetch when t) { <b>ok</b> } <i>after</i>","start":32,"end":32,"insert":"y"}
+{"id":"edit/keyword-prefix/0092","template":"@defer (on idle; prefetch when ty) { <b>ok</b> } <i>after</i>","start":33,"end":33,"insert":"p"}
+{"id":"edit/keyword-prefix/0093","template":"@defer (on idle; prefetch when typ) { <b>ok</b> } <i>after</i>","start":34,"end":34,"insert":"e"}
+{"id":"edit/keyword-prefix/0094","template":"@defer (on idle; prefetch when type) { <b>ok</b> } <i>after</i>","start":35,"end":35,"insert":"o"}
+{"id":"edit/keyword-prefix/0095","template":"@defer (on idle; prefetch when typeo) { <b>ok</b> } <i>after</i>","start":36,"end":36,"insert":"f"}
+{"id":"edit/keyword-prefix/0096","template":"@defer (on idle; prefetch when typeof) { <b>ok</b> } <i>after</i>","start":37,"end":37,"insert":"s"}
+{"id":"edit/keyword-prefix/0097","template":"@defer (on idle; prefetch when typeofs) { <b>ok</b> } <i>after</i>","start":38,"end":38,"insert":"."}
+{"id":"edit/keyword-prefix/0098","template":"@defer (on idle; prefetch when typeofs.) { <b>ok</b> } <i>after</i>","start":39,"end":39,"insert":"v"}
+{"id":"edit/keyword-prefix/0099","template":"@defer (on idle; prefetch when typeofs.v) { <b>ok</b> } <i>after</i>","start":40,"end":40,"insert":"a"}
+{"id":"edit/keyword-prefix/0100","template":"@defer (on idle; prefetch when typeofs.va) { <b>ok</b> } <i>after</i>","start":41,"end":41,"insert":"l"}
+{"id":"edit/keyword-prefix/0101","template":"@defer (on idle; prefetch when typeofs.val) { <b>ok</b> } <i>after</i>","start":42,"end":42,"insert":"u"}
+{"id":"edit/keyword-prefix/0102","template":"@defer (on idle; prefetch when typeofs.valu) { <b>ok</b> } <i>after</i>","start":43,"end":43,"insert":"e"}
+{"id":"edit/keyword-prefix/0103","template":"@let v = ; <b>ok</b> <i>after</i>","start":9,"end":9,"insert":"v"}
+{"id":"edit/keyword-prefix/0104","template":"@let v = v; <b>ok</b> <i>after</i>","start":10,"end":10,"insert":"o"}
+{"id":"edit/keyword-prefix/0105","template":"@let v = vo; <b>ok</b> <i>after</i>","start":11,"end":11,"insert":"i"}
+{"id":"edit/keyword-prefix/0106","template":"@let v = voi; <b>ok</b> <i>after</i>","start":12,"end":12,"insert":"d"}
+{"id":"edit/keyword-prefix/0107","template":"@let v = void; <b>ok</b> <i>after</i>","start":13,"end":13,"insert":"e"}
+{"id":"edit/keyword-prefix/0108","template":"@let v = voide; <b>ok</b> <i>after</i>","start":14,"end":14,"insert":"d"}
+{"id":"edit/keyword-prefix/0109","template":"@let v = voided; <b>ok</b> <i>after</i>","start":15,"end":15,"insert":"."}
+{"id":"edit/keyword-prefix/0110","template":"@let v = voided.; <b>ok</b> <i>after</i>","start":16,"end":16,"insert":"v"}
+{"id":"edit/keyword-prefix/0111","template":"@let v = voided.v; <b>ok</b> <i>after</i>","start":17,"end":17,"insert":"a"}
+{"id":"edit/keyword-prefix/0112","template":"@let v = voided.va; <b>ok</b> <i>after</i>","start":18,"end":18,"insert":"l"}
+{"id":"edit/keyword-prefix/0113","template":"@let v = voided.val; <b>ok</b> <i>after</i>","start":19,"end":19,"insert":"u"}
+{"id":"edit/keyword-prefix/0114","template":"@let v = voided.valu; <b>ok</b> <i>after</i>","start":20,"end":20,"insert":"e"}
+{"id":"edit/keyword-prefix/0115","template":"<p>{{  }}</p> <i>after</i>","start":6,"end":6,"insert":"t"}
+{"id":"edit/keyword-prefix/0116","template":"<p>{{ t }}</p> <i>after</i>","start":7,"end":7,"insert":"h"}
+{"id":"edit/keyword-prefix/0117","template":"<p>{{ th }}</p> <i>after</i>","start":8,"end":8,"insert":"i"}
+{"id":"edit/keyword-prefix/0118","template":"<p>{{ thi }}</p> <i>after</i>","start":9,"end":9,"insert":"s"}
+{"id":"edit/keyword-prefix/0119","template":"<p>{{ this }}</p> <i>after</i>","start":10,"end":10,"insert":"V"}
+{"id":"edit/keyword-prefix/0120","template":"<p>{{ thisV }}</p> <i>after</i>","start":11,"end":11,"insert":"a"}
+{"id":"edit/keyword-prefix/0121","template":"<p>{{ thisVa }}</p> <i>after</i>","start":12,"end":12,"insert":"l"}
+{"id":"edit/keyword-prefix/0122","template":"<p>{{ thisVal }}</p> <i>after</i>","start":13,"end":13,"insert":"u"}
+{"id":"edit/keyword-prefix/0123","template":"<p>{{ thisValu }}</p> <i>after</i>","start":14,"end":14,"insert":"e"}
+{"id":"edit/keyword-prefix/0124","template":"<p>{{ thisValue }}</p> <i>after</i>","start":15,"end":15,"insert":"."}
+{"id":"edit/keyword-prefix/0125","template":"<p>{{ thisValue. }}</p> <i>after</i>","start":16,"end":16,"insert":"v"}
+{"id":"edit/keyword-prefix/0126","template":"<p>{{ thisValue.v }}</p> <i>after</i>","start":17,"end":17,"insert":"a"}
+{"id":"edit/keyword-prefix/0127","template":"<p>{{ thisValue.va }}</p> <i>after</i>","start":18,"end":18,"insert":"l"}
+{"id":"edit/keyword-prefix/0128","template":"<p>{{ thisValue.val }}</p> <i>after</i>","start":19,"end":19,"insert":"u"}
+{"id":"edit/keyword-prefix/0129","template":"<p>{{ thisValue.valu }}</p> <i>after</i>","start":20,"end":20,"insert":"e"}
+{"id":"edit/keyword-prefix/0130","template":"<p title=\"{{  }}\">ok</p> <i>after</i>","start":13,"end":13,"insert":"i"}
+{"id":"edit/keyword-prefix/0131","template":"<p title=\"{{ i }}\">ok</p> <i>after</i>","start":14,"end":14,"insert":"n"}
+{"id":"edit/keyword-prefix/0132","template":"<p title=\"{{ in }}\">ok</p> <i>after</i>","start":15,"end":15,"insert":"p"}
+{"id":"edit/keyword-prefix/0133","template":"<p title=\"{{ inp }}\">ok</p> <i>after</i>","start":16,"end":16,"insert":"u"}
+{"id":"edit/keyword-prefix/0134","template":"<p title=\"{{ inpu }}\">ok</p> <i>after</i>","start":17,"end":17,"insert":"t"}
+{"id":"edit/keyword-prefix/0135","template":"<p title=\"{{ input }}\">ok</p> <i>after</i>","start":18,"end":18,"insert":"."}
+{"id":"edit/keyword-prefix/0136","template":"<p title=\"{{ input. }}\">ok</p> <i>after</i>","start":19,"end":19,"insert":"v"}
+{"id":"edit/keyword-prefix/0137","template":"<p title=\"{{ input.v }}\">ok</p> <i>after</i>","start":20,"end":20,"insert":"a"}
+{"id":"edit/keyword-prefix/0138","template":"<p title=\"{{ input.va }}\">ok</p> <i>after</i>","start":21,"end":21,"insert":"l"}
+{"id":"edit/keyword-prefix/0139","template":"<p title=\"{{ input.val }}\">ok</p> <i>after</i>","start":22,"end":22,"insert":"u"}
+{"id":"edit/keyword-prefix/0140","template":"<p title=\"{{ input.valu }}\">ok</p> <i>after</i>","start":23,"end":23,"insert":"e"}
+{"id":"edit/keyword-prefix/0141","template":"<p [a]=\"\">ok</p> <i>after</i>","start":8,"end":8,"insert":"l"}
+{"id":"edit/keyword-prefix/0142","template":"<p [a]=\"l\">ok</p> <i>after</i>","start":9,"end":9,"insert":"e"}
+{"id":"edit/keyword-prefix/0143","template":"<p [a]=\"le\">ok</p> <i>after</i>","start":10,"end":10,"insert":"t"}
+{"id":"edit/keyword-prefix/0144","template":"<p [a]=\"let\">ok</p> <i>after</i>","start":11,"end":11,"insert":"t"}
+{"id":"edit/keyword-prefix/0145","template":"<p [a]=\"lett\">ok</p> <i>after</i>","start":12,"end":12,"insert":"e"}
+{"id":"edit/keyword-prefix/0146","template":"<p [a]=\"lette\">ok</p> <i>after</i>","start":13,"end":13,"insert":"r"}
+{"id":"edit/keyword-prefix/0147","template":"<p [a]=\"letter\">ok</p> <i>after</i>","start":14,"end":14,"insert":"."}
+{"id":"edit/keyword-prefix/0148","template":"<p [a]=\"letter.\">ok</p> <i>after</i>","start":15,"end":15,"insert":"v"}
+{"id":"edit/keyword-prefix/0149","template":"<p [a]=\"letter.v\">ok</p> <i>after</i>","start":16,"end":16,"insert":"a"}
+{"id":"edit/keyword-prefix/0150","template":"<p [a]=\"letter.va\">ok</p> <i>after</i>","start":17,"end":17,"insert":"l"}
+{"id":"edit/keyword-prefix/0151","template":"<p [a]=\"letter.val\">ok</p> <i>after</i>","start":18,"end":18,"insert":"u"}
+{"id":"edit/keyword-prefix/0152","template":"<p [a]=\"letter.valu\">ok</p> <i>after</i>","start":19,"end":19,"insert":"e"}
+{"id":"edit/keyword-prefix/0153","template":"<p [a]=''>ok</p> <i>after</i>","start":8,"end":8,"insert":"a"}
+{"id":"edit/keyword-prefix/0154","template":"<p [a]='a'>ok</p> <i>after</i>","start":9,"end":9,"insert":"s"}
+{"id":"edit/keyword-prefix/0155","template":"<p [a]='as'>ok</p> <i>after</i>","start":10,"end":10,"insert":"s"}
+{"id":"edit/keyword-prefix/0156","template":"<p [a]='ass'>ok</p> <i>after</i>","start":11,"end":11,"insert":"e"}
+{"id":"edit/keyword-prefix/0157","template":"<p [a]='asse'>ok</p> <i>after</i>","start":12,"end":12,"insert":"t"}
+{"id":"edit/keyword-prefix/0158","template":"<p [a]='asset'>ok</p> <i>after</i>","start":13,"end":13,"insert":"."}
+{"id":"edit/keyword-prefix/0159","template":"<p [a]='asset.'>ok</p> <i>after</i>","start":14,"end":14,"insert":"v"}
+{"id":"edit/keyword-prefix/0160","template":"<p [a]='asset.v'>ok</p> <i>after</i>","start":15,"end":15,"insert":"a"}
+{"id":"edit/keyword-prefix/0161","template":"<p [a]='asset.va'>ok</p> <i>after</i>","start":16,"end":16,"insert":"l"}
+{"id":"edit/keyword-prefix/0162","template":"<p [a]='asset.val'>ok</p> <i>after</i>","start":17,"end":17,"insert":"u"}
+{"id":"edit/keyword-prefix/0163","template":"<p [a]='asset.valu'>ok</p> <i>after</i>","start":18,"end":18,"insert":"e"}
+{"id":"edit/keyword-prefix/0164","template":"<p (a)=\"\">ok</p> <i>after</i>","start":8,"end":8,"insert":"i"}
+{"id":"edit/keyword-prefix/0165","template":"<p (a)=\"i\">ok</p> <i>after</i>","start":9,"end":9,"insert":"f"}
+{"id":"edit/keyword-prefix/0166","template":"<p (a)=\"if\">ok</p> <i>after</i>","start":10,"end":10,"insert":"f"}
+{"id":"edit/keyword-prefix/0167","template":"<p (a)=\"iff\">ok</p> <i>after</i>","start":11,"end":11,"insert":"y"}
+{"id":"edit/keyword-prefix/0168","template":"<p (a)=\"iffy\">ok</p> <i>after</i>","start":12,"end":12,"insert":"."}
+{"id":"edit/keyword-prefix/0169","template":"<p (a)=\"iffy.\">ok</p> <i>after</i>","start":13,"end":13,"insert":"v"}
+{"id":"edit/keyword-prefix/0170","template":"<p (a)=\"iffy.v\">ok</p> <i>after</i>","start":14,"end":14,"insert":"a"}
+{"id":"edit/keyword-prefix/0171","template":"<p (a)=\"iffy.va\">ok</p> <i>after</i>","start":15,"end":15,"insert":"l"}
+{"id":"edit/keyword-prefix/0172","template":"<p (a)=\"iffy.val\">ok</p> <i>after</i>","start":16,"end":16,"insert":"u"}
+{"id":"edit/keyword-prefix/0173","template":"<p (a)=\"iffy.valu\">ok</p> <i>after</i>","start":17,"end":17,"insert":"e"}
+{"id":"edit/keyword-prefix/0174","template":"<p [(a)]=\"\">ok</p> <i>after</i>","start":10,"end":10,"insert":"e"}
+{"id":"edit/keyword-prefix/0175","template":"<p [(a)]=\"e\">ok</p> <i>after</i>","start":11,"end":11,"insert":"l"}
+{"id":"edit/keyword-prefix/0176","template":"<p [(a)]=\"el\">ok</p> <i>after</i>","start":12,"end":12,"insert":"s"}
+{"id":"edit/keyword-prefix/0177","template":"<p [(a)]=\"els\">ok</p> <i>after</i>","start":13,"end":13,"insert":"e"}
+{"id":"edit/keyword-prefix/0178","template":"<p [(a)]=\"else\">ok</p> <i>after</i>","start":14,"end":14,"insert":"w"}
+{"id":"edit/keyword-prefix/0179","template":"<p [(a)]=\"elsew\">ok</p> <i>after</i>","start":15,"end":15,"insert":"h"}
+{"id":"edit/keyword-prefix/0180","template":"<p [(a)]=\"elsewh\">ok</p> <i>after</i>","start":16,"end":16,"insert":"e"}
+{"id":"edit/keyword-prefix/0181","template":"<p [(a)]=\"elsewhe\">ok</p> <i>after</i>","start":17,"end":17,"insert":"r"}
+{"id":"edit/keyword-prefix/0182","template":"<p [(a)]=\"elsewher\">ok</p> <i>after</i>","start":18,"end":18,"insert":"e"}
+{"id":"edit/keyword-prefix/0183","template":"<p [(a)]=\"elsewhere\">ok</p> <i>after</i>","start":19,"end":19,"insert":"."}
+{"id":"edit/keyword-prefix/0184","template":"<p [(a)]=\"elsewhere.\">ok</p> <i>after</i>","start":20,"end":20,"insert":"v"}
+{"id":"edit/keyword-prefix/0185","template":"<p [(a)]=\"elsewhere.v\">ok</p> <i>after</i>","start":21,"end":21,"insert":"a"}
+{"id":"edit/keyword-prefix/0186","template":"<p [(a)]=\"elsewhere.va\">ok</p> <i>after</i>","start":22,"end":22,"insert":"l"}
+{"id":"edit/keyword-prefix/0187","template":"<p [(a)]=\"elsewhere.val\">ok</p> <i>after</i>","start":23,"end":23,"insert":"u"}
+{"id":"edit/keyword-prefix/0188","template":"<p [(a)]=\"elsewhere.valu\">ok</p> <i>after</i>","start":24,"end":24,"insert":"e"}
+{"id":"edit/keyword-prefix/0189","template":"<p *ngIf=\"\">ok</p> <i>after</i>","start":10,"end":10,"insert":"v"}
+{"id":"edit/keyword-prefix/0190","template":"<p *ngIf=\"v\">ok</p> <i>after</i>","start":11,"end":11,"insert":"a"}
+{"id":"edit/keyword-prefix/0191","template":"<p *ngIf=\"va\">ok</p> <i>after</i>","start":12,"end":12,"insert":"r"}
+{"id":"edit/keyword-prefix/0192","template":"<p *ngIf=\"var\">ok</p> <i>after</i>","start":13,"end":13,"insert":"i"}
+{"id":"edit/keyword-prefix/0193","template":"<p *ngIf=\"vari\">ok</p> <i>after</i>","start":14,"end":14,"insert":"a"}
+{"id":"edit/keyword-prefix/0194","template":"<p *ngIf=\"varia\">ok</p> <i>after</i>","start":15,"end":15,"insert":"n"}
+{"id":"edit/keyword-prefix/0195","template":"<p *ngIf=\"varian\">ok</p> <i>after</i>","start":16,"end":16,"insert":"t"}
+{"id":"edit/keyword-prefix/0196","template":"<p *ngIf=\"variant\">ok</p> <i>after</i>","start":17,"end":17,"insert":"."}
+{"id":"edit/keyword-prefix/0197","template":"<p *ngIf=\"variant.\">ok</p> <i>after</i>","start":18,"end":18,"insert":"v"}
+{"id":"edit/keyword-prefix/0198","template":"<p *ngIf=\"variant.v\">ok</p> <i>after</i>","start":19,"end":19,"insert":"a"}
+{"id":"edit/keyword-prefix/0199","template":"<p *ngIf=\"variant.va\">ok</p> <i>after</i>","start":20,"end":20,"insert":"l"}
+{"id":"edit/keyword-prefix/0200","template":"<p *ngIf=\"variant.val\">ok</p> <i>after</i>","start":21,"end":21,"insert":"u"}
+{"id":"edit/keyword-prefix/0201","template":"<p *ngIf=\"variant.valu\">ok</p> <i>after</i>","start":22,"end":22,"insert":"e"}
+{"id":"edit/keyword-prefix/0202","template":"<p *ngFor=\"let item of \">ok</p> <i>after</i>","start":23,"end":23,"insert":"i"}
+{"id":"edit/keyword-prefix/0203","template":"<p *ngFor=\"let item of i\">ok</p> <i>after</i>","start":24,"end":24,"insert":"n"}
+{"id":"edit/keyword-prefix/0204","template":"<p *ngFor=\"let item of in\">ok</p> <i>after</i>","start":25,"end":25,"insert":"s"}
+{"id":"edit/keyword-prefix/0205","template":"<p *ngFor=\"let item of ins\">ok</p> <i>after</i>","start":26,"end":26,"insert":"t"}
+{"id":"edit/keyword-prefix/0206","template":"<p *ngFor=\"let item of inst\">ok</p> <i>after</i>","start":27,"end":27,"insert":"a"}
+{"id":"edit/keyword-prefix/0207","template":"<p *ngFor=\"let item of insta\">ok</p> <i>after</i>","start":28,"end":28,"insert":"n"}
+{"id":"edit/keyword-prefix/0208","template":"<p *ngFor=\"let item of instan\">ok</p> <i>after</i>","start":29,"end":29,"insert":"c"}
+{"id":"edit/keyword-prefix/0209","template":"<p *ngFor=\"let item of instanc\">ok</p> <i>after</i>","start":30,"end":30,"insert":"e"}
+{"id":"edit/keyword-prefix/0210","template":"<p *ngFor=\"let item of instance\">ok</p> <i>after</i>","start":31,"end":31,"insert":"o"}
+{"id":"edit/keyword-prefix/0211","template":"<p *ngFor=\"let item of instanceo\">ok</p> <i>after</i>","start":32,"end":32,"insert":"f"}
+{"id":"edit/keyword-prefix/0212","template":"<p *ngFor=\"let item of instanceof\">ok</p> <i>after</i>","start":33,"end":33,"insert":"s"}
+{"id":"edit/keyword-prefix/0213","template":"<p *ngFor=\"let item of instanceofs\">ok</p> <i>after</i>","start":34,"end":34,"insert":"."}
+{"id":"edit/keyword-prefix/0214","template":"<p *ngFor=\"let item of instanceofs.\">ok</p> <i>after</i>","start":35,"end":35,"insert":"v"}
+{"id":"edit/keyword-prefix/0215","template":"<p *ngFor=\"let item of instanceofs.v\">ok</p> <i>after</i>","start":36,"end":36,"insert":"a"}
+{"id":"edit/keyword-prefix/0216","template":"<p *ngFor=\"let item of instanceofs.va\">ok</p> <i>after</i>","start":37,"end":37,"insert":"l"}
+{"id":"edit/keyword-prefix/0217","template":"<p *ngFor=\"let item of instanceofs.val\">ok</p> <i>after</i>","start":38,"end":38,"insert":"u"}
+{"id":"edit/keyword-prefix/0218","template":"<p *ngFor=\"let item of instanceofs.valu\">ok</p> <i>after</i>","start":39,"end":39,"insert":"e"}
+{"id":"edit/keyword-prefix/0219","template":"<p>{, select, a {x} other {y}}</p> <i>after</i>","start":4,"end":4,"insert":"t"}
+{"id":"edit/keyword-prefix/0220","template":"<p>{t, select, a {x} other {y}}</p> <i>after</i>","start":5,"end":5,"insert":"y"}
+{"id":"edit/keyword-prefix/0221","template":"<p>{ty, select, a {x} other {y}}</p> <i>after</i>","start":6,"end":6,"insert":"p"}
+{"id":"edit/keyword-prefix/0222","template":"<p>{typ, select, a {x} other {y}}</p> <i>after</i>","start":7,"end":7,"insert":"e"}
+{"id":"edit/keyword-prefix/0223","template":"<p>{type, select, a {x} other {y}}</p> <i>after</i>","start":8,"end":8,"insert":"o"}
+{"id":"edit/keyword-prefix/0224","template":"<p>{typeo, select, a {x} other {y}}</p> <i>after</i>","start":9,"end":9,"insert":"f"}
+{"id":"edit/keyword-prefix/0225","template":"<p>{typeof, select, a {x} other {y}}</p> <i>after</i>","start":10,"end":10,"insert":"s"}
+{"id":"edit/keyword-prefix/0226","template":"<p>{typeofs, select, a {x} other {y}}</p> <i>after</i>","start":11,"end":11,"insert":"."}
+{"id":"edit/keyword-prefix/0227","template":"<p>{typeofs., select, a {x} other {y}}</p> <i>after</i>","start":12,"end":12,"insert":"v"}
+{"id":"edit/keyword-prefix/0228","template":"<p>{typeofs.v, select, a {x} other {y}}</p> <i>after</i>","start":13,"end":13,"insert":"a"}
+{"id":"edit/keyword-prefix/0229","template":"<p>{typeofs.va, select, a {x} other {y}}</p> <i>after</i>","start":14,"end":14,"insert":"l"}
+{"id":"edit/keyword-prefix/0230","template":"<p>{typeofs.val, select, a {x} other {y}}</p> <i>after</i>","start":15,"end":15,"insert":"u"}
+{"id":"edit/keyword-prefix/0231","template":"<p>{typeofs.valu, select, a {x} other {y}}</p> <i>after</i>","start":16,"end":16,"insert":"e"}

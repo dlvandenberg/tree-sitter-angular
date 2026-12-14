@@ -78,15 +78,21 @@ A brace after a broken case parameter keeps the switch's end
   (element
     (start_tag
       (tag_name))
-    (ERROR
+    (switch_statement
       (control_keyword)
       value: (expression
         (identifier))
-      (control_keyword)
-      (expression
-        (identifier))
-      (identifier)
-      (identifier))
+      body: (switch_body
+        (case_statement
+          (control_keyword)
+          value: (binary_expression
+            left: (expression
+              (identifier))
+            (ERROR)
+            right: (expression
+              (identifier)))
+          body: (statement_block
+            (text)))))
     (end_tag
       (tag_name)))
   (element
