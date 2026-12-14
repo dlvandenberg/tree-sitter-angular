@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "node:fs
 import { join } from "node:path";
 import { generated } from "./build-corpus.mjs";
 import { editGate } from "./edit-gate.mjs";
-import { angularVerdict, buildNative, buildWasm, cli, fixtures, parserFor, readNativeDump, readSets, root, runNativeDump, scratch, templates, treeRow, writeNativeInputs } from "./lib.mjs";
+import { angularVerdict, buildNative, buildWasm, cli, fixtures, parserFor, readNativeDump, readSets, root, runNativeDump, scratch, templates, treeRow, typeOf, walk, writeNativeInputs } from "./lib.mjs";
 import { treeGate } from "./tree-gate.mjs";
 
 const few = (items) => [...items.slice(0, 20), ...(items.length > 20 ? [`and ${items.length - 20} more`] : [])];
@@ -114,6 +114,76 @@ export function unfinishedInterpolationsStayLocal(parser, template = readFileSyn
 	return { ok: places > 0 && !wide.length, summary: `${places - wide.length} of ${places} unfinished interpolations in test/fixtures/ng-new.html keep every ERROR under half of the template`, different: wide };
 }
 
+// The words Angular's expression lexer reads as keywords (KEYWORDS in expression_parser/lexer.ts).
+const KEYWORDS = ["var", "let", "as", "null", "undefined", "true", "false", "if", "else", "this", "typeof", "void", "in", "instanceof"];
+
+// An expression in each other place that holds one, for the keyword check to add to a template.
+const EXPRESSION_PLACES = [
+	"@if (a.b) {<i>x</i>} @else if (a.b) {<i>x</i>}",
+	"@for (item of a.b; track a.b) {<i>x</i>}",
+	"@switch (a.b) { @case (a.b) {<i>x</i>} }",
+	"@defer (when a.b; prefetch when a.b) {<i>x</i>}",
+	"@let value = a.b;",
+	'<p [a]="a.b" (b)="a.b" [(c)]="a.b" title="{{ a.b }}" *ngIf="a.b">{{ a.b }}</p>',
+	'<p *ngFor="let item of a.b">{a.b, select, x {y} other {z}}</p>',
+];
+
+// Each node of a tree that does not lie inside [start, end], as its depth, field, type, missing and
+// error flags and range, with `shift` added to the offsets at or after `end`.
+function nodesOutside(tree, start, end, shift = 0) {
+	const nodes = [];
+	walk(tree, (node, field, depth) => {
+		if (node.startIndex >= start && node.endIndex <= end) return;
+		const flags = (node.isMissing ? "M" : "") + (node.isError ? "E" : "");
+		const at = (index) => (index >= end ? index + shift : index);
+		nodes.push(`${depth} ${field ?? ""}:${typeOf(node)} ${at(node.startIndex)}-${at(node.endIndex)} ${flags}`);
+	});
+	return nodes;
+}
+
+// Typing a name where an expression starts passes through words that Angular's expression lexer reads
+// as keywords, as `in` on the way to `input.value`. Each expression that starts with a name, in the
+// ng new template with EXPRESSION_PLACES added before its first interpolation, becomes each keyword
+// alone, and each keyword before the `.` of a member access when one follows the name. Every node
+// outside the expression must stay the same, so an error for the keyword stays inside it. Only
+// places where Angular reports an error for `in` count, which are the places it reads as an
+// expression.
+export function keywordsStayInTheirExpression(parser, template = readFileSync(join(fixtures, "ng-new.html"), "utf8")) {
+	const lines = template.split("\n");
+	const at = lines.findIndex((line) => line.includes("{{"));
+	const text = [...lines.slice(0, at), ...EXPRESSION_PLACES, ...lines.slice(at)].join("\n");
+	const tree = parser.parse(text);
+	// The start of each expression that starts with a name, the end of that name and of the expression.
+	const expressions = new Map();
+	walk(tree, (node) => {
+		let first = node;
+		while (first.childCount) first = first.child(0);
+		if (node.type !== "expression" || first.type !== "identifier" || first.startIndex !== node.startIndex) return;
+		const end = Math.max(node.endIndex, expressions.get(node.startIndex)?.end ?? 0);
+		expressions.set(node.startIndex, { name: first.endIndex, end });
+	});
+	const errors = angularVerdict(text).errors;
+	const places = [...expressions].filter(([start, { name }]) => angularVerdict(text.slice(0, start) + "in" + text.slice(name)).errors > errors);
+	const edits = places.flatMap(([start, { name, end }]) =>
+		KEYWORDS.flatMap((word) => [end, ...(text[name] === "." ? [name] : [])].map((replaced) => ({ start, end, word, replaced }))),
+	);
+	const wide = [];
+	for (const { start, end, word, replaced } of edits) {
+		const shift = word.length - (replaced - start);
+		const edited = text.slice(0, start) + word + text.slice(replaced);
+		const editedTree = parser.parse(edited);
+		const [before, after] = [nodesOutside(tree, start, end, shift), nodesOutside(editedTree, start, end + shift)];
+		editedTree.delete();
+		if (before.join("\n") === after.join("\n")) continue;
+		let index = 0;
+		while (before[index] === after[index]) index++;
+		wide.push(`${JSON.stringify(edited.slice(Math.max(0, start - 10), end + shift + 10))}: ${after[index] ?? "no node"} where ${JSON.stringify(text.slice(start, end))} has ${before[index] ?? "no node"}`);
+	}
+	if (tree.rootNode.hasError) wide.unshift("the template with every place has an error");
+	tree.delete();
+	return { ok: places.length > 0 && !wide.length, summary: `${edits.length - wide.length} of ${edits.length} keywords typed at the start of ${places.length} expressions in test/fixtures/ng-new.html keep the tree outside the expression`, different: wide };
+}
+
 // check.test.mjs breaks one thing at a time and expects the check for it to fail.
 function controlsFailTheirCheck() {
 	const { stdout, status } = spawnSync(process.execPath, ["--test", "--test-reporter=tap", join(import.meta.dirname, "check.test.mjs")], { encoding: "utf8" });
@@ -141,6 +211,7 @@ if (import.meta.main) {
 		() => treeGate(parser),
 		() => nativeMatchesWasm(rows, library, parser),
 		() => unfinishedInterpolationsStayLocal(parser),
+		() => keywordsStayInTheirExpression(parser),
 		controlsFailTheirCheck,
 		generatedFilesAreCurrent,
 		() => editGate(parser),

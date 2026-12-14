@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, readFileSync, rmSync, statSync, truncateSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkSize, LIMITS, nativeMatchesWasm, unfinishedInterpolationsStayLocal } from "./check.mjs";
+import { checkSize, keywordsStayInTheirExpression, LIMITS, nativeMatchesWasm, unfinishedInterpolationsStayLocal } from "./check.mjs";
 import { buildNative, buildWasm, cli, parserFor, readNativeDump, readSets, root, runNativeDump, scratch, writeNativeInputs } from "./lib.mjs";
 import { treeGate } from "./tree-gate.mjs";
 
@@ -99,4 +99,17 @@ test("a scanner that ends an interpolation only where the parser expects its end
 	writeFileSync(join(variant, "src/expression.h"), expression.replace(end, "valid_symbols[EXPR_END]"));
 	execFileSync(cli, ["build", "--wasm", "-o", join(variant, "angular.wasm"), variant], { stdio: "ignore" });
 	assert.equal(unfinishedInterpolationsStayLocal(await parserFor(join(variant, "angular.wasm"))).ok, false);
+});
+
+test("a scanner that gives no token for a keyword where a value starts fails the keyword check", async () => {
+	assert.deepEqual(keywordsStayInTheirExpression(parser).different, []);
+	const variant = join(scratch, "keyword-prefix-control");
+	rmSync(variant, { recursive: true, force: true });
+	cpSync(join(root, "src"), join(variant, "src"), { recursive: true });
+	const expression = readFileSync(join(variant, "src/expression.h"), "utf8");
+	const keyword = "scanner->name_follows = true;\n      lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;\n      return true;";
+	assert.ok(expression.includes(keyword));
+	writeFileSync(join(variant, "src/expression.h"), expression.replace(keyword, "return false;"));
+	execFileSync(cli, ["build", "--wasm", "-o", join(variant, "angular.wasm"), variant], { stdio: "ignore" });
+	assert.equal(keywordsStayInTheirExpression(await parserFor(join(variant, "angular.wasm"))).ok, false);
 });

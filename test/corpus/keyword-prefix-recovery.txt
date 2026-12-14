@@ -1,0 +1,462 @@
+==============================================
+A keyword before a member in a block parameter keeps the block
+==============================================
+
+@if (in.showLabels) { <b>ok</b> } <span>after</span>
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (ERROR)
+    condition: (if_condition
+      (expression
+        (member_expression
+          object: (identifier)
+          property: (identifier))))
+    consequence: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword that is no value keeps the block it stands in
+==============================================
+
+@if (let.value) { <b>ok</b> } <span>after</span>
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (ERROR)
+    condition: (if_condition
+      (expression
+        (member_expression
+          object: (identifier)
+          property: (identifier))))
+    consequence: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword alone in a block parameter keeps the block
+==============================================
+
+@if (in) {<b>ok</b>} <i>after</i>
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (ERROR)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword alone in a defer trigger keeps the block
+==============================================
+
+@defer (when in) {<b>ok</b>} <i>after</i>
+
+---
+
+(document
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      condition: (defer_trigger_condition
+        (special_keyword)
+        (ERROR)
+        trigger: (expression
+          (identifier))))
+    body: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword before an operator keeps the block
+==============================================
+
+@if (in === 1) {<b>ok</b>} <i>after</i>
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (ERROR)
+    condition: (if_condition
+      (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (number))))
+    consequence: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword in a let declaration keeps the declaration
+==============================================
+
+@let v = else.x; <b>ok</b>
+
+---
+
+(document
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      name: (identifier)
+      (ERROR)
+      value: (expression
+        (member_expression
+          object: (identifier)
+          property: (identifier)))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword before a member in an interpolation keeps the interpolation
+==============================================
+
+<p>{{ instanceof.value }}</p><i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR)
+      (expression
+        (member_expression
+          object: (identifier)
+          property: (identifier))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword before a call in an interpolation keeps the interpolation
+==============================================
+
+<p>{{ in() }}</p><i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR)
+      (expression
+        (call_expression
+          function: (identifier))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword in a binding keeps the next binding
+==============================================
+
+<p [a]="var.x" [b]="ok"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (ERROR)
+          (expression
+            (member_expression
+              object: (identifier)
+              property: (identifier)))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword in an attribute interpolation keeps the attribute
+==============================================
+
+<p title="{{ if }}" id="ok">x</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (ERROR)
+            (expression
+              (identifier)))))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword in a structural directive keeps the element
+==============================================
+
+<p *ngFor="let item of as.items">ok</p><i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              name: (identifier)
+              operator: (identifier)
+              (ERROR)
+              value: (expression
+                (member_expression
+                  object: (identifier)
+                  property: (identifier))))))))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword in an ICU keeps the ICU
+==============================================
+
+<p>{in, select, a {x} other {y}}</p><i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (icu_expression
+      (ERROR)
+      (expression
+        (identifier))
+      (icu_clause)
+      (icu_case
+        (icu_category)
+        (text))
+      (icu_case
+        (icu_category)
+        (text)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A unary keyword before a member keeps the interpolation
+==============================================
+
+<p>{{ typeof.x }}</p><i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (unary_expression
+        operator: (unary_operator)
+        (ERROR)
+        value: (expression
+          (identifier))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A dot where a value starts keeps the block
+==============================================
+
+@if (.a) {<b>ok</b>} <i>after</i>
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (ERROR)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+Keywords after a dot or between operands stay names and operators
+==============================================
+
+{{ i.value }} {{ inp.value }} {{ key in obj }} {{ name.in }} {{ this.in }} {{ typeof obj }} {{ obj.instanceof }} {{ obj.let }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier))))
+  (interpolation
+    (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier))))
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (expression
+        (identifier))))
+  (interpolation
+    (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier))))
+  (interpolation
+    (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier))))
+  (interpolation
+    (unary_expression
+      operator: (unary_operator)
+      value: (expression
+        (identifier))))
+  (interpolation
+    (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier))))
+  (interpolation
+    (expression
+      (member_expression
+        object: (identifier)
+        property: (identifier)))))

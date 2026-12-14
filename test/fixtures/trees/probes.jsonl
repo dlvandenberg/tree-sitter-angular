@@ -345,7 +345,7 @@
 {"id":"probes/literal-nul/w7","error":false,"sha256":"0ab24e14920e83f207fc893addc2505587589bc551bfbb9192f35bf146011488"}
 {"id":"probes/literal-nul/w8","error":false,"sha256":"2f0aa32fbda8fe6acf36477681eac15ecac183a55681ec70987a6f4dd44be8a3"}
 {"id":"probes/regex-references/5","error":false,"sha256":"9877ba3b2c07b705e0d07042fed9f412165dae509b5f1bad79922cf099af2169"}
-{"id":"probes/regex-references/6","error":true,"sha256":"e5c88cad892457b24de791d36e57827e6d8d934e8a5f46be07227162b4e7f1dc"}
+{"id":"probes/regex-references/6","error":true,"sha256":"acc404c1d3d7d10c5120904a5d3adf0b9a32719c4bfefd5d7b3116996bf3642a"}
 {"id":"probes/interpolation-division-and-regex/c2m","error":false,"sha256":"66968dd7f4ec872fbd7838c1dfa8ce06da17b49851cd09cf7562bd303b1f401e"}
 {"id":"probes/interpolation-division-and-regex/c2n","error":false,"sha256":"642bec863de52a5713180df4a218c6898217033c7f110251cd2b082a3b17bf0b"}
 {"id":"probes/interpolation-division-and-regex/c2o","error":false,"sha256":"2c2172121ae55f41944d142d2c3ecb50e9582dc64c8a2553bc674e7bcfbd5c27"}

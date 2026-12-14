@@ -361,11 +361,17 @@ static bool scan_expr_word(Scanner *scanner, TSLexer *lexer, int decode, int32_t
     return true;
   }
   // Where a value starts, which is where a number can stand, these keywords are no value
-  // (parsePrimary). A property, a pipe and a key take them as names.
+  // (parsePrimary). A property, a pipe and a key take them as names. Here the keyword is an error
+  // token, and an empty name takes its place (name_follows).
   static const char *const NO_VALUE[] = {"as", "if", "in", "let", "var", "else", "instanceof"};
   for (unsigned i = 0; valid_symbols[EXPR_NUMBER] && i < sizeof(NO_VALUE) / sizeof(NO_VALUE[0]); i++) {
     if (strlen(NO_VALUE[i]) == len && memcmp(NO_VALUE[i], word, len) == 0) {
-      return false;
+      if (!valid_symbols[EXPR_IDENTIFIER]) {
+        return false;
+      }
+      scanner->name_follows = true;
+      lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+      return true;
     }
   }
   if (valid_symbols[EXPR_IDENTIFIER]) {
@@ -837,7 +843,10 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
   switch (first) {
   case '.': {
     bool have_dot = valid_symbols[EXPR_DOT];
-    if (have_dot) {
+    // Where a name starts, a `.` that starts no number is an error token, and the expression goes
+    // on after it (parsePrimary reports the `.`).
+    bool stray = !have_dot && valid_symbols[EXPR_IDENTIFIER];
+    if (have_dot || stray) {
       lexer->mark_end(lexer);
     }
     int32_t c2 = read_expr_char(lexer, decode, &is_ref);
@@ -856,8 +865,9 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
         return true;
       }
     }
-    if (have_dot) {
-      lexer->result_symbol = EXPR_DOT;
+    if (have_dot || stray) {
+      scanner->operand_follows = stray;
+      lexer->result_symbol = have_dot ? EXPR_DOT : INVALID_EXPRESSION_CHARACTER;
       return true;
     }
     break;
@@ -1079,25 +1089,6 @@ fallback_ws:
     return true;
   }
   return false;
-}
-
-// The token after a unary operator that was an error (operand_follows), read while the parser asks
-// for every token: one that unary_operand_before_exponent takes at the start of an operand, so the
-// parser goes on with the expression. Any other text there is one more error token, and the parser
-// recovers as it does from any error.
-static bool scan_operand_start(Scanner *scanner, TSLexer *lexer, PendingText pending) {
-  static const uint8_t STARTS[] = {
-      EXPR_PLUS,   EXPR_MINUS,  EXPR_BANG,   EXPR_TYPEOF,  EXPR_VOID,     EXPR_NUMBER, EXPR_DOT,
-      EXPR_LPAREN, EXPR_LBRACK, EXPR_LBRACE, STRING_START, EXPR_BACKTICK, EXPR_IDENTIFIER,
-  };
-  bool valid_symbols[BLOCK_CLOSED_END_TAG + 1] = {false};
-  for (unsigned i = 0; i < sizeof(STARTS); i++) {
-    valid_symbols[STARTS[i]] = true;
-  }
-  if (!scan_expression_token(scanner, lexer, pending, false, valid_symbols)) {
-    lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
-  }
-  return true;
 }
 
 #endif // TREE_SITTER_ANGULAR_EXPRESSION_H_
