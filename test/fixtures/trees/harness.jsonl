@@ -32,7 +32,7 @@
 {"id":"harness/args-regex","error":false,"sha256":"9c93ac231a9a4ddcc215eaec88b3bb06fe38c8797f033ba8e47e9117968d1335"}
 {"id":"harness/args-spread-control","error":false,"sha256":"6168c2086e853820ac09293525d92ac36e1ef4d538ab5c7fe301359876522aad"}
 {"id":"harness/args-spread","error":false,"sha256":"633b2eb49d7d4840bca6ad7b1465155a95ec4cc1e502b38ee005a2ea3a1ff5a0"}
-{"id":"harness/args-time","error":true,"sha256":"e4cd4e59a736163836ca171efcac402b6ee6d1a2970c763bc31e2765876cd63e"}
+{"id":"harness/args-time","error":true,"sha256":"e5c672ae8bbc9eff2c6da0f91c4888a0746f64b6964d9963a3f26e54adc2c97d"}
 {"id":"harness/args-trailing","error":true,"sha256":"38058e29b80a92825925a337be844a4d04d163667c0a36685e53ff3e812f2604"}
 {"id":"harness/array-arrow","error":false,"sha256":"20057d3fa8be1f120adcfd2853d77275eaa6771bc8a6df3e58409782151d7a8a"}
 {"id":"harness/array-holes","error":true,"sha256":"012c6c4b36ef1f8775669f4d20e04f593d83ab1bbc1a1abd7535b3aac44bafe6"}
@@ -200,13 +200,13 @@
 {"id":"harness/nullish-assoc","error":false,"sha256":"aeae54c22438e9833c7bba037ce46ce0ca1fc05469327338d830d9b97c182e39"}
 {"id":"harness/nullish-mix","error":false,"sha256":"456ed36f08250ccfb55fe28f43234981c73eb52d1cfeed53b1cf0f8ac179ec94"}
 {"id":"harness/nullish-mix2","error":false,"sha256":"e86589c109041134fd3f985999782751c372be3c229b7664aaa14fd83858dcab"}
-{"id":"harness/number-base","error":true,"sha256":"b285ac152a6bbe614199c5988e65bfcb72f116339b67816e718f9aa2eff6e734"}
+{"id":"harness/number-base","error":true,"sha256":"fa74fb455df197fd416c7e601c759fce3d83e0dd126bf691a9fa35f5f824a2d6"}
 {"id":"harness/number-exp","error":false,"sha256":"966dac61924c38ae441db8d68a353fa10e76a148fd5a1486b04f5404097610dc"}
 {"id":"harness/number-fraction","error":false,"sha256":"21cd638b32f8afd8f761e92aeb0cdc657bde9b3381ce7e75ef29bb46d9811f9f"}
 {"id":"harness/number-sep","error":false,"sha256":"f81a76b612a4e5f163db24763f6fd06c6923073a87cc79d99c316e3116f04fcc"}
-{"id":"harness/object-adjacent","error":true,"sha256":"bc079a3c9ebf1be77e1d93bf75368d77f310e7dd664a315494cebdb6ff575a34"}
+{"id":"harness/object-adjacent","error":true,"sha256":"1d7e9bf7ed665a4a679ccba4f3394e4a9c6d30f205595cf03e4e9abcf100d6cf"}
 {"id":"harness/object-computed","error":true,"sha256":"697979736c1d614a5847f36edbdf7fc6803a1f47c4b8acede82c635b572be12f"}
-{"id":"harness/object-number","error":true,"sha256":"0d7a078d5447c29137de522087149ce8f7760cd0825e29eef8fa76824eda0ce9"}
+{"id":"harness/object-number","error":true,"sha256":"c01665f6dea430874bcc8a94e47977d9560e28c3b6443f5434af0144ca6d5994"}
 {"id":"harness/object-pipe","error":false,"sha256":"8cc7f103570cb78159e29d1231115841dfa1fe7fa87f12bb06712a7128db1119"}
 {"id":"harness/object-spread","error":false,"sha256":"f0d1336db76c28389890d71ed49a0ddb9a588e268726c0473c583c086f7c7da5"}
 {"id":"harness/object-trailing","error":false,"sha256":"c3ff1c73d957b7c604d3f271af02157444563528edfdad22fbd26ec95cdaa10a"}
@@ -248,7 +248,7 @@
 {"id":"harness/regex-brackets","error":false,"sha256":"0fdc387f5be2aecea61967ddc8b6c920fad1c9e373a77da4b04c59d02675d746"}
 {"id":"harness/regex-duplicate-flag","error":true,"sha256":"f557a02789467c3ea6a1063e9800e9af3c4d57612831bd3287c55dd12ac9421e"}
 {"id":"harness/regex-infix","error":false,"sha256":"bdeb522d6513cecd2ed087c90232404637c99222211012d10188e34f2d2b3fbf"}
-{"id":"harness/regex-invalid-flag","error":true,"sha256":"42a75f567aa1dabf0a3805cee630977a9e876a07ca25e36128a3f77c0cadff7a"}
+{"id":"harness/regex-invalid-flag","error":true,"sha256":"2f7711690c18c0c8f22d43f9fa0ea5ac64ad820c3fd133ab485d00e7fc973754"}
 {"id":"harness/regex-invalid-pattern","error":false,"sha256":"99fb2db119cbd81c98b85109d0594b343f82ba2fb880d69e3f76aabbc8cb486a"}
 {"id":"harness/regex-literal-blank","error":false,"sha256":"99fb2db119cbd81c98b85109d0594b343f82ba2fb880d69e3f76aabbc8cb486a"}
 {"id":"harness/regex-member-chain","error":false,"sha256":"683a5ef794e0d28f9420d2614d0d1b69cafe5bd01218a4479e8226ae794dff28"}
