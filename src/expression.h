@@ -262,6 +262,13 @@ static bool unary_operand_before_exponent(TSLexer *lexer, int decode, int32_t c)
          read_expr_char(lexer, decode, &is_ref) != '=';
 }
 
+// Whether a name, a number and the quote that opens a string are their tokens also where the parser
+// takes none of them, as after a whole operand: in an interpolation. The parser then goes back to
+// the nearest state that takes the token, which the state after the "{{" does, with what it read
+// since then as the error, and reads on from this token. In `{{ i"key" | translate }}` the error is
+// the `i`, and the string and its pipe keep their tree.
+static inline bool operand_is_token(Scanner *scanner) { return in_interpolation(scanner); }
+
 static enum TokenType match_expr_keyword(const Scanner *scanner, const char *word, unsigned len,
                                          const bool *valid_symbols) {
   static const struct {
@@ -374,7 +381,7 @@ static bool scan_expr_word(Scanner *scanner, TSLexer *lexer, int decode, int32_t
       return true;
     }
   }
-  if (valid_symbols[EXPR_IDENTIFIER]) {
+  if (valid_symbols[EXPR_IDENTIFIER] || operand_is_token(scanner)) {
     lexer->result_symbol = EXPR_IDENTIFIER;
     return true;
   }
@@ -651,6 +658,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
   bool first_cut = false;
   int32_t first = END_OF_TEXT;
   bool raw_quote_start = false;
+  bool operand = operand_is_token(scanner);
 
   // Step 1: Consume optional WHITESPACE_PREFIX in decoded mode:
   //   (WHITESPACE_REFERENCE | [\x00-\x08]) ([\x00-\x20\xA0] | WHITESPACE_REFERENCE)*
@@ -774,11 +782,31 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
   }
 
   // Step 3: Check string start (including interpolation reference strings that contain '&').
-  if ((first == '"' || first == '\'') && valid_symbols[STRING_START]) {
+  if ((first == '"' || first == '\'') && (valid_symbols[STRING_START] || operand)) {
     lexer->mark_end(lexer);
     bool is_ref_str = false;
-    if (!valid_symbols[EXPR_END] && in_interpolation(scanner) &&
-        !in_verbatim_interpolation(scanner)) {
+    if (!valid_symbols[STRING_START]) {
+      // Only a string that ends before a "}}": the parser reads it again where it goes back to, and
+      // one that does not end, as the last quote of `{{ 'a&apos;' }}`, would hold the "}}" that ends
+      // the interpolation.
+      TemplateLexer raw = {.interpolation = true, .verbatim = in_verbatim_interpolation(scanner)};
+      bool escaped = false;
+      for (int32_t last = 0;;) {
+        if (lexer->eof(lexer)) {
+          return false;
+        }
+        int32_t c = decode_character(&raw, lexer);
+        if (!escaped && c == first) {
+          break;
+        }
+        if (c == '}' && last == '}') {
+          return false;
+        }
+        escaped = !escaped && c == '\\';
+        last = c;
+      }
+    } else if (!valid_symbols[EXPR_END] && in_interpolation(scanner) &&
+               !in_verbatim_interpolation(scanner)) {
       // Check if this interpolation string contains any '&' (or started with a reference quote).
       TemplateLexer raw = {.interpolation = true, .literal = scanner->literal_strings & 1};
       bool literal = raw.literal;
@@ -835,7 +863,7 @@ static bool scan_expression_token(Scanner *scanner, TSLexer *lexer, PendingText 
 
   // Step 6: Number starting with digit.
   if (is_digit(first)) {
-    return valid_symbols[EXPR_NUMBER] && scan_expr_number(lexer, decode, first);
+    return (valid_symbols[EXPR_NUMBER] || operand) && scan_expr_number(lexer, decode, first);
   }
 
   // Step 7: Operators and punctuation (maximal munch over valid_symbols).

@@ -12,7 +12,7 @@ Each row records the source file and line. The [Angular MIT license](LICENSE.ang
 | `templates/<set>.jsonl` | The templates, one per line. |
 | `trees/<set>.jsonl` | The tree this grammar gives each template: `id`, the root's `error` flag, and the `sha256` of the full tree. |
 | `edits.jsonl` | Edits for the incremental parse check. `scripts/fixtures/constructor-edits.mjs` generates 2,880 more. |
-| `ng-new.html` | A template of the size and shape of a real one, for the checks of unfinished interpolations and of keywords typed where an expression starts. |
+| `ng-new.html` | A template of the size and shape of a real one, for the checks of unfinished interpolations, of keywords typed where an expression starts, of tokens typed after an operand and of names typed before an expression. |
 | `known-differences.md` | Every template Angular and the grammar give different verdicts on. Generated. |
 | `coverage.md` | What the tests in `test/corpus/angular` cover. Generated. |
 | `../corpus/angular/<set>.txt` | A small set of corpus tests picked from the templates. Generated. |
@@ -35,6 +35,8 @@ node scripts/fixtures/check.mjs
 - The native build and the WASM build give the same full tree for every template.
 - `{{ }}` and `{{ a. }}`, each inserted as a line of its own before each line of `ng-new.html` where Angular reads it as an interpolation, leave no ERROR node over half of the template.
 - Each word that Angular's expression lexer reads as a keyword, put in place of a name that starts an expression in `ng-new.html`, alone and before the `.` that follows the name, leaves every node outside that expression as it was. The check first adds an expression in each other place that holds one to the template.
+- `a b`, `i"key" | translate`, `a 'k'`, `a 1`, `a; b`, `a)` and `a, b`, each put in place of the expression of an interpolation in `ng-new.html`, with and without spaces inside the braces, leave the interpolation an interpolation and every node outside it as it was. The check first adds an interpolation in an attribute value to the template.
+- A name put right before the expression of an interpolation in `ng-new.html`, with and without a space after it, leaves the interpolation an interpolation, every node outside it as it was, and every named node of the expression with its type and its range. The check first adds an interpolation that starts with a string and ends with a pipe, in text and in an attribute value, to the template.
 - The tests in `check.test.mjs` pass. Each one breaks something a check must catch.
 - The generated files are what `build-corpus.mjs` writes.
 - Every edit, parsed incrementally, gives the tree of a fresh parse.
