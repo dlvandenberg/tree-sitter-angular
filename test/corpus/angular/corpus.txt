@@ -294,6 +294,15 @@ corpus/expression-grammar/04
 0:57 - 0:58         ">"
 
 ===
+corpus/expression-grammar/22
+:error
+===
+{{ void /foo/ }}
+
+---
+
+
+===
 corpus/for-statement/07
 :cst
 ===

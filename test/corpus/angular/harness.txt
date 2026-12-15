@@ -191,15 +191,6 @@ harness/arrow-binary
 0:14 - 0:16       "}}"
 
 ===
-harness/arrow-block-body
-:error
-===
-{{ x => {x} }}
-
----
-
-
-===
 harness/arrow-conditional-assignment
 :cst
 ===

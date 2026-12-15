@@ -1262,6 +1262,59 @@ static bool scan_interpolation_end(Scanner *scanner, TSLexer *lexer, PendingText
   return true;
 }
 
+// A token for a parser that recovers from an error in an interpolation. Angular's lexer ends an
+// interpolation at its first "}}" outside quotes before the expression is parsed
+// (_consumeInterpolation in ml_parser/lexer.ts), so the parser gets that "}}" here too: it goes back
+// to the interpolation, and the scanner leaves the interpolation where the text does. What a quote
+// or a backtick opens is one error token up to the next one, so that a "}}" in it ends nothing. The
+// '&' of a reference is an error token too, because the parser takes a reference for one in text
+// and would leave the interpolation there. The parser skips every other character by itself.
+static bool scan_interpolation_recovery(Scanner *scanner, TSLexer *lexer, PendingText pending) {
+  while (is_ascii_space(lexer->lookahead) || lexer->lookahead == 0xA0) {
+    skip(lexer);
+  }
+  bool verbatim = in_verbatim_interpolation(scanner);
+  int32_t quote = scanner->in_backticks                             ? '`'
+                  : scanner->piece == '"' || scanner->piece == '\'' ? scanner->piece
+                                                                     : 0;
+  lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+  if (quote || is_quote(lexer->lookahead)) {
+    if (!quote) {
+      quote = lexer->lookahead;
+      advance(lexer);
+    }
+    TemplateLexer raw = {.interpolation = true, .verbatim = verbatim};
+    if (!read_string_literal(&raw, lexer, quote, false).quote) {
+      return false;
+    }
+    lexer->mark_end(lexer);
+    scanner->in_backticks = false;
+    scanner->piece = 0;
+    scanner->piece_is_ref = false;
+    return true;
+  }
+  // The first '}' of the end, written as itself or, where Angular decodes, as a reference.
+  bool reference = lexer->lookahead == '&';
+  if (!reference && lexer->lookahead != '}') {
+    return false;
+  }
+  advance(lexer);
+  if (reference) {
+    lexer->mark_end(lexer);
+    if (verbatim) {
+      return true;
+    }
+    Reference brace = read_reference(lexer, true);
+    if (!brace.terminated || brace.character != '}') {
+      return true;
+    }
+  }
+  if (scan_interpolation_end(scanner, lexer, pending, verbatim)) {
+    return true;
+  }
+  return reference;
+}
+
 // The characters up to a backslash or the closing quote, an escape or the closing quote of a
 // reference-containing interpolation string.
 static bool scan_reference_string_piece(Scanner *scanner, TSLexer *lexer) {
@@ -2161,7 +2214,17 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
   }
 
   if (valid_symbols[EXPR_REGEX_CLOSE] && !valid_symbols[RAW_TEXT]) {
+    // In style text of svg, the pattern of a regular expression ends before the "}}" that ends its
+    // interpolation (scan_regular_expression_pattern), and the interpolation ends there.
+    if (lexer->lookahead == '}' && in_interpolation(scanner)) {
+      advance(lexer);
+      return scan_interpolation_end(scanner, lexer, pending, in_verbatim_interpolation(scanner));
+    }
     return scan_immediate_regex_close(scanner, lexer);
+  }
+
+  if (in_error_recovery && in_interpolation(scanner)) {
+    return scan_interpolation_recovery(scanner, lexer, pending);
   }
 
   // Immediate canonical binding name tokens (no leading whitespace allowed).

@@ -699,10 +699,10 @@ probes/reference-tokens/if-qq-raw
 0:14 - 0:15         "}"
 
 ===
-probes/reference-tokens/interp-spread-junk2
+probes/reference-tokens/interp-spread-junk0
 :error
 ===
-<p>{{ f(..&#46a;a) }}</p>
+<p>{{ f(&#46a;..a) }}</p>
 ---
 
 

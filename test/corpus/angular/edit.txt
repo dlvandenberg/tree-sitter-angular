@@ -86,6 +86,14 @@ edit/block-comments/0012/after
 
 
 ===
+edit/expressions/0028/after
+:error
+===
+{{ typeof /a/ }}
+---
+
+
+===
 edit/expressions/0032/after
 :cst
 ===

@@ -1339,22 +1339,6 @@ ng/expression_parser/lexer_spec/0026
 0:9  - 0:11       "}}"
 
 ===
-ng/expression_parser/lexer_spec/0032
-:error
-===
-{{ typeof }}
----
-
-
-===
-ng/expression_parser/lexer_spec/0034
-:error
-===
-{{ void }}
----
-
-
-===
 ng/expression_parser/lexer_spec/0036
 :error
 ===
@@ -1371,22 +1355,6 @@ ng/expression_parser/lexer_spec/0038
 
 
 ===
-ng/expression_parser/lexer_spec/0048
-:error
-===
-{{ ! == != < > <= >= === !== }}
----
-
-
-===
-ng/expression_parser/lexer_spec/0078
-:error
-===
-{{ ?. }}
----
-
-
-===
 ng/expression_parser/lexer_spec/0080
 :error
 ===
@@ -1395,10 +1363,18 @@ ng/expression_parser/lexer_spec/0080
 
 
 ===
-ng/expression_parser/lexer_spec/0158
+ng/expression_parser/lexer_spec/0110
 :error
 ===
-{{ a+++=b }}
+{{ += }}
+---
+
+
+===
+ng/expression_parser/lexer_spec/0150
+:error
+===
+{{ a+++++b }}
 ---
 
 
@@ -2008,10 +1984,10 @@ ng/expression_parser/parser_spec/0146
 0:34 - 0:35         ">"
 
 ===
-ng/expression_parser/parser_spec/0232
+ng/expression_parser/parser_spec/0158
 :error
 ===
-<div (x)='a["a"] = '></div>
+<div (x)='{a["b"]}'></div>
 ---
 
 
@@ -2122,14 +2098,6 @@ ng/expression_parser/parser_spec/0405
 0:29 - 0:31       "}}"
 
 ===
-ng/expression_parser/parser_spec/0451
-:error
-===
-{{ "foo".match(/abc/O) }}
----
-
-
-===
 ng/expression_parser/parser_spec/0467
 :cst
 ===
@@ -2212,10 +2180,18 @@ ng/expression_parser/parser_spec/0503
 0:13 - 0:15       "}}"
 
 ===
-ng/expression_parser/parser_spec/0558
+ng/expression_parser/parser_spec/0556
 :error
 ===
-{{ a | b: (a | ) + | c }}
+{{ a | b: | c }}
+---
+
+
+===
+ng/expression_parser/parser_spec/0574
+:error
+===
+{{ "Foo"|( }}
 ---
 
 
@@ -2303,6 +2279,14 @@ ng/expression_parser/parser_spec/0630
 0:21 - 0:22             right: expression
 0:21 - 0:22               identifier `b`
 0:23 - 0:25       "}}"
+
+===
+ng/expression_parser/parser_spec/0656
+:error
+===
+{{ () => {} }}
+---
+
 
 ===
 ng/expression_parser/parser_spec/0689
@@ -2453,6 +2437,14 @@ ng/expression_parser/serializer_spec/0001
 0:25 - 0:26         ">"
 
 ===
+ng/expression_parser/serializer_spec/0064
+:error
+===
+{{  foo   ?.   (   bar   ,   )  }}
+---
+
+
+===
 ng/language-service/code_fixes_spec/0010
 :cst
 ===
@@ -2546,6 +2538,14 @@ ng/ml_parser/html_parser_spec/0083
 :error
 ===
 {a, select, b {foo} % { bar {% bar}}
+---
+
+
+===
+ng/ml_parser/html_parser_spec/0084
+:error
+===
+{messages.length, plural, =0 {one
 ---
 
 
@@ -2775,6 +2775,14 @@ ng/ml_parser/lexer_spec/0291
 :error
 ===
 @else if {hello}
+---
+
+
+===
+ng/ml_parser/lexer_spec/0305
+:error
+===
+@if (a === ") {hello}
 ---
 
 

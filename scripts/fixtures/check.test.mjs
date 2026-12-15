@@ -5,7 +5,7 @@ import { execFileSync } from "node:child_process";
 import { cpSync, readFileSync, rmSync, statSync, truncateSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { checkSize, keywordsStayInTheirExpression, LIMITS, nativeMatchesWasm, unfinishedInterpolationsStayLocal } from "./check.mjs";
+import { checkSize, keywordsStayInTheirExpression, LIMITS, nativeMatchesWasm, tokensAfterAnOperandStayInTheirInterpolation, unfinishedInterpolationsStayLocal } from "./check.mjs";
 import { buildNative, buildWasm, cli, parserFor, readNativeDump, readSets, root, runNativeDump, scratch, writeNativeInputs } from "./lib.mjs";
 import { treeGate } from "./tree-gate.mjs";
 
@@ -112,4 +112,17 @@ test("a scanner that gives no token for a keyword where a value starts fails the
 	writeFileSync(join(variant, "src/expression.h"), expression.replace(keyword, "return false;"));
 	execFileSync(cli, ["build", "--wasm", "-o", join(variant, "angular.wasm"), variant], { stdio: "ignore" });
 	assert.equal(keywordsStayInTheirExpression(await parserFor(join(variant, "angular.wasm"))).ok, false);
+});
+
+test("a scanner that gives a parser that recovers no end of its interpolation fails the check of tokens after an operand", async () => {
+	assert.deepEqual(tokensAfterAnOperandStayInTheirInterpolation(parser).different, []);
+	const variant = join(scratch, "interpolation-recovery-control");
+	rmSync(variant, { recursive: true, force: true });
+	cpSync(join(root, "src"), join(variant, "src"), { recursive: true });
+	const scanner = readFileSync(join(variant, "src/scanner.c"), "utf8");
+	const recovery = "if (in_error_recovery && in_interpolation(scanner)) {";
+	assert.ok(scanner.includes(recovery));
+	writeFileSync(join(variant, "src/scanner.c"), scanner.replace(recovery, "if (false) {"));
+	execFileSync(cli, ["build", "--wasm", "-o", join(variant, "angular.wasm"), variant], { stdio: "ignore" });
+	assert.equal(tokensAfterAnOperandStayInTheirInterpolation(await parserFor(join(variant, "angular.wasm"))).ok, false);
 });
