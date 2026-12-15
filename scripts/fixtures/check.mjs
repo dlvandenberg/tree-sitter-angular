@@ -184,6 +184,44 @@ export function keywordsStayInTheirExpression(parser, template = readFileSync(jo
 	return { ok: places.length > 0 && !wide.length, summary: `${edits.length - wide.length} of ${edits.length} keywords typed at the start of ${places.length} expressions in test/fixtures/ng-new.html keep the tree outside the expression`, different: wide };
 }
 
+// What an expression holds while a second operand, a string after a name or a stray closer is typed
+// after a whole operand: Angular reports an error for the token after the operand.
+const AFTER_OPERAND = ["a b", 'i"key" | translate', "a 'k'", "a 1", "a; b", "a)", "a, b"];
+
+// Each interpolation of the ng new template with EXPRESSION_PLACES added, in text and in an attribute
+// value, holds each of AFTER_OPERAND in turn, with and without spaces inside the braces. The
+// interpolation must stay an interpolation and every node outside it must stay the same, so the
+// error stays inside it and the end tag after it stays an end tag. Only edits Angular reports a new
+// error for count, and none that holds the quote of the attribute value it stands in, which ends
+// that value.
+export function tokensAfterAnOperandStayInTheirInterpolation(parser, template = readFileSync(join(fixtures, "ng-new.html"), "utf8")) {
+	const lines = template.split("\n");
+	const at = lines.findIndex((line) => line.includes("{{"));
+	const text = [...lines.slice(0, at), ...EXPRESSION_PLACES, ...lines.slice(at)].join("\n");
+	const tree = parser.parse(text);
+	const errors = angularVerdict(text).errors;
+	const edits = tree.rootNode.descendantsOfType("interpolation").flatMap(({ startIndex: start, endIndex: end, parent }) => {
+		const quote = parent.type === "quoted_attribute_value" ? text[parent.startIndex] : null;
+		return AFTER_OPERAND.filter((expression) => !expression.includes(quote)).flatMap((expression) => [`{{ ${expression} }}`, `{{${expression}}}`].map((insert) => ({ start, end, insert })));
+	}).filter(({ start, end, insert }) => angularVerdict(text.slice(0, start) + insert + text.slice(end)).errors > errors);
+	const wide = [];
+	for (const { start, end, insert } of edits) {
+		const shift = insert.length - (end - start);
+		const edited = text.slice(0, start) + insert + text.slice(end);
+		const editedTree = parser.parse(edited);
+		const kept = editedTree.rootNode.descendantsOfType("interpolation").some((node) => node.startIndex === start && node.endIndex === end + shift);
+		const [before, after] = [nodesOutside(tree, start, end, shift), nodesOutside(editedTree, start, end + shift)];
+		editedTree.delete();
+		if (kept && before.join("\n") === after.join("\n")) continue;
+		let index = 0;
+		while (before[index] === after[index] && index < before.length) index++;
+		wide.push(`${JSON.stringify(edited.slice(Math.max(0, start - 10), end + shift + 10))}: ${kept ? "" : "no interpolation, "}${after[index] ?? "no node"} where ${JSON.stringify(text.slice(start, end))} has ${before[index] ?? "no node"}`);
+	}
+	if (tree.rootNode.hasError) wide.unshift("the template with every place has an error");
+	tree.delete();
+	return { ok: edits.length > 0 && !wide.length, summary: `${edits.length - wide.length} of ${edits.length} tokens typed after an operand in the interpolations of test/fixtures/ng-new.html keep the interpolation and the tree outside it`, different: wide };
+}
+
 // check.test.mjs breaks one thing at a time and expects the check for it to fail.
 function controlsFailTheirCheck() {
 	const { stdout, status } = spawnSync(process.execPath, ["--test", "--test-reporter=tap", join(import.meta.dirname, "check.test.mjs")], { encoding: "utf8" });
@@ -212,6 +250,7 @@ if (import.meta.main) {
 		() => nativeMatchesWasm(rows, library, parser),
 		() => unfinishedInterpolationsStayLocal(parser),
 		() => keywordsStayInTheirExpression(parser),
+		() => tokensAfterAnOperandStayInTheirInterpolation(parser),
 		controlsFailTheirCheck,
 		generatedFilesAreCurrent,
 		() => editGate(parser),
