@@ -376,6 +376,19 @@ static bool scan_expr_word(Scanner *scanner, TSLexer *lexer, int decode, int32_t
       if (!valid_symbols[EXPR_IDENTIFIER]) {
         return false;
       }
+      // Before a name, a number or a string that is its token also after a name (operand_is_token),
+      // no name takes the keyword's place, and the parser reads that operand where the keyword
+      // stood (operand_follows). After an empty name the operand would be an error at the place
+      // the parser came back to for the name, and a parser goes back to no state at the place it
+      // is at, so it would skip the rest of the expression.
+      while ((c >= 0 && c <= ' ') || c == 0xA0 || c == WHITESPACE_REFERENCE) {
+        c = read_expr_char(lexer, decode, &is_ref);
+      }
+      if (operand_is_token(scanner) && (is_id_start(c) || is_digit(c) || c == '"' || c == '\'')) {
+        scanner->operand_follows = true;
+        lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
+        return true;
+      }
       scanner->name_follows = true;
       lexer->result_symbol = INVALID_EXPRESSION_CHARACTER;
       return true;

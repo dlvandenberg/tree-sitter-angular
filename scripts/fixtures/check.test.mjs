@@ -139,3 +139,17 @@ test("a scanner that gives no token for the start of an operand where the parser
 	execFileSync(cli, ["build", "--wasm", "-o", join(variant, "angular.wasm"), variant], { stdio: "ignore" });
 	assert.equal(namesBeforeAnExpressionKeepTheExpression(await parserFor(join(variant, "angular.wasm"))).ok, false);
 });
+
+test("a scanner that puts an empty name after a keyword that stands before an operand fails the check of names before an expression", async () => {
+	const variant = join(scratch, "keyword-operand-control");
+	rmSync(variant, { recursive: true, force: true });
+	cpSync(join(root, "src"), join(variant, "src"), { recursive: true });
+	const expression = readFileSync(join(variant, "src/expression.h"), "utf8");
+	const operand = "if (operand_is_token(scanner) && (is_id_start(c)";
+	assert.ok(expression.includes(operand));
+	writeFileSync(join(variant, "src/expression.h"), expression.replace(operand, "if (false && (is_id_start(c)"));
+	execFileSync(cli, ["build", "--wasm", "-o", join(variant, "angular.wasm"), variant], { stdio: "ignore" });
+	const { ok, different } = namesBeforeAnExpressionKeepTheExpression(await parserFor(join(variant, "angular.wasm")));
+	assert.equal(ok, false);
+	assert.ok(different.every((line) => /^"\{\{ (var|let|as|if|else|in|instanceof)\b/.test(line)));
+});

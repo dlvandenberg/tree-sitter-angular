@@ -170,8 +170,9 @@ typedef struct {
   // Whether `piece` ('"' or '\'') is a reference-containing interpolation string (bit 15 of bytes[0..1]).
   bool piece_is_ref;
   // Whether the last token was an error token where a value starts, after which the operand of the
-  // value follows: a unary operator that is an error for the `**` after its operand, or a `.` that
-  // starts no number. The parser skips that token and asks for every token, and an empty name takes
+  // value follows: a unary operator that is an error for the `**` after its operand, a `.` that
+  // starts no number, or a keyword that is no value before a name, a number or a string in an
+  // interpolation. The parser skips that token and asks for every token, and an empty name takes
   // it back to the state where the token stood, so the expression goes on there.
   bool operand_follows;
   // Whether the last token was a keyword that is no value where a value starts, as in `in.a` while
