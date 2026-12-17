@@ -1,0 +1,16 @@
+===
+probes/block-parameter-comments/for-0180
+:error
+===
+@for (i of a; let x = $index; // c3; track i) {x}
+---
+
+
+===
+probes/block-parameter-comments/other-02
+:error
+===
+@if (a; as b // c) {}
+---
+
+

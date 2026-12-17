@@ -11,8 +11,9 @@ Basic regexp
     (start_tag
       (tag_name))
     (interpolation
-      (regular_expression
-        pattern: (regular_expression_pattern)))
+      (expression
+        (regular_expression
+          pattern: (regular_expression_pattern))))
     (end_tag
       (tag_name))))
 
@@ -29,8 +30,9 @@ Complex regexp
     (start_tag
       (tag_name))
     (interpolation
-      (regular_expression
-        pattern: (regular_expression_pattern)))
+      (expression
+        (regular_expression
+          pattern: (regular_expression_pattern))))
     (end_tag
       (tag_name))))
 
@@ -47,9 +49,10 @@ Basic regexp with flags
     (start_tag
       (tag_name))
     (interpolation
-      (regular_expression
-        pattern: (regular_expression_pattern)
-        flags: (regular_expression_flags)))
+      (expression
+        (regular_expression
+          pattern: (regular_expression_pattern)
+          flags: (regular_expression_flags))))
     (end_tag
       (tag_name))))
 
@@ -66,12 +69,69 @@ Regexp with test call
     (start_tag
       (tag_name))
     (interpolation
-      (regular_expression
-        pattern: (regular_expression_pattern)
-        flags: (regular_expression_flags)
+      (expression
+        (call_expression
+          function: (member_expression
+            object: (regular_expression
+              pattern: (regular_expression_pattern)
+              flags: (regular_expression_flags))
+            property: (identifier))
+          arguments: (arguments
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+===========
+Regexp as the first call argument
+===========
+
+<span>{{ value.replace(/\s+/g, ' ') }}</span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (call_expression
+          function: (member_expression
+            object: (identifier)
+            property: (identifier))
+          arguments: (arguments
+            (expression
+              (regular_expression
+                pattern: (regular_expression_pattern)
+                flags: (regular_expression_flags)))
+            (expression
+              (string))))))
+    (end_tag
+      (tag_name))))
+
+===========
+Regexp as a later call argument
+===========
+
+<span>{{ highlight(text, /\d+/g) }}</span>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
         (call_expression
           function: (identifier)
           arguments: (arguments
-            (identifier)))))
+            (expression
+              (identifier))
+            (expression
+              (regular_expression
+                pattern: (regular_expression_pattern)
+                flags: (regular_expression_flags)))))))
     (end_tag
       (tag_name))))

@@ -1,0 +1,134 @@
+=============================================
+Class names with variant and arbitrary syntax
+=============================================
+
+<div [class.@md:flex]="a" [class.*:rounded-full]="b" [class.w-50%]="c" [class.foo+bar]="d" [class.foo~bar]="e" [class.foo#bar]="f"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+=======================================
+Class names with nested square brackets
+=======================================
+
+<div [class.group-[&[data-open]]:block]="open" [class.[&_[x=[y]]]:p-2]="p"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+=======================================================
+Class names read up to the bracket that closes the name
+=======================================================
+
+<div [class.a b]="x" [class.a=b]="y" [class.a>b]="z" [class.px-3.5]="w" [class.]="v"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))

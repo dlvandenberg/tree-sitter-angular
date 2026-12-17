@@ -1,0 +1,172 @@
+====================================================================================
+A comment after a reference without a semicolon, before braces written as references
+====================================================================================
+
+{{ a && b // &rcub;&rcub; }}
+{{ a && b // &rcub;} }}
+{{ a && b //&rcub;&rcub;}}
+{{ a && b // &#125;&#x7d; }}
+{{ 'a&amp;' && b // &rcub;&rcub; }}
+{{ a && 'b' // &rcub;&rcub; }}
+{{ `x&grave; && b // &rcub;&rcub; }}
+{{ a && b // &rcub;&rcub; }} {{ c }}
+
+---
+
+(document
+  (interpolation
+    (conditional_expression
+      (expression
+        (identifier))
+      (conditional_operator)
+      (expression
+        (identifier)))
+    (comment))
+  (interpolation
+    (conditional_expression
+      (expression
+        (identifier))
+      (conditional_operator)
+      (expression
+        (identifier)))
+    (comment))
+  (interpolation
+    (conditional_expression
+      (expression
+        (identifier))
+      (conditional_operator)
+      (expression
+        (identifier)))
+    (comment))
+  (text)
+  (interpolation
+    (conditional_expression
+      (expression
+        (identifier))
+      (conditional_operator)
+      (expression
+        (identifier)))
+    (comment))
+  (interpolation
+    (conditional_expression
+      (expression
+        (string))
+      (conditional_operator)
+      (expression
+        (identifier)))
+    (comment))
+  (interpolation
+    (conditional_expression
+      (expression
+        (identifier))
+      (conditional_operator)
+      (expression
+        (string)))
+    (comment))
+  (interpolation
+    (conditional_expression
+      (expression
+        (template_string
+          (template_chars)))
+      (conditional_operator)
+      (expression
+        (identifier)))
+    (comment))
+  (interpolation
+    (conditional_expression
+      (expression
+        (identifier))
+      (conditional_operator)
+      (expression
+        (identifier)))
+    (comment))
+  (interpolation
+    (expression
+      (identifier))))
+
+==================================================================================
+A comment with braces written as references inside a block, an element and a value
+==================================================================================
+
+@if (x) { {{ a && b // &rcub;&rcub; }} }
+<div>{{ a && b // &rcub;&rcub; }}@if (c) { hi }</div>
+<p title="{{ a && b // &rcub;&rcub; }}"></p>
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier)))
+    (statement_block
+      (interpolation
+        (conditional_expression
+          (expression
+            (identifier))
+          (conditional_operator)
+          (expression
+            (identifier)))
+        (comment))))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (identifier)))
+      (comment))
+    (if_statement
+      (control_keyword)
+      (if_condition
+        (expression
+          (identifier)))
+      (statement_block
+        (text)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (conditional_expression
+              (expression
+                (identifier))
+              (conditional_operator)
+              (expression
+                (identifier)))
+            (comment)))))
+    (end_tag
+      (tag_name))))
+
+=======================================================================
+A semicolon in a comment ends the span where the parser decodes nothing
+=======================================================================
+
+{{ a && b // c; &rcub;&rcub; }}
+{{ a // &rcub;&rcub; }}
+
+---
+
+(document
+  (interpolation
+    (conditional_expression
+      (expression
+        (identifier))
+      (conditional_operator)
+      (expression
+        (identifier)))
+    (comment))
+  (text)
+  (interpolation
+    (expression
+      (identifier))
+    (comment))
+  (text))

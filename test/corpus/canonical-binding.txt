@@ -1,0 +1,567 @@
+==============================================
+Canonical property, event and two-way bindings
+==============================================
+
+<input bind-value="v" bind-hidden on-input="f()" bindon-ngModel="m">
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (two_way_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))))
+
+======================================================================
+Canonical animation, attribute, class, style and global event bindings
+======================================================================
+
+<div bind-@fade="state" on-@fade.done="f()" bind-attr.role="r" bind-class.active="a" bind-style.width.px="w" on-window:resize="g()"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier))
+          trigger: (expression
+            (identifier))))
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier))))
+      (attribute
+        (event_binding
+          (binding_name
+            target: (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier))))))
+    (end_tag
+      (tag_name))))
+
+======================================
+let- and ref- prefixes stay attributes
+======================================
+
+<ng-template let-item="x" ref-tpl></ng-template>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)))
+    (end_tag
+      (tag_name))))
+
+==========================================================
+Binding names with letters beyond ASCII and leading digits
+==========================================================
+
+<div bind-título="value" bind-123="v" [123]="w" on-título="f()" bindon-modelo="m" bind-@título="t" on-@título.done="g()"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (two_way_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier))
+          trigger: (expression
+            (identifier))))
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Whitespace after a canonical prefix is an error
+:error
+==============================================
+
+<div bind- title="user.name"></div>
+<div on- click="f()"></div>
+
+---
+
+
+=================================
+Binding names that end with a dot
+=================================
+
+<div bind-title.="x" [title.]="y" on-click.="f()"></div>
+<div bind-title. extra="x"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+=======================================
+Animation trigger written with a bare @
+=======================================
+
+<div @fade @.disabled="" @fade.done></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier))))
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier))))
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier)
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Colons stay in canonical binding names
+======================================
+
+<svg bind-attr.xlink:href="url" bind-foo:bar="x" bindon-a:b="y" bind-attr.xlink:="z"></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (two_way_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+=============================================
+Canonical event target before the first colon
+=============================================
+
+<b on-document:my:event="f()" on-a.b:c="g()" on-:a="h()" on-window:keydown.enter:x="k()"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            target: (identifier)
+            (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (event_binding
+          (binding_name
+            target: (identifier)
+            target: (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (event_binding
+          (binding_name
+            target: (identifier)
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier))))))
+    (end_tag
+      (tag_name))))
+
+=======================================================
+Canonical class names end where the attribute name ends
+=======================================================
+
+<b bind-class.foo+bar="x" bind-class.@md:flex="y" bind-class.a[b]="z" bind-class.="w"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+=======================================================
+Canonical style names take the unit from the third part
+=======================================================
+
+<b bind-style.font-size.rem="x" bind-style.width.%="y" bind-style.a:b.px="z" bind-style.width.px.em="w" bindon-style.width.px="v" bind-style="s" bind-style:x="t"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (two_way_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+========================================================================
+Canonical names keep every character up to the end of the attribute name
+========================================================================
+
+<b bind-a%b="v" on-a+b="x()" bind-[x]="y" bindon-a@b="z" bind-attr.data-x@y="w" bind-style.%="s" bind-style.width.px:em="t"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (two_way_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+==========================================
+A canonical class name with a colon is a property name
+==========================================
+
+<b bind-class:x="v" bind-class:x.y="w" bind-class.x:y="z"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (class_binding
+            (identifier)
+            (class_name))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))

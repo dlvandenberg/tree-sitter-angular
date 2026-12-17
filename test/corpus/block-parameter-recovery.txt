@@ -1,0 +1,127 @@
+===================================================================
+A block parameter without its closing parenthesis keeps the block
+===================================================================
+
+<div>@if (a {<b>x</b>}</div><p>y</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (if_statement
+      (control_keyword)
+      condition: (if_condition
+        (expression
+          (identifier)))
+      (MISSING ")")
+      consequence: (statement_block
+        (element
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+=============================================================
+A for parameter without its closing parenthesis keeps the block
+=============================================================
+
+@for (x of xs; track x {<i>x</i>}<p>y</p>
+
+---
+
+(document
+  (for_statement
+    (control_keyword)
+    declaration: (for_declaration
+      name: (identifier)
+      (special_keyword)
+      value: (expression
+        (identifier))
+      (special_keyword)
+      track: (expression
+        (identifier)))
+    (MISSING ")")
+    body: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==========================================================
+A brace after a broken case parameter keeps the switch's end
+==========================================================
+
+<div>@switch (c) {@case (x/.y) {X}}</div><p>y</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (switch_statement
+      (control_keyword)
+      value: (expression
+        (identifier))
+      body: (switch_body
+        (case_statement
+          (control_keyword)
+          value: (binary_expression
+            left: (expression
+              (identifier))
+            (ERROR)
+            right: (expression
+              (identifier)))
+          body: (statement_block
+            (text)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+=============================================================
+A switch parameter without its closing parenthesis keeps the parent
+=============================================================
+
+<div>@switch (m {}</div><i>z</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (ERROR
+      (control_keyword)
+      (identifier))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))

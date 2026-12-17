@@ -1,0 +1,256 @@
+=============================================================
+An element left open in a for block closes at the block's end
+=============================================================
+
+@for (item of items; track item.id) {<li>{{item.name}}} @empty {<li>None}
+
+---
+
+(document
+  (for_statement
+    (control_keyword)
+    (for_declaration
+      (identifier)
+      (special_keyword)
+      (expression
+        (identifier))
+      (special_keyword)
+      (expression
+        (member_expression
+          (identifier)
+          (identifier))))
+    (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (interpolation
+          (expression
+            (member_expression
+              (identifier)
+              (identifier)))))))
+  (empty_statement
+    (control_keyword)
+    (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)))))
+
+======================================================
+An element left open in an if block closes before else
+======================================================
+
+@if (x) {<p>one}@else{<p>two}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier)))
+    (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text))))
+  (else_statement
+    (control_keyword)
+    (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)))))
+
+=========================================================
+Nested elements left open in a block all close at its end
+=========================================================
+
+@if (x) {<p><li>one}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier)))
+    (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (element
+          (start_tag
+            (tag_name))
+          (text))))))
+
+=========================================================
+An interpolation's closing braces come before the block's
+=========================================================
+
+<ul>@for (i of l; track i) {<li>{{i}}}</ul>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (for_statement
+      (control_keyword)
+      (for_declaration
+        (identifier)
+        (special_keyword)
+        (expression
+          (identifier))
+        (special_keyword)
+        (expression
+          (identifier)))
+      (statement_block
+        (element
+          (start_tag
+            (tag_name))
+          (interpolation
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+=================================================================
+Elements left open in switch and defer blocks close at their ends
+=================================================================
+
+@switch (x) {@case (1) {<p>a}@default{<li>b}}
+@defer {<p>a} @loading {<dd>b}
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    (expression
+      (identifier))
+    (switch_body
+      (case_statement
+        (control_keyword)
+        (expression
+          (number))
+        (statement_block
+          (element
+            (start_tag
+              (tag_name))
+            (text))))
+      (default_statement
+        (control_keyword)
+        (statement_block
+          (element
+            (start_tag
+              (tag_name))
+            (text))))))
+  (defer_statement
+    (control_keyword)
+    (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text))))
+  (loading_statement
+    (control_keyword)
+    (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)))))
+
+============================================================
+An element left open in an ICU case closes at the case's end
+============================================================
+
+{n, plural, =1 {<div>one} other {<p><b>x}}
+
+---
+
+(document
+  (icu_expression
+    (expression
+      (identifier))
+    (icu_clause)
+    (icu_case
+      (icu_category)
+      (element
+        (start_tag
+          (tag_name))
+        (text)))
+    (icu_case
+      (icu_category)
+      (element
+        (start_tag
+          (tag_name))
+        (element
+          (start_tag
+            (tag_name))
+          (text))))))
+
+===========================================================================
+The end of a block closes an element that its parent does not, with an error
+===========================================================================
+
+<section>@if (x) {<div><img />/div>}<span>a</span></section>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (if_statement
+      (control_keyword)
+      (if_condition
+        (expression
+          (identifier)))
+      (statement_block
+        (element
+          (start_tag
+            (tag_name))
+          (element
+            (self_closing_tag
+              (tag_name)))
+          (text)
+          (erroneous_end_tag))))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+==========================================================================
+The end of a block at the top closes an element that its parent does not
+==========================================================================
+
+@if (x) {<div>one}<span>b</span>
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier)))
+    (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (erroneous_end_tag))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))

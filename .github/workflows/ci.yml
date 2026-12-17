@@ -3,9 +3,11 @@ name: CI
 on:
   push:
     branches: [main]
-    path:
+    paths:
       - .github/**
       - grammar.js
+      - package*.json
+      - scripts/fixtures/**
       - src/**
       - test/**
       - bindings/**
@@ -15,6 +17,8 @@ on:
     paths:
       - .github/**
       - grammar.js
+      - package*.json
+      - scripts/fixtures/**
       - src/**
       - test/**
       - bindings/**
@@ -25,6 +29,33 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  fixtures:
+    name: Parser size, Angular fixtures and incremental edits
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26.14.0
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tree-sitter/tree-sitter
+          ref: 3fb7be49145acfb07e33b61ed5689e2b6771b2e9 # v0.27.2
+          path: build/runtime
+          persist-credentials: false
+      - run: make -C build/runtime -j2 install PREFIX="$RUNNER_TEMP/tree-sitter"
+      - run: npm ci --ignore-scripts
+      - run: npm ci --prefix scripts/fixtures
+      - run: node scripts/fixtures/check.mjs
+        env:
+          PKG_CONFIG_PATH: ${{ runner.temp }}/tree-sitter/lib/pkgconfig
+          LD_LIBRARY_PATH: ${{ runner.temp }}/tree-sitter/lib
+
   test:
     name: Test parser
     runs-on: ${{ matrix.os }}

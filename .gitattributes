@@ -9,3 +9,8 @@ binding.gyp linguist-generated
 setup.py linguist-generated
 Makefile linguist-generated
 Package.swift linguist-generated
+
+test/corpus/angular/* -text -whitespace linguist-generated
+test/fixtures/**/*.jsonl -text
+test/fixtures/known-differences.md linguist-generated
+test/fixtures/coverage.md linguist-generated

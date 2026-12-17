@@ -26,3 +26,12 @@ Let statement
         (identifier)))
     (end_tag
       (tag_name))))
+
+=====================================
+Let statement without an identifier name
+:error
+=====================================
+
+@let [x] = a;
+
+---

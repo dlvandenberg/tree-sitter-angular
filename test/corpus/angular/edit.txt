@@ -1,0 +1,295 @@
+===
+edit/binding-names-and-switch/0003/before
+:error
+===
+<svg bind-attr.xlink :href="u"></svg>
+---
+
+
+===
+edit/binding-names-and-switch/0008/after
+:cst
+===
+<b (a.b:c)="f()"></b>
+---
+
+0:0  - 0:21   document
+0:0  - 0:21     element
+0:0  - 0:17       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:16         attribute
+0:3  - 0:16           event_binding
+0:3  - 0:4              "("
+0:4  - 0:9              binding_name
+0:4  - 0:5                target: identifier `a`
+0:5  - 0:6                "."
+0:5  - 0:6                  "."
+0:6  - 0:7                target: identifier `b`
+0:7  - 0:8                ":"
+0:8  - 0:9                identifier `c`
+0:9  - 0:10             ")"
+0:10 - 0:11             "="
+0:11 - 0:12             "\""
+0:12 - 0:15             expression
+0:12 - 0:15               call_expression
+0:12 - 0:13                 function: identifier `f`
+0:13 - 0:14                 "("
+0:14 - 0:15                 ")"
+0:15 - 0:16             "\""
+0:16 - 0:17         ">"
+0:17 - 0:21       end_tag
+0:17 - 0:19         "</"
+0:19 - 0:20         tag_name `b`
+0:20 - 0:21         ">"
+
+===
+edit/binding-names-and-switch/0009/after
+:cst
+===
+<b on-my:event="f()"></b>
+---
+
+0:0  - 0:25   document
+0:0  - 0:25     element
+0:0  - 0:21       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:20         attribute
+0:3  - 0:20           event_binding
+0:3  - 0:6              "on-"
+0:6  - 0:14             binding_name
+0:6  - 0:8                target: identifier `my`
+0:8  - 0:9                ":"
+0:8  - 0:9                  ":"
+0:9  - 0:14               identifier `event`
+0:14 - 0:15             "="
+0:15 - 0:16             "\""
+0:16 - 0:19             expression
+0:16 - 0:19               call_expression
+0:16 - 0:17                 function: identifier `f`
+0:17 - 0:18                 "("
+0:18 - 0:19                 ")"
+0:19 - 0:20             "\""
+0:20 - 0:21         ">"
+0:21 - 0:25       end_tag
+0:21 - 0:23         "</"
+0:23 - 0:24         tag_name `b`
+0:24 - 0:25         ">"
+
+===
+edit/block-comments/0012/after
+:error
+===
+@boundary {} @err // commentor (when err) {}
+---
+
+
+===
+edit/expressions/0028/after
+:error
+===
+{{ typeof /a/ }}
+---
+
+
+===
+edit/expressions/0032/after
+:cst
+===
+<div *dir="cond as 'a'-b"></div>
+---
+
+0:0  - 0:32   document
+0:0  - 0:32     element
+0:0  - 0:26       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:25         attribute
+0:5  - 0:25           structural_directive
+0:5  - 0:6              "*"
+0:6  - 0:9              identifier `dir`
+0:9  - 0:10             "="
+0:10 - 0:11             "\""
+0:11 - 0:24             structural_expression
+0:11 - 0:15               expression
+0:11 - 0:15                 identifier `cond`
+0:16 - 0:18               special_keyword `as`
+0:19 - 0:22               alias: string
+0:19 - 0:20                 "'"
+0:21 - 0:22                 "'"
+0:22 - 0:23               "-"
+0:23 - 0:24               alias: identifier `b`
+0:24 - 0:25             "\""
+0:25 - 0:26         ">"
+0:26 - 0:32       end_tag
+0:26 - 0:28         "</"
+0:28 - 0:31         tag_name `div`
+0:31 - 0:32         ">"
+
+===
+edit/interpolation-regex/0019/before
+:cst
+===
+@if (x) { {{ a //}} <?pi?> }
+---
+
+0:0  - 0:28   document
+0:0  - 0:28     if_statement
+0:0  - 0:1        "@"
+0:1  - 0:3        control_keyword `if`
+0:4  - 0:5        "("
+0:5  - 0:6        condition: if_condition
+0:5  - 0:6          expression
+0:5  - 0:6            identifier `x`
+0:6  - 0:7        ")"
+0:8  - 0:28       consequence: statement_block
+0:8  - 0:9          "{"
+0:10 - 0:19         interpolation
+0:10 - 0:12           "{{"
+0:13 - 0:14           expression
+0:13 - 0:14             identifier `a`
+0:15 - 0:17           comment `//`
+0:17 - 0:19           "}}"
+0:20 - 0:26         processing_instruction `<?pi?>`
+0:27 - 0:28         "}"
+
+===
+edit/lone-ampersands/0035/after
+:cst
+===
+a &#64; b
+---
+
+0:0 - 0:9   document
+0:0 - 0:1     text `a`
+0:2 - 0:7     entity `&#64;`
+0:8 - 0:9     text `b`
+
+===
+edit/nul/0004/after
+:cst
+===
+<!-- ab -->
+---
+
+0:0  - 0:11   document
+0:0  - 0:11     comment `<!-- ab -->`
+
+===
+edit/punctuation-references/0005/after
+:cst
+===
+@let v = a && b;
+---
+
+0:0  - 0:16   document
+0:0  - 0:16     let_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `let`
+0:5  - 0:15       assignment_expression
+0:5  - 0:6          name: identifier `v`
+0:7  - 0:8          "="
+0:9  - 0:15         value: conditional_expression
+0:9  - 0:10           left: expression
+0:9  - 0:10             identifier `a`
+0:11 - 0:13           conditional_operator `&&`
+0:14 - 0:15           right: expression
+0:14 - 0:15             identifier `b`
+0:15 - 0:16       ";"
+
+===
+edit/single-quoted-bindings/0014/before
+:cst
+===
+<b *ngIf=a;else:b></b>
+---
+
+0:0  - 0:22   document
+0:0  - 0:22     element
+0:0  - 0:18       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:17         attribute
+0:3  - 0:17           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:8              identifier `ngIf`
+0:8  - 0:9              "="
+0:9  - 0:17             structural_expression
+0:9  - 0:10               expression
+0:9  - 0:10                 identifier `a`
+0:10 - 0:11               ";"
+0:11 - 0:17               structural_assignment
+0:11 - 0:15                 name: special_keyword `else`
+0:15 - 0:16                 ":"
+0:16 - 0:17                 value: identifier `b`
+0:17 - 0:18         ">"
+0:18 - 0:22       end_tag
+0:18 - 0:20         "</"
+0:20 - 0:21         tag_name `b`
+0:21 - 0:22         ">"
+
+===
+edit/unquoted-actions/0017/before
+:cst
+===
+<b (@x.done)=a();b()></b>
+---
+
+0:0  - 0:25   document
+0:0  - 0:25     element
+0:0  - 0:21       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:20         attribute
+0:3  - 0:20           animation_binding
+0:3  - 0:5              "(@"
+0:5  - 0:11             binding_name
+0:5  - 0:6                identifier `x`
+0:6  - 0:7                "."
+0:6  - 0:7                  "."
+0:7  - 0:11               identifier `done`
+0:11 - 0:12             ")"
+0:12 - 0:13             "="
+0:13 - 0:16             expression
+0:13 - 0:16               call_expression
+0:13 - 0:14                 function: identifier `a`
+0:14 - 0:15                 "("
+0:15 - 0:16                 ")"
+0:16 - 0:17             ";"
+0:17 - 0:20             expression
+0:17 - 0:20               call_expression
+0:17 - 0:18                 function: identifier `b`
+0:18 - 0:19                 "("
+0:19 - 0:20                 ")"
+0:20 - 0:21         ">"
+0:21 - 0:25       end_tag
+0:21 - 0:23         "</"
+0:23 - 0:24         tag_name `b`
+0:24 - 0:25         ">"
+
+===
+edit/unquoted-structural/0007/before
+:cst
+===
+<b *ngIf=:></b>
+---
+
+0:0  - 0:15   document
+0:0  - 0:15     element
+0:0  - 0:11       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:10         attribute
+0:3  - 0:10           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:8              identifier `ngIf`
+0:8  - 0:9              "="
+0:9  - 0:10             structural_expression
+0:9  - 0:10               ":"
+0:10 - 0:11         ">"
+0:11 - 0:15       end_tag
+0:11 - 0:13         "</"
+0:13 - 0:14         tag_name `b`
+0:14 - 0:15         ">"
+

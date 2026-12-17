@@ -1,0 +1,28 @@
+==================================================================
+Whitespace after the slash of an end tag that closes open elements
+==================================================================
+
+<div><p>hi</ div>
+<ul><li>a</	 ul >
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text))
+    (end_tag
+      (tag_name))))

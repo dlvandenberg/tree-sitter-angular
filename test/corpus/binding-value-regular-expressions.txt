@@ -1,0 +1,492 @@
+==============================================
+Regular expressions after a spread in bindings
+==============================================
+
+<div [a]="[.../'/]"></div>
+<div [a]="{.../'/}"></div>
+<div [a]="`${[.../'/]}`"></div>
+<div (a)="f(.../'/)"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (array
+              (spread
+                (expression
+                  (regular_expression
+                    (regular_expression_pattern)))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (object
+              (spread
+                (expression
+                  (regular_expression
+                    (regular_expression_pattern)))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (template_string
+              (template_substitution
+                (expression
+                  (array
+                    (spread
+                      (expression
+                        (regular_expression
+                          (regular_expression_pattern))))))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)
+              (arguments
+                (spread
+                  (expression
+                    (regular_expression
+                      (regular_expression_pattern))))))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A spread written with references before a regular expression
+==============================================
+
+<div [a]="[&period;../'/]"></div>
+<div [a]="[.&#46;./'/]"></div>
+<div [a]="[...&sol;'/]"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (array
+              (spread
+                (expression
+                  (regular_expression
+                    (regular_expression_pattern)))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (array
+              (spread
+                (expression
+                  (regular_expression
+                    (regular_expression_pattern)))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (array
+              (spread
+                (expression
+                  (regular_expression
+                    (regular_expression_pattern)))))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A regular expression after a negation that follows a keyword
+==============================================
+
+<div [a]="typeof !/'/"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (unary_expression
+            (unary_operator)
+            (unary_expression
+              (unary_operator)
+              (expression
+                (regular_expression
+                  (regular_expression_pattern))))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Divisions before strings in bindings
+==============================================
+
+<div [a]="a / '/' / b"></div>
+<div [a]="typeof a / '/'"></div>
+<div [a]="f() / 1 + '/'"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (binary_expression
+              (expression
+                (identifier))
+              (expression
+                (string)))
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (unary_expression
+              (unary_operator)
+              (expression
+                (identifier)))
+            (expression
+              (string))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (binary_expression
+              (expression
+                (call_expression
+                  (identifier)))
+              (expression
+                (number)))
+            (expression
+              (string))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Comments that hold quotes in bindings
+==============================================
+
+<div [a]="a + b // it's"></div>
+<div [a]="a &sol;&sol; it's"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (identifier)))
+          (comment))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))
+          (comment))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A division after a keyword, then a quote that nothing closes
+:error
+==============================================
+
+<div [a]="typeof /'/"></div>
+
+---
+
+==============================================
+Regular expressions after a bare '&&' in bindings
+==============================================
+
+<p [ok]="ready && /[']/.test(value)"></p>
+<p [ok]="ready&&/[']/.test(value)"></p>
+<p [ok]="ready &amp;& /[`]/.test(value)"></p>
+<p [ok]='ready && /["]/.test(value)'></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            (expression
+              (identifier))
+            (conditional_operator)
+            (expression
+              (call_expression
+                (member_expression
+                  (regular_expression
+                    (regular_expression_pattern))
+                  (identifier))
+                (arguments
+                  (expression
+                    (identifier)))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            (expression
+              (identifier))
+            (conditional_operator)
+            (expression
+              (call_expression
+                (member_expression
+                  (regular_expression
+                    (regular_expression_pattern))
+                  (identifier))
+                (arguments
+                  (expression
+                    (identifier)))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            (expression
+              (identifier))
+            (conditional_operator)
+            (expression
+              (call_expression
+                (member_expression
+                  (regular_expression
+                    (regular_expression_pattern))
+                  (identifier))
+                (arguments
+                  (expression
+                    (identifier)))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            (expression
+              (identifier))
+            (conditional_operator)
+            (expression
+              (call_expression
+                (member_expression
+                  (regular_expression
+                    (regular_expression_pattern))
+                  (identifier))
+                (arguments
+                  (expression
+                    (identifier)))))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A regular expression after a bare '&&' in an action
+==============================================
+
+<button (click)="ready && /[`]/.test(value) && act()"></button>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            (conditional_expression
+              (expression
+                (identifier))
+              (conditional_operator)
+              (expression
+                (call_expression
+                  (member_expression
+                    (regular_expression
+                      (regular_expression_pattern))
+                    (identifier))
+                  (arguments
+                    (expression
+                      (identifier))))))
+            (conditional_operator)
+            (expression
+              (call_expression
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Divisions after a name that follows a bare '&'
+==============================================
+
+<p [ok]="a &&b / 2 + '/'"></p>
+<p [ok]="a&&b/2+'/'"></p>
+<button (click)="a &&b / 2 + '/'"></button>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            (expression
+              (identifier))
+            (conditional_operator)
+            (binary_expression
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (number)))
+              (expression
+                (string)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            (expression
+              (identifier))
+            (conditional_operator)
+            (binary_expression
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (number)))
+              (expression
+                (string)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            (expression
+              (identifier))
+            (conditional_operator)
+            (binary_expression
+              (binary_expression
+                (expression
+                  (identifier))
+                (expression
+                  (number)))
+              (expression
+                (string)))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A division after a name that follows a bare '&', then a quote that nothing closes
+:error
+==============================================
+
+<p [ok]="a &&b /'/"></p>
+
+---

@@ -1,0 +1,483 @@
+=======================================================================================
+A prefixed style element holds raw text whose interpolations read references as written
+=======================================================================================
+
+<svg><svg:style><b>x</b></style></svg>
+<svg><svg:style>{{ '&apos;' }}</style><g/></svg>
+<math><math:style>{{ /a&sol;b/.test(x) }}</style></math>
+<svg><svg:STYLE>{{ '&apos;' }}</Style></svg>
+<x:style>a &amp; <b>{{ c }}</b></style>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (interpolation
+        (expression
+          (string)))
+      (end_tag
+        (tag_name)))
+    (element
+      (self_closing_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (interpolation
+        (expression
+          (call_expression
+            (member_expression
+              (regular_expression
+                (regular_expression_pattern))
+              (identifier))
+            (arguments
+              (expression
+                (identifier))))))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (interpolation
+        (expression
+          (string)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (interpolation
+      (expression
+        (identifier)))
+    (text)
+    (end_tag
+      (tag_name))))
+
+========================================
+A prefixed script element holds raw text
+========================================
+
+<svg:script>if (a < b) {}</script>
+<svg><svg:style>a</style><svg:script>b</script></svg>
+
+---
+
+(document
+  (script_element
+    (start_tag
+      (tag_name))
+    (raw_text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (script_element
+      (start_tag
+        (tag_name))
+      (raw_text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+==========================================================================
+A prefixed textarea or title holds escapable raw text, except an svg title
+==========================================================================
+
+<x:textarea>a &amp; <b>{{ b }}</b></textarea>
+<x:title><b>x</b> &amp; {{ y }}</title>
+<svg:title><b>x</b></title>
+<math:title><b>x</b></title>
+<svg><title><b>x</b></title></svg>
+<svg><svg:title><b>x</b></title></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (entity)
+    (text)
+    (interpolation
+      (expression
+        (identifier)))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (entity)
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+======================================================================================
+A name that doesn't start with ASCII letters and digits before its colon has no prefix
+======================================================================================
+
+<app-demo:script><span>inside</span></app-demo:script><div>after</div>
+<ns.name:title><b>inside</b></ns.name:title>
+<ns_x:textarea><b>inside</b></ns_x:textarea>
+<svg-x:style><b>inside</b> {{ a }}</svg-x:style>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name))))
+
+======================================================================
+A style element in an element whose name has no prefix is a stylesheet
+======================================================================
+
+<app-demo:box><style>.a { color: red }</style></app-demo:box>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (style_element
+      (start_tag
+        (tag_name))
+      (raw_text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+=======================================================================================
+An element whose name has no prefix takes its parent's namespace, even as foreignObject
+=======================================================================================
+
+<svg><app-demo:foreignObject><style>.a {} {{ a }}</style></app-demo:foreignObject></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (interpolation
+          (expression
+            (identifier)))
+        (end_tag
+          (tag_name)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+=========================================================================
+An end tag's local name doesn't close an element whose name has no prefix
+=========================================================================
+
+<svg><app-demo:g></g></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (erroneous_end_tag
+        (erroneous_end_tag_name)))
+    (erroneous_end_tag
+      (erroneous_end_tag_name))))
+
+===============================================================================
+An interpolation in an attribute of a prefixed style element decodes references
+===============================================================================
+
+<svg:style title="{{ a && 'x&apos;' }}">{{ b && 'y&apos;' }}</style>
+<x:style class="{{ a &rcub;&rcub;"></style>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (conditional_expression
+              (expression
+                (identifier))
+              (conditional_operator)
+              (expression
+                (string)))))))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (string))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+========================================================================================
+A title whose prefix names an Object.prototype member holds markup, as an svg title does
+========================================================================================
+
+<constructor:title><b>inner</b></constructor:title><div>after</div>
+<toString:title><b>x</b></toString:title><i>y</i>
+<valueOf:title>{{ a }} &amp; <b>x</b></valueOf:title>
+<svg><hasOwnProperty:title><b>x</b></hasOwnProperty:title></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (entity)
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+===================================================================================
+A title with any other prefix holds escapable raw text, even default or Constructor
+===================================================================================
+
+<Constructor:title><b>x</b></title>
+<default:title><b>x</b> &amp; {{ a }}</title>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (entity)
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name))))

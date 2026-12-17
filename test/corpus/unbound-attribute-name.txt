@@ -1,0 +1,135 @@
+====================================================
+A name with an unmatched parenthesis is an attribute
+====================================================
+
+<div (a="b" (c></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)))
+    (end_tag
+      (tag_name))))
+
+===============================================================
+A name that goes on after its closing delimiter is an attribute
+===============================================================
+
+<div (a)b="c" [a]b="d" [class.a]b="e"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+====================================================
+A delimiter pair with no name inside is an attribute
+====================================================
+
+<div ()="c" []="d" [()]="e" [(a]="f"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+=================================================
+A newline ends a name with an open square bracket
+=================================================
+
+<div [a b
+c="d"></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+===========================================================
+A name that starts with a closing delimiter is an attribute
+===========================================================
+
+<b )a="v" ]b="w" )c)="x" [d]="y" ]e></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (attribute_name)))
+    (end_tag
+      (tag_name))))

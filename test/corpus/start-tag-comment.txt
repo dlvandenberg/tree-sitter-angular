@@ -1,0 +1,290 @@
+================================================================================
+Line comment between attributes
+================================================================================
+
+<div // a note
+  class="a"></div>
+
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (comment)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Block comment before a binding
+================================================================================
+
+<input /* the value */ [value]="v" (input)="f()" />
+
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (self_closing_tag
+      (tag_name)
+      (comment)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier))))))))
+
+================================================================================
+Block comment over several lines
+================================================================================
+
+<button /**
+  * multi
+  */ type="button">ok</button>
+
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (comment)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (text)
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Double slash inside an attribute value
+================================================================================
+
+<a href="//example.com">link</a>
+
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (text)
+    (end_tag
+      (tag_name))))
+
+===================================
+Block comment before an equals sign
+===================================
+
+<b x /*a*/ = "y"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name))
+      (comment)
+      (attribute
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+=====================================
+Line comment before an unquoted value
+=====================================
+
+<b x // note
+  =y></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name))
+      (comment)
+      (attribute
+        (attribute_value)))
+    (end_tag
+      (tag_name))))
+
+=======================
+Attributes with no name
+=======================
+
+<b ="y" x ="z" = w></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value)))
+      (attribute
+        (attribute_value)))
+    (end_tag
+      (tag_name))))
+
+==============================
+Comments after unquoted values
+==============================
+
+<b x=y/*z*/ a=b//c
+></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (attribute_value))
+      (comment)
+      (attribute
+        (attribute_name)
+        (attribute_value))
+      (comment))
+    (end_tag
+      (tag_name))))
+
+====================================================
+Comment and self-closing slash after attribute names
+====================================================
+
+<my-comp foo/*z*/ bar/><p>x</p>
+
+---
+
+(document
+  (element
+    (self_closing_tag
+      (tag_name)
+      (attribute
+        (attribute_name))
+      (comment)
+      (attribute
+        (attribute_name))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+=======================================
+Attributes with an empty unquoted value
+=======================================
+
+<b x= ==y></b>
+<div =></div>
+<my-c x= =/>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name))
+      (attribute)
+      (attribute
+        (attribute_value)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute))
+    (end_tag
+      (tag_name)))
+  (element
+    (self_closing_tag
+      (tag_name)
+      (attribute
+        (attribute_name))
+      (attribute))))
+
+=========================
+U+00A0 between attributes
+=========================
+
+<div x=one y=two z =w></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (attribute_value))
+      (attribute
+        (attribute_name)
+        (attribute_value))
+      (attribute
+        (attribute_name)
+        (attribute_value)))
+    (end_tag
+      (tag_name))))
+
+==============================================
+U+00A0 after an equals sign and before a block
+==============================================
+
+<b x= y></b>
+{{a}} @if (b) {}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (attribute_value)))
+    (end_tag
+      (tag_name)))
+  (interpolation
+    (expression
+      (identifier)))
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block)))

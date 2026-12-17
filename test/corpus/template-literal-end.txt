@@ -1,0 +1,151 @@
+==========================================================================================
+A closing backtick written as a reference before a string where the parser decodes nothing
+==========================================================================================
+
+{{ `a&grave; && 'x&apos;' }}
+{{ `&grave; && 'x&apos;' }}
+{{ `a&#96; && 'x&apos;' }}
+{{ `\n&grave; && 'x&apos;' }}
+{{ `a${1}&grave; && 'x&apos;' }}
+
+---
+
+(document
+  (interpolation
+    (conditional_expression
+      (expression
+        (template_string
+          (template_chars)))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (template_string))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (template_string
+          (template_chars)))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (template_string
+          (escape_sequence)))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (template_string
+          (template_chars)
+          (template_substitution
+            (expression
+              (number)))))
+      (conditional_operator)
+      (expression
+        (string)))))
+
+=====================================================================================
+A closing backtick written as a reference after characters, escapes and substitutions
+=====================================================================================
+
+{{ `a&grave; + `b&amp;` && 'x&apos;' }}
+<p title="{{ `a&grave; && 'x&apos;' }}"></p>
+{{ `\n$&grave; && 'x&apos;' }}
+{{ `a$&grave; && 'x&apos;' }}
+{{ a && `b;&grave; && 'x&apos;' }}
+{{ f`a&grave; && 'x&apos;' }}
+{{ `a${`b&grave;}&grave; && 'x&apos;' }}
+
+---
+
+(document
+  (interpolation
+    (conditional_expression
+      (binary_expression
+        (expression
+          (template_string
+            (template_chars)))
+        (expression
+          (template_string
+            (template_chars))))
+      (conditional_operator)
+      (expression
+        (string))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (conditional_expression
+              (expression
+                (template_string
+                  (template_chars)))
+              (conditional_operator)
+              (expression
+                (string)))))))
+    (end_tag
+      (tag_name)))
+  (interpolation
+    (conditional_expression
+      (expression
+        (template_string
+          (escape_sequence)
+          (template_chars)))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (template_string
+          (template_chars)
+          (template_chars)))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars))))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (tagged_template
+          (identifier)
+          (template_string
+            (template_chars))))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (template_string
+          (template_chars)
+          (template_substitution
+            (expression
+              (template_string
+                (template_chars))))))
+      (conditional_operator)
+      (expression
+        (string)))))

@@ -34,7 +34,8 @@ With pipes
       (tag_name))
     (interpolation
       (expression
-        (identifier)
+        (expression
+          (identifier))
         (pipe_sequence
           (pipe_operator)
           (pipe_call
@@ -56,14 +57,17 @@ Pipe with arguments
       (tag_name))
     (interpolation
       (expression
-        (identifier)
+        (expression
+          (identifier))
         (pipe_sequence
           (pipe_operator)
           (pipe_call
             (identifier)
             (pipe_arguments
-              (identifier)
-              (identifier))))))
+              (expression
+                (identifier))
+              (expression
+                (identifier)))))))
     (end_tag
       (tag_name))))
 
@@ -84,7 +88,8 @@ Conditional expression
         (expression
           (identifier))
         (ternary_operator)
-        (string)
+        (expression
+          (string))
         (ternary_operator)
         (expression
           (string))))
@@ -108,13 +113,15 @@ Conditional with pipes
         (expression
           (identifier))
         (ternary_operator)
-        (group
-          (expression
-            (string)
-            (pipe_sequence
-              (pipe_operator)
-              (pipe_call
-                (identifier)))))
+        (expression
+          (group
+            (expression
+              (expression
+                (string))
+              (pipe_sequence
+                (pipe_operator)
+                (pipe_call
+                  (identifier))))))
         (ternary_operator)
         (expression
           (member_expression
@@ -138,20 +145,22 @@ Grouping
     (start_tag
       (tag_name))
     (interpolation
-      (concatenation_expression
-        (group
-          (expression
-            (member_expression
-              (group
-                (expression
-                  (identifier)
-                  (pipe_sequence
-                    (pipe_operator)
-                    (pipe_call
-                      (identifier)))))
-              (identifier))))
+      (binary_expression
         (expression
-         (string))))
+          (group
+            (expression
+              (member_expression
+                (group
+                  (expression
+                    (expression
+                      (identifier))
+                    (pipe_sequence
+                      (pipe_operator)
+                      (pipe_call
+                        (identifier)))))
+                (identifier)))))
+        (expression
+          (string))))
     (end_tag
       (tag_name))))
 
@@ -174,7 +183,8 @@ Combined
     (text)
     (interpolation
       (expression
-        (identifier)
+        (expression
+          (identifier))
         (pipe_sequence
           (pipe_operator)
           (pipe_call
@@ -196,11 +206,14 @@ String concatenation
     (start_tag
       (tag_name))
     (interpolation
-      (concatenation_expression
-        (string)
+      (binary_expression
+        (binary_expression
+          (expression
+            (string))
+          (expression
+            (identifier)))
         (expression
-          (identifier))
-        (string)))
+          (string))))
     (end_tag
       (tag_name))))
 
@@ -214,17 +227,19 @@ String concat with pipes
 
 (document
   (interpolation
-    (concatenation_expression
-      (string)
-      (expression
-        (member_expression
-          (identifier)
+    (expression
+      (binary_expression
+        (expression
+          (string))
+        (expression
           (call_expression
-            (identifier)))
-        (pipe_sequence
-          (pipe_operator)
-          (pipe_call
-            (identifier)))))))
+            (member_expression
+              (identifier)
+              (identifier)))))
+      (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          (identifier))))))
 
 ========================
 Exponentiation
@@ -235,12 +250,12 @@ Exponentiation
 ---
 
 (document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
+  (interpolation
+    (binary_expression
+      (expression
+        (number))
+      (expression
+        (number)))))
 
 ========================
 String concat with ternary
@@ -252,11 +267,12 @@ String concat with ternary
 
 (document
   (interpolation
-    (concatenation_expression
-      (member_expression
-        object: (identifier)
-        property: (identifier))
-      (expression
+    (binary_expression
+      left: (expression
+        (member_expression
+          object: (identifier)
+          property: (identifier)))
+      right: (expression
         (group
           (ternary_expression
             condition: (binary_expression
@@ -269,10 +285,185 @@ String concat with ternary
               right: (expression
                 (number)))
             (ternary_operator)
-            consequence: (string)
-            consequence: (member_expression
-              object: (identifier)
-              property: (identifier))
+            consequence: (binary_expression
+              left: (expression
+                (string))
+              right: (expression
+                (member_expression
+                  object: (identifier)
+                  property: (identifier))))
             (ternary_operator)
             alternative: (expression
               (string))))))))
+
+========================
+Unary plus and minus
+========================
+
+{{ -num }} {{ +str }}
+
+---
+
+(document
+  (interpolation
+    (unary_expression
+      operator: (unary_operator)
+      value: (expression
+        (identifier))))
+  (interpolation
+    (unary_expression
+      operator: (unary_operator)
+      value: (expression
+        (identifier)))))
+
+========================
+Unary operand of a binary expression
+========================
+
+{{ count * -1 }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (unary_expression
+        operator: (unary_operator)
+        value: (expression
+          (number))))))
+
+========================
+Unary minus as a pipe argument
+========================
+
+{{ value | slice:-3 }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (expression
+        (identifier))
+      pipes: (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          name: (identifier)
+          arguments: (pipe_arguments
+            (unary_expression
+              operator: (unary_operator)
+              value: (expression
+                (number)))))))))
+
+========================
+Typeof
+========================
+
+{{ typeof value === 'string' }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (unary_expression
+        operator: (unary_operator)
+        value: (expression
+          (identifier)))
+      right: (expression
+        (string)))))
+
+========================
+Instanceof
+========================
+
+{{ x instanceof Date }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (expression
+        (identifier)))))
+
+========================
+Optional chaining with a key
+========================
+
+{{ items?.[0] }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (bracket_expression
+        object: (identifier)
+        property: (expression
+          (number))))))
+
+========================
+Optional chaining with a call
+========================
+
+{{ fn?.() }} {{ user.getName?.(1) }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (call_expression
+        function: (identifier))))
+  (interpolation
+    (expression
+      (call_expression
+        function: (member_expression
+          object: (identifier)
+          property: (identifier))
+        arguments: (arguments
+          (expression
+            (number)))))))
+
+========================
+Trailing expression comment
+========================
+
+<p>{{ value // trailing comment }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (comment))
+    (end_tag
+      (tag_name))))
+
+========================
+Trailing expression comment after a pipe
+========================
+
+{{ total | currency // shown in } braces }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (expression
+        (identifier))
+      pipes: (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          name: (identifier))))
+    (comment)))

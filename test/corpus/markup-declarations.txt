@@ -1,0 +1,104 @@
+========================================
+CDATA holds raw text up to the first ]]>
+========================================
+
+<svg><![CDATA[a < b && c > d]]></svg>
+<math><![CDATA[1 < 2]]></math>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (cdata)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (cdata)
+    (end_tag
+      (tag_name))))
+
+========================================================
+CDATA content is not markup, a block or an interpolation
+========================================================
+
+<div><![CDATA[{{a}} @if (a) {x} <b>]]]>c</div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (cdata)
+    (text)
+    (end_tag
+      (tag_name))))
+
+================================================
+Any declaration that starts with <! is a doctype
+================================================
+
+<p>x <!y> z</p><p>next</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (doctype)
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+======================
+A doctype may be empty
+======================
+
+<!DOCTYPE html>
+<!>
+
+---
+
+(document
+  (doctype)
+  (doctype))
+
+==============================
+A doctype may start with space
+==============================
+
+<! -x>
+
+---
+
+(document
+  (doctype))
+
+===========================================================
+A doctype can't start with [ or -, so Angular rejects these
+===========================================================
+
+<![cdata[x]]>
+<!-x>
+
+---
+
+(document
+  (doctype
+    (ERROR
+      (identifier)))
+  (doctype
+    (ERROR
+      (identifier))))

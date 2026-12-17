@@ -2,238 +2,259 @@
 Binary assignment - +=
 ========================
 
-{{ 10 += 3 }}
+<div (click)="a += 3"></div>
 
 ---
 
 (document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (identifier)
+            right: (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
 
 ========================
 Binary assignment - -=
 ========================
 
-{{ 10 -= 3 }}
+<div (click)="a -= 3"></div>
 
 ---
 
 (document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (identifier)
+            right: (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
 
 ========================
 Binary assignment - *=
 ========================
 
-{{ 10 *= 3 }}
+<div (click)="a *= 3"></div>
 
 ---
 
 (document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (identifier)
+            right: (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
 
 ========================
 Binary assignment - /=
 ========================
 
-{{ 10 += 3 }}
+<div (click)="a += 3"></div>
 
 ---
 
 (document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (identifier)
+            right: (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
 
 ========================
 Binary assignment - %=
 ========================
 
-{{ 10 %= 3 }}
+<div (click)="a %= 3"></div>
 
 ---
 
 (document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (identifier)
+            right: (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
 
 ========================
 Binary assignment - &=
+:error
 ========================
 
-{{ 10 &= 3 }}
+<div (click)="a &= 3"></div>
 
 ---
-
-(document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
 
 ========================
 Binary assignment - ^=
+:error
 ========================
 
-{{ 10 ^= 3 }}
+<div (click)="a ^= 3"></div>
 
 ---
-
-(document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
 
 ========================
 Binary assignment - |=
+:error
 ========================
 
-{{ 10 |= 3 }}
+<div (click)="a |= 3"></div>
 
 ---
-
-(document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
 
 ========================
 Binary assignment - **=
 ========================
 
-{{ 10 **= 3 }}
+<div (click)="a **= 3"></div>
 
 ---
 
 (document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (identifier)
+            right: (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
 
 ========================
 Binary assignment - <<=
+:error
 ========================
 
-{{ 10 <<= 3 }}
+<div (click)="a <<= 3"></div>
 
 ---
-
-(document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
 
 ========================
 Binary assignment - >>=
+:error
 ========================
 
-{{ 10 >>= 3 }}
+<div (click)="a >>= 3"></div>
 
 ---
-
-(document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
 
 ========================
 Binary assignment - ||=
 ========================
 
-{{ 10 ||= 3 }}
+<div (click)="a ||= 3"></div>
 
 ---
 
 (document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (identifier)
+            right: (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
 
 ========================
 Binary assignment - &&=
 ========================
 
-{{ 10 &&= 3 }}
+<div (click)="a &&= 3"></div>
 
 ---
 
 (document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (identifier)
+            right: (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
 
 ========================
 Binary assignment - ??=
 ========================
 
-{{ 10 ??= 3 }}
+<div (click)="a ??= 3"></div>
 
 ---
 
 (document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (identifier)
+            right: (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
 
 ========================
 Binary assignment - >>>=
+:error
 ========================
 
-{{ 10 >>>= 3 }}
+<div (click)="a >>>= 3"></div>
 
 ---
-
-(document
- (interpolation
-  (binary_expression
-    (expression
-     (number))
-    (expression
-     (number)))))

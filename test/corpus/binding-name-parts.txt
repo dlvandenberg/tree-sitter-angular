@@ -1,0 +1,240 @@
+===================================
+Colons stay in bound property names
+===================================
+
+<svg [attr.xlink:href]="icon" [attr.xml:lang]="lang" [foo:bar]="x" [attr.a.b:c]="y" [attr.xlink:]="z" [(a:b)]="w"></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (two_way_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+==============================================================
+A style binding takes its unit from the third part of the name
+==============================================================
+
+<a [style.font-size.rem]="a" [style.width.%]="b" [style.a:b.px]="c" [style.width.px.em]="d" [(style.width.px)]="e"></a>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (two_way_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+=========================================
+Names outside style bindings have no unit
+=========================================
+
+<a [foo.px]="a" [attr.width.px]="b" [@fade.px]="c" [style]="d" [style.]="e" [style:x]="f" [styles.px]="g"></a>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (animation_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          trigger: (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+=============================================
+A style property name may hold a percent sign
+=============================================
+
+<b [style.%]="v" [style.a%b.px]="w"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            unit: (style_unit))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+============================================
+A class name with a colon is a property name
+============================================
+
+<b [class:x]="v" [class:x.y]="w"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)
+            (identifier)
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))

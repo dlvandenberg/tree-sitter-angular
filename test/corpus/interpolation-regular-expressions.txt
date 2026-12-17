@@ -1,0 +1,217 @@
+===============================================
+Quotes in regular expressions in interpolations
+===============================================
+
+{{ /'&'/ && 'x&apos;' }}
+{{ /`&`/ && `x&grave;` }}
+{{ /[/"&"]/g && "x&quot;" }}
+{{ typeof !/'&'/.test(a) && 'x&apos;' }}
+{{ [.../'&'/.source, `${ /'&'/ }`] && 'x&apos;' }}
+<p title="{{ f(/'&'/, 'x&apos;') }}"></p>
+
+---
+
+(document
+  (interpolation
+    (conditional_expression
+      (expression
+        (regular_expression
+          (regular_expression_pattern)))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (regular_expression
+          (regular_expression_pattern)))
+      (conditional_operator)
+      (expression
+        (template_string
+          (template_chars)))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (regular_expression
+          (regular_expression_pattern)
+          (regular_expression_flags)))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (unary_expression
+        (unary_operator)
+        (unary_expression
+          (unary_operator)
+          (expression
+            (call_expression
+              (member_expression
+                (regular_expression
+                  (regular_expression_pattern))
+                (identifier))
+              (arguments
+                (expression
+                  (identifier)))))))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (array
+          (spread
+            (expression
+              (member_expression
+                (regular_expression
+                  (regular_expression_pattern))
+                (identifier))))
+          (expression
+            (template_string
+              (template_substitution
+                (expression
+                  (regular_expression
+                    (regular_expression_pattern))))))))
+      (conditional_operator)
+      (expression
+        (string))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (call_expression
+                (identifier)
+                (arguments
+                  (expression
+                    (regular_expression
+                      (regular_expression_pattern)))
+                  (expression
+                    (string)))))))))
+    (end_tag
+      (tag_name))))
+
+=========================================
+Division before a string with a reference
+=========================================
+
+{{ a / 2 / 'x&amp;' }}
+{{ a! / 2 && 'x&apos;' }}
+{{ (a) / f[0] / b / 'x&amp;' }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (number)))
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (binary_expression
+        (expression
+          (non_null_expression
+            (identifier)))
+        (expression
+          (number)))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (binary_expression
+      (binary_expression
+        (binary_expression
+          (expression
+            (group
+              (expression
+                (identifier))))
+          (expression
+            (bracket_expression
+              (identifier)
+              (expression
+                (number)))))
+        (expression
+          (identifier)))
+      (expression
+        (string)))))
+
+========================================================
+Operators and names written as references before a slash
+========================================================
+
+{{ a &amp;&amp; /'&'/ && 'x&apos;' }}
+{{ &#120;! /'&'/ 2 && 'x&apos;' }}
+{{ f&lpar;/'&'/) && 'x&apos;' }}
+{{ a&excl; /'&'/ 2 }} {{ [1&comma;/"&"/] && "y&quot;" }}
+
+---
+
+(document
+  (interpolation
+    (conditional_expression
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (regular_expression
+            (regular_expression_pattern))))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (binary_expression
+        (binary_expression
+          (expression
+            (non_null_expression
+              (identifier)))
+          (expression
+            (string)))
+        (expression
+          (number)))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (call_expression
+          (identifier)
+          (arguments
+            (expression
+              (regular_expression
+                (regular_expression_pattern))))))
+      (conditional_operator)
+      (expression
+        (string))))
+  (interpolation
+    (binary_expression
+      (binary_expression
+        (expression
+          (non_null_expression
+            (identifier)))
+        (expression
+          (string)))
+      (expression
+        (number))))
+  (interpolation
+    (conditional_expression
+      (expression
+        (array
+          (expression
+            (number))
+          (expression
+            (regular_expression
+              (regular_expression_pattern)))))
+      (conditional_operator)
+      (expression
+        (string)))))

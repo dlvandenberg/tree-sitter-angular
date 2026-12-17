@@ -1,0 +1,3556 @@
+===
+ng/compliance/r3_view_compiler/safe_access/safe_keyed_read/0000
+:cst
+===
+
+    <span [title]="'Your last name is ' + (unknownNames?.[0] || 'unknown')">
+      Hello, {{ knownNames?.[0]?.[1] }}!
+      You are a Balrog: {{ species?.[0]?.[1]?.[2]?.[3]?.[4]?.[5] || 'unknown' }}
+      You are an Elf: {{ speciesMap?.[keys?.[0] ?? 'key'] }}
+      You are an Orc: {{ speciesMap?.['key'] }}
+    </span>
+
+---
+
+1:4  - 7:0    document
+1:4  - 6:11     element
+1:4  - 1:76       start_tag
+1:4  - 1:5          "<"
+1:5  - 1:9          tag_name `span`
+1:10 - 1:75         attribute
+1:10 - 1:75           property_binding
+1:10 - 1:11             "["
+1:11 - 1:16             binding_name
+1:11 - 1:16               identifier `title`
+1:16 - 1:17             "]"
+1:17 - 1:18             "="
+1:18 - 1:19             "\""
+1:19 - 1:74             binary_expression
+1:19 - 1:39               left: expression
+1:19 - 1:39                 string
+1:19 - 1:20                   "'"
+1:38 - 1:39                   "'"
+1:40 - 1:41               "+"
+1:42 - 1:74               right: expression
+1:42 - 1:74                 group
+1:42 - 1:43                   "("
+1:43 - 1:73                   conditional_expression
+1:43 - 1:60                     left: expression
+1:43 - 1:60                       bracket_expression
+1:43 - 1:55                         object: identifier `unknownNames`
+1:55 - 1:57                         "?."
+1:57 - 1:58                         "["
+1:58 - 1:59                         property: expression
+1:58 - 1:59                           number `0`
+1:59 - 1:60                         "]"
+1:61 - 1:63                     conditional_operator `||`
+1:64 - 1:73                     right: expression
+1:64 - 1:73                       string
+1:64 - 1:65                         "'"
+1:72 - 1:73                         "'"
+1:73 - 1:74                   ")"
+1:74 - 1:75             "\""
+1:75 - 1:76         ">"
+2:6  - 2:12       text `Hello,`
+2:13 - 2:39       interpolation
+2:13 - 2:15         "{{"
+2:16 - 2:36         expression
+2:16 - 2:36           bracket_expression
+2:16 - 2:31             object: bracket_expression
+2:16 - 2:26               object: identifier `knownNames`
+2:26 - 2:28               "?."
+2:28 - 2:29               "["
+2:29 - 2:30               property: expression
+2:29 - 2:30                 number `0`
+2:30 - 2:31               "]"
+2:31 - 2:33             "?."
+2:33 - 2:34             "["
+2:34 - 2:35             property: expression
+2:34 - 2:35               number `1`
+2:35 - 2:36             "]"
+2:37 - 2:39         "}}"
+2:39 - 3:23       text
+2:39 - 2:41         `!\n`
+3:39 - 3:23         `      You are a Balrog:`
+3:24 - 3:80       interpolation
+3:24 - 3:26         "{{"
+3:27 - 3:77         conditional_expression
+3:27 - 3:64           left: expression
+3:27 - 3:64             bracket_expression
+3:27 - 3:59               object: bracket_expression
+3:27 - 3:54                 object: bracket_expression
+3:27 - 3:49                   object: bracket_expression
+3:27 - 3:44                     object: bracket_expression
+3:27 - 3:39                       object: bracket_expression
+3:27 - 3:34                         object: identifier `species`
+3:34 - 3:36                         "?."
+3:36 - 3:37                         "["
+3:37 - 3:38                         property: expression
+3:37 - 3:38                           number `0`
+3:38 - 3:39                         "]"
+3:39 - 3:41                       "?."
+3:41 - 3:42                       "["
+3:42 - 3:43                       property: expression
+3:42 - 3:43                         number `1`
+3:43 - 3:44                       "]"
+3:44 - 3:46                     "?."
+3:46 - 3:47                     "["
+3:47 - 3:48                     property: expression
+3:47 - 3:48                       number `2`
+3:48 - 3:49                     "]"
+3:49 - 3:51                   "?."
+3:51 - 3:52                   "["
+3:52 - 3:53                   property: expression
+3:52 - 3:53                     number `3`
+3:53 - 3:54                   "]"
+3:54 - 3:56                 "?."
+3:56 - 3:57                 "["
+3:57 - 3:58                 property: expression
+3:57 - 3:58                   number `4`
+3:58 - 3:59                 "]"
+3:59 - 3:61               "?."
+3:61 - 3:62               "["
+3:62 - 3:63               property: expression
+3:62 - 3:63                 number `5`
+3:63 - 3:64               "]"
+3:65 - 3:67           conditional_operator `||`
+3:68 - 3:77           right: expression
+3:68 - 3:77             string
+3:68 - 3:69               "'"
+3:76 - 3:77               "'"
+3:78 - 3:80         "}}"
+4:6  - 4:21       text `You are an Elf:`
+4:22 - 4:60       interpolation
+4:22 - 4:24         "{{"
+4:25 - 4:57         expression
+4:25 - 4:57           bracket_expression
+4:25 - 4:35             object: identifier `speciesMap`
+4:35 - 4:37             "?."
+4:37 - 4:38             "["
+4:38 - 4:56             property: nullish_coalescing_expression
+4:38 - 4:47               condition: expression
+4:38 - 4:47                 bracket_expression
+4:38 - 4:42                   object: identifier `keys`
+4:42 - 4:44                   "?."
+4:44 - 4:45                   "["
+4:45 - 4:46                   property: expression
+4:45 - 4:46                     number `0`
+4:46 - 4:47                   "]"
+4:48 - 4:50               coalescing_operator `??`
+4:51 - 4:56               default: expression
+4:51 - 4:56                 string
+4:51 - 4:52                   "'"
+4:55 - 4:56                   "'"
+4:56 - 4:57             "]"
+4:58 - 4:60         "}}"
+5:6  - 5:21       text `You are an Orc:`
+5:22 - 5:47       interpolation
+5:22 - 5:24         "{{"
+5:25 - 5:44         expression
+5:25 - 5:44           bracket_expression
+5:25 - 5:35             object: identifier `speciesMap`
+5:35 - 5:37             "?."
+5:37 - 5:38             "["
+5:38 - 5:43             property: expression
+5:38 - 5:43               string
+5:38 - 5:39                 "'"
+5:42 - 5:43                 "'"
+5:43 - 5:44             "]"
+5:45 - 5:47         "}}"
+6:4  - 6:11       end_tag
+6:4  - 6:6          "</"
+6:6  - 6:10         tag_name `span`
+6:10 - 6:11         ">"
+
+===
+ng/compliance/r3_view_compiler_arrow_functions/arrow_function_loop_variables/0000
+:cst
+===
+
+    @for (item of items; track $index; let outerEven = $even) {
+      @for (subitem of item.subItems; track $index) {
+        {{(() => outerEven || $even || $index)()}}
+      }
+    }
+  
+---
+
+1:4  - 6:2    document
+1:4  - 5:5      for_statement
+1:4  - 1:5        "@"
+1:5  - 1:8        control_keyword `for`
+1:9  - 1:10       "("
+1:10 - 1:60       declaration: for_declaration
+1:10 - 1:14         name: identifier `item`
+1:15 - 1:17         special_keyword `of`
+1:18 - 1:23         value: expression
+1:18 - 1:23           identifier `items`
+1:23 - 1:24         ";"
+1:25 - 1:30         special_keyword `track`
+1:31 - 1:37         track: expression
+1:31 - 1:37           identifier `$index`
+1:37 - 1:60         reference: for_reference
+1:37 - 1:38           ";"
+1:39 - 1:42           special_keyword `let`
+1:43 - 1:60           alias: assignment_expression
+1:43 - 1:52             name: identifier `outerEven`
+1:53 - 1:54             "="
+1:55 - 1:60             value: expression
+1:55 - 1:60               identifier `$even`
+1:60 - 1:61       ")"
+1:62 - 5:5        body: statement_block
+1:62 - 1:63         "{"
+2:6  - 4:7          for_statement
+2:6  - 2:7            "@"
+2:7  - 2:10           control_keyword `for`
+2:11 - 2:12           "("
+2:12 - 2:50           declaration: for_declaration
+2:12 - 2:19             name: identifier `subitem`
+2:20 - 2:22             special_keyword `of`
+2:23 - 2:36             value: expression
+2:23 - 2:36               member_expression
+2:23 - 2:27                 object: identifier `item`
+2:27 - 2:28                 "."
+2:28 - 2:36                 property: identifier `subItems`
+2:36 - 2:37             ";"
+2:38 - 2:43             special_keyword `track`
+2:44 - 2:50             track: expression
+2:44 - 2:50               identifier `$index`
+2:50 - 2:51           ")"
+2:52 - 4:7            body: statement_block
+2:52 - 2:53             "{"
+3:8  - 3:50             interpolation
+3:8  - 3:10               "{{"
+3:10 - 3:48               expression
+3:10 - 3:48                 call_expression
+3:10 - 3:46                   function: group
+3:10 - 3:11                     "("
+3:11 - 3:45                     arrow_function
+3:11 - 3:13                       parameters: arrow_function_parameters
+3:11 - 3:12                         "("
+3:12 - 3:13                         ")"
+3:14 - 3:16                       "=>"
+3:17 - 3:45                       body: conditional_expression
+3:17 - 3:35                         left: conditional_expression
+3:17 - 3:26                           left: expression
+3:17 - 3:26                             identifier `outerEven`
+3:27 - 3:29                           conditional_operator `||`
+3:30 - 3:35                           right: expression
+3:30 - 3:35                             identifier `$even`
+3:36 - 3:38                         conditional_operator `||`
+3:39 - 3:45                         right: expression
+3:39 - 3:45                           identifier `$index`
+3:45 - 3:46                     ")"
+3:46 - 3:47                   "("
+3:47 - 3:48                   ")"
+3:48 - 3:50               "}}"
+4:6  - 4:7              "}"
+5:4  - 5:5          "}"
+
+===
+ng/compliance/r3_view_compiler_boundaries/nested/0000
+:cst
+===
+
+    @boundary {
+      Outer Main
+      @boundary {
+        Inner Main
+      } @error {
+        Inner Fallback
+      }
+    } @error {
+      Outer Fallback
+    }
+  
+---
+
+1:4  - 11:2   document
+1:4  - 8:5      boundary_statement
+1:4  - 1:5        "@"
+1:5  - 1:13       control_keyword `boundary`
+1:14 - 8:5        body: statement_block
+1:14 - 1:15         "{"
+2:6  - 2:16         text `Outer Main`
+3:6  - 5:7          boundary_statement
+3:6  - 3:7            "@"
+3:7  - 3:15           control_keyword `boundary`
+3:16 - 5:7            body: statement_block
+3:16 - 3:17             "{"
+4:8  - 4:18             text `Inner Main`
+5:6  - 5:7              "}"
+5:8  - 7:7          error: error_statement
+5:8  - 5:9            "@"
+5:9  - 5:14           control_keyword `error`
+5:15 - 7:7            body: statement_block
+5:15 - 5:16             "{"
+6:8  - 6:22             text `Inner Fallback`
+7:6  - 7:7              "}"
+8:4  - 8:5          "}"
+8:6  - 10:5     error: error_statement
+8:6  - 8:7        "@"
+8:7  - 8:12       control_keyword `error`
+8:13 - 10:5       body: statement_block
+8:13 - 8:14         "{"
+9:6  - 9:20         text `Outer Fallback`
+10:4 - 10:5         "}"
+
+===
+ng/compliance/r3_view_compiler_boundaries/when_condition/0000
+:cst
+===
+
+    @boundary {
+      Main Content
+    } @error (let err; when err.message === '404') {
+      Not Found
+    }
+  
+---
+
+1:4  - 6:2    document
+1:4  - 3:5      boundary_statement
+1:4  - 1:5        "@"
+1:5  - 1:13       control_keyword `boundary`
+1:14 - 3:5        body: statement_block
+1:14 - 1:15         "{"
+2:6  - 2:18         text `Main Content`
+3:4  - 3:5          "}"
+3:6  - 5:5      error: error_statement
+3:6  - 3:7        "@"
+3:7  - 3:12       control_keyword `error`
+3:13 - 3:50       error_parameters
+3:13 - 3:14         "("
+3:14 - 3:17         special_keyword `let`
+3:18 - 3:21         alias: identifier `err`
+3:21 - 3:22         ";"
+3:23 - 3:27         special_keyword `when`
+3:28 - 3:49         condition: binary_expression
+3:28 - 3:39           left: expression
+3:28 - 3:39             member_expression
+3:28 - 3:31               object: identifier `err`
+3:31 - 3:32               "."
+3:32 - 3:39               property: identifier `message`
+3:40 - 3:43           "==="
+3:44 - 3:49           right: expression
+3:44 - 3:49             string
+3:44 - 3:45               "'"
+3:48 - 3:49               "'"
+3:49 - 3:50         ")"
+3:51 - 5:5        body: statement_block
+3:51 - 3:52         "{"
+4:6  - 4:15         text `Not Found`
+5:4  - 5:5          "}"
+
+===
+ng/compliance/r3_view_compiler_control_flow/empty_switch/0000
+:cst
+===
+
+    <div>
+      {{message}}
+      @switch (message) {}
+      {{message}}
+    </div>
+  
+---
+
+1:4  - 6:2    document
+1:4  - 5:10     element
+1:4  - 1:9        start_tag
+1:4  - 1:5          "<"
+1:5  - 1:8          tag_name `div`
+1:8  - 1:9          ">"
+2:6  - 2:17       interpolation
+2:6  - 2:8          "{{"
+2:8  - 2:15         expression
+2:8  - 2:15           identifier `message`
+2:15 - 2:17         "}}"
+3:6  - 3:26       switch_statement
+3:6  - 3:7          "@"
+3:7  - 3:13         control_keyword `switch`
+3:14 - 3:15         "("
+3:15 - 3:22         value: expression
+3:15 - 3:22           identifier `message`
+3:22 - 3:23         ")"
+3:24 - 3:26         body: switch_body
+3:24 - 3:25           "{"
+3:25 - 3:26           "}"
+4:6  - 4:17       interpolation
+4:6  - 4:8          "{{"
+4:8  - 4:15         expression
+4:8  - 4:15           identifier `message`
+4:15 - 4:17         "}}"
+5:4  - 5:10       end_tag
+5:4  - 5:6          "</"
+5:6  - 5:9          tag_name `div`
+5:9  - 5:10         ">"
+
+===
+ng/compliance/r3_view_compiler_control_flow/for_with_empty/0000
+:cst
+===
+
+    <div>
+      {{message}}
+      @for (item of items; track item) {
+        {{item.name}}
+      } @empty {
+        No items!
+      }
+    </div>
+  
+---
+
+1:4  - 9:2    document
+1:4  - 8:10     element
+1:4  - 1:9        start_tag
+1:4  - 1:5          "<"
+1:5  - 1:8          tag_name `div`
+1:8  - 1:9          ">"
+2:6  - 2:17       interpolation
+2:6  - 2:8          "{{"
+2:8  - 2:15         expression
+2:8  - 2:15           identifier `message`
+2:15 - 2:17         "}}"
+3:6  - 5:7        for_statement
+3:6  - 3:7          "@"
+3:7  - 3:10         control_keyword `for`
+3:11 - 3:12         "("
+3:12 - 3:37         declaration: for_declaration
+3:12 - 3:16           name: identifier `item`
+3:17 - 3:19           special_keyword `of`
+3:20 - 3:25           value: expression
+3:20 - 3:25             identifier `items`
+3:25 - 3:26           ";"
+3:27 - 3:32           special_keyword `track`
+3:33 - 3:37           track: expression
+3:33 - 3:37             identifier `item`
+3:37 - 3:38         ")"
+3:39 - 5:7          body: statement_block
+3:39 - 3:40           "{"
+4:8  - 4:21           interpolation
+4:8  - 4:10             "{{"
+4:10 - 4:19             expression
+4:10 - 4:19               member_expression
+4:10 - 4:14                 object: identifier `item`
+4:14 - 4:15                 "."
+4:15 - 4:19                 property: identifier `name`
+4:19 - 4:21             "}}"
+5:6  - 5:7            "}"
+5:8  - 7:7        empty: empty_statement
+5:8  - 5:9          "@"
+5:9  - 5:14         control_keyword `empty`
+5:15 - 7:7          body: statement_block
+5:15 - 5:16           "{"
+6:8  - 6:17           text `No items!`
+7:6  - 7:7            "}"
+8:4  - 8:10       end_tag
+8:4  - 8:6          "</"
+8:6  - 8:9          tag_name `div`
+8:9  - 8:10         ">"
+
+===
+ng/compliance/r3_view_compiler_control_flow/nested_if/0000
+:cst
+===
+
+    <div>
+      {{message}}
+      @if (val === 0) {
+        zero
+      } @else if (val === 1) {
+        one
+      } @else if (val === 2) {
+        @if (innerVal === 0) {
+          inner zero
+        } @else if (innerVal === 1) {
+          inner one
+        } @else if (innerVal === 2) {
+          inner two
+        } @else {
+          inner three
+        }
+      } @else {
+        three
+      }
+    </div>
+  
+---
+
+1:4   - 21:2    document
+1:4   - 20:10     element
+1:4   - 1:9         start_tag
+1:4   - 1:5           "<"
+1:5   - 1:8           tag_name `div`
+1:8   - 1:9           ">"
+2:6   - 2:17        interpolation
+2:6   - 2:8           "{{"
+2:8   - 2:15          expression
+2:8   - 2:15            identifier `message`
+2:15  - 2:17          "}}"
+3:6   - 5:7         if_statement
+3:6   - 3:7           "@"
+3:7   - 3:9           control_keyword `if`
+3:10  - 3:11          "("
+3:11  - 3:20          condition: if_condition
+3:11  - 3:20            binary_expression
+3:11  - 3:14              left: expression
+3:11  - 3:14                identifier `val`
+3:15  - 3:18              "==="
+3:19  - 3:20              right: expression
+3:19  - 3:20                number `0`
+3:20  - 3:21          ")"
+3:22  - 5:7           consequence: statement_block
+3:22  - 3:23            "{"
+4:8   - 4:12            text `zero`
+5:6   - 5:7             "}"
+5:8   - 7:7         alternative_condition: else_if_statement
+5:8   - 5:9           "@"
+5:9   - 5:13          control_keyword `else`
+5:14  - 5:16          control_keyword `if`
+5:17  - 5:18          "("
+5:18  - 5:27          condition: if_condition
+5:18  - 5:27            binary_expression
+5:18  - 5:21              left: expression
+5:18  - 5:21                identifier `val`
+5:22  - 5:25              "==="
+5:26  - 5:27              right: expression
+5:26  - 5:27                number `1`
+5:27  - 5:28          ")"
+5:29  - 7:7           consequence: statement_block
+5:29  - 5:30            "{"
+6:8   - 6:11            text `one`
+7:6   - 7:7             "}"
+7:8   - 17:7        alternative_condition: else_if_statement
+7:8   - 7:9           "@"
+7:9   - 7:13          control_keyword `else`
+7:14  - 7:16          control_keyword `if`
+7:17  - 7:18          "("
+7:18  - 7:27          condition: if_condition
+7:18  - 7:27            binary_expression
+7:18  - 7:21              left: expression
+7:18  - 7:21                identifier `val`
+7:22  - 7:25              "==="
+7:26  - 7:27              right: expression
+7:26  - 7:27                number `2`
+7:27  - 7:28          ")"
+7:29  - 17:7          consequence: statement_block
+7:29  - 7:30            "{"
+8:8   - 10:9            if_statement
+8:8   - 8:9               "@"
+8:9   - 8:11              control_keyword `if`
+8:12  - 8:13              "("
+8:13  - 8:27              condition: if_condition
+8:13  - 8:27                binary_expression
+8:13  - 8:21                  left: expression
+8:13  - 8:21                    identifier `innerVal`
+8:22  - 8:25                  "==="
+8:26  - 8:27                  right: expression
+8:26  - 8:27                    number `0`
+8:27  - 8:28              ")"
+8:29  - 10:9              consequence: statement_block
+8:29  - 8:30                "{"
+9:10  - 9:20                text `inner zero`
+10:8  - 10:9                "}"
+10:10 - 12:9            alternative_condition: else_if_statement
+10:10 - 10:11             "@"
+10:11 - 10:15             control_keyword `else`
+10:16 - 10:18             control_keyword `if`
+10:19 - 10:20             "("
+10:20 - 10:34             condition: if_condition
+10:20 - 10:34               binary_expression
+10:20 - 10:28                 left: expression
+10:20 - 10:28                   identifier `innerVal`
+10:29 - 10:32                 "==="
+10:33 - 10:34                 right: expression
+10:33 - 10:34                   number `1`
+10:34 - 10:35             ")"
+10:36 - 12:9              consequence: statement_block
+10:36 - 10:37               "{"
+11:10 - 11:19               text `inner one`
+12:8  - 12:9                "}"
+12:10 - 14:9            alternative_condition: else_if_statement
+12:10 - 12:11             "@"
+12:11 - 12:15             control_keyword `else`
+12:16 - 12:18             control_keyword `if`
+12:19 - 12:20             "("
+12:20 - 12:34             condition: if_condition
+12:20 - 12:34               binary_expression
+12:20 - 12:28                 left: expression
+12:20 - 12:28                   identifier `innerVal`
+12:29 - 12:32                 "==="
+12:33 - 12:34                 right: expression
+12:33 - 12:34                   number `2`
+12:34 - 12:35             ")"
+12:36 - 14:9              consequence: statement_block
+12:36 - 12:37               "{"
+13:10 - 13:19               text `inner two`
+14:8  - 14:9                "}"
+14:10 - 16:9            alternative: else_statement
+14:10 - 14:11             "@"
+14:11 - 14:15             control_keyword `else`
+14:16 - 16:9              statement_block
+14:16 - 14:17               "{"
+15:10 - 15:21               text `inner three`
+16:8  - 16:9                "}"
+17:6  - 17:7            "}"
+17:8  - 19:7        alternative: else_statement
+17:8  - 17:9          "@"
+17:9  - 17:13         control_keyword `else`
+17:14 - 19:7          statement_block
+17:14 - 17:15           "{"
+18:8  - 18:13           text `three`
+19:6  - 19:7            "}"
+20:4  - 20:10       end_tag
+20:4  - 20:6          "</"
+20:6  - 20:9          tag_name `div`
+20:9  - 20:10         ">"
+
+===
+ng/compliance/r3_view_compiler_control_flow/switch_multiple_cases/0000
+:cst
+===
+
+    <div>
+      {{message}}
+      @switch (value()) {
+        @case (-1) {}
+        @case (0) @case(1) {
+          case 01
+        }
+        @case (2) {
+          case 2
+        }
+        @default {
+          default
+        }
+      }
+    </div>
+  
+---
+
+1:4   - 16:2    document
+1:4   - 15:10     element
+1:4   - 1:9         start_tag
+1:4   - 1:5           "<"
+1:5   - 1:8           tag_name `div`
+1:8   - 1:9           ">"
+2:6   - 2:17        interpolation
+2:6   - 2:8           "{{"
+2:8   - 2:15          expression
+2:8   - 2:15            identifier `message`
+2:15  - 2:17          "}}"
+3:6   - 14:7        switch_statement
+3:6   - 3:7           "@"
+3:7   - 3:13          control_keyword `switch`
+3:14  - 3:15          "("
+3:15  - 3:22          value: expression
+3:15  - 3:22            call_expression
+3:15  - 3:20              function: identifier `value`
+3:20  - 3:21              "("
+3:21  - 3:22              ")"
+3:22  - 3:23          ")"
+3:24  - 14:7          body: switch_body
+3:24  - 3:25            "{"
+4:8   - 4:21            case_statement
+4:8   - 4:9               "@"
+4:9   - 4:13              control_keyword `case`
+4:14  - 4:15              "("
+4:15  - 4:17              value: unary_expression
+4:15  - 4:16                operator: unary_operator
+4:15  - 4:16                  "-"
+4:16  - 4:17                value: expression
+4:16  - 4:17                  number `1`
+4:17  - 4:18              ")"
+4:19  - 4:21              body: statement_block
+4:19  - 4:20                "{"
+4:20  - 4:21                "}"
+5:8   - 5:17            case_statement
+5:8   - 5:9               "@"
+5:9   - 5:13              control_keyword `case`
+5:14  - 5:15              "("
+5:15  - 5:16              value: expression
+5:15  - 5:16                number `0`
+5:16  - 5:17              ")"
+5:18  - 7:9             case_statement
+5:18  - 5:19              "@"
+5:19  - 5:23              control_keyword `case`
+5:23  - 5:24              "("
+5:24  - 5:25              value: expression
+5:24  - 5:25                number `1`
+5:25  - 5:26              ")"
+5:27  - 7:9               body: statement_block
+5:27  - 5:28                "{"
+6:10  - 6:17                text `case 01`
+7:8   - 7:9                 "}"
+8:8   - 10:9            case_statement
+8:8   - 8:9               "@"
+8:9   - 8:13              control_keyword `case`
+8:14  - 8:15              "("
+8:15  - 8:16              value: expression
+8:15  - 8:16                number `2`
+8:16  - 8:17              ")"
+8:18  - 10:9              body: statement_block
+8:18  - 8:19                "{"
+9:10  - 9:16                text `case 2`
+10:8  - 10:9                "}"
+11:8  - 13:9            default_statement
+11:8  - 11:9              "@"
+11:9  - 11:16             control_keyword `default`
+11:17 - 13:9              body: statement_block
+11:17 - 11:18               "{"
+12:10 - 12:17               text `default`
+13:8  - 13:9                "}"
+14:6  - 14:7            "}"
+15:4  - 15:10       end_tag
+15:4  - 15:6          "</"
+15:6  - 15:9          tag_name `div`
+15:9  - 15:10         ">"
+
+===
+ng/compliance/r3_view_compiler_deferred/deferred_with_external_deps/0000
+:cst
+===
+
+    <div>
+      <eager-dep/>
+      @defer {
+        <lazy-dep/>
+      } @loading {
+        <loading-dep/>
+      }
+    </div>
+  
+---
+
+1:4  - 9:2    document
+1:4  - 8:10     element
+1:4  - 1:9        start_tag
+1:4  - 1:5          "<"
+1:5  - 1:8          tag_name `div`
+1:8  - 1:9          ">"
+2:6  - 2:18       element
+2:6  - 2:18         self_closing_tag
+2:6  - 2:7            "<"
+2:7  - 2:16           tag_name `eager-dep`
+2:16 - 2:18           "/>"
+3:6  - 5:7        defer_statement
+3:6  - 3:7          "@"
+3:7  - 3:12         control_keyword `defer`
+3:13 - 5:7          body: statement_block
+3:13 - 3:14           "{"
+4:8  - 4:19           element
+4:8  - 4:19             self_closing_tag
+4:8  - 4:9                "<"
+4:9  - 4:17               tag_name `lazy-dep`
+4:17 - 4:19               "/>"
+5:6  - 5:7            "}"
+5:8  - 7:7        loading: loading_statement
+5:8  - 5:9          "@"
+5:9  - 5:16         control_keyword `loading`
+5:17 - 7:7          body: statement_block
+5:17 - 5:18           "{"
+6:8  - 6:22           element
+6:8  - 6:22             self_closing_tag
+6:8  - 6:9                "<"
+6:9  - 6:20               tag_name `loading-dep`
+6:20 - 6:22               "/>"
+7:6  - 7:7            "}"
+8:4  - 8:10       end_tag
+8:4  - 8:6          "</"
+8:6  - 8:9          tag_name `div`
+8:9  - 8:10         ">"
+
+===
+ng/compliance/r3_view_compiler_i18n/line_ending_normalization/template.html/0000
+:error
+===
+<!--
+  NOTE: This template has escaped `\r\n` line-endings markers that will be converted to real `\r\n` line-ending chars when loaded from the test file-system.
+        This conversion happens in the monkeyPatchReadFile() function, which changes `fs.readFile()`.
+-->
+<div title="abc\r\n
+def" i18n-title i18n>\r\n
+  Some Message\r\n
+  {\r\n
+    value,\r\n
+    select,\r\n
+    =0 {\r\n
+      zero\r\n
+    }\r\n
+  }</div>
+---
+
+
+===
+ng/compliance/source_mapping/inline_templates/two_way_binding_longhand/0000
+:cst
+===
+Name: <input bindon-ngModel="name">
+---
+
+0:0  - 0:35   document
+0:0  - 0:5      text `Name:`
+0:6  - 0:35     element
+0:6  - 0:35       start_tag
+0:6  - 0:7          "<"
+0:7  - 0:12         tag_name `input`
+0:13 - 0:34         attribute
+0:13 - 0:34           two_way_binding
+0:13 - 0:20             "bindon-"
+0:20 - 0:27             binding_name
+0:20 - 0:27               identifier `ngModel`
+0:27 - 0:28             "="
+0:28 - 0:29             "\""
+0:29 - 0:33             expression
+0:29 - 0:33               identifier `name`
+0:33 - 0:34             "\""
+0:34 - 0:35         ">"
+
+===
+ng/core/acceptance/animation_spec/0048
+:cst
+===
+<child-cmp animate.enter="fade-in" />
+---
+
+0:0  - 0:37   document
+0:0  - 0:37     element
+0:0  - 0:37       self_closing_tag
+0:0  - 0:1          "<"
+0:1  - 0:10         tag_name `child-cmp`
+0:11 - 0:34         attribute
+0:11 - 0:24           attribute_name `animate.enter`
+0:24 - 0:25           "="
+0:25 - 0:34           quoted_attribute_value
+0:25 - 0:26             "\""
+0:26 - 0:33             attribute_value `fade-in`
+0:33 - 0:34             "\""
+0:35 - 0:37         "/>"
+
+===
+ng/core/acceptance/attributes_spec/0008
+:cst
+===
+<img [attr.src]="badUrl" />
+---
+
+0:0  - 0:27   document
+0:0  - 0:27     element
+0:0  - 0:27       self_closing_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `img`
+0:5  - 0:24         attribute
+0:5  - 0:24           property_binding
+0:5  - 0:6              "["
+0:6  - 0:14             binding_name
+0:6  - 0:10               identifier `attr`
+0:10 - 0:11               "."
+0:10 - 0:11                 "."
+0:11 - 0:14               identifier `src`
+0:14 - 0:15             "]"
+0:15 - 0:16             "="
+0:16 - 0:17             "\""
+0:17 - 0:23             expression
+0:17 - 0:23               identifier `badUrl`
+0:23 - 0:24             "\""
+0:25 - 0:27         "/>"
+
+===
+ng/core/acceptance/control_flow_for_spec/0003
+:cst
+===
+@for ((item of items()); track idx; let idx = $index) {|} @empty {Empty}
+---
+
+0:0  - 0:72   document
+0:0  - 0:57     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:52       declaration: for_declaration
+0:6  - 0:7          "("
+0:7  - 0:11         name: identifier `item`
+0:12 - 0:14         special_keyword `of`
+0:15 - 0:22         value: expression
+0:15 - 0:22           call_expression
+0:15 - 0:20             function: identifier `items`
+0:20 - 0:21             "("
+0:21 - 0:22             ")"
+0:22 - 0:23         ")"
+0:23 - 0:24         ";"
+0:25 - 0:30         special_keyword `track`
+0:31 - 0:34         track: expression
+0:31 - 0:34           identifier `idx`
+0:34 - 0:52         reference: for_reference
+0:34 - 0:35           ";"
+0:36 - 0:39           special_keyword `let`
+0:40 - 0:52           alias: assignment_expression
+0:40 - 0:43             name: identifier `idx`
+0:44 - 0:45             "="
+0:46 - 0:52             value: expression
+0:46 - 0:52               identifier `$index`
+0:52 - 0:53       ")"
+0:54 - 0:57       body: statement_block
+0:54 - 0:55         "{"
+0:55 - 0:56         text `|`
+0:56 - 0:57         "}"
+0:58 - 0:72     empty: empty_statement
+0:58 - 0:59       "@"
+0:59 - 0:64       control_keyword `empty`
+0:65 - 0:72       body: statement_block
+0:65 - 0:66         "{"
+0:66 - 0:71         text `Empty`
+0:71 - 0:72         "}"
+
+===
+ng/core/acceptance/control_flow_utils_spec/0006
+:cst
+===
+
+        <section>
+          @defer (when false) {
+            Loaded root
+
+            @defer (when false) {
+              Loaded inner
+            } @placeholder {
+              Placeholder inner
+            }
+          } @placeholder {
+            Placeholder root
+          }
+        </section>
+      
+---
+
+1:8   - 14:6    document
+1:8   - 13:18     element
+1:8   - 1:17        start_tag
+1:8   - 1:9           "<"
+1:9   - 1:16          tag_name `section`
+1:16  - 1:17          ">"
+2:10  - 10:11       defer_statement
+2:10  - 2:11          "@"
+2:11  - 2:16          control_keyword `defer`
+2:17  - 2:29          defer_trigger
+2:17  - 2:18            "("
+2:18  - 2:28            condition: defer_trigger_condition
+2:18  - 2:22              special_keyword `when`
+2:23  - 2:28              trigger: expression
+2:23  - 2:28                identifier `false`
+2:28  - 2:29            ")"
+2:30  - 10:11         body: statement_block
+2:30  - 2:31            "{"
+3:12  - 3:23            text `Loaded root`
+5:12  - 7:13            defer_statement
+5:12  - 5:13              "@"
+5:13  - 5:18              control_keyword `defer`
+5:19  - 5:31              defer_trigger
+5:19  - 5:20                "("
+5:20  - 5:30                condition: defer_trigger_condition
+5:20  - 5:24                  special_keyword `when`
+5:25  - 5:30                  trigger: expression
+5:25  - 5:30                    identifier `false`
+5:30  - 5:31                ")"
+5:32  - 7:13              body: statement_block
+5:32  - 5:33                "{"
+6:14  - 6:26                text `Loaded inner`
+7:12  - 7:13                "}"
+7:14  - 9:13            placeholder: placeholder_statement
+7:14  - 7:15              "@"
+7:15  - 7:26              control_keyword `placeholder`
+7:27  - 9:13              body: statement_block
+7:27  - 7:28                "{"
+8:14  - 8:31                text `Placeholder inner`
+9:12  - 9:13                "}"
+10:10 - 10:11           "}"
+10:12 - 12:11       placeholder: placeholder_statement
+10:12 - 10:13         "@"
+10:13 - 10:24         control_keyword `placeholder`
+10:25 - 12:11         body: statement_block
+10:25 - 10:26           "{"
+11:12 - 11:28           text `Placeholder root`
+12:10 - 12:11           "}"
+13:8  - 13:18       end_tag
+13:8  - 13:10         "</"
+13:10 - 13:17         tag_name `section`
+13:17 - 13:18         ">"
+
+===
+ng/core/acceptance/defer_spec/0071
+:cst
+===
+
+          @defer (on idle; prefetch on idle) {
+            <nested-cmp [block]="'primary for `' + item + '`'" />
+
+            <!--
+              Expecting that nested defer block would be initialized
+              in a subsequent "requestIdleCallback" call.
+            -->
+            @defer (on idle) {
+              <another-nested-cmp />
+            } @placeholder {
+              Nested block placeholder
+            } @loading {
+              Nested block loading
+            }
+          } @placeholder {
+            Root block placeholder
+          }
+        
+---
+
+1:10  - 18:8    document
+1:10  - 15:11     defer_statement
+1:10  - 1:11        "@"
+1:11  - 1:16        control_keyword `defer`
+1:17  - 1:44        defer_trigger
+1:17  - 1:18          "("
+1:18  - 1:25          condition: defer_trigger_condition
+1:18  - 1:20            special_keyword `on`
+1:21  - 1:25            trigger: identifier `idle`
+1:25  - 1:26          ";"
+1:27  - 1:43          condition: defer_trigger_condition
+1:27  - 1:35            prefetch_keyword `prefetch`
+1:36  - 1:38            special_keyword `on`
+1:39  - 1:43            trigger: identifier `idle`
+1:43  - 1:44          ")"
+1:45  - 15:11       body: statement_block
+1:45  - 1:46          "{"
+2:12  - 2:65          element
+2:12  - 2:65            self_closing_tag
+2:12  - 2:13              "<"
+2:13  - 2:23              tag_name `nested-cmp`
+2:24  - 2:62              attribute
+2:24  - 2:62                property_binding
+2:24  - 2:25                  "["
+2:25  - 2:30                  binding_name
+2:25  - 2:30                    identifier `block`
+2:30  - 2:31                  "]"
+2:31  - 2:32                  "="
+2:32  - 2:33                  "\""
+2:33  - 2:61                  binary_expression
+2:33  - 2:55                    left: binary_expression
+2:33  - 2:48                      left: expression
+2:33  - 2:48                        string
+2:33  - 2:34                          "'"
+2:47  - 2:48                          "'"
+2:49  - 2:50                      "+"
+2:51  - 2:55                      right: expression
+2:51  - 2:55                        identifier `item`
+2:56  - 2:57                    "+"
+2:58  - 2:61                    right: expression
+2:58  - 2:61                      string
+2:58  - 2:59                        "'"
+2:60  - 2:61                        "'"
+2:61  - 2:62                  "\""
+2:63  - 2:65              "/>"
+4:12  - 7:15          comment
+4:12  - 4:17            `<!--\n`
+5:12  - 5:69            `              Expecting that nested defer block would be initialized\n`
+6:12  - 6:58            `              in a subsequent \"requestIdleCallback\" call.\n`
+7:12  - 7:15            `            -->`
+8:12  - 10:13         defer_statement
+8:12  - 8:13            "@"
+8:13  - 8:18            control_keyword `defer`
+8:19  - 8:28            defer_trigger
+8:19  - 8:20              "("
+8:20  - 8:27              condition: defer_trigger_condition
+8:20  - 8:22                special_keyword `on`
+8:23  - 8:27                trigger: identifier `idle`
+8:27  - 8:28              ")"
+8:29  - 10:13           body: statement_block
+8:29  - 8:30              "{"
+9:14  - 9:36              element
+9:14  - 9:36                self_closing_tag
+9:14  - 9:15                  "<"
+9:15  - 9:33                  tag_name `another-nested-cmp`
+9:34  - 9:36                  "/>"
+10:12 - 10:13             "}"
+10:14 - 12:13         placeholder: placeholder_statement
+10:14 - 10:15           "@"
+10:15 - 10:26           control_keyword `placeholder`
+10:27 - 12:13           body: statement_block
+10:27 - 10:28             "{"
+11:14 - 11:38             text `Nested block placeholder`
+12:12 - 12:13             "}"
+12:14 - 14:13         loading: loading_statement
+12:14 - 12:15           "@"
+12:15 - 12:22           control_keyword `loading`
+12:23 - 14:13           body: statement_block
+12:23 - 12:24             "{"
+13:14 - 13:34             text `Nested block loading`
+14:12 - 14:13             "}"
+15:10 - 15:11         "}"
+15:12 - 17:11     placeholder: placeholder_statement
+15:12 - 15:13       "@"
+15:13 - 15:24       control_keyword `placeholder`
+15:25 - 17:11       body: statement_block
+15:25 - 15:26         "{"
+16:12 - 16:34         text `Root block placeholder`
+17:10 - 17:11         "}"
+
+===
+ng/core/acceptance/directive_spec/0034
+:cst
+===
+<ng-container #location/>
+---
+
+0:0  - 0:25   document
+0:0  - 0:25     element
+0:0  - 0:25       self_closing_tag
+0:0  - 0:1          "<"
+0:1  - 0:13         tag_name `ng-container`
+0:14 - 0:23         attribute
+0:14 - 0:23           attribute_name `#location`
+0:23 - 0:25         "/>"
+
+===
+ng/core/acceptance/i18n_spec/0004
+:cst
+===
+ <child i18n>{value // i18n(ph = "blah"), plural,
+          =1 {one}
+          other {at least {{value}} .}
+        }</child>
+---
+
+0:1  - 3:17   document
+0:1  - 3:17     element
+0:1  - 0:13       start_tag
+0:1  - 0:2          "<"
+0:2  - 0:7          tag_name `child`
+0:8  - 0:12         attribute
+0:8  - 0:12           attribute_name `i18n`
+0:12 - 0:13         ">"
+0:13 - 3:9        icu_expression
+0:13 - 0:14         "{"
+0:14 - 0:19         expression
+0:14 - 0:19           identifier `value`
+0:20 - 0:40         comment `// i18n(ph = \"blah\")`
+0:40 - 0:41         ","
+0:42 - 0:48         icu_clause `plural`
+0:48 - 0:49         ","
+1:10 - 1:18         icu_case
+1:10 - 1:12           icu_category `=1`
+1:13 - 1:14           "{"
+1:14 - 1:17           text `one`
+1:17 - 1:18           "}"
+2:10 - 2:38         icu_case
+2:10 - 2:15           icu_category `other`
+2:16 - 2:17           "{"
+2:17 - 2:25           text `at least`
+2:26 - 2:35           interpolation
+2:26 - 2:28             "{{"
+2:28 - 2:33             expression
+2:28 - 2:33               identifier `value`
+2:33 - 2:35             "}}"
+2:36 - 2:37           text `.`
+2:37 - 2:38           "}"
+3:8  - 3:9          "}"
+3:9  - 3:17       end_tag
+3:9  - 3:11         "</"
+3:11 - 3:16         tag_name `child`
+3:16 - 3:17         ">"
+
+===
+ng/core/acceptance/integration_spec/0112
+:cst
+===
+{{ [void 0, 1][1] }}:{{ {a: void 0, b: 2}.b }}
+---
+
+0:0  - 0:46   document
+0:0  - 0:20     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:17       expression
+0:3  - 0:17         bracket_expression
+0:3  - 0:14           object: array
+0:3  - 0:4              "["
+0:4  - 0:10             unary_expression
+0:4  - 0:8                operator: unary_operator
+0:4  - 0:8                  "void"
+0:9  - 0:10               value: expression
+0:9  - 0:10                 number `0`
+0:10 - 0:11             ","
+0:12 - 0:13             expression
+0:12 - 0:13               number `1`
+0:13 - 0:14             "]"
+0:14 - 0:15           "["
+0:15 - 0:16           property: expression
+0:15 - 0:16             number `1`
+0:16 - 0:17           "]"
+0:18 - 0:20       "}}"
+0:20 - 0:21     text `:`
+0:21 - 0:46     interpolation
+0:21 - 0:23       "{{"
+0:24 - 0:43       expression
+0:24 - 0:43         member_expression
+0:24 - 0:41           object: object
+0:24 - 0:25             "{"
+0:25 - 0:34             pair
+0:25 - 0:26               key: identifier `a`
+0:26 - 0:27               ":"
+0:28 - 0:34               value: unary_expression
+0:28 - 0:32                 operator: unary_operator
+0:28 - 0:32                   "void"
+0:33 - 0:34                 value: expression
+0:33 - 0:34                   number `0`
+0:34 - 0:35             ","
+0:36 - 0:40             pair
+0:36 - 0:37               key: identifier `b`
+0:37 - 0:38               ":"
+0:39 - 0:40               value: expression
+0:39 - 0:40                 number `2`
+0:40 - 0:41             "}"
+0:41 - 0:42           "."
+0:42 - 0:43           property: identifier `b`
+0:44 - 0:46       "}}"
+
+===
+ng/core/acceptance/integration_spec/0132
+:cst
+===
+{{ obj instanceof MyClass ? 'OK' : 'KO' }}
+---
+
+0:0  - 0:42   document
+0:0  - 0:42     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:39       ternary_expression
+0:3  - 0:25         condition: binary_expression
+0:3  - 0:6            left: expression
+0:3  - 0:6              identifier `obj`
+0:7  - 0:17           "instanceof"
+0:18 - 0:25           right: expression
+0:18 - 0:25             identifier `MyClass`
+0:26 - 0:27         ternary_operator `?`
+0:28 - 0:32         consequence: expression
+0:28 - 0:32           string
+0:28 - 0:29             "'"
+0:31 - 0:32             "'"
+0:33 - 0:34         ternary_operator `:`
+0:35 - 0:39         alternative: expression
+0:35 - 0:39           string
+0:35 - 0:36             "'"
+0:38 - 0:39             "'"
+0:40 - 0:42       "}}"
+
+===
+ng/core/acceptance/integration_spec/0148
+:cst
+===
+<button test [callback]="() => (prop = prop + 1)"></button> 
+---
+
+0:0  - 0:60   document
+0:0  - 0:59     element
+0:0  - 0:50       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:7          tag_name `button`
+0:8  - 0:12         attribute
+0:8  - 0:12           attribute_name `test`
+0:13 - 0:49         attribute
+0:13 - 0:49           property_binding
+0:13 - 0:14             "["
+0:14 - 0:22             binding_name
+0:14 - 0:22               identifier `callback`
+0:22 - 0:23             "]"
+0:23 - 0:24             "="
+0:24 - 0:25             "\""
+0:25 - 0:48             arrow_function
+0:25 - 0:27               parameters: arrow_function_parameters
+0:25 - 0:26                 "("
+0:26 - 0:27                 ")"
+0:28 - 0:30               "=>"
+0:31 - 0:48               body: expression
+0:31 - 0:48                 group
+0:31 - 0:32                   "("
+0:32 - 0:47                   assignment_expression
+0:32 - 0:36                     name: identifier `prop`
+0:37 - 0:38                     "="
+0:39 - 0:47                     value: binary_expression
+0:39 - 0:43                       left: expression
+0:39 - 0:43                         identifier `prop`
+0:44 - 0:45                       "+"
+0:46 - 0:47                       right: expression
+0:46 - 0:47                         number `1`
+0:47 - 0:48                   ")"
+0:48 - 0:49             "\""
+0:49 - 0:50         ">"
+0:50 - 0:59       end_tag
+0:50 - 0:52         "</"
+0:52 - 0:58         tag_name `button`
+0:58 - 0:59         ">"
+
+===
+ng/core/linker/query_integration_spec/0011
+:cst
+===
+<ng-content>
+---
+
+0:0  - 0:12   document
+0:0  - 0:12     element
+0:0  - 0:12       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:11         tag_name `ng-content`
+0:11 - 0:12         ">"
+
+===
+ng/core/render3/reactivity_spec/0014
+:cst
+===
+{{items().length}}
+---
+
+0:0  - 0:18   document
+0:0  - 0:18     interpolation
+0:0  - 0:2        "{{"
+0:2  - 0:16       expression
+0:2  - 0:16         member_expression
+0:2  - 0:9            object: call_expression
+0:2  - 0:7              function: identifier `items`
+0:7  - 0:8              "("
+0:8  - 0:9              ")"
+0:9  - 0:10           "."
+0:10 - 0:16           property: identifier `length`
+0:16 - 0:18       "}}"
+
+===
+ng/expression_parser/lexer_spec/0026
+:cst
+===
+{{ "a\"" }}
+---
+
+0:0  - 0:11   document
+0:0  - 0:11     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:8        expression
+0:3  - 0:8          string
+0:3  - 0:4            "\""
+0:5  - 0:7            escape_sequence `\\\"`
+0:7  - 0:8            "\""
+0:9  - 0:11       "}}"
+
+===
+ng/expression_parser/lexer_spec/0036
+:error
+===
+{{ in }}
+---
+
+
+===
+ng/expression_parser/lexer_spec/0038
+:error
+===
+{{ instanceof }}
+---
+
+
+===
+ng/expression_parser/lexer_spec/0080
+:error
+===
+{{ ?? }}
+---
+
+
+===
+ng/expression_parser/lexer_spec/0110
+:error
+===
+{{ += }}
+---
+
+
+===
+ng/expression_parser/lexer_spec/0150
+:error
+===
+{{ a+++++b }}
+---
+
+
+===
+ng/expression_parser/lexer_spec/0160
+:cst
+===
+{{ {...foo} }}
+---
+
+0:0  - 0:14   document
+0:0  - 0:14     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:11       expression
+0:3  - 0:11         object
+0:3  - 0:4            "{"
+0:4  - 0:10           spread
+0:4  - 0:7              "..."
+0:7  - 0:10             expression
+0:7  - 0:10               identifier `foo`
+0:10 - 0:11           "}"
+0:12 - 0:14       "}}"
+
+===
+ng/expression_parser/lexer_spec/0174
+:cst
+===
+{{ `\u00A0` }}
+---
+
+0:0  - 0:14   document
+0:0  - 0:14     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:11       expression
+0:3  - 0:11         template_string
+0:3  - 0:4            "\`"
+0:4  - 0:10           escape_sequence `\\u00A0`
+0:10 - 0:11           "\`"
+0:12 - 0:14       "}}"
+
+===
+ng/expression_parser/lexer_spec/0196
+:cst
+===
+{{ `hello ${name}``see ${name} later` }}
+---
+
+0:0  - 0:40   document
+0:0  - 0:40     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:37       expression
+0:3  - 0:37         tagged_template
+0:3  - 0:18           tag: template_string
+0:3  - 0:4              "\`"
+0:4  - 0:10             template_chars `hello `
+0:10 - 0:17             template_substitution
+0:10 - 0:12               "${"
+0:12 - 0:16               expression
+0:12 - 0:16                 identifier `name`
+0:16 - 0:17               "}"
+0:17 - 0:18             "\`"
+0:18 - 0:37           template: template_string
+0:18 - 0:19             "\`"
+0:19 - 0:23             template_chars `see `
+0:23 - 0:30             template_substitution
+0:23 - 0:25               "${"
+0:25 - 0:29               expression
+0:25 - 0:29                 identifier `name`
+0:29 - 0:30               "}"
+0:30 - 0:36             template_chars ` later`
+0:36 - 0:37             "\`"
+0:38 - 0:40       "}}"
+
+===
+ng/expression_parser/lexer_spec/0210
+:error
+===
+{{ `hello ${name!` }}
+---
+
+
+===
+ng/expression_parser/lexer_spec/0244
+:cst
+===
+{{ "foo".match(/abc/) }}
+---
+
+0:0  - 0:24   document
+0:0  - 0:24     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:21       expression
+0:3  - 0:21         call_expression
+0:3  - 0:14           function: member_expression
+0:3  - 0:8              object: string
+0:3  - 0:4                "\""
+0:7  - 0:8                "\""
+0:8  - 0:9              "."
+0:9  - 0:14             property: identifier `match`
+0:14 - 0:15           "("
+0:15 - 0:20           arguments: arguments
+0:15 - 0:20             expression
+0:15 - 0:20               regular_expression
+0:15 - 0:16                 "/"
+0:16 - 0:19                 pattern: regular_expression_pattern `abc`
+0:19 - 0:20                 "/"
+0:20 - 0:21           ")"
+0:22 - 0:24       "}}"
+
+===
+ng/expression_parser/lexer_spec/0246
+:cst
+===
+{{ a[0] /= b }}
+---
+
+0:0  - 0:15   document
+0:0  - 0:15     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:12       binary_expression
+0:3  - 0:7          left: bracket_expression
+0:3  - 0:4            object: identifier `a`
+0:4  - 0:5            "["
+0:5  - 0:6            property: expression
+0:5  - 0:6              number `0`
+0:6  - 0:7            "]"
+0:8  - 0:10         "/="
+0:11 - 0:12         right: expression
+0:11 - 0:12           identifier `b`
+0:13 - 0:15       "}}"
+
+===
+ng/expression_parser/lexer_spec/0260
+:cst
+===
+{{ foo()! / 2 }}
+---
+
+0:0  - 0:16   document
+0:0  - 0:16     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:13       binary_expression
+0:3  - 0:9          left: expression
+0:3  - 0:9            non_null_expression
+0:3  - 0:8              call_expression
+0:3  - 0:6                function: identifier `foo`
+0:6  - 0:7                "("
+0:7  - 0:8                ")"
+0:8  - 0:9              "!"
+0:10 - 0:11         "/"
+0:12 - 0:13         right: expression
+0:12 - 0:13           number `2`
+0:14 - 0:16       "}}"
+
+===
+ng/expression_parser/lexer_spec/0262
+:cst
+===
+{{ [1]! / 2 }}
+---
+
+0:0  - 0:14   document
+0:0  - 0:14     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:11       binary_expression
+0:3  - 0:7          left: expression
+0:3  - 0:7            non_null_expression
+0:3  - 0:6              array
+0:3  - 0:4                "["
+0:4  - 0:5                expression
+0:4  - 0:5                  number `1`
+0:5  - 0:6                "]"
+0:6  - 0:7              "!"
+0:8  - 0:9          "/"
+0:10 - 0:11         right: expression
+0:10 - 0:11           number `2`
+0:12 - 0:14       "}}"
+
+===
+ng/expression_parser/parser_spec/0105
+:cst
+===
+<div (x)="(a)++"></div>
+---
+
+0:0  - 0:23   document
+0:0  - 0:23     element
+0:0  - 0:17       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:16         attribute
+0:5  - 0:16           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:15             update_expression
+0:10 - 0:13               argument: group
+0:10 - 0:11                 "("
+0:11 - 0:12                 expression
+0:11 - 0:12                   identifier `a`
+0:12 - 0:13                 ")"
+0:13 - 0:15               "++"
+0:15 - 0:16             "\""
+0:16 - 0:17         ">"
+0:17 - 0:23       end_tag
+0:17 - 0:19         "</"
+0:19 - 0:22         tag_name `div`
+0:22 - 0:23         ">"
+
+===
+ng/expression_parser/parser_spec/0119
+:cst
+===
+<div (x)="-a++"></div>
+---
+
+0:0  - 0:22   document
+0:0  - 0:22     element
+0:0  - 0:16       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:15         attribute
+0:5  - 0:15           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:14             unary_expression
+0:10 - 0:11               operator: unary_operator
+0:10 - 0:11                 "-"
+0:11 - 0:14               value: update_expression
+0:11 - 0:12                 argument: identifier `a`
+0:12 - 0:14                 "++"
+0:14 - 0:15             "\""
+0:15 - 0:16         ">"
+0:16 - 0:22       end_tag
+0:16 - 0:18         "</"
+0:18 - 0:21         tag_name `div`
+0:21 - 0:22         ">"
+
+===
+ng/expression_parser/parser_spec/0129
+:cst
+===
+<div (x)="a++ ?? b"></div>
+---
+
+0:0  - 0:26   document
+0:0  - 0:26     element
+0:0  - 0:20       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:19         attribute
+0:5  - 0:19           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:18             nullish_coalescing_expression
+0:10 - 0:13               condition: update_expression
+0:10 - 0:11                 argument: identifier `a`
+0:11 - 0:13                 "++"
+0:14 - 0:16               coalescing_operator `??`
+0:17 - 0:18               default: expression
+0:17 - 0:18                 identifier `b`
+0:18 - 0:19             "\""
+0:19 - 0:20         ">"
+0:20 - 0:26       end_tag
+0:20 - 0:22         "</"
+0:22 - 0:25         tag_name `div`
+0:25 - 0:26         ">"
+
+===
+ng/expression_parser/parser_spec/0130
+:cst
+===
+<div (x)="a ? b++ : c--"></div>
+---
+
+0:0  - 0:31   document
+0:0  - 0:31     element
+0:0  - 0:25       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:24         attribute
+0:5  - 0:24           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:23             ternary_expression
+0:10 - 0:11               condition: expression
+0:10 - 0:11                 identifier `a`
+0:12 - 0:13               ternary_operator `?`
+0:14 - 0:17               consequence: update_expression
+0:14 - 0:15                 argument: identifier `b`
+0:15 - 0:17                 "++"
+0:18 - 0:19               ternary_operator `:`
+0:20 - 0:23               alternative: update_expression
+0:20 - 0:21                 argument: identifier `c`
+0:21 - 0:23                 "--"
+0:23 - 0:24             "\""
+0:24 - 0:25         ">"
+0:25 - 0:31       end_tag
+0:25 - 0:27         "</"
+0:27 - 0:30         tag_name `div`
+0:30 - 0:31         ">"
+
+===
+ng/expression_parser/parser_spec/0131
+:cst
+===
+<div (x)="o[a++]"></div>
+---
+
+0:0  - 0:24   document
+0:0  - 0:24     element
+0:0  - 0:18       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:17         attribute
+0:5  - 0:17           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:16             expression
+0:10 - 0:16               bracket_expression
+0:10 - 0:11                 object: identifier `o`
+0:11 - 0:12                 "["
+0:12 - 0:15                 property: update_expression
+0:12 - 0:13                   argument: identifier `a`
+0:13 - 0:15                   "++"
+0:15 - 0:16                 "]"
+0:16 - 0:17             "\""
+0:17 - 0:18         ">"
+0:18 - 0:24       end_tag
+0:18 - 0:20         "</"
+0:20 - 0:23         tag_name `div`
+0:23 - 0:24         ">"
+
+===
+ng/expression_parser/parser_spec/0132
+:cst
+===
+<div (x)="f(a++)"></div>
+---
+
+0:0  - 0:24   document
+0:0  - 0:24     element
+0:0  - 0:18       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:17         attribute
+0:5  - 0:17           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:16             expression
+0:10 - 0:16               call_expression
+0:10 - 0:11                 function: identifier `f`
+0:11 - 0:12                 "("
+0:12 - 0:15                 arguments: arguments
+0:12 - 0:15                   update_expression
+0:12 - 0:13                     argument: identifier `a`
+0:13 - 0:15                     "++"
+0:15 - 0:16                 ")"
+0:16 - 0:17             "\""
+0:17 - 0:18         ">"
+0:18 - 0:24       end_tag
+0:18 - 0:20         "</"
+0:20 - 0:23         tag_name `div`
+0:23 - 0:24         ">"
+
+===
+ng/expression_parser/parser_spec/0133
+:cst
+===
+<div (x)="[a++]"></div>
+---
+
+0:0  - 0:23   document
+0:0  - 0:23     element
+0:0  - 0:17       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:16         attribute
+0:5  - 0:16           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:15             expression
+0:10 - 0:15               array
+0:10 - 0:11                 "["
+0:11 - 0:14                 update_expression
+0:11 - 0:12                   argument: identifier `a`
+0:12 - 0:14                   "++"
+0:14 - 0:15                 "]"
+0:15 - 0:16             "\""
+0:16 - 0:17         ">"
+0:17 - 0:23       end_tag
+0:17 - 0:19         "</"
+0:19 - 0:22         tag_name `div`
+0:22 - 0:23         ">"
+
+===
+ng/expression_parser/parser_spec/0134
+:cst
+===
+<div (x)="{x: a++}"></div>
+---
+
+0:0  - 0:26   document
+0:0  - 0:26     element
+0:0  - 0:20       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:19         attribute
+0:5  - 0:19           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:18             expression
+0:10 - 0:18               object
+0:10 - 0:11                 "{"
+0:11 - 0:17                 pair
+0:11 - 0:12                   key: identifier `x`
+0:12 - 0:13                   ":"
+0:14 - 0:17                   value: update_expression
+0:14 - 0:15                     argument: identifier `a`
+0:15 - 0:17                     "++"
+0:17 - 0:18                 "}"
+0:18 - 0:19             "\""
+0:19 - 0:20         ">"
+0:20 - 0:26       end_tag
+0:20 - 0:22         "</"
+0:22 - 0:25         tag_name `div`
+0:25 - 0:26         ">"
+
+===
+ng/expression_parser/parser_spec/0135
+:cst
+===
+<div (x)="c = a++"></div>
+---
+
+0:0  - 0:25   document
+0:0  - 0:25     element
+0:0  - 0:19       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:18         attribute
+0:5  - 0:18           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:17             assignment_expression
+0:10 - 0:11               name: identifier `c`
+0:12 - 0:13               "="
+0:14 - 0:17               value: update_expression
+0:14 - 0:15                 argument: identifier `a`
+0:15 - 0:17                 "++"
+0:17 - 0:18             "\""
+0:18 - 0:19         ">"
+0:19 - 0:25       end_tag
+0:19 - 0:21         "</"
+0:21 - 0:24         tag_name `div`
+0:24 - 0:25         ">"
+
+===
+ng/expression_parser/parser_spec/0136
+:cst
+===
+<div (x)="c += a++"></div>
+---
+
+0:0  - 0:26   document
+0:0  - 0:26     element
+0:0  - 0:20       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:19         attribute
+0:5  - 0:19           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:18             binary_expression
+0:10 - 0:11               left: identifier `c`
+0:12 - 0:14               "+="
+0:15 - 0:18               right: update_expression
+0:15 - 0:16                 argument: identifier `a`
+0:16 - 0:18                 "++"
+0:18 - 0:19             "\""
+0:19 - 0:20         ">"
+0:20 - 0:26       end_tag
+0:20 - 0:22         "</"
+0:22 - 0:25         tag_name `div`
+0:25 - 0:26         ">"
+
+===
+ng/expression_parser/parser_spec/0142
+:cst
+===
+<div (x)="[].length"></div>
+---
+
+0:0  - 0:27   document
+0:0  - 0:27     element
+0:0  - 0:21       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:20         attribute
+0:5  - 0:20           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:19             expression
+0:10 - 0:19               member_expression
+0:10 - 0:12                 object: array
+0:10 - 0:11                   "["
+0:11 - 0:12                   "]"
+0:12 - 0:13                 "."
+0:13 - 0:19                 property: identifier `length`
+0:19 - 0:20             "\""
+0:20 - 0:21         ">"
+0:21 - 0:27       end_tag
+0:21 - 0:23         "</"
+0:23 - 0:26         tag_name `div`
+0:26 - 0:27         ">"
+
+===
+ng/expression_parser/parser_spec/0146
+:cst
+===
+<div (x)='{a: 1, "b": 2}[2]'></div>
+---
+
+0:0  - 0:35   document
+0:0  - 0:35     element
+0:0  - 0:29       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:28         attribute
+0:5  - 0:28           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "'"
+0:10 - 0:27             expression
+0:10 - 0:27               bracket_expression
+0:10 - 0:24                 object: object
+0:10 - 0:11                   "{"
+0:11 - 0:15                   pair
+0:11 - 0:12                     key: identifier `a`
+0:12 - 0:13                     ":"
+0:14 - 0:15                     value: expression
+0:14 - 0:15                       number `1`
+0:15 - 0:16                   ","
+0:17 - 0:23                   pair
+0:17 - 0:20                     key: string
+0:17 - 0:18                       "\""
+0:19 - 0:20                       "\""
+0:20 - 0:21                     ":"
+0:22 - 0:23                     value: expression
+0:22 - 0:23                       number `2`
+0:23 - 0:24                   "}"
+0:24 - 0:25                 "["
+0:25 - 0:26                 property: expression
+0:25 - 0:26                   number `2`
+0:26 - 0:27                 "]"
+0:27 - 0:28             "'"
+0:28 - 0:29         ">"
+0:29 - 0:35       end_tag
+0:29 - 0:31         "</"
+0:31 - 0:34         tag_name `div`
+0:34 - 0:35         ">"
+
+===
+ng/expression_parser/parser_spec/0158
+:error
+===
+<div (x)='{a["b"]}'></div>
+---
+
+
+===
+ng/expression_parser/parser_spec/0344
+:cst
+===
+{{ `${a + b}` }}
+---
+
+0:0  - 0:16   document
+0:0  - 0:16     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:13       expression
+0:3  - 0:13         template_string
+0:3  - 0:4            "\`"
+0:4  - 0:12           template_substitution
+0:4  - 0:6              "${"
+0:6  - 0:11             binary_expression
+0:6  - 0:7                left: expression
+0:6  - 0:7                  identifier `a`
+0:8  - 0:9                "+"
+0:10 - 0:11               right: expression
+0:10 - 0:11                 identifier `b`
+0:11 - 0:12             "}"
+0:12 - 0:13           "\`"
+0:14 - 0:16       "}}"
+
+===
+ng/expression_parser/parser_spec/0348
+:cst
+===
+{{ `${condition ? a : b}` }}
+---
+
+0:0  - 0:28   document
+0:0  - 0:28     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:25       expression
+0:3  - 0:25         template_string
+0:3  - 0:4            "\`"
+0:4  - 0:24           template_substitution
+0:4  - 0:6              "${"
+0:6  - 0:23             ternary_expression
+0:6  - 0:15               condition: expression
+0:6  - 0:15                 identifier `condition`
+0:16 - 0:17               ternary_operator `?`
+0:18 - 0:19               consequence: expression
+0:18 - 0:19                 identifier `a`
+0:20 - 0:21               ternary_operator `:`
+0:22 - 0:23               alternative: expression
+0:22 - 0:23                 identifier `b`
+0:23 - 0:24             "}"
+0:24 - 0:25           "\`"
+0:26 - 0:28       "}}"
+
+===
+ng/expression_parser/parser_spec/0356
+:cst
+===
+{{ `${() => a}` }}
+---
+
+0:0  - 0:18   document
+0:0  - 0:18     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:15       expression
+0:3  - 0:15         template_string
+0:3  - 0:4            "\`"
+0:4  - 0:14           template_substitution
+0:4  - 0:6              "${"
+0:6  - 0:13             arrow_function
+0:6  - 0:8                parameters: arrow_function_parameters
+0:6  - 0:7                  "("
+0:7  - 0:8                  ")"
+0:9  - 0:11               "=>"
+0:12 - 0:13               body: expression
+0:12 - 0:13                 identifier `a`
+0:13 - 0:14             "}"
+0:14 - 0:15           "\`"
+0:16 - 0:18       "}}"
+
+===
+ng/expression_parser/parser_spec/0405
+:cst
+===
+{{ (tag ?? otherTag)`hello!` }}
+---
+
+0:0  - 0:31   document
+0:0  - 0:31     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:28       expression
+0:3  - 0:28         tagged_template
+0:3  - 0:20           tag: group
+0:3  - 0:4              "("
+0:4  - 0:19             nullish_coalescing_expression
+0:4  - 0:7                condition: expression
+0:4  - 0:7                  identifier `tag`
+0:8  - 0:10               coalescing_operator `??`
+0:11 - 0:19               default: expression
+0:11 - 0:19                 identifier `otherTag`
+0:19 - 0:20             ")"
+0:20 - 0:28           template: template_string
+0:20 - 0:21             "\`"
+0:21 - 0:27             template_chars `hello!`
+0:27 - 0:28             "\`"
+0:29 - 0:31       "}}"
+
+===
+ng/expression_parser/parser_spec/0467
+:cst
+===
+<div (x)="a.b ??= c"></div>
+---
+
+0:0  - 0:27   document
+0:0  - 0:27     element
+0:0  - 0:21       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:20         attribute
+0:5  - 0:20           event_binding
+0:5  - 0:6              "("
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              ")"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:10 - 0:19             binary_expression
+0:10 - 0:13               left: member_expression
+0:10 - 0:11                 object: identifier `a`
+0:11 - 0:12                 "."
+0:12 - 0:13                 property: identifier `b`
+0:14 - 0:17               "??="
+0:18 - 0:19               right: expression
+0:18 - 0:19                 identifier `c`
+0:19 - 0:20             "\""
+0:20 - 0:21         ">"
+0:21 - 0:27       end_tag
+0:21 - 0:23         "</"
+0:23 - 0:26         tag_name `div`
+0:26 - 0:27         ">"
+
+===
+ng/expression_parser/parser_spec/0483
+:cst
+===
+{{ (foo) >= (bar) }}
+---
+
+0:0  - 0:20   document
+0:0  - 0:20     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:17       binary_expression
+0:3  - 0:8          left: expression
+0:3  - 0:8            group
+0:3  - 0:4              "("
+0:4  - 0:7              expression
+0:4  - 0:7                identifier `foo`
+0:7  - 0:8              ")"
+0:9  - 0:11         ">="
+0:12 - 0:17         right: expression
+0:12 - 0:17           group
+0:12 - 0:13             "("
+0:13 - 0:16             expression
+0:13 - 0:16               identifier `bar`
+0:16 - 0:17             ")"
+0:18 - 0:20       "}}"
+
+===
+ng/expression_parser/parser_spec/0503
+:cst
+===
+{{ (foo).bar }}
+---
+
+0:0  - 0:15   document
+0:0  - 0:15     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:12       expression
+0:3  - 0:12         member_expression
+0:3  - 0:8            object: group
+0:3  - 0:4              "("
+0:4  - 0:7              expression
+0:4  - 0:7                identifier `foo`
+0:7  - 0:8              ")"
+0:8  - 0:9            "."
+0:9  - 0:12           property: identifier `bar`
+0:13 - 0:15       "}}"
+
+===
+ng/expression_parser/parser_spec/0556
+:error
+===
+{{ a | b: | c }}
+---
+
+
+===
+ng/expression_parser/parser_spec/0574
+:error
+===
+{{ "Foo"|( }}
+---
+
+
+===
+ng/expression_parser/parser_spec/0614
+:cst
+===
+{{ {bla} }}
+---
+
+0:0  - 0:11   document
+0:0  - 0:11     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:8        expression
+0:3  - 0:8          object
+0:3  - 0:4            "{"
+0:4  - 0:7            identifier `bla`
+0:7  - 0:8            "}"
+0:9  - 0:11       "}}"
+
+===
+ng/expression_parser/parser_spec/0624
+:cst
+===
+{{ ((a, b) => a + b)(1, 2) }}
+---
+
+0:0  - 0:29   document
+0:0  - 0:29     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:26       expression
+0:3  - 0:26         call_expression
+0:3  - 0:20           function: group
+0:3  - 0:4              "("
+0:4  - 0:19             arrow_function
+0:4  - 0:10               parameters: arrow_function_parameters
+0:4  - 0:5                  "("
+0:5  - 0:6                  identifier `a`
+0:6  - 0:7                  ","
+0:8  - 0:9                  identifier `b`
+0:9  - 0:10                 ")"
+0:11 - 0:13               "=>"
+0:14 - 0:19               body: binary_expression
+0:14 - 0:15                 left: expression
+0:14 - 0:15                   identifier `a`
+0:16 - 0:17                 "+"
+0:18 - 0:19                 right: expression
+0:18 - 0:19                   identifier `b`
+0:19 - 0:20             ")"
+0:20 - 0:21           "("
+0:21 - 0:25           arguments: arguments
+0:21 - 0:22             expression
+0:21 - 0:22               number `1`
+0:22 - 0:23             ","
+0:24 - 0:25             expression
+0:24 - 0:25               number `2`
+0:25 - 0:26           ")"
+0:27 - 0:29       "}}"
+
+===
+ng/expression_parser/parser_spec/0630
+:cst
+===
+{{ (a, b) => c = a + b }}
+---
+
+0:0  - 0:25   document
+0:0  - 0:25     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:22       arrow_function
+0:3  - 0:9          parameters: arrow_function_parameters
+0:3  - 0:4            "("
+0:4  - 0:5            identifier `a`
+0:5  - 0:6            ","
+0:7  - 0:8            identifier `b`
+0:8  - 0:9            ")"
+0:10 - 0:12         "=>"
+0:13 - 0:22         body: assignment_expression
+0:13 - 0:14           name: identifier `c`
+0:15 - 0:16           "="
+0:17 - 0:22           value: binary_expression
+0:17 - 0:18             left: expression
+0:17 - 0:18               identifier `a`
+0:19 - 0:20             "+"
+0:21 - 0:22             right: expression
+0:21 - 0:22               identifier `b`
+0:23 - 0:25       "}}"
+
+===
+ng/expression_parser/parser_spec/0656
+:error
+===
+{{ () => {} }}
+---
+
+
+===
+ng/expression_parser/parser_spec/0689
+:cst
+===
+<div *key="let a=''; let b='';"></div>
+---
+
+0:0  - 0:38   document
+0:0  - 0:38     element
+0:0  - 0:32       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:31         attribute
+0:5  - 0:31           structural_directive
+0:5  - 0:6              "*"
+0:6  - 0:9              identifier `key`
+0:9  - 0:10             "="
+0:10 - 0:11             "\""
+0:11 - 0:30             structural_declaration
+0:11 - 0:14               special_keyword `let`
+0:15 - 0:19               structural_assignment
+0:15 - 0:16                 name: identifier `a`
+0:16 - 0:17                 "="
+0:17 - 0:19                 value: string
+0:17 - 0:18                   "'"
+0:18 - 0:19                   "'"
+0:19 - 0:20               ";"
+0:21 - 0:29               structural_assignment
+0:21 - 0:24                 special_keyword `let`
+0:25 - 0:26                 name: identifier `b`
+0:26 - 0:27                 "="
+0:27 - 0:29                 value: string
+0:27 - 0:28                   "'"
+0:28 - 0:29                   "'"
+0:29 - 0:30               ";"
+0:30 - 0:31             "\""
+0:31 - 0:32         ">"
+0:32 - 0:38       end_tag
+0:32 - 0:34         "</"
+0:34 - 0:37         tag_name `div`
+0:37 - 0:38         ">"
+
+===
+ng/expression_parser/parser_spec/0690
+:cst
+===
+<div *key="let i-a = j-a,"></div>
+---
+
+0:0  - 0:33   document
+0:0  - 0:33     element
+0:0  - 0:27       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:26         attribute
+0:5  - 0:26           structural_directive
+0:5  - 0:6              "*"
+0:6  - 0:9              identifier `key`
+0:9  - 0:10             "="
+0:10 - 0:11             "\""
+0:11 - 0:25             structural_declaration
+0:11 - 0:14               special_keyword `let`
+0:15 - 0:24               structural_assignment
+0:15 - 0:18                 name: identifier `i-a`
+0:19 - 0:20                 "="
+0:21 - 0:24                 value: identifier `j-a`
+0:24 - 0:25               ","
+0:25 - 0:26             "\""
+0:26 - 0:27         ">"
+0:27 - 0:33       end_tag
+0:27 - 0:29         "</"
+0:29 - 0:32         tag_name `div`
+0:32 - 0:33         ">"
+
+===
+ng/expression_parser/parser_spec/0695
+:cst
+===
+<div *key="foo, k-b as l-b;"></div>
+---
+
+0:0  - 0:35   document
+0:0  - 0:35     element
+0:0  - 0:29       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:28         attribute
+0:5  - 0:28           structural_directive
+0:5  - 0:6              "*"
+0:6  - 0:9              identifier `key`
+0:9  - 0:10             "="
+0:10 - 0:11             "\""
+0:11 - 0:27             structural_expression
+0:11 - 0:14               expression
+0:11 - 0:14                 identifier `foo`
+0:14 - 0:15               ","
+0:16 - 0:26               structural_assignment
+0:16 - 0:19                 name: identifier `k-b`
+0:20 - 0:22                 special_keyword `as`
+0:23 - 0:26                 alias: identifier `l-b`
+0:26 - 0:27               ";"
+0:27 - 0:28             "\""
+0:28 - 0:29         ">"
+0:29 - 0:35       end_tag
+0:29 - 0:31         "</"
+0:31 - 0:34         tag_name `div`
+0:34 - 0:35         ">"
+
+===
+ng/expression_parser/parser_spec/0781
+:error
+===
+<div (x)="(a;b"></div>
+---
+
+
+===
+ng/expression_parser/serializer_spec/0001
+:cst
+===
+<div [x]=" + 1234 "></div>
+---
+
+0:0  - 0:26   document
+0:0  - 0:26     element
+0:0  - 0:20       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:19         attribute
+0:5  - 0:19           property_binding
+0:5  - 0:6              "["
+0:6  - 0:7              binding_name
+0:6  - 0:7                identifier `x`
+0:7  - 0:8              "]"
+0:8  - 0:9              "="
+0:9  - 0:10             "\""
+0:11 - 0:17             unary_expression
+0:11 - 0:12               operator: unary_operator
+0:11 - 0:12                 "+"
+0:13 - 0:17               value: expression
+0:13 - 0:17                 number `1234`
+0:18 - 0:19             "\""
+0:19 - 0:20         ">"
+0:20 - 0:26       end_tag
+0:20 - 0:22         "</"
+0:22 - 0:25         tag_name `div`
+0:25 - 0:26         ">"
+
+===
+ng/expression_parser/serializer_spec/0064
+:error
+===
+{{  foo   ?.   (   bar   ,   )  }}
+---
+
+
+===
+ng/language-service/code_fixes_spec/0010
+:cst
+===
+<foo *ngFor="" />
+---
+
+0:0  - 0:17   document
+0:0  - 0:17     element
+0:0  - 0:17       self_closing_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `foo`
+0:5  - 0:14         attribute
+0:5  - 0:14           structural_directive
+0:5  - 0:6              "*"
+0:6  - 0:11             identifier `ngFor`
+0:11 - 0:12             "="
+0:12 - 0:14             "\"\""
+0:15 - 0:17         "/>"
+
+===
+ng/language-service/completions_spec/0016
+:error
+===
+<h1 [(model)]="title."></h1>
+---
+
+
+===
+ng/language-service/completions_spec/0038
+:cst
+===
+@i
+---
+
+0:0 - 0:2   document
+0:0 - 0:2     text `@i`
+
+===
+ng/language-service/completions_spec/0088
+:cst
+===
+<input [@.dis]>
+---
+
+0:0  - 0:15   document
+0:0  - 0:15     element
+0:0  - 0:15       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:6          tag_name `input`
+0:7  - 0:14         attribute
+0:7  - 0:14           animation_binding
+0:7  - 0:9              "[@"
+0:9  - 0:10             "."
+0:10 - 0:13             binding_name
+0:10 - 0:13               identifier `dis`
+0:13 - 0:14             "]"
+0:14 - 0:15         ">"
+
+===
+ng/language-service/completions_spec/0090
+:error
+===
+<input (@)>
+---
+
+
+===
+ng/language-service/completions_spec/0120
+:cst
+===
+<input [my]="">
+---
+
+0:0  - 0:15   document
+0:0  - 0:15     element
+0:0  - 0:15       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:6          tag_name `input`
+0:7  - 0:14         attribute
+0:7  - 0:14           property_binding
+0:7  - 0:8              "["
+0:8  - 0:10             binding_name
+0:8  - 0:10               identifier `my`
+0:10 - 0:11             "]"
+0:11 - 0:12             "="
+0:12 - 0:14             "\"\""
+0:14 - 0:15         ">"
+
+===
+ng/ml_parser/html_parser_spec/0083
+:error
+===
+{a, select, b {foo} % { bar {% bar}}
+---
+
+
+===
+ng/ml_parser/html_parser_spec/0084
+:error
+===
+{messages.length, plural, =0 {one
+---
+
+
+===
+ng/ml_parser/html_parser_spec/0095
+:cst
+===
+@switch (expr) {@case ('foo') {} @default never;}
+---
+
+0:0  - 0:49   document
+0:0  - 0:49     switch_statement
+0:0  - 0:1        "@"
+0:1  - 0:7        control_keyword `switch`
+0:8  - 0:9        "("
+0:9  - 0:13       value: expression
+0:9  - 0:13         identifier `expr`
+0:13 - 0:14       ")"
+0:15 - 0:49       body: switch_body
+0:15 - 0:16         "{"
+0:16 - 0:32         case_statement
+0:16 - 0:17           "@"
+0:17 - 0:21           control_keyword `case`
+0:22 - 0:23           "("
+0:23 - 0:28           value: expression
+0:23 - 0:28             string
+0:23 - 0:24               "'"
+0:27 - 0:28               "'"
+0:28 - 0:29           ")"
+0:30 - 0:32           body: statement_block
+0:30 - 0:31             "{"
+0:31 - 0:32             "}"
+0:33 - 0:48         default_statement
+0:33 - 0:34           "@"
+0:34 - 0:41           control_keyword `default`
+0:42 - 0:47           special_keyword `never`
+0:47 - 0:48           ";"
+0:48 - 0:49         "}"
+
+===
+ng/ml_parser/html_parser_spec/0106
+:cst
+===
+@defer {@if (true) {@let foo = 123;}}
+---
+
+0:0  - 0:37   document
+0:0  - 0:37     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:37       body: statement_block
+0:7  - 0:8          "{"
+0:8  - 0:36         if_statement
+0:8  - 0:9            "@"
+0:9  - 0:11           control_keyword `if`
+0:12 - 0:13           "("
+0:13 - 0:17           condition: if_condition
+0:13 - 0:17             expression
+0:13 - 0:17               identifier `true`
+0:17 - 0:18           ")"
+0:19 - 0:36           consequence: statement_block
+0:19 - 0:20             "{"
+0:20 - 0:35             let_statement
+0:20 - 0:21               "@"
+0:21 - 0:24               control_keyword `let`
+0:25 - 0:34               assignment_expression
+0:25 - 0:28                 name: identifier `foo`
+0:29 - 0:30                 "="
+0:31 - 0:34                 value: expression
+0:31 - 0:34                   number `123`
+0:34 - 0:35               ";"
+0:35 - 0:36             "}"
+0:36 - 0:37         "}"
+
+===
+ng/ml_parser/html_parser_spec/0138
+:error
+===
+<div "<span></span>
+---
+
+
+===
+ng/ml_parser/inline_comment_spec/0006
+:cst
+===
+<div attr1="value1" /* comment */ ></div>
+---
+
+0:0  - 0:41   document
+0:0  - 0:41     element
+0:0  - 0:35       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:19         attribute
+0:5  - 0:10           attribute_name `attr1`
+0:10 - 0:11           "="
+0:11 - 0:19           quoted_attribute_value
+0:11 - 0:12             "\""
+0:12 - 0:18             attribute_value `value1`
+0:18 - 0:19             "\""
+0:20 - 0:33         comment `/* comment */`
+0:34 - 0:35         ">"
+0:35 - 0:41       end_tag
+0:35 - 0:37         "</"
+0:37 - 0:40         tag_name `div`
+0:40 - 0:41         ">"
+
+===
+ng/ml_parser/lexer_spec/0010
+:error
+===
+<!--
+---
+
+
+===
+ng/ml_parser/lexer_spec/0021
+:error
+===
+<?
+---
+
+
+===
+ng/ml_parser/lexer_spec/0025
+:error
+===
+<![CDATA[
+---
+
+
+===
+ng/ml_parser/lexer_spec/0118
+:cst
+===
+@let foo = {a: 1, b: {c: something + 2}};
+---
+
+0:0  - 0:41   document
+0:0  - 0:41     let_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `let`
+0:5  - 0:40       assignment_expression
+0:5  - 0:8          name: identifier `foo`
+0:9  - 0:10         "="
+0:11 - 0:40         value: expression
+0:11 - 0:40           object
+0:11 - 0:12             "{"
+0:12 - 0:16             pair
+0:12 - 0:13               key: identifier `a`
+0:13 - 0:14               ":"
+0:15 - 0:16               value: expression
+0:15 - 0:16                 number `1`
+0:16 - 0:17             ","
+0:18 - 0:39             pair
+0:18 - 0:19               key: identifier `b`
+0:19 - 0:20               ":"
+0:21 - 0:39               value: expression
+0:21 - 0:39                 object
+0:21 - 0:22                   "{"
+0:22 - 0:38                   pair
+0:22 - 0:23                     key: identifier `c`
+0:23 - 0:24                     ":"
+0:25 - 0:38                     value: binary_expression
+0:25 - 0:34                       left: expression
+0:25 - 0:34                         identifier `something`
+0:35 - 0:36                       "+"
+0:37 - 0:38                       right: expression
+0:37 - 0:38                         number `2`
+0:38 - 0:39                   "}"
+0:39 - 0:40             "}"
+0:40 - 0:41       ";"
+
+===
+ng/ml_parser/lexer_spec/0127
+:error
+===
+@letFoo = 123;
+---
+
+
+===
+ng/ml_parser/lexer_spec/0147
+:cst
+===
+<a a={{link.text}}>
+---
+
+0:0  - 0:19   document
+0:0  - 0:19     element
+0:0  - 0:19       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `a`
+0:3  - 0:18         attribute
+0:3  - 0:4            attribute_name `a`
+0:4  - 0:5            "="
+0:5  - 0:18           interpolation
+0:5  - 0:7              "{{"
+0:7  - 0:16             expression
+0:7  - 0:16               member_expression
+0:7  - 0:11                 object: identifier `link`
+0:11 - 0:12                 "."
+0:12 - 0:16                 property: identifier `text`
+0:16 - 0:18             "}}"
+0:18 - 0:19         ">"
+
+===
+ng/ml_parser/lexer_spec/0166
+:error
+===
+<foo [class.text-
+primary/80]="expr"/>
+---
+
+
+===
+ng/ml_parser/lexer_spec/0285
+:error
+===
+@default never;
+---
+
+
+===
+ng/ml_parser/lexer_spec/0291
+:error
+===
+@else if {hello}
+---
+
+
+===
+ng/ml_parser/lexer_spec/0305
+:error
+===
+@if (a === ") {hello}
+---
+
+
+===
+ng/ml_parser/lexer_spec/0314
+:cst
+===
+@defer {{one.two, three, =4 {four} =5 {five} foo {bar} }}
+---
+
+0:0  - 0:57   document
+0:0  - 0:57     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:57       body: statement_block
+0:7  - 0:8          "{"
+0:8  - 0:56         icu_expression
+0:8  - 0:9            "{"
+0:9  - 0:16           expression
+0:9  - 0:16             member_expression
+0:9  - 0:12               object: identifier `one`
+0:12 - 0:13               "."
+0:13 - 0:16               property: identifier `two`
+0:16 - 0:17           ","
+0:18 - 0:23           icu_clause `three`
+0:23 - 0:24           ","
+0:25 - 0:34           icu_case
+0:25 - 0:27             icu_category `=4`
+0:28 - 0:29             "{"
+0:29 - 0:33             text `four`
+0:33 - 0:34             "}"
+0:35 - 0:44           icu_case
+0:35 - 0:37             icu_category `=5`
+0:38 - 0:39             "{"
+0:39 - 0:43             text `five`
+0:43 - 0:44             "}"
+0:45 - 0:54           icu_case
+0:45 - 0:48             icu_category `foo`
+0:49 - 0:50             "{"
+0:50 - 0:53             text `bar`
+0:53 - 0:54             "}"
+0:55 - 0:56           "}"
+0:56 - 0:57         "}"
+
+===
+ng/ngtsc-src/indexer/test/template_spec/0032
+:cst
+===
+<div *ngFor="let foo of foos">
+---
+
+0:0  - 0:30   document
+0:0  - 0:30     element
+0:0  - 0:30       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:29         attribute
+0:5  - 0:29           structural_directive
+0:5  - 0:6              "*"
+0:6  - 0:11             identifier `ngFor`
+0:11 - 0:12             "="
+0:12 - 0:13             "\""
+0:13 - 0:28             structural_declaration
+0:13 - 0:16               special_keyword `let`
+0:17 - 0:28               structural_assignment
+0:17 - 0:20                 name: identifier `foo`
+0:21 - 0:23                 operator: identifier `of`
+0:24 - 0:28                 value: expression
+0:24 - 0:28                   identifier `foos`
+0:28 - 0:29             "\""
+0:29 - 0:30         ">"
+
+===
+ng/ngtsc-src/indexer/test/template_spec/0049
+:cst
+===
+<img src="&nbsp;{{foo}}" />
+---
+
+0:0  - 0:27   document
+0:0  - 0:27     element
+0:0  - 0:27       self_closing_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `img`
+0:5  - 0:24         attribute
+0:5  - 0:8            attribute_name `src`
+0:8  - 0:9            "="
+0:9  - 0:24           quoted_attribute_value
+0:9  - 0:10             "\""
+0:10 - 0:16             entity `&nbsp;`
+0:16 - 0:23             interpolation
+0:16 - 0:18               "{{"
+0:18 - 0:21               expression
+0:18 - 0:21                 identifier `foo`
+0:21 - 0:23               "}}"
+0:23 - 0:24             "\""
+0:25 - 0:27         "/>"
+
+===
+ng/ngtsc-src/typecheck/extended/test/checks/interpolated_signal_not_invoked/interpolated_signal_not_invoked_spec/0027
+:cst
+===
+<div [@triggerName]="mySignal"></div>
+            <div [@triggerName]="!negatedSignal"></div>
+---
+
+0:0  - 1:55   document
+0:0  - 0:37     element
+0:0  - 0:31       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:30         attribute
+0:5  - 0:30           animation_binding
+0:5  - 0:7              "[@"
+0:7  - 0:18             binding_name
+0:7  - 0:18               identifier `triggerName`
+0:18 - 0:19             "]"
+0:19 - 0:20             "="
+0:20 - 0:21             "\""
+0:21 - 0:29             trigger: expression
+0:21 - 0:29               identifier `mySignal`
+0:29 - 0:30             "\""
+0:30 - 0:31         ">"
+0:31 - 0:37       end_tag
+0:31 - 0:33         "</"
+0:33 - 0:36         tag_name `div`
+0:36 - 0:37         ">"
+1:12 - 1:55     element
+1:12 - 1:49       start_tag
+1:12 - 1:13         "<"
+1:13 - 1:16         tag_name `div`
+1:17 - 1:48         attribute
+1:17 - 1:48           animation_binding
+1:17 - 1:19             "[@"
+1:19 - 1:30             binding_name
+1:19 - 1:30               identifier `triggerName`
+1:30 - 1:31             "]"
+1:31 - 1:32             "="
+1:32 - 1:33             "\""
+1:33 - 1:47             trigger: unary_expression
+1:33 - 1:34               operator: unary_operator
+1:33 - 1:34                 "!"
+1:34 - 1:47               value: expression
+1:34 - 1:47                 identifier `negatedSignal`
+1:47 - 1:48             "\""
+1:48 - 1:49         ">"
+1:49 - 1:55       end_tag
+1:49 - 1:51         "</"
+1:51 - 1:54         tag_name `div`
+1:54 - 1:55         ">"
+
+===
+ng/ngtsc-src/typecheck/extended/test/checks/unparenthesized_nullish_coalescing/unparenthesized_nullish_coalescing_spec/0001
+:cst
+===
+{{ a ?? b || c }}
+---
+
+0:0  - 0:17   document
+0:0  - 0:17     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:14       conditional_expression
+0:3  - 0:9          left: nullish_coalescing_expression
+0:3  - 0:4            condition: expression
+0:3  - 0:4              identifier `a`
+0:5  - 0:7            coalescing_operator `??`
+0:8  - 0:9            default: expression
+0:8  - 0:9              identifier `b`
+0:10 - 0:12         conditional_operator `||`
+0:13 - 0:14         right: expression
+0:13 - 0:14           identifier `c`
+0:15 - 0:17       "}}"
+
+===
+ng/ngtsc/template_typecheck_spec/0112
+:cst
+===
+<FancyButton> @content (icon) {} </FancyButton>
+---
+
+0:0  - 0:47   document
+0:0  - 0:47     element
+0:0  - 0:13       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:12         tag_name `FancyButton`
+0:12 - 0:13         ">"
+0:14 - 0:32       content_statement
+0:14 - 0:15         "@"
+0:15 - 0:22         control_keyword `content`
+0:23 - 0:24         "("
+0:24 - 0:28         name: identifier `icon`
+0:28 - 0:29         ")"
+0:30 - 0:32         body: statement_block
+0:30 - 0:31           "{"
+0:31 - 0:32           "}"
+0:33 - 0:47       end_tag
+0:33 - 0:35         "</"
+0:35 - 0:46         tag_name `FancyButton`
+0:46 - 0:47         ">"
+
+===
+ng/ngtsc/template_typecheck_spec/0115
+:cst
+===
+<FancyButton> @if (true) { @content (icon) {} } </FancyButton>
+---
+
+0:0  - 0:62   document
+0:0  - 0:62     element
+0:0  - 0:13       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:12         tag_name `FancyButton`
+0:12 - 0:13         ">"
+0:14 - 0:47       if_statement
+0:14 - 0:15         "@"
+0:15 - 0:17         control_keyword `if`
+0:18 - 0:19         "("
+0:19 - 0:23         condition: if_condition
+0:19 - 0:23           expression
+0:19 - 0:23             identifier `true`
+0:23 - 0:24         ")"
+0:25 - 0:47         consequence: statement_block
+0:25 - 0:26           "{"
+0:27 - 0:45           content_statement
+0:27 - 0:28             "@"
+0:28 - 0:35             control_keyword `content`
+0:36 - 0:37             "("
+0:37 - 0:41             name: identifier `icon`
+0:41 - 0:42             ")"
+0:43 - 0:45             body: statement_block
+0:43 - 0:44               "{"
+0:44 - 0:45               "}"
+0:46 - 0:47           "}"
+0:48 - 0:62       end_tag
+0:48 - 0:50         "</"
+0:50 - 0:61         tag_name `FancyButton`
+0:61 - 0:62         ">"
+
+===
+ng/ngtsc/template_typecheck_spec/0235
+:cst
+===
+
+              @if (value === 0; as alias) {
+                main block
+              } @else {
+                {{alias}}
+              }
+            
+---
+
+1:14 - 6:12   document
+1:14 - 3:15     if_statement
+1:14 - 1:15       "@"
+1:15 - 1:17       control_keyword `if`
+1:18 - 1:19       "("
+1:19 - 1:30       condition: if_condition
+1:19 - 1:30         binary_expression
+1:19 - 1:24           left: expression
+1:19 - 1:24             identifier `value`
+1:25 - 1:28           "==="
+1:29 - 1:30           right: expression
+1:29 - 1:30             number `0`
+1:30 - 1:40       reference: if_reference
+1:30 - 1:31         ";"
+1:32 - 1:34         special_keyword `as`
+1:35 - 1:40         identifier `alias`
+1:40 - 1:41       ")"
+1:42 - 3:15       consequence: statement_block
+1:42 - 1:43         "{"
+2:16 - 2:26         text `main block`
+3:14 - 3:15         "}"
+3:16 - 5:15     alternative: else_statement
+3:16 - 3:17       "@"
+3:17 - 3:21       control_keyword `else`
+3:22 - 5:15       statement_block
+3:22 - 3:23         "{"
+4:16 - 4:25         interpolation
+4:16 - 4:18           "{{"
+4:18 - 4:23           expression
+4:18 - 4:23             identifier `alias`
+4:23 - 4:25           "}}"
+5:14 - 5:15         "}"
+
+===
+ng/ngtsc/template_typecheck_spec/0272
+:cst
+===
+
+                <ng-template let-foo>
+                  @for (item of items; track $index + foo.value) {}
+                </ng-template>
+              
+---
+
+1:16 - 4:14   document
+1:16 - 3:30     element
+1:16 - 1:37       start_tag
+1:16 - 1:17         "<"
+1:17 - 1:28         tag_name `ng-template`
+1:29 - 1:36         attribute
+1:29 - 1:36           attribute_name `let-foo`
+1:36 - 1:37         ">"
+2:18 - 2:67       for_statement
+2:18 - 2:19         "@"
+2:19 - 2:22         control_keyword `for`
+2:23 - 2:24         "("
+2:24 - 2:63         declaration: for_declaration
+2:24 - 2:28           name: identifier `item`
+2:29 - 2:31           special_keyword `of`
+2:32 - 2:37           value: expression
+2:32 - 2:37             identifier `items`
+2:37 - 2:38           ";"
+2:39 - 2:44           special_keyword `track`
+2:45 - 2:63           track: binary_expression
+2:45 - 2:51             left: expression
+2:45 - 2:51               identifier `$index`
+2:52 - 2:53             "+"
+2:54 - 2:63             right: expression
+2:54 - 2:63               member_expression
+2:54 - 2:57                 object: identifier `foo`
+2:57 - 2:58                 "."
+2:58 - 2:63                 property: identifier `value`
+2:63 - 2:64         ")"
+2:65 - 2:67         body: statement_block
+2:65 - 2:66           "{"
+2:66 - 2:67           "}"
+3:16 - 3:30       end_tag
+3:16 - 3:18         "</"
+3:18 - 3:29         tag_name `ng-template`
+3:29 - 3:30         ">"
+
+===
+ng/ngtsc/template_typecheck_spec/0330
+:cst
+===
+
+              <comp>
+                @boundary {
+                  <div foo></div>
+                } @error {
+                  <div foo></div>
+                  fallback
+                }
+              </comp>
+            
+---
+
+1:14 - 9:12   document
+1:14 - 8:21     element
+1:14 - 1:20       start_tag
+1:14 - 1:15         "<"
+1:15 - 1:19         tag_name `comp`
+1:19 - 1:20         ">"
+2:16 - 4:17       boundary_statement
+2:16 - 2:17         "@"
+2:17 - 2:25         control_keyword `boundary`
+2:26 - 4:17         body: statement_block
+2:26 - 2:27           "{"
+3:18 - 3:33           element
+3:18 - 3:27             start_tag
+3:18 - 3:19               "<"
+3:19 - 3:22               tag_name `div`
+3:23 - 3:26               attribute
+3:23 - 3:26                 attribute_name `foo`
+3:26 - 3:27               ">"
+3:27 - 3:33             end_tag
+3:27 - 3:29               "</"
+3:29 - 3:32               tag_name `div`
+3:32 - 3:33               ">"
+4:16 - 4:17           "}"
+4:18 - 7:17       error: error_statement
+4:18 - 4:19         "@"
+4:19 - 4:24         control_keyword `error`
+4:25 - 7:17         body: statement_block
+4:25 - 4:26           "{"
+5:18 - 5:33           element
+5:18 - 5:27             start_tag
+5:18 - 5:19               "<"
+5:19 - 5:22               tag_name `div`
+5:23 - 5:26               attribute
+5:23 - 5:26                 attribute_name `foo`
+5:26 - 5:27               ">"
+5:27 - 5:33             end_tag
+5:27 - 5:29               "</"
+5:29 - 5:32               tag_name `div`
+5:32 - 5:33               ">"
+6:18 - 6:26           text `fallback`
+7:16 - 7:17           "}"
+8:14 - 8:21       end_tag
+8:14 - 8:16         "</"
+8:16 - 8:20         tag_name `comp`
+8:20 - 8:21         ">"
+
+===
+ng/ngtsc/template_typecheck_spec/0399
+:cst
+===
+<button (click)="inc((x) => x!++)"></button>
+---
+
+0:0  - 0:44   document
+0:0  - 0:44     element
+0:0  - 0:35       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:7          tag_name `button`
+0:8  - 0:34         attribute
+0:8  - 0:34           event_binding
+0:8  - 0:9              "("
+0:9  - 0:14             binding_name
+0:9  - 0:14               identifier `click`
+0:14 - 0:15             ")"
+0:15 - 0:16             "="
+0:16 - 0:17             "\""
+0:17 - 0:33             expression
+0:17 - 0:33               call_expression
+0:17 - 0:20                 function: identifier `inc`
+0:20 - 0:21                 "("
+0:21 - 0:32                 arguments: arguments
+0:21 - 0:32                   arrow_function
+0:21 - 0:24                     parameters: arrow_function_parameters
+0:21 - 0:22                       "("
+0:22 - 0:23                       identifier `x`
+0:23 - 0:24                       ")"
+0:25 - 0:27                     "=>"
+0:28 - 0:32                     body: update_expression
+0:28 - 0:30                       argument: non_null_expression
+0:28 - 0:29                         identifier `x`
+0:29 - 0:30                         "!"
+0:30 - 0:32                       "++"
+0:32 - 0:33                 ")"
+0:33 - 0:34             "\""
+0:34 - 0:35         ">"
+0:35 - 0:44       end_tag
+0:35 - 0:37         "</"
+0:37 - 0:43         tag_name `button`
+0:43 - 0:44         ">"
+
+===
+ng/render3/r3_template_transform_spec/0060
+:cst
+===
+<div [(prop)]="a['b']['c']"></div>
+---
+
+0:0  - 0:34   document
+0:0  - 0:34     element
+0:0  - 0:28       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:27         attribute
+0:5  - 0:27           two_way_binding
+0:5  - 0:7              "[("
+0:7  - 0:11             binding_name
+0:7  - 0:11               identifier `prop`
+0:11 - 0:13             ")]"
+0:13 - 0:14             "="
+0:14 - 0:15             "\""
+0:15 - 0:26             expression
+0:15 - 0:26               bracket_expression
+0:15 - 0:21                 object: bracket_expression
+0:15 - 0:16                   object: identifier `a`
+0:16 - 0:17                   "["
+0:17 - 0:20                   property: expression
+0:17 - 0:20                     string
+0:17 - 0:18                       "'"
+0:19 - 0:20                       "'"
+0:20 - 0:21                   "]"
+0:21 - 0:22                 "["
+0:22 - 0:25                 property: expression
+0:22 - 0:25                   string
+0:22 - 0:23                     "'"
+0:24 - 0:25                     "'"
+0:25 - 0:26                 "]"
+0:26 - 0:27             "\""
+0:27 - 0:28         ">"
+0:28 - 0:34       end_tag
+0:28 - 0:30         "</"
+0:30 - 0:33         tag_name `div`
+0:33 - 0:34         ">"
+
+===
+ng/render3/r3_template_transform_spec/0205
+:error
+===
+@defer (on immediate; prefetch never) {hello}
+---
+
+
+===
+ng/render3/r3_template_transform_spec/0206
+:error
+===
+@defer (hydrate never, and thank you) {hello}
+---
+
+
+===
+ng/render3/r3_template_transform_spec/0261
+:error
+===
+
+          @for (a of b; track a) {
+            main
+          } @empty (foo) {
+            empty
+          }
+        
+---
+
+
+===
+ng/render3/r3_template_transform_spec/0302
+:cst
+===
+<div ngNonBindable>@let foo = 123;</div>
+---
+
+0:0  - 0:40   document
+0:0  - 0:40     element
+0:0  - 0:19       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:18         attribute
+0:5  - 0:18           attribute_name `ngNonBindable`
+0:18 - 0:19         ">"
+0:19 - 0:34       let_statement
+0:19 - 0:20         "@"
+0:20 - 0:23         control_keyword `let`
+0:24 - 0:33         assignment_expression
+0:24 - 0:27           name: identifier `foo`
+0:28 - 0:29           "="
+0:30 - 0:33           value: expression
+0:30 - 0:33             number `123`
+0:33 - 0:34         ";"
+0:34 - 0:40       end_tag
+0:34 - 0:36         "</"
+0:36 - 0:39         tag_name `div`
+0:39 - 0:40         ">"
+
+===
+ng/render3/r3_template_transform_spec/0306
+:error
+===
+<ng-container *ngIf"test" [ngTemplateOutlet]="foo"></ng-container>
+---
+
+
+===
+ng/render3/r3_template_transform_spec/0310
+:error
+===
+@content {}
+---
+
+
+===
+ng/schematics/control_flow_migration_spec/0039
+:error
+===
+<div>
+<span *ngIf="show; then thenBlock; else elseBlock">Ignored</span>
+<ng-template #thenBlock><div>THEN Stuff</div></ng-template>
+<ng-template #elseBlock let-ctx>{{ ctx }} Else Content</ng-template>
+</div>
+<ng-container *ngTemplateOutlet="
+              elseBlock;
+              context: $implicit: 'Hello'"></ng-container>
+---
+
+
+===
+ng/schematics/ngstyle_to_style_migration_spec/0007
+:cst
+===
+
+          <div [ngStyle]="{ color: isError ? 'red' : 'green' }"></div>
+        
+---
+
+1:10 - 2:8    document
+1:10 - 1:70     element
+1:10 - 1:64       start_tag
+1:10 - 1:11         "<"
+1:11 - 1:14         tag_name `div`
+1:15 - 1:63         attribute
+1:15 - 1:63           property_binding
+1:15 - 1:16             "["
+1:16 - 1:23             binding_name
+1:16 - 1:23               identifier `ngStyle`
+1:23 - 1:24             "]"
+1:24 - 1:25             "="
+1:25 - 1:26             "\""
+1:26 - 1:62             expression
+1:26 - 1:62               object
+1:26 - 1:27                 "{"
+1:28 - 1:60                 pair
+1:28 - 1:33                   key: identifier `color`
+1:33 - 1:34                   ":"
+1:35 - 1:60                   value: ternary_expression
+1:35 - 1:42                     condition: expression
+1:35 - 1:42                       identifier `isError`
+1:43 - 1:44                     ternary_operator `?`
+1:45 - 1:50                     consequence: expression
+1:45 - 1:50                       string
+1:45 - 1:46                         "'"
+1:49 - 1:50                         "'"
+1:51 - 1:52                     ternary_operator `:`
+1:53 - 1:60                     alternative: expression
+1:53 - 1:60                       string
+1:53 - 1:54                         "'"
+1:59 - 1:60                         "'"
+1:61 - 1:62                 "}"
+1:62 - 1:63             "\""
+1:63 - 1:64         ">"
+1:64 - 1:70       end_tag
+1:64 - 1:66         "</"
+1:66 - 1:69         tag_name `div`
+1:69 - 1:70         ">"
+
+===
+ng/typecheck/span_comments_spec/0015
+:cst
+===
+<div (click)='a.b.c = d'></div>
+---
+
+0:0  - 0:31   document
+0:0  - 0:31     element
+0:0  - 0:25       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `div`
+0:5  - 0:24         attribute
+0:5  - 0:24           event_binding
+0:5  - 0:6              "("
+0:6  - 0:11             binding_name
+0:6  - 0:11               identifier `click`
+0:11 - 0:12             ")"
+0:12 - 0:13             "="
+0:13 - 0:14             "'"
+0:14 - 0:23             assignment_expression
+0:14 - 0:19               name: member_expression
+0:14 - 0:17                 object: member_expression
+0:14 - 0:15                   object: identifier `a`
+0:15 - 0:16                   "."
+0:16 - 0:17                   property: identifier `b`
+0:17 - 0:18                 "."
+0:18 - 0:19                 property: identifier `c`
+0:20 - 0:21               "="
+0:22 - 0:23               value: expression
+0:22 - 0:23                 identifier `d`
+0:23 - 0:24             "'"
+0:24 - 0:25         ">"
+0:25 - 0:31       end_tag
+0:25 - 0:27         "</"
+0:27 - 0:30         tag_name `div`
+0:30 - 0:31         ">"
+
+===
+ng/typecheck/type_check_block_spec/0011
+:cst
+===
+{{ a ?? b ?? c }}
+---
+
+0:0  - 0:17   document
+0:0  - 0:17     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:14       nullish_coalescing_expression
+0:3  - 0:9          condition: nullish_coalescing_expression
+0:3  - 0:4            condition: expression
+0:3  - 0:4              identifier `a`
+0:5  - 0:7            coalescing_operator `??`
+0:8  - 0:9            default: expression
+0:8  - 0:9              identifier `b`
+0:10 - 0:12         coalescing_operator `??`
+0:13 - 0:14         default: expression
+0:13 - 0:14           identifier `c`
+0:15 - 0:17       "}}"
+
+===
+ng/typecheck/type_check_block_spec/0046
+:cst
+===
+<ng-template let-a></ng-template>
+---
+
+0:0  - 0:33   document
+0:0  - 0:33     element
+0:0  - 0:19       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:12         tag_name `ng-template`
+0:13 - 0:18         attribute
+0:13 - 0:18           attribute_name `let-a`
+0:18 - 0:19         ">"
+0:19 - 0:33       end_tag
+0:19 - 0:21         "</"
+0:21 - 0:32         tag_name `ng-template`
+0:32 - 0:33         ">"
+
+===
+ng/typecheck/type_check_block_spec/0146
+:cst
+===
+{{ a?.b['c'].d }}
+---
+
+0:0  - 0:17   document
+0:0  - 0:17     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:14       expression
+0:3  - 0:14         member_expression
+0:3  - 0:12           object: bracket_expression
+0:3  - 0:7              object: member_expression
+0:3  - 0:4                object: identifier `a`
+0:4  - 0:6                "?."
+0:6  - 0:7                property: identifier `b`
+0:7  - 0:8              "["
+0:8  - 0:11             property: expression
+0:8  - 0:11               string
+0:8  - 0:9                  "'"
+0:10 - 0:11                 "'"
+0:11 - 0:12             "]"
+0:12 - 0:13           "."
+0:13 - 0:14           property: identifier `d`
+0:15 - 0:17       "}}"
+
+===
+ng/typecheck/type_check_block_spec/0202
+:cst
+===
+{{() => () => (a) => () => () => a + 1}}
+---
+
+0:0  - 0:40   document
+0:0  - 0:40     interpolation
+0:0  - 0:2        "{{"
+0:2  - 0:38       arrow_function
+0:2  - 0:4          parameters: arrow_function_parameters
+0:2  - 0:3            "("
+0:3  - 0:4            ")"
+0:5  - 0:7          "=>"
+0:8  - 0:38         body: arrow_function
+0:8  - 0:10           parameters: arrow_function_parameters
+0:8  - 0:9              "("
+0:9  - 0:10             ")"
+0:11 - 0:13           "=>"
+0:14 - 0:38           body: arrow_function
+0:14 - 0:17             parameters: arrow_function_parameters
+0:14 - 0:15               "("
+0:15 - 0:16               identifier `a`
+0:16 - 0:17               ")"
+0:18 - 0:20             "=>"
+0:21 - 0:38             body: arrow_function
+0:21 - 0:23               parameters: arrow_function_parameters
+0:21 - 0:22                 "("
+0:22 - 0:23                 ")"
+0:24 - 0:26               "=>"
+0:27 - 0:38               body: arrow_function
+0:27 - 0:29                 parameters: arrow_function_parameters
+0:27 - 0:28                   "("
+0:28 - 0:29                   ")"
+0:30 - 0:32                 "=>"
+0:33 - 0:38                 body: binary_expression
+0:33 - 0:34                   left: expression
+0:33 - 0:34                     identifier `a`
+0:35 - 0:36                   "+"
+0:37 - 0:38                   right: expression
+0:37 - 0:38                     number `1`
+0:38 - 0:40       "}}"
+

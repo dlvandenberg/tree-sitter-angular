@@ -1,0 +1,1222 @@
+===
+probes/reference-tokens/defer-and-raw
+:cst
+===
+@defer (when a && b) {}
+---
+
+0:0  - 0:23   document
+0:0  - 0:23     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:20       defer_trigger
+0:7  - 0:8          "("
+0:8  - 0:19         condition: defer_trigger_condition
+0:8  - 0:12           special_keyword `when`
+0:13 - 0:19           trigger: conditional_expression
+0:13 - 0:14             left: expression
+0:13 - 0:14               identifier `a`
+0:15 - 0:17             conditional_operator `&&`
+0:18 - 0:19             right: expression
+0:18 - 0:19               identifier `b`
+0:19 - 0:20         ")"
+0:21 - 0:23       body: statement_block
+0:21 - 0:22         "{"
+0:22 - 0:23         "}"
+
+===
+probes/reference-tokens/defer-arrow-raw
+:cst
+===
+@defer (when a => b) {}
+---
+
+0:0  - 0:23   document
+0:0  - 0:23     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:20       defer_trigger
+0:7  - 0:8          "("
+0:8  - 0:19         condition: defer_trigger_condition
+0:8  - 0:12           special_keyword `when`
+0:13 - 0:19           trigger: arrow_function
+0:13 - 0:14             parameters: identifier `a`
+0:15 - 0:17             "=>"
+0:18 - 0:19             body: expression
+0:18 - 0:19               identifier `b`
+0:19 - 0:20         ")"
+0:21 - 0:23       body: statement_block
+0:21 - 0:22         "{"
+0:22 - 0:23         "}"
+
+===
+probes/reference-tokens/defer-le-raw
+:cst
+===
+@defer (when a <= b) {}
+---
+
+0:0  - 0:23   document
+0:0  - 0:23     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:20       defer_trigger
+0:7  - 0:8          "("
+0:8  - 0:19         condition: defer_trigger_condition
+0:8  - 0:12           special_keyword `when`
+0:13 - 0:19           trigger: binary_expression
+0:13 - 0:14             left: expression
+0:13 - 0:14               identifier `a`
+0:15 - 0:17             "<="
+0:18 - 0:19             right: expression
+0:18 - 0:19               identifier `b`
+0:19 - 0:20         ")"
+0:21 - 0:23       body: statement_block
+0:21 - 0:22         "{"
+0:22 - 0:23         "}"
+
+===
+probes/reference-tokens/defer-neg-raw
+:cst
+===
+@defer (when -a) {}
+---
+
+0:0  - 0:19   document
+0:0  - 0:19     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:16       defer_trigger
+0:7  - 0:8          "("
+0:8  - 0:15         condition: defer_trigger_condition
+0:8  - 0:12           special_keyword `when`
+0:13 - 0:15           trigger: unary_expression
+0:13 - 0:14             operator: unary_operator
+0:13 - 0:14               "-"
+0:14 - 0:15             value: expression
+0:14 - 0:15               identifier `a`
+0:15 - 0:16         ")"
+0:17 - 0:19       body: statement_block
+0:17 - 0:18         "{"
+0:18 - 0:19         "}"
+
+===
+probes/reference-tokens/defer-qq-raw
+:cst
+===
+@defer (when a ?? b) {}
+---
+
+0:0  - 0:23   document
+0:0  - 0:23     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:20       defer_trigger
+0:7  - 0:8          "("
+0:8  - 0:19         condition: defer_trigger_condition
+0:8  - 0:12           special_keyword `when`
+0:13 - 0:19           trigger: nullish_coalescing_expression
+0:13 - 0:14             condition: expression
+0:13 - 0:14               identifier `a`
+0:15 - 0:17             coalescing_operator `??`
+0:18 - 0:19             default: expression
+0:18 - 0:19               identifier `b`
+0:19 - 0:20         ")"
+0:21 - 0:23       body: statement_block
+0:21 - 0:22         "{"
+0:22 - 0:23         "}"
+
+===
+probes/reference-tokens/event-andeq-raw
+:cst
+===
+<p (a)="a &&= b"></p>
+---
+
+0:0  - 0:21   document
+0:0  - 0:21     element
+0:0  - 0:17       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:16         attribute
+0:3  - 0:16           event_binding
+0:3  - 0:4              "("
+0:4  - 0:5              binding_name
+0:4  - 0:5                identifier `a`
+0:5  - 0:6              ")"
+0:6  - 0:7              "="
+0:7  - 0:8              "\""
+0:8  - 0:15             binary_expression
+0:8  - 0:9                left: identifier `a`
+0:10 - 0:13               "&&="
+0:14 - 0:15               right: expression
+0:14 - 0:15                 identifier `b`
+0:15 - 0:16             "\""
+0:16 - 0:17         ">"
+0:17 - 0:21       end_tag
+0:17 - 0:19         "</"
+0:19 - 0:20         tag_name `p`
+0:20 - 0:21         ">"
+
+===
+probes/reference-tokens/event-arrow-raw
+:cst
+===
+<p (a)="a => b"></p>
+---
+
+0:0  - 0:20   document
+0:0  - 0:20     element
+0:0  - 0:16       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:15         attribute
+0:3  - 0:15           event_binding
+0:3  - 0:4              "("
+0:4  - 0:5              binding_name
+0:4  - 0:5                identifier `a`
+0:5  - 0:6              ")"
+0:6  - 0:7              "="
+0:7  - 0:8              "\""
+0:8  - 0:14             arrow_function
+0:8  - 0:9                parameters: identifier `a`
+0:10 - 0:12               "=>"
+0:13 - 0:14               body: expression
+0:13 - 0:14                 identifier `b`
+0:14 - 0:15             "\""
+0:15 - 0:16         ">"
+0:16 - 0:20       end_tag
+0:16 - 0:18         "</"
+0:18 - 0:19         tag_name `p`
+0:19 - 0:20         ">"
+
+===
+probes/reference-tokens/event-modeq-raw
+:cst
+===
+<p (a)="a %= b"></p>
+---
+
+0:0  - 0:20   document
+0:0  - 0:20     element
+0:0  - 0:16       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:15         attribute
+0:3  - 0:15           event_binding
+0:3  - 0:4              "("
+0:4  - 0:5              binding_name
+0:4  - 0:5                identifier `a`
+0:5  - 0:6              ")"
+0:6  - 0:7              "="
+0:7  - 0:8              "\""
+0:8  - 0:14             binary_expression
+0:8  - 0:9                left: identifier `a`
+0:10 - 0:12               "%="
+0:13 - 0:14               right: expression
+0:13 - 0:14                 identifier `b`
+0:14 - 0:15             "\""
+0:15 - 0:16         ">"
+0:16 - 0:20       end_tag
+0:16 - 0:18         "</"
+0:18 - 0:19         tag_name `p`
+0:19 - 0:20         ">"
+
+===
+probes/reference-tokens/event-muleq-raw
+:cst
+===
+<p (a)="a *= b"></p>
+---
+
+0:0  - 0:20   document
+0:0  - 0:20     element
+0:0  - 0:16       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:15         attribute
+0:3  - 0:15           event_binding
+0:3  - 0:4              "("
+0:4  - 0:5              binding_name
+0:4  - 0:5                identifier `a`
+0:5  - 0:6              ")"
+0:6  - 0:7              "="
+0:7  - 0:8              "\""
+0:8  - 0:14             binary_expression
+0:8  - 0:9                left: identifier `a`
+0:10 - 0:12               "*="
+0:13 - 0:14               right: expression
+0:13 - 0:14                 identifier `b`
+0:14 - 0:15             "\""
+0:15 - 0:16         ">"
+0:16 - 0:20       end_tag
+0:16 - 0:18         "</"
+0:18 - 0:19         tag_name `p`
+0:19 - 0:20         ">"
+
+===
+probes/reference-tokens/event-oreq-raw
+:cst
+===
+<p (a)="a ||= b"></p>
+---
+
+0:0  - 0:21   document
+0:0  - 0:21     element
+0:0  - 0:17       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:16         attribute
+0:3  - 0:16           event_binding
+0:3  - 0:4              "("
+0:4  - 0:5              binding_name
+0:4  - 0:5                identifier `a`
+0:5  - 0:6              ")"
+0:6  - 0:7              "="
+0:7  - 0:8              "\""
+0:8  - 0:15             binary_expression
+0:8  - 0:9                left: identifier `a`
+0:10 - 0:13               "||="
+0:14 - 0:15               right: expression
+0:14 - 0:15                 identifier `b`
+0:15 - 0:16             "\""
+0:16 - 0:17         ">"
+0:17 - 0:21       end_tag
+0:17 - 0:19         "</"
+0:19 - 0:20         tag_name `p`
+0:20 - 0:21         ">"
+
+===
+probes/reference-tokens/event-subeq-raw
+:cst
+===
+<p (a)="a -= b"></p>
+---
+
+0:0  - 0:20   document
+0:0  - 0:20     element
+0:0  - 0:16       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:15         attribute
+0:3  - 0:15           event_binding
+0:3  - 0:4              "("
+0:4  - 0:5              binding_name
+0:4  - 0:5                identifier `a`
+0:5  - 0:6              ")"
+0:6  - 0:7              "="
+0:7  - 0:8              "\""
+0:8  - 0:14             binary_expression
+0:8  - 0:9                left: identifier `a`
+0:10 - 0:12               "-="
+0:13 - 0:14               right: expression
+0:13 - 0:14                 identifier `b`
+0:14 - 0:15             "\""
+0:15 - 0:16         ">"
+0:16 - 0:20       end_tag
+0:16 - 0:18         "</"
+0:18 - 0:19         tag_name `p`
+0:19 - 0:20         ">"
+
+===
+probes/reference-tokens/for-and-raw
+:cst
+===
+@for (i of a && b; track i) {}
+---
+
+0:0  - 0:30   document
+0:0  - 0:30     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:26       declaration: for_declaration
+0:6  - 0:7          name: identifier `i`
+0:8  - 0:10         special_keyword `of`
+0:11 - 0:17         value: conditional_expression
+0:11 - 0:12           left: expression
+0:11 - 0:12             identifier `a`
+0:13 - 0:15           conditional_operator `&&`
+0:16 - 0:17           right: expression
+0:16 - 0:17             identifier `b`
+0:17 - 0:18         ";"
+0:19 - 0:24         special_keyword `track`
+0:25 - 0:26         track: expression
+0:25 - 0:26           identifier `i`
+0:26 - 0:27       ")"
+0:28 - 0:30       body: statement_block
+0:28 - 0:29         "{"
+0:29 - 0:30         "}"
+
+===
+probes/reference-tokens/for-arrow-raw
+:cst
+===
+@for (i of a => b; track i) {}
+---
+
+0:0  - 0:30   document
+0:0  - 0:30     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:26       declaration: for_declaration
+0:6  - 0:7          name: identifier `i`
+0:8  - 0:10         special_keyword `of`
+0:11 - 0:17         value: arrow_function
+0:11 - 0:12           parameters: identifier `a`
+0:13 - 0:15           "=>"
+0:16 - 0:17           body: expression
+0:16 - 0:17             identifier `b`
+0:17 - 0:18         ";"
+0:19 - 0:24         special_keyword `track`
+0:25 - 0:26         track: expression
+0:25 - 0:26           identifier `i`
+0:26 - 0:27       ")"
+0:28 - 0:30       body: statement_block
+0:28 - 0:29         "{"
+0:29 - 0:30         "}"
+
+===
+probes/reference-tokens/for-ne2-raw
+:cst
+===
+@for (i of a !== b; track i) {}
+---
+
+0:0  - 0:31   document
+0:0  - 0:31     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:27       declaration: for_declaration
+0:6  - 0:7          name: identifier `i`
+0:8  - 0:10         special_keyword `of`
+0:11 - 0:18         value: binary_expression
+0:11 - 0:12           left: expression
+0:11 - 0:12             identifier `a`
+0:13 - 0:16           "!=="
+0:17 - 0:18           right: expression
+0:17 - 0:18             identifier `b`
+0:18 - 0:19         ";"
+0:20 - 0:25         special_keyword `track`
+0:26 - 0:27         track: expression
+0:26 - 0:27           identifier `i`
+0:27 - 0:28       ")"
+0:29 - 0:31       body: statement_block
+0:29 - 0:30         "{"
+0:30 - 0:31         "}"
+
+===
+probes/reference-tokens/for-neg-raw
+:cst
+===
+@for (i of -a; track i) {}
+---
+
+0:0  - 0:26   document
+0:0  - 0:26     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:22       declaration: for_declaration
+0:6  - 0:7          name: identifier `i`
+0:8  - 0:10         special_keyword `of`
+0:11 - 0:13         value: unary_expression
+0:11 - 0:12           operator: unary_operator
+0:11 - 0:12             "-"
+0:12 - 0:13           value: expression
+0:12 - 0:13             identifier `a`
+0:13 - 0:14         ";"
+0:15 - 0:20         special_keyword `track`
+0:21 - 0:22         track: expression
+0:21 - 0:22           identifier `i`
+0:22 - 0:23       ")"
+0:24 - 0:26       body: statement_block
+0:24 - 0:25         "{"
+0:25 - 0:26         "}"
+
+===
+probes/reference-tokens/for-pipearg-raw
+:cst
+===
+@for (i of a | p:1; track i) {}
+---
+
+0:0  - 0:31   document
+0:0  - 0:31     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:27       declaration: for_declaration
+0:6  - 0:7          name: identifier `i`
+0:8  - 0:10         special_keyword `of`
+0:11 - 0:18         value: expression
+0:11 - 0:12           expression
+0:11 - 0:12             identifier `a`
+0:13 - 0:18           pipes: pipe_sequence
+0:13 - 0:14             pipe_operator `|`
+0:15 - 0:18             pipe_call
+0:15 - 0:16               name: identifier `p`
+0:16 - 0:18               arguments: pipe_arguments
+0:16 - 0:17                 ":"
+0:17 - 0:18                 expression
+0:17 - 0:18                   number `1`
+0:18 - 0:19         ";"
+0:20 - 0:25         special_keyword `track`
+0:26 - 0:27         track: expression
+0:26 - 0:27           identifier `i`
+0:27 - 0:28       ")"
+0:29 - 0:31       body: statement_block
+0:29 - 0:30         "{"
+0:30 - 0:31         "}"
+
+===
+probes/reference-tokens/for-qq-raw
+:cst
+===
+@for (i of a ?? b; track i) {}
+---
+
+0:0  - 0:30   document
+0:0  - 0:30     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:26       declaration: for_declaration
+0:6  - 0:7          name: identifier `i`
+0:8  - 0:10         special_keyword `of`
+0:11 - 0:17         value: nullish_coalescing_expression
+0:11 - 0:12           condition: expression
+0:11 - 0:12             identifier `a`
+0:13 - 0:15           coalescing_operator `??`
+0:16 - 0:17           default: expression
+0:16 - 0:17             identifier `b`
+0:17 - 0:18         ";"
+0:19 - 0:24         special_keyword `track`
+0:25 - 0:26         track: expression
+0:25 - 0:26           identifier `i`
+0:26 - 0:27       ")"
+0:28 - 0:30       body: statement_block
+0:28 - 0:29         "{"
+0:29 - 0:30         "}"
+
+===
+probes/reference-tokens/icu-and-raw
+:cst
+===
+{a && b, plural, =0 {x}}
+---
+
+0:0  - 0:24   document
+0:0  - 0:24     icu_expression
+0:0  - 0:1        "{"
+0:1  - 0:7        conditional_expression
+0:1  - 0:2          left: expression
+0:1  - 0:2            identifier `a`
+0:3  - 0:5          conditional_operator `&&`
+0:6  - 0:7          right: expression
+0:6  - 0:7            identifier `b`
+0:7  - 0:8        ","
+0:9  - 0:15       icu_clause `plural`
+0:15 - 0:16       ","
+0:17 - 0:23       icu_case
+0:17 - 0:19         icu_category `=0`
+0:20 - 0:21         "{"
+0:21 - 0:22         text `x`
+0:22 - 0:23         "}"
+0:23 - 0:24       "}"
+
+===
+probes/reference-tokens/icu-arrow-raw
+:cst
+===
+{a => b, plural, =0 {x}}
+---
+
+0:0  - 0:24   document
+0:0  - 0:24     icu_expression
+0:0  - 0:1        "{"
+0:1  - 0:7        arrow_function
+0:1  - 0:2          parameters: identifier `a`
+0:3  - 0:5          "=>"
+0:6  - 0:7          body: expression
+0:6  - 0:7            identifier `b`
+0:7  - 0:8        ","
+0:9  - 0:15       icu_clause `plural`
+0:15 - 0:16       ","
+0:17 - 0:23       icu_case
+0:17 - 0:19         icu_category `=0`
+0:20 - 0:21         "{"
+0:21 - 0:22         text `x`
+0:22 - 0:23         "}"
+0:23 - 0:24       "}"
+
+===
+probes/reference-tokens/icu-neg-raw
+:cst
+===
+{-a, plural, =0 {x}}
+---
+
+0:0  - 0:20   document
+0:0  - 0:20     icu_expression
+0:0  - 0:1        "{"
+0:1  - 0:3        unary_expression
+0:1  - 0:2          operator: unary_operator
+0:1  - 0:2            "-"
+0:2  - 0:3          value: expression
+0:2  - 0:3            identifier `a`
+0:3  - 0:4        ","
+0:5  - 0:11       icu_clause `plural`
+0:11 - 0:12       ","
+0:13 - 0:19       icu_case
+0:13 - 0:15         icu_category `=0`
+0:16 - 0:17         "{"
+0:17 - 0:18         text `x`
+0:18 - 0:19         "}"
+0:19 - 0:20       "}"
+
+===
+probes/reference-tokens/icu-qdot-raw
+:cst
+===
+{a?.b, plural, =0 {x}}
+---
+
+0:0  - 0:22   document
+0:0  - 0:22     icu_expression
+0:0  - 0:1        "{"
+0:1  - 0:5        expression
+0:1  - 0:5          member_expression
+0:1  - 0:2            object: identifier `a`
+0:2  - 0:4            "?."
+0:4  - 0:5            property: identifier `b`
+0:5  - 0:6        ","
+0:7  - 0:13       icu_clause `plural`
+0:13 - 0:14       ","
+0:15 - 0:21       icu_case
+0:15 - 0:17         icu_category `=0`
+0:18 - 0:19         "{"
+0:19 - 0:20         text `x`
+0:20 - 0:21         "}"
+0:21 - 0:22       "}"
+
+===
+probes/reference-tokens/icu-qq-raw
+:cst
+===
+{a ?? b, plural, =0 {x}}
+---
+
+0:0  - 0:24   document
+0:0  - 0:24     icu_expression
+0:0  - 0:1        "{"
+0:1  - 0:7        nullish_coalescing_expression
+0:1  - 0:2          condition: expression
+0:1  - 0:2            identifier `a`
+0:3  - 0:5          coalescing_operator `??`
+0:6  - 0:7          default: expression
+0:6  - 0:7            identifier `b`
+0:7  - 0:8        ","
+0:9  - 0:15       icu_clause `plural`
+0:15 - 0:16       ","
+0:17 - 0:23       icu_case
+0:17 - 0:19         icu_category `=0`
+0:20 - 0:21         "{"
+0:21 - 0:22         text `x`
+0:22 - 0:23         "}"
+0:23 - 0:24       "}"
+
+===
+probes/reference-tokens/if-arrow-raw
+:cst
+===
+@if (a => b) {}
+---
+
+0:0  - 0:15   document
+0:0  - 0:15     if_statement
+0:0  - 0:1        "@"
+0:1  - 0:3        control_keyword `if`
+0:4  - 0:5        "("
+0:5  - 0:11       condition: if_condition
+0:5  - 0:11         arrow_function
+0:5  - 0:6            parameters: identifier `a`
+0:7  - 0:9            "=>"
+0:10 - 0:11           body: expression
+0:10 - 0:11             identifier `b`
+0:11 - 0:12       ")"
+0:13 - 0:15       consequence: statement_block
+0:13 - 0:14         "{"
+0:14 - 0:15         "}"
+
+===
+probes/reference-tokens/if-neg-raw
+:cst
+===
+@if (-a) {}
+---
+
+0:0  - 0:11   document
+0:0  - 0:11     if_statement
+0:0  - 0:1        "@"
+0:1  - 0:3        control_keyword `if`
+0:4  - 0:5        "("
+0:5  - 0:7        condition: if_condition
+0:5  - 0:7          unary_expression
+0:5  - 0:6            operator: unary_operator
+0:5  - 0:6              "-"
+0:6  - 0:7            value: expression
+0:6  - 0:7              identifier `a`
+0:7  - 0:8        ")"
+0:9  - 0:11       consequence: statement_block
+0:9  - 0:10         "{"
+0:10 - 0:11         "}"
+
+===
+probes/reference-tokens/if-qq-raw
+:cst
+===
+@if (a ?? b) {}
+---
+
+0:0  - 0:15   document
+0:0  - 0:15     if_statement
+0:0  - 0:1        "@"
+0:1  - 0:3        control_keyword `if`
+0:4  - 0:5        "("
+0:5  - 0:11       condition: if_condition
+0:5  - 0:11         nullish_coalescing_expression
+0:5  - 0:6            condition: expression
+0:5  - 0:6              identifier `a`
+0:7  - 0:9            coalescing_operator `??`
+0:10 - 0:11           default: expression
+0:10 - 0:11             identifier `b`
+0:11 - 0:12       ")"
+0:13 - 0:15       consequence: statement_block
+0:13 - 0:14         "{"
+0:14 - 0:15         "}"
+
+===
+probes/reference-tokens/interp-spread-junk0
+:error
+===
+<p>{{ f(&#46a;..a) }}</p>
+---
+
+
+===
+probes/reference-tokens/interp-tern-junk0
+:error
+===
+<p>{{ a &#63a; b : c }}</p>
+---
+
+
+===
+probes/reference-tokens/let-neg-raw
+:cst
+===
+@let x = -a;
+---
+
+0:0  - 0:12   document
+0:0  - 0:12     let_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `let`
+0:5  - 0:11       assignment_expression
+0:5  - 0:6          name: identifier `x`
+0:7  - 0:8          "="
+0:9  - 0:11         value: unary_expression
+0:9  - 0:10           operator: unary_operator
+0:9  - 0:10             "-"
+0:10 - 0:11           value: expression
+0:10 - 0:11             identifier `a`
+0:11 - 0:12       ";"
+
+===
+probes/reference-tokens/let-qq-raw
+:cst
+===
+@let x = a ?? b;
+---
+
+0:0  - 0:16   document
+0:0  - 0:16     let_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `let`
+0:5  - 0:15       assignment_expression
+0:5  - 0:6          name: identifier `x`
+0:7  - 0:8          "="
+0:9  - 0:15         value: nullish_coalescing_expression
+0:9  - 0:10           condition: expression
+0:9  - 0:10             identifier `a`
+0:11 - 0:13           coalescing_operator `??`
+0:14 - 0:15           default: expression
+0:14 - 0:15             identifier `b`
+0:15 - 0:16       ";"
+
+===
+probes/reference-tokens/struct-and-raw
+:cst
+===
+<p *a="a && b"></p>
+---
+
+0:0  - 0:19   document
+0:0  - 0:19     element
+0:0  - 0:15       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:14         attribute
+0:3  - 0:14           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:13             structural_expression
+0:7  - 0:13               conditional_expression
+0:7  - 0:8                  left: expression
+0:7  - 0:8                    identifier `a`
+0:9  - 0:11                 conditional_operator `&&`
+0:12 - 0:13                 right: expression
+0:12 - 0:13                   identifier `b`
+0:13 - 0:14             "\""
+0:14 - 0:15         ">"
+0:15 - 0:19       end_tag
+0:15 - 0:17         "</"
+0:17 - 0:18         tag_name `p`
+0:18 - 0:19         ">"
+
+===
+probes/reference-tokens/struct-arrow-raw
+:cst
+===
+<p *a="a => b"></p>
+---
+
+0:0  - 0:19   document
+0:0  - 0:19     element
+0:0  - 0:15       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:14         attribute
+0:3  - 0:14           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:13             structural_expression
+0:7  - 0:13               arrow_function
+0:7  - 0:8                  parameters: identifier `a`
+0:9  - 0:11                 "=>"
+0:12 - 0:13                 body: expression
+0:12 - 0:13                   identifier `b`
+0:13 - 0:14             "\""
+0:14 - 0:15         ">"
+0:15 - 0:19       end_tag
+0:15 - 0:17         "</"
+0:17 - 0:18         tag_name `p`
+0:18 - 0:19         ">"
+
+===
+probes/reference-tokens/struct-cmtonly-raw
+:cst
+===
+<p *a="// c"></p>
+---
+
+0:0  - 0:17   document
+0:0  - 0:17     element
+0:0  - 0:13       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:12         attribute
+0:3  - 0:12           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:11             comment `// c`
+0:11 - 0:12             "\""
+0:12 - 0:13         ">"
+0:13 - 0:17       end_tag
+0:13 - 0:15         "</"
+0:15 - 0:16         tag_name `p`
+0:16 - 0:17         ">"
+
+===
+probes/reference-tokens/struct-lt-raw
+:cst
+===
+<p *a="a < b"></p>
+---
+
+0:0  - 0:18   document
+0:0  - 0:18     element
+0:0  - 0:14       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:13         attribute
+0:3  - 0:13           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:12             structural_expression
+0:7  - 0:12               binary_expression
+0:7  - 0:8                  left: expression
+0:7  - 0:8                    identifier `a`
+0:9  - 0:10                 "<"
+0:11 - 0:12                 right: expression
+0:11 - 0:12                   identifier `b`
+0:12 - 0:13             "\""
+0:13 - 0:14         ">"
+0:14 - 0:18       end_tag
+0:14 - 0:16         "</"
+0:16 - 0:17         tag_name `p`
+0:17 - 0:18         ">"
+
+===
+probes/reference-tokens/struct-neg-raw
+:cst
+===
+<p *a="-a"></p>
+---
+
+0:0  - 0:15   document
+0:0  - 0:15     element
+0:0  - 0:11       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:10         attribute
+0:3  - 0:10           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:9              structural_expression
+0:7  - 0:9                unary_expression
+0:7  - 0:8                  operator: unary_operator
+0:7  - 0:8                    "-"
+0:8  - 0:9                  value: expression
+0:8  - 0:9                    identifier `a`
+0:9  - 0:10             "\""
+0:10 - 0:11         ">"
+0:11 - 0:15       end_tag
+0:11 - 0:13         "</"
+0:13 - 0:14         tag_name `p`
+0:14 - 0:15         ">"
+
+===
+probes/reference-tokens/struct-qq-raw
+:cst
+===
+<p *a="a ?? b"></p>
+---
+
+0:0  - 0:19   document
+0:0  - 0:19     element
+0:0  - 0:15       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:14         attribute
+0:3  - 0:14           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:13             structural_expression
+0:7  - 0:13               nullish_coalescing_expression
+0:7  - 0:8                  condition: expression
+0:7  - 0:8                    identifier `a`
+0:9  - 0:11                 coalescing_operator `??`
+0:12 - 0:13                 default: expression
+0:12 - 0:13                   identifier `b`
+0:13 - 0:14             "\""
+0:14 - 0:15         ">"
+0:15 - 0:19       end_tag
+0:15 - 0:17         "</"
+0:17 - 0:18         tag_name `p`
+0:18 - 0:19         ">"
+
+===
+probes/reference-tokens/structlet-add-raw
+:cst
+===
+<p *a="let x of a + b"></p>
+---
+
+0:0  - 0:27   document
+0:0  - 0:27     element
+0:0  - 0:23       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:22         attribute
+0:3  - 0:22           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:21             structural_declaration
+0:7  - 0:10               special_keyword `let`
+0:11 - 0:21               structural_assignment
+0:11 - 0:12                 name: identifier `x`
+0:13 - 0:15                 operator: identifier `of`
+0:16 - 0:21                 value: binary_expression
+0:16 - 0:17                   left: expression
+0:16 - 0:17                     identifier `a`
+0:18 - 0:19                   "+"
+0:20 - 0:21                   right: expression
+0:20 - 0:21                     identifier `b`
+0:21 - 0:22             "\""
+0:22 - 0:23         ">"
+0:23 - 0:27       end_tag
+0:23 - 0:25         "</"
+0:25 - 0:26         tag_name `p`
+0:26 - 0:27         ">"
+
+===
+probes/reference-tokens/structlet-and-raw
+:cst
+===
+<p *a="let x of a && b"></p>
+---
+
+0:0  - 0:28   document
+0:0  - 0:28     element
+0:0  - 0:24       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:23         attribute
+0:3  - 0:23           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:22             structural_declaration
+0:7  - 0:10               special_keyword `let`
+0:11 - 0:22               structural_assignment
+0:11 - 0:12                 name: identifier `x`
+0:13 - 0:15                 operator: identifier `of`
+0:16 - 0:22                 value: conditional_expression
+0:16 - 0:17                   left: expression
+0:16 - 0:17                     identifier `a`
+0:18 - 0:20                   conditional_operator `&&`
+0:21 - 0:22                   right: expression
+0:21 - 0:22                     identifier `b`
+0:22 - 0:23             "\""
+0:23 - 0:24         ">"
+0:24 - 0:28       end_tag
+0:24 - 0:26         "</"
+0:26 - 0:27         tag_name `p`
+0:27 - 0:28         ">"
+
+===
+probes/reference-tokens/structlet-arrow-raw
+:cst
+===
+<p *a="let x of a => b"></p>
+---
+
+0:0  - 0:28   document
+0:0  - 0:28     element
+0:0  - 0:24       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:23         attribute
+0:3  - 0:23           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:22             structural_declaration
+0:7  - 0:10               special_keyword `let`
+0:11 - 0:22               structural_assignment
+0:11 - 0:12                 name: identifier `x`
+0:13 - 0:15                 operator: identifier `of`
+0:16 - 0:22                 value: arrow_function
+0:16 - 0:17                   parameters: identifier `a`
+0:18 - 0:20                   "=>"
+0:21 - 0:22                   body: expression
+0:21 - 0:22                     identifier `b`
+0:22 - 0:23             "\""
+0:23 - 0:24         ">"
+0:24 - 0:28       end_tag
+0:24 - 0:26         "</"
+0:26 - 0:27         tag_name `p`
+0:27 - 0:28         ">"
+
+===
+probes/reference-tokens/structlet-not-raw
+:cst
+===
+<p *a="let x of !a"></p>
+---
+
+0:0  - 0:24   document
+0:0  - 0:24     element
+0:0  - 0:20       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:19         attribute
+0:3  - 0:19           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:18             structural_declaration
+0:7  - 0:10               special_keyword `let`
+0:11 - 0:18               structural_assignment
+0:11 - 0:12                 name: identifier `x`
+0:13 - 0:15                 operator: identifier `of`
+0:16 - 0:18                 value: unary_expression
+0:16 - 0:17                   operator: unary_operator
+0:16 - 0:17                     "!"
+0:17 - 0:18                   value: expression
+0:17 - 0:18                     identifier `a`
+0:18 - 0:19             "\""
+0:19 - 0:20         ">"
+0:20 - 0:24       end_tag
+0:20 - 0:22         "</"
+0:22 - 0:23         tag_name `p`
+0:23 - 0:24         ">"
+
+===
+probes/reference-tokens/structlet-qq-raw
+:cst
+===
+<p *a="let x of a ?? b"></p>
+---
+
+0:0  - 0:28   document
+0:0  - 0:28     element
+0:0  - 0:24       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:23         attribute
+0:3  - 0:23           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:22             structural_declaration
+0:7  - 0:10               special_keyword `let`
+0:11 - 0:22               structural_assignment
+0:11 - 0:12                 name: identifier `x`
+0:13 - 0:15                 operator: identifier `of`
+0:16 - 0:22                 value: nullish_coalescing_expression
+0:16 - 0:17                   condition: expression
+0:16 - 0:17                     identifier `a`
+0:18 - 0:20                   coalescing_operator `??`
+0:21 - 0:22                   default: expression
+0:21 - 0:22                     identifier `b`
+0:22 - 0:23             "\""
+0:23 - 0:24         ">"
+0:24 - 0:28       end_tag
+0:24 - 0:26         "</"
+0:26 - 0:27         tag_name `p`
+0:27 - 0:28         ">"
+
+===
+probes/reference-tokens/structlet-tern-raw
+:cst
+===
+<p *a="let x of a ? b : c"></p>
+---
+
+0:0  - 0:31   document
+0:0  - 0:31     element
+0:0  - 0:27       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:26         attribute
+0:3  - 0:26           structural_directive
+0:3  - 0:4              "*"
+0:4  - 0:5              identifier `a`
+0:5  - 0:6              "="
+0:6  - 0:7              "\""
+0:7  - 0:25             structural_declaration
+0:7  - 0:10               special_keyword `let`
+0:11 - 0:25               structural_assignment
+0:11 - 0:12                 name: identifier `x`
+0:13 - 0:15                 operator: identifier `of`
+0:16 - 0:25                 value: ternary_expression
+0:16 - 0:17                   condition: expression
+0:16 - 0:17                     identifier `a`
+0:18 - 0:19                   ternary_operator `?`
+0:20 - 0:21                   consequence: expression
+0:20 - 0:21                     identifier `b`
+0:22 - 0:23                   ternary_operator `:`
+0:24 - 0:25                   alternative: expression
+0:24 - 0:25                     identifier `c`
+0:25 - 0:26             "\""
+0:26 - 0:27         ">"
+0:27 - 0:31       end_tag
+0:27 - 0:29         "</"
+0:29 - 0:30         tag_name `p`
+0:30 - 0:31         ">"
+
+===
+probes/reference-tokens/unq-qq-raw
+:cst
+===
+<p [a]=a??b></p>
+---
+
+0:0  - 0:16   document
+0:0  - 0:16     element
+0:0  - 0:12       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:11         attribute
+0:3  - 0:11           property_binding
+0:3  - 0:4              "["
+0:4  - 0:5              binding_name
+0:4  - 0:5                identifier `a`
+0:5  - 0:6              "]"
+0:6  - 0:7              "="
+0:7  - 0:11             nullish_coalescing_expression
+0:7  - 0:8                condition: expression
+0:7  - 0:8                  identifier `a`
+0:8  - 0:10               coalescing_operator `??`
+0:10 - 0:11               default: expression
+0:10 - 0:11                 identifier `b`
+0:11 - 0:12         ">"
+0:12 - 0:16       end_tag
+0:12 - 0:14         "</"
+0:14 - 0:15         tag_name `p`
+0:15 - 0:16         ">"
+
+===
+probes/reference-tokens/unq-sub-raw
+:cst
+===
+<p [a]=a-b></p>
+---
+
+0:0  - 0:15   document
+0:0  - 0:15     element
+0:0  - 0:11       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:3  - 0:10         attribute
+0:3  - 0:10           property_binding
+0:3  - 0:4              "["
+0:4  - 0:5              binding_name
+0:4  - 0:5                identifier `a`
+0:5  - 0:6              "]"
+0:6  - 0:7              "="
+0:7  - 0:10             binary_expression
+0:7  - 0:8                left: expression
+0:7  - 0:8                  identifier `a`
+0:8  - 0:9                "-"
+0:9  - 0:10               right: expression
+0:9  - 0:10                 identifier `b`
+0:10 - 0:11         ">"
+0:11 - 0:15       end_tag
+0:11 - 0:13         "</"
+0:13 - 0:14         tag_name `p`
+0:14 - 0:15         ">"
+

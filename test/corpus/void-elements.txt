@@ -1,0 +1,332 @@
+=============================================================
+A void element closes before an interpolation that follows it
+=============================================================
+
+<img>{{x}}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)))
+  (interpolation
+    (expression
+      (identifier))))
+
+====================================================
+A void element closes before a block that follows it
+====================================================
+
+<img>@if (x) {x}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (identifier)))
+    (statement_block
+      (text))))
+
+=============================================================
+A void element closes before text, so the text is its sibling
+=============================================================
+
+<p>a<br>b {{c}}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (element
+      (start_tag
+        (tag_name)))
+    (text)
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name))))
+
+============================================================
+A void element closes before whitespace and an interpolation
+============================================================
+
+<label><input [x]="y"> {{label}}</label>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name)
+        (attribute
+          (property_binding
+            (binding_name
+              (identifier))
+            (expression
+              (identifier))))))
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name))))
+
+============================================================
+A void element closes before a comment and a let declaration
+============================================================
+
+<hr><!-- c --><img>@let a = 1;
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)))
+  (comment)
+  (element
+    (start_tag
+      (tag_name)))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (number)))))
+
+==========================================================
+A void element closes before a tag that follows whitespace
+==========================================================
+
+<img>  <b>x</b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+===========================================================
+An ICU expansion right after a void element stays inside it
+===========================================================
+
+<img>{n, plural, other {x}} y
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (icu_expression
+      (expression
+        (identifier))
+      (icu_clause)
+      (icu_case
+        (icu_category)
+        (text))))
+  (text))
+
+===============================================================
+Elements that Angular does not treat as void keep their content
+===============================================================
+
+<frame>a</frame><keygen>b</keygen><menuitem>c</menuitem>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+=============================================
+An element in the svg namespace is never void
+=============================================
+
+<svg><img>a</img></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+=====================================================
+Elements inside foreignObject are HTML elements again
+=====================================================
+
+<svg><foreignObject><img>a</foreignObject></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name)))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+==================================================================
+A prefixed foreignObject holds HTML elements, so its br is void
+==================================================================
+
+<svg><svg:foreignObject><br>a</svg:foreignObject></svg>
+<svg><x:foreignObject><br>a</x:foreignObject></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name)))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name)))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+==================================================================
+Only foreignObject in that case stops the svg namespace
+==================================================================
+
+<svg><foreignobject><br>a</br></foreignobject></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+==================================================================
+An element at the top of an ICU case in svg is an HTML element
+==================================================================
+
+<svg>{count, plural, other {<img><rect />}}<circle /></svg>
+<math>{n, plural, other {<br>a}}</math>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (icu_expression
+      (expression
+        (identifier))
+      (icu_clause)
+      (icu_case
+        (icu_category)
+        (element
+          (start_tag
+            (tag_name)))
+        (element
+          (self_closing_tag
+            (tag_name)))))
+    (element
+      (self_closing_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (icu_expression
+      (expression
+        (identifier))
+      (icu_clause)
+      (icu_case
+        (icu_category)
+        (element
+          (start_tag
+            (tag_name)))
+        (text)))
+    (end_tag
+      (tag_name))))

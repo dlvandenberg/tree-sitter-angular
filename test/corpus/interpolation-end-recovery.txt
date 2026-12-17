@@ -1,0 +1,734 @@
+==============================================
+A name after a name keeps the interpolation and the end tag
+==============================================
+
+<p>{{ a b }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR
+        (identifier))
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A name before a string keeps the interpolation
+==============================================
+
+<p>{{ i"key" | translate }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR
+        (identifier))
+      (expression
+        (expression
+          (string))
+        pipes: (pipe_sequence
+          (pipe_operator)
+          (pipe_call
+            name: (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A name before a string keeps the interpolation without spaces inside the braces
+==============================================
+
+<p>{{i"key" | translate}}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR
+        (identifier))
+      (expression
+        (expression
+          (string))
+        pipes: (pipe_sequence
+          (pipe_operator)
+          (pipe_call
+            name: (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A string in single quotes after a name keeps the interpolation
+==============================================
+
+<p>{{ a 'k' }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR
+        (identifier))
+      (expression
+        (string)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A number after a name keeps the interpolation
+==============================================
+
+<p>{{ a 1 }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR
+        (identifier))
+      (expression
+        (number)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A semicolon after a name keeps the interpolation
+==============================================
+
+<p>{{ a; b }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (ERROR
+        (UNEXPECTED ' ')))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A closing parenthesis after a name keeps the interpolation
+==============================================
+
+<p>{{ a) }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (ERROR))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A comma after a name keeps the interpolation
+==============================================
+
+<p>{{ a, b }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (ERROR
+        (UNEXPECTED ' ')))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A name right before the end of the interpolation keeps the interpolation
+==============================================
+
+<p>{{ user name}}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR
+        (identifier))
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A name after a name in an attribute value keeps the attribute
+==============================================
+
+<p title="{{ a b }}" id="x">t</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (ERROR
+              (identifier))
+            (expression
+              (identifier)))))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A name after a name between two interpolations keeps all three
+==============================================
+
+<p>{{ x }} {{ a b }} {{ y }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (interpolation
+      (ERROR
+        (identifier))
+      (expression
+        (identifier)))
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A name after a name in style text of svg keeps the interpolation
+==============================================
+
+<svg><style>{{ a b }}</style></svg> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (interpolation
+        (ERROR
+          (identifier))
+        (expression
+          (identifier)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A string after the error that holds the end of an interpolation does not end it
+==============================================
+
+<p>{{ a b '}}' }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (ERROR
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+Backticks after the error that hold the end of an interpolation do not end it
+==============================================
+
+<p>{{ a b `}}` }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR
+        (identifier))
+      (expression
+        (tagged_template
+          tag: (identifier)
+          template: (template_string
+            (template_chars)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+An error in a template literal keeps the end tag after the interpolation
+==============================================
+
+<p>{{ `a${b c}` }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars)
+          (template_substitution
+            (ERROR
+              (identifier))
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A reference that writes the first brace ends the interpolation after an error
+==============================================
+
+<p>{{ a b &rcub;}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR
+        (identifier))
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A regular expression that the interpolation ends in style text of svg keeps the interpolation
+==============================================
+
+<svg><style>{{ a + /b }}</style></svg> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (interpolation
+        (binary_expression
+          left: (expression
+            (identifier))
+          right: (expression
+            (regular_expression
+              pattern: (regular_expression_pattern)
+              (MISSING "/")))))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A name and a space before a call keep the call
+==============================================
+
+<p>{{ i title() }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR
+        (identifier))
+      (expression
+        (call_expression
+          function: (identifier))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A name before a number keeps the operation on it
+==============================================
+
+<p>{{ i 1 + 2 }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR
+        (identifier))
+      (binary_expression
+        left: (expression
+          (number))
+        right: (expression
+          (number))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A name before a string in an attribute value keeps the string and its pipe
+==============================================
+
+<p title="{{ i'key' | translate }}">t</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (ERROR
+              (identifier))
+            (expression
+              (expression
+                (string))
+              pipes: (pipe_sequence
+                (pipe_operator)
+                (pipe_call
+                  name: (identifier))))))))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A name before a member access keeps the member access
+==============================================
+
+<p>{{ i item.title }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR
+        (identifier))
+      (expression
+        (member_expression
+          object: (identifier)
+          property: (identifier))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A name before a string that holds the end of an interpolation keeps the interpolation
+==============================================
+
+<p>{{ i'a }} b' | t }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (ERROR
+        (UNEXPECTED '|')))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A quote that no quote follows in the interpolation does not hide its end
+==============================================
+
+<p>{{ a && `x;${'c&apos;'}` }}</p> <i>it's</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (ERROR
+        (conditional_operator)
+        (template_chars)
+        (string)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword before a string keeps the string and its pipe
+==============================================
+
+<p>{{ in"key" | translate }}</p> <i>after</i>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR)
+      (expression
+        (expression
+          (string))
+        pipes: (pipe_sequence
+          (pipe_operator)
+          (pipe_call
+            name: (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword and a space before a member access in an attribute value keep the member access
+==============================================
+
+<p title="{{ as item.title }}">ok</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (ERROR)
+            (expression
+              (member_expression
+                object: (identifier)
+                property: (identifier)))))))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A keyword before a number keeps the operation on it
+==============================================
+
+<p>{{ if 1 + 2 }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ERROR)
+      (binary_expression
+        left: (expression
+          (number))
+        right: (expression
+          (number))))
+    (end_tag
+      (tag_name))))

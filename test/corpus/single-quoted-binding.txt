@@ -1,0 +1,567 @@
+================================================================================
+Property binding in single quotes
+================================================================================
+
+<p [title]='a'></p>
+
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Double-quoted string in a single-quoted binding
+================================================================================
+
+<p [title]='"Hello " + name'></p>
+
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (string))
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Event and two-way bindings in single quotes
+================================================================================
+
+<button (click)='save(); close()'>ok</button>
+<input [(ngModel)]='name' />
+
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)))
+          (expression
+            (call_expression
+              (identifier))))))
+    (text)
+    (end_tag
+      (tag_name)))
+  (element
+    (self_closing_tag
+      (tag_name)
+      (attribute
+        (two_way_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))))
+
+================================================================================
+Comment in a single-quoted binding
+================================================================================
+
+<p [title]='a // note'></p>
+
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))
+          (comment))))
+    (end_tag
+      (tag_name))))
+
+================================================================================
+Empty single-quoted binding before another attribute
+================================================================================
+
+<p [title]='' class="x"></p>
+<p [title]=''>a</p>
+
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)))))
+    (text)
+    (end_tag
+      (tag_name))))
+
+========================================
+Strings quoted with character references
+========================================
+
+<b [x]="f(&quot;a&quot;)" [y]='g(&#39;b&#39;, &apos;c&apos;)'></b>
+{{ f(&quot;d&quot;) }}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (expression
+                  (string)))))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)
+              arguments: (arguments
+                (expression
+                  (string))
+                (expression
+                  (string))))))))
+    (end_tag
+      (tag_name)))
+  (interpolation
+    (expression
+      (call_expression
+        function: (identifier)
+        arguments: (arguments
+          (expression
+            (string)))))))
+
+=======================
+Unquoted binding values
+=======================
+
+<b [x]=a.b (click)=toggle() [y]= c></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (member_expression
+              object: (identifier)
+              property: (identifier)))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+================================
+Property binding without a value
+================================
+
+<b [x] class="c"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+=====================================
+Unquoted event binding with actions
+=====================================
+
+<b (click)=a();b() (keyup)=c();></b>
+<b (click)=a();;b()></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))
+          (expression
+            (call_expression
+              function: (identifier)))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (identifier)))
+          (expression
+            (call_expression
+              function: (identifier))))))
+    (end_tag
+      (tag_name))))
+
+===================================
+Unquoted structural directive value
+===================================
+
+<p *ngIf=cond [x]=y></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier)))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+======================================
+Unquoted binding values that are empty
+======================================
+
+<b [x]=></b>
+<my-c [x]=/>
+<b *ngIf=></b>
+<my-c *ngIf=/>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (self_closing_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))))))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier))))
+    (end_tag
+      (tag_name)))
+  (element
+    (self_closing_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier))))))
+
+============================================
+Quotes in a binding value that do not end it
+============================================
+
+<b [title]='"a&apos;b"' [x]="/'/.test(v)" [y]='`${"a"}`' [z]="a // it's"></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (string))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              function: (member_expression
+                object: (regular_expression
+                  pattern: (regular_expression_pattern))
+                property: (identifier))
+              arguments: (arguments
+                (expression
+                  (identifier)))))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (template_string
+              (template_substitution
+                (expression
+                  (string)))))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))
+          (comment))))
+    (end_tag
+      (tag_name))))
+
+===============================================
+A quote in a string ends a quoted binding value
+:error
+===============================================
+
+<div [title]='"a'b"'></div>
+<div [title]="'a"b'"></div>
+
+---
+
+=================================================
+Unquoted structural directive with keyed bindings
+=================================================
+
+<b *ngIf=a;else:b></b>
+<b *ngFor=x,y [x]=c></b>
+<b *dir=a|async;k:b.c,k2(d);></b>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              name: (special_keyword)
+              value: (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              name: (identifier)))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (expression
+                (identifier))
+              pipes: (pipe_sequence
+                (pipe_operator)
+                (pipe_call
+                  name: (identifier))))
+            (structural_assignment
+              name: (identifier)
+              value: (expression
+                (member_expression
+                  object: (identifier)
+                  property: (identifier))))
+            (structural_assignment
+              name: (identifier)
+              value: (expression
+                (group
+                  (expression
+                    (identifier)))))))))
+    (end_tag
+      (tag_name))))
+
+=======================================================================================
+Unquoted structural directive keys without a separator, with hyphens or without a value
+=======================================================================================
+
+<div *ngIf=a()b:c></div>
+<div *ngIf=a;track-by:c></div>
+<div *ngIf=:a></div>
+<div *ngIf=a;b:></div>
+<div *ngIf=:></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (call_expression
+                function: (identifier)))
+            (structural_assignment
+              name: (identifier)
+              value: (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              name: (identifier)
+              value: (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              name: (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression))))
+    (end_tag
+      (tag_name))))

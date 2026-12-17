@@ -1,0 +1,49 @@
+=======================================
+A default before a case shares its body
+=======================================
+
+@switch (x) { @default @case (1) { a } }
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    value: (expression
+      (identifier))
+    body: (switch_body
+      (default_statement
+        (control_keyword))
+      (case_statement
+        (control_keyword)
+        value: (expression
+          (number))
+        body: (statement_block
+          (text))))))
+
+============================================
+A default between cases shares the next body
+============================================
+
+@switch (x) { @case (1) @default @case (2) { a } }
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    value: (expression
+      (identifier))
+    body: (switch_body
+      (case_statement
+        (control_keyword)
+        value: (expression
+          (number)))
+      (default_statement
+        (control_keyword))
+      (case_statement
+        (control_keyword)
+        value: (expression
+          (number))
+        body: (statement_block
+          (text))))))

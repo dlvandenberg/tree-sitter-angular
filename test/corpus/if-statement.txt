@@ -128,9 +128,11 @@ Nested if
     (control_keyword)
     condition: (if_condition
       (conditional_expression
-        left: (identifier)
+        left: (expression
+          (identifier))
         (conditional_operator)
-        right: (identifier)))
+        right: (expression
+          (identifier))))
     consequence: (statement_block
       (element
         (start_tag
@@ -178,7 +180,8 @@ If with reference
     (control_keyword)
     condition: (if_condition
       (expression
-        (identifier)
+        (expression
+          (identifier))
         pipes: (pipe_sequence
           (pipe_operator)
           (pipe_call
@@ -192,7 +195,8 @@ If with reference
           (tag_name))
         (interpolation
           (expression
-            (identifier)
+            (expression
+              (identifier))
             pipes: (pipe_sequence
               (pipe_operator)
               (pipe_call
@@ -230,7 +234,8 @@ If with object reference
           (tag_name))
         (interpolation
           (expression
-            (identifier)
+            (expression
+              (identifier))
             pipes: (pipe_sequence
               (pipe_operator)
               (pipe_call
@@ -400,5 +405,141 @@ Nested unary
         (start_tag
           (tag_name))
         (text)
+        (end_tag
+          (tag_name))))))
+
+============================
+If with a trailing separator
+============================
+
+@if (user;) {
+  <p>{{ user.name }}</p>
+}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (interpolation
+          (expression
+            (member_expression
+              object: (identifier)
+              property: (identifier))))
+        (end_tag
+          (tag_name))))))
+
+===========================
+If with a leading separator
+===========================
+
+@if (;user) {
+  <p>{{ user.name }}</p>
+}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (interpolation
+          (expression
+            (member_expression
+              object: (identifier)
+              property: (identifier))))
+        (end_tag
+          (tag_name))))))
+
+=========================================
+If with an alias and a trailing separator
+=========================================
+
+@if (user$ | async; as user;) {
+  <p>{{ user.name }}</p>
+}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (expression
+          (identifier))
+        pipes: (pipe_sequence
+          (pipe_operator)
+          (pipe_call
+            name: (identifier)))))
+    reference: (if_reference
+      (special_keyword)
+      (identifier))
+    consequence: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (interpolation
+          (expression
+            (member_expression
+              object: (identifier)
+              property: (identifier))))
+        (end_tag
+          (tag_name))))))
+
+================================
+Else if with repeated separators
+================================
+
+@if (a) {
+  <p>a</p>
+} @else if (;b;; as c;) {
+  <p>{{ c }}</p>
+}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    consequence: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))))
+  alternative_condition: (else_if_statement
+    (control_keyword)
+    (control_keyword)
+    condition: (if_condition
+      (expression
+        (identifier)))
+    reference: (if_reference
+      (special_keyword)
+      (identifier))
+    consequence: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (interpolation
+          (expression
+            (identifier)))
         (end_tag
           (tag_name))))))

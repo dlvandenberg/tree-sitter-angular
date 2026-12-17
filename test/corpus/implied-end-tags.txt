@@ -1,0 +1,596 @@
+===================================
+An option closes at the next option
+===================================
+
+<select><option>a<option>b</select>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text))
+    (element
+      (start_tag
+        (tag_name))
+      (text))
+    (end_tag
+      (tag_name))))
+
+===========================================
+A start tag closes at most one open element
+===========================================
+
+<select><optgroup><option>a<optgroup><option>b</select>
+<ul><li>a<br><li>b</ul>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (text))
+      (element
+        (start_tag
+          (tag_name))
+        (element
+          (start_tag
+            (tag_name))
+          (text))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (element
+        (start_tag
+          (tag_name)))
+      (element
+        (start_tag
+          (tag_name))
+        (text)))
+    (end_tag
+      (tag_name))))
+
+==========================================
+A list and a table close an open p element
+==========================================
+
+<p>a<ul><li>b</ul>
+<p>c<table><tr><td>d</table>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (text)))
+    (end_tag
+      (tag_name))))
+
+=================================================
+Details and figure do not close an open p element
+=================================================
+
+<p><details>x</details><figure>y</figure></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+=========================================================
+A row does not close an open cell, and tbody closes thead
+=========================================================
+
+<table><thead><tr><th>a<td>b<tr>c</tr></tr><tbody><tr><td>d</table>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (element
+          (start_tag
+            (tag_name))
+          (text))
+        (element
+          (start_tag
+            (tag_name))
+          (text)
+          (element
+            (start_tag
+              (tag_name))
+            (text)
+            (end_tag
+              (tag_name))))
+        (end_tag
+          (tag_name))))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (element
+          (start_tag
+            (tag_name))
+          (text))))
+    (end_tag
+      (tag_name))))
+
+============================
+A colgroup holds any element
+============================
+
+<colgroup><span></span></colgroup>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+===================================================
+Ruby text containers close at the next ruby element
+===================================================
+
+<ruby>a<rb>b<rtc>c<rp>d</ruby>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (element
+      (start_tag
+        (tag_name))
+      (text))
+    (element
+      (start_tag
+        (tag_name))
+      (text))
+    (element
+      (start_tag
+        (tag_name))
+      (text))
+    (end_tag
+      (tag_name))))
+
+=================================================
+Elements in svg and math follow no HTML tag rules
+=================================================
+
+<svg><p>a<p>b</p></p></svg>
+<math><li>a<li>b</li></li></math>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+===============================================================
+A void element stays open across a doctype, which Angular skips
+===============================================================
+
+<ul><li>a<br><!DOCTYPE x><li>b</ul>
+<ul><li>a<br><!DOCTYPE x>c<li>d</ul>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (element
+        (start_tag
+          (tag_name))
+        (doctype))
+      (element
+        (start_tag
+          (tag_name))
+        (text)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (element
+        (start_tag
+          (tag_name))
+        (doctype))
+      (text))
+    (element
+      (start_tag
+        (tag_name))
+      (text))
+    (end_tag
+      (tag_name))))
+
+=======================================================================
+HTML tag rules apply inside a prefixed foreignObject and in an ICU case
+=======================================================================
+
+<svg><svg:foreignObject><p><div>x</div></svg:foreignObject></svg>
+<svg>{count, plural, other {<p><div>x</div>}}<circle /></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name)))
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (icu_expression
+      (expression
+        (identifier))
+      (icu_clause)
+      (icu_case
+        (icu_category)
+        (element
+          (start_tag
+            (tag_name)))
+        (element
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+    (element
+      (self_closing_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+========================================================
+A foreignobject in lower case stays in the svg namespace
+========================================================
+
+<svg><foreignobject><p>a<div>b</div></p></foreignobject></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (element
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))
+        (end_tag
+          (tag_name)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+======================================================================================
+A child named constructor closes any element, as every closedByChildren table holds it
+======================================================================================
+
+<div><constructor>x</constructor>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+================================
+A constructor closes a list item
+================================
+
+<ul><li>a<constructor>b</constructor>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))))
+
+============================================
+A constructor in any case closes a paragraph
+============================================
+
+<p>a<Constructor>b</Constructor>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (text))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+====================================
+A constructor closes only its parent
+====================================
+
+<div><span><CONSTRUCTOR>x</CONSTRUCTOR></div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name)))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))
+
+=========================================================
+A constructor in a namespace or a block closes no element
+=========================================================
+
+<svg><g><constructor>x</constructor></g></svg>
+<div><x:constructor>y</x:constructor></div>
+<div>@if (a) {<constructor>x</constructor>}</div>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (if_statement
+      (control_keyword)
+      (if_condition
+        (expression
+          (identifier)))
+      (statement_block
+        (element
+          (start_tag
+            (tag_name))
+          (text)
+          (end_tag
+            (tag_name)))))
+    (end_tag
+      (tag_name))))
+
+==============================================================================
+A constructor closes a foreignObject and keeps no namespace in the svg element
+==============================================================================
+
+<svg><foreignObject><constructor>x</constructor></svg>
+<svg><foreignObject><constructor><p>a<div>b</div></constructor></svg>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name)))
+    (element
+      (start_tag
+        (tag_name))
+      (text)
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (element
+      (start_tag
+        (tag_name)))
+    (element
+      (start_tag
+        (tag_name))
+      (element
+        (start_tag
+          (tag_name))
+        (text))
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name)))
+      (end_tag
+        (tag_name)))
+    (end_tag
+      (tag_name))))

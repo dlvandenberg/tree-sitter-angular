@@ -15,7 +15,8 @@
 
 (pipe_call
   arguments: (pipe_arguments
-    (identifier) @variable.parameter))
+    (expression
+      (identifier) @variable.parameter)))
 
 (structural_directive
   "*" @keyword
@@ -26,7 +27,10 @@
   (#lua-match? @variable.member "#.*"))
 
 (binding_name
-  (identifier) @keyword)
+  [
+    (identifier)
+    (style_unit)
+  ] @keyword)
 
 (class_binding
   [
@@ -57,8 +61,19 @@
   function: (identifier) @function)
 
 (call_expression
+  function: (member_expression
+    property: (identifier) @function))
+
+(call_expression
   function: ((identifier) @function.builtin
     (#eq? @function.builtin "$any")))
+
+(tagged_template
+  tag: (identifier) @function)
+
+(tagged_template
+  tag: (member_expression
+    property: (identifier) @function))
 
 (pair
   key: ((identifier) @variable.builtin
@@ -67,6 +82,7 @@
 [
   (control_keyword)
   (special_keyword)
+  (hydrate_keyword)
 ] @keyword
 
 ((control_keyword) @keyword.repeat
@@ -79,7 +95,10 @@
   (#any-of? @keyword.coroutine "defer" "placeholder" "loading"))
 
 ((control_keyword) @keyword.exception
-  (#eq? @keyword.exception "error"))
+  (#any-of? @keyword.exception "boundary" "error"))
+
+((unary_operator) @keyword.operator
+  (#any-of? @keyword.operator "typeof" "void"))
 
 ((identifier) @boolean
   (#any-of? @boolean "true" "false"))
@@ -112,6 +131,14 @@
   ] @punctuation.bracket)
 
 [
+  "bind-"
+  "bindon-"
+  "on-"
+  "bind-@"
+  "on-@"
+] @punctuation.special
+
+[
   "{{"
   "}}"
 ] @punctuation.special
@@ -124,19 +151,17 @@
 
 (template_chars) @string
 
+(escape_sequence) @string.escape
+
 [
   ";"
   "."
   ","
   "?."
-  "!."
 ] @punctuation.delimiter
 
 (nullish_coalescing_expression
   (coalescing_operator) @operator)
-
-(concatenation_expression
-  "+" @operator)
 
 (icu_clause) @keyword.operator
 
@@ -145,7 +170,6 @@
 (binary_expression
   [
     "-"
-    "&&"
     "+"
     "<"
     "<="
@@ -158,9 +182,11 @@
     ">="
     "*"
     "/"
-    "||"
     "%"
   ] @operator)
+
+(binary_expression
+  "instanceof" @keyword.operator)
 
 (arrow_function
   "=>" @operator)

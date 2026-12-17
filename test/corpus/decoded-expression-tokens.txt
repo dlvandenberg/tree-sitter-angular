@@ -1,0 +1,2785 @@
+==============================================
+Actions separated by character references
+==============================================
+
+<p (click)="a()&semi; b()"></p>
+<p (click)="a()&#59; b()&#x3b;c()&#X3B;"></p>
+<p (click)='a()&semi;&semi;b()'></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)))
+          (expression
+            (call_expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)))
+          (expression
+            (call_expression
+              (identifier)))
+          (expression
+            (call_expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)))
+          (expression
+            (call_expression
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Microsyntax keywords and punctuation written as references
+==============================================
+
+<p *ngFor="let i &equals; index"></p>
+<p *ngFor="&#108;et item &#111;f items&semi; let i = index"></p>
+<p *ngFor="let item of items&comma; index as i; trackBy&colon; f"></p>
+<p *ngIf="a&semi; &#101;lse b"></p>
+<p *ngIf="cond; then &#116;hen; else b&semi;&semi;"></p>
+<p *ngIf="a &#97;s b"></p>
+<p *ngFor="let x of xs as &#121;"></p>
+<p *dir="&colon; a"></p>
+<p *dir="&colon;"></p>
+<p *dir="a; k&colon; v"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier)
+              (expression
+                (identifier)))
+            (structural_assignment
+              (special_keyword)
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier)
+              (expression
+                (identifier)))
+            (structural_assignment
+              (identifier)
+              (special_keyword)
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (special_keyword)
+              (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (special_keyword)
+              (expression
+                (identifier)))
+            (structural_assignment
+              (special_keyword)
+              (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (special_keyword)
+            (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier)
+              (expression
+                (identifier))
+              (special_keyword)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Unquoted microsyntax punctuation written as references
+==============================================
+
+<p *dir=a&semi;k&colon;v></p>
+<p *dir=&colon;a></p>
+<p *dir=a&comma;k></p>
+<p *dir=a;&#116;hen:b></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (special_keyword)
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A second separator reference after the directive's binding
+:error
+==============================================
+
+<p *dir="a&semi;&semi; b"></p>
+
+---
+
+==============================================
+A let declaration with a reference to = and an expression value
+:error
+==============================================
+
+<p *ngFor="let i &equals; a + 1"></p>
+
+---
+
+==============================================
+Template literals with references
+==============================================
+
+<p>{{ `a&dollar;{b}` }}</p>
+<p>{{ &grave;a${b}&grave; }}</p>
+<p>{{ `a$&lbrace;b&rbrace;` }}</p>
+<p>{{ `a&#36;&#123;b}` }}</p>
+<p>{{ `$&dollar;{a}` }}</p>
+<p>{{ `a$&amp;b` }}</p>
+<p>{{ `$&grave; }}</p>
+<p>{{ `a&bsol;`b` }}</p>
+<p>{{ `a\&grave;b` }}</p>
+<p>{{ `&bsol;${a}` }}</p>
+<p>{{ tag&grave;a${b}&grave; }}</p>
+<p [x]="&grave;a${b}&grave;"></p>
+<p (click)="f(`a&dollar;{b}`)"></p>
+<p title="{{ &grave;}}&grave; }}"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars)
+          (template_substitution
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars)
+          (template_substitution
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars)
+          (template_substitution
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars)
+          (template_substitution
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars)
+          (template_substitution
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars)
+          (escape_sequence)
+          (template_chars))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars)
+          (escape_sequence)
+          (template_chars))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (escape_sequence)
+          (template_chars))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (tagged_template
+          (identifier)
+          (template_string
+            (template_chars)
+            (template_substitution
+              (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (template_string
+              (template_chars)
+              (template_substitution
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)
+              (arguments
+                (expression
+                  (template_string
+                    (template_chars)
+                    (template_substitution
+                      (expression
+                        (identifier)))))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (template_string
+                (template_chars)))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A backtick reference in text does not hide }}
+:error
+==============================================
+
+<p>{{ &grave;}}&grave; }}</p>
+
+---
+
+==============================================
+Template literals after a '&' that no ';' follows
+==============================================
+
+<p>{{ a && `b&grave;` }}</p>
+<p>{{ a && `b&dollar;{c}` }}</p>
+<p>{{ a && `b${c}d&grave;` }}</p>
+<p>{{ a && `x${'c&apos;'}` }}</p>
+<p>{{ a && 'b' + `c&grave;` }}</p>
+<p>{{ a && `b&grave;` + 'c;d' + &grave;e&grave; }}</p>
+<p>{{ a && `b;&dollar;{c}` }}</p>
+<p>{{ a && `a$&dollar;{b}` }}</p>
+<p title="{{ a && `b&dollar;{c}` }}"></p>
+<p [x]="a && `b&dollar;{c}`"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars)
+            (template_substitution
+              (expression
+                (identifier)))
+            (template_chars)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars)
+            (template_substitution
+              (expression
+                (string)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (binary_expression
+          (expression
+            (string))
+          (expression
+            (template_string
+              (template_chars))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (binary_expression
+          (binary_expression
+            (expression
+              (template_string
+                (template_chars)))
+            (expression
+              (string)))
+          (expression
+            (template_string
+              (template_chars))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars)
+            (template_substitution
+              (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (conditional_expression
+              (expression
+                (identifier))
+              (conditional_operator)
+              (expression
+                (template_string
+                  (template_chars))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            (expression
+              (identifier))
+            (conditional_operator)
+            (expression
+              (template_string
+                (template_chars)
+                (template_substitution
+                  (expression
+                    (identifier)))))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A string in a substitution after a ';' that ends the undecoded span
+:error
+==============================================
+
+<p>{{ a && `x;${'c&apos;'}` }}</p>
+
+---
+
+==============================================
+Template characters up to the end of the input
+:error
+==============================================
+
+<p>{{ `a$&lbrace;b` }}</p>
+
+---
+
+==============================================
+Hyphenated keys with references
+==============================================
+
+<p *ngFor="let a&#45;b = c"></p>
+<p *ngFor="let a &#x2d; b = c"></p>
+<p *dir="a; k&#45;x: v"></p>
+<p *dir=a;k&#45;x:v></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              name: (identifier)
+              value: (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              name: (identifier)
+              value: (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              name: (identifier)
+              value: (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              name: (identifier)
+              value: (identifier))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Regular expression flags with references
+==============================================
+
+<p>{{ /a/&#103;.test(b) }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (call_expression
+          (member_expression
+            (regular_expression
+              (regular_expression_pattern)
+              (regular_expression_flags))
+            (identifier))
+          (arguments
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Escapes in strings
+==============================================
+
+<p>{{ "say \"hi\"" }}</p>
+<p>{{ 'a\nb\tc' + 'a\\b' }}</p>
+<p>{{ '\u0041' + '\x41' + '\\u0041' }}</p>
+<p [x]="'a\n'" (click)="f('\'')"></p>
+@if (a == '\n') {x}
+@let v = 'a\tb';
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (string
+          (escape_sequence)
+          (escape_sequence))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (binary_expression
+        (expression
+          (string
+            (escape_sequence)
+            (escape_sequence)))
+        (expression
+          (string
+            (escape_sequence)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (binary_expression
+        (binary_expression
+          (expression
+            (string
+              (escape_sequence)))
+          (expression
+            (string
+              (escape_sequence))))
+        (expression
+          (string
+            (escape_sequence)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (string
+              (escape_sequence)))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)
+              (arguments
+                (expression
+                  (string
+                    (escape_sequence)))))))))
+    (end_tag
+      (tag_name)))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (string
+            (escape_sequence)))))
+    (statement_block
+      (text)))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (string
+          (escape_sequence))))))
+
+==============================================
+Escapes in strings that hold a '&'
+==============================================
+
+<p>{{ 'a&amp;\n' }}</p>
+<p>{{ '&#92;n' + '\&apos;' + '&bsol;&apos;' }}</p>
+<p>{{ a && '&#92;n' }}</p>
+<p>{{ a && 'x;&#92;n' }}</p>
+<p title="{{ &apos;\n&apos; }}"></p>
+<p [x]="'a&#92;n'"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (string
+          (escape_sequence))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (binary_expression
+        (binary_expression
+          (expression
+            (string
+              (escape_sequence)))
+          (expression
+            (string
+              (escape_sequence))))
+        (expression
+          (string
+            (escape_sequence)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (string))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (string
+            (escape_sequence)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (string
+                (escape_sequence)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (string
+              (escape_sequence))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Escapes in template literals
+==============================================
+
+<p>{{ `a\nb` }}</p>
+<p>{{ `\${a}` }}</p>
+<p>{{ `\u0041${a}\n` }}</p>
+<p>{{ `a$&bsol;n` }}</p>
+<p>{{ a && `b\n&grave;` }}</p>
+<p>{{ a && `b\&grave;` }}</p>
+<p [x]="`a&#92;n`"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars)
+          (escape_sequence)
+          (template_chars))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (escape_sequence)
+          (template_chars))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (escape_sequence)
+          (template_substitution
+            (expression
+              (identifier)))
+          (escape_sequence))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars)
+          (template_chars)
+          (escape_sequence))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars)
+            (escape_sequence)
+            (template_chars)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars)
+            (escape_sequence)
+            (template_chars)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (template_string
+              (template_chars)
+              (escape_sequence))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A unicode escape needs four hex digits
+:error
+==============================================
+
+<p>{{ '\u{41}' }}</p>
+
+---
+
+==============================================
+A unicode escape in a template literal needs four hex digits
+:error
+==============================================
+
+<p>{{ `\u004` }}</p>
+
+---
+
+==============================================
+Escapes written with references in bindings
+==============================================
+
+<p [x]="'\&quot;' + '&#92;n'"></p>
+<p [x]="'\&#117;0041' + '\u&#48;&#x30;4&#49;'"></p>
+<p *ngIf="'&bsol;&#117;0041'"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (string
+                (escape_sequence)))
+            (expression
+              (string
+                (escape_sequence)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (string
+                (escape_sequence)))
+            (expression
+              (string
+                (escape_sequence)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (string
+                (escape_sequence)))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Unicode escapes written with references in interpolations
+==============================================
+
+<p>{{ '\&#117;0041' + '\u&#48;&#x30;4&#49;' }}</p>
+<p>{{ `\&#x75;0041${a}` }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (binary_expression
+        (expression
+          (string
+            (escape_sequence)))
+        (expression
+          (string
+            (escape_sequence)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (escape_sequence)
+          (template_substitution
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A unicode escape written with references needs four hex digits
+:error
+==============================================
+
+<p [x]="'\&#117;00'"></p>
+
+---
+
+==============================================
+A unicode escape written with references in an interpolation needs four hex digits
+:error
+==============================================
+
+<p>{{ '\&#117;00' }}</p>
+
+---
+
+==============================================
+A unicode escape written with references in a structural directive needs four hex digits
+:error
+==============================================
+
+<p *ngIf="'\&#117;00'"></p>
+
+---
+
+==============================================
+Block parameters, `@let` values and ICU switch values read references as written
+==============================================
+
+@if (a == 'x&apos;') {x}
+@let v = '&#92;n';
+@let w = `a&dollar;{b}`;
+@if (a == '\&#117;00') {x}
+<span>{a == 'x&apos;', select, true {x} other {y}}</span>
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (string))))
+    (statement_block
+      (text)))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (string))))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (template_string
+          (template_chars)))))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (string
+            (escape_sequence)))))
+    (statement_block
+      (text)))
+  (element
+    (start_tag
+      (tag_name))
+    (icu_expression
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (string)))
+      (icu_clause)
+      (icu_case
+        (icu_category)
+        (text))
+      (icu_case
+        (icu_category)
+        (text)))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A reference to an operator is not an operator in a block parameter
+:error
+==============================================
+
+@if (a &amp;&amp; b) {x}
+
+---
+
+==============================================
+A reference to an operator is not an operator in a `@let` value
+:error
+==============================================
+
+@let v = a &amp;&amp; b;
+
+---
+
+==============================================
+A reference to a letter is not a name in a block parameter
+:error
+==============================================
+
+@if (&#97;) {x}
+
+---
+
+==============================================
+A semicolon in a regular expression ends a `@let` value
+:error
+==============================================
+
+@let v = /a;b/.test(c);
+
+---
+
+==============================================
+A numeric reference ends at the first digit that is not decimal in a binding
+==============================================
+
+<p [x]="&#39a;b&#39a;" [y]="&#97f;" *ngIf="&#0039fF0;c&#39;"></p>
+<p [x]="`&#36a;{a}`"></p>
+<p>{{ 'a&#39a;b' }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (string))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))))
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (string))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (template_string
+              (template_substitution
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (string)))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A numeric reference that parseInt ends early can close a string in a binding
+:error
+==============================================
+
+<p [x]="'a&#39a;b'"></p>
+
+---
+
+==============================================
+A '$' reference after an escape in a template literal before a string that holds a '&'
+==============================================
+
+<p>{{ `\n&dollar;` && 'x&apos;' }}</p>
+<p>{{ `\n&dollar;` && `y&grave;` }}</p>
+<p>{{ `\n&dollar;&dollar;` && 'x&apos;' }}</p>
+<p>{{ `\n&dollar;{a}` && 'x&apos;' }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (template_string
+            (escape_sequence)
+            (template_chars)))
+        (conditional_operator)
+        (expression
+          (string))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (template_string
+            (escape_sequence)
+            (template_chars)))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (template_string
+            (escape_sequence)
+            (template_chars)))
+        (conditional_operator)
+        (expression
+          (string))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (template_string
+            (escape_sequence)
+            (template_substitution
+              (expression
+                (identifier)))))
+        (conditional_operator)
+        (expression
+          (string))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A "${" written with references before a string that holds a '&'
+==============================================
+
+<p>{{ `&dollar;{a}` && 'x&apos;' }}</p>
+<p>{{ `x&dollar;{a}` && 'x&apos;' }}</p>
+<p>{{ `y$&lbrace;a}` && 'x&apos;' }}</p>
+<p>{{ `&dollar;&lbrace;a}` && 'x&apos;' }}</p>
+<p>{{ `&dollar;{a}z&dollar;{b}` && `y&grave;` }}</p>
+<p>{{ a && `&dollar;{b}` && 'x&apos;' }}</p>
+<p [x]="`x$&lbrace;a}`"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (template_string
+            (template_substitution
+              (expression
+                (identifier)))))
+        (conditional_operator)
+        (expression
+          (string))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (template_string
+            (template_chars)
+            (template_substitution
+              (expression
+                (identifier)))))
+        (conditional_operator)
+        (expression
+          (string))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (template_string
+            (template_chars)
+            (template_substitution
+              (expression
+                (identifier)))))
+        (conditional_operator)
+        (expression
+          (string))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (template_string
+            (template_substitution
+              (expression
+                (identifier)))))
+        (conditional_operator)
+        (expression
+          (string))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (template_string
+            (template_substitution
+              (expression
+                (identifier)))
+            (template_chars)
+            (template_substitution
+              (expression
+                (identifier)))))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (conditional_expression
+          (expression
+            (identifier))
+          (conditional_operator)
+          (expression
+            (template_string
+              (template_chars))))
+        (conditional_operator)
+        (expression
+          (string))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (template_string
+              (template_chars)
+              (template_substitution
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Whitespace written with references between tokens in bindings
+==============================================
+
+<p [x]="a&#32;+b"></p>
+<p [x]="a&#32a;+b"></p>
+<p [x]="a&#xA0;+b"></p>
+<p [x]="a.&#32;b"></p>
+<p [x]="a&NewLine;+b"></p>
+<p [x]="a&Tab;+&Tab;b"></p>
+<p [x]="a&#0;+b"></p>
+<p [x]="a&#x9;&#xa;&#xD;+b"></p>
+<p [x]="f(a,&NewLine;b)"></p>
+<p [x]="a&#x20;&&&#9;b"></p>
+<p [x]="&#32;typeof a"></p>
+<p [x]="f&nbsp;(a)"></p>
+<p [x]="a&nbsp;[0]"></p>
+<p [x]="{a:&nbsp;1}"></p>
+<p [x]="[&nbsp;1,&nbsp;2&nbsp;]"></p>
+<p (click)="a&nbsp;=&nbsp;1"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (member_expression
+              (identifier)
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            (expression
+              (identifier))
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)
+              (arguments
+                (expression
+                  (identifier))
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (conditional_expression
+            (expression
+              (identifier))
+            (conditional_operator)
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (unary_expression
+            (unary_operator)
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)
+              (arguments
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (bracket_expression
+              (identifier)
+              (expression
+                (number)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (object
+              (pair
+                (identifier)
+                (expression
+                  (number))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (array
+              (expression
+                (number))
+              (expression
+                (number)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (assignment_expression
+            (identifier)
+            (expression
+              (number))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Whitespace written with references between tokens in interpolations
+==============================================
+
+<p>{{ a&nbsp;+&nbsp;b }}</p>
+<p>{{ a&nbsp;|&nbsp;b }}</p>
+<p>{{ 1&nbsp;+&nbsp;2 }}</p>
+<p>{{ &nbsp;a }}</p>
+<p>{{ a&nbsp;}}</p>
+<p>{{ a &nbsp; }}</p>
+<p>{{ x&nbsp;?&nbsp;y&nbsp;:&nbsp;z }}</p>
+<p>{{ `${a&nbsp;}` }}</p>
+<p>{{ a&nbsp;?? b }}</p>
+<p>{{ a ? b :&nbsp;'x&amp;' }}</p>
+<p>{{ a +&nbsp; 'x&amp;' }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (identifier))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (expression
+          (identifier))
+        (pipe_sequence
+          (pipe_operator)
+          (pipe_call
+            (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (binary_expression
+        (expression
+          (number))
+        (expression
+          (number))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier)))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ternary_expression
+        (expression
+          (identifier))
+        (ternary_operator)
+        (expression
+          (identifier))
+        (ternary_operator)
+        (expression
+          (identifier))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_substitution
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (nullish_coalescing_expression
+        (expression
+          (identifier))
+        (coalescing_operator)
+        (expression
+          (identifier))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (ternary_expression
+        (expression
+          (identifier))
+        (ternary_operator)
+        (expression
+          (identifier))
+        (ternary_operator)
+        (expression
+          (string))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (string))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Whitespace written with references at the ends of binding values
+==============================================
+
+<p [x]="&nbsp;a&nbsp;"></p>
+<p [x]="a&nbsp; "></p>
+<p [x]="'a'&nbsp;"></p>
+<p (click)=a&nbsp;></p>
+<p (click)="a()&#59;&#32;b()"></p>
+<p *ngIf=a&nbsp;></p>
+<p *ngIf="a&#32;as&#32;b"></p>
+<p *ngIf="a;&nbsp;else&nbsp;b"></p>
+<p *ngFor="let&nbsp;a&nbsp;of&nbsp;b;&#32;track a"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (string)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)))
+          (expression
+            (call_expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (special_keyword)
+            (identifier)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (identifier))
+            (structural_assignment
+              (special_keyword)
+              (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_declaration
+            (special_keyword)
+            (structural_assignment
+              (identifier)
+              (identifier)
+              (expression
+                (identifier)))
+            (structural_assignment
+              (identifier)
+              (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Comments that start with references
+==============================================
+
+<p>{{a &sol;&sol; note }}</p>
+<p title='{{a &sol;&sol; note }}'></p>
+<p>{{ a /&#47; b }}</p>
+<p>{{ a&nbsp;// c }}</p>
+<p [x]='a &sol;&sol; note'></p>
+<p (click)='a(); &sol;&sol; note'></p>
+<p [x]="x /&sol; '"></p>
+<p [x]="a&nbsp;//&nbsp;c"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (comment))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (expression
+              (identifier))
+            (comment)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (comment))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (identifier))
+      (comment))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))
+          (comment))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)))
+          (comment))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))
+          (comment))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier))
+          (comment))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Regular expressions with references
+==============================================
+
+<p [x]="/a&sol;.test(v)"></p>
+<p [x]="&sol;a/.test(v)"></p>
+<p [x]="/foo&sol;g"></p>
+<p>{{ /foo&sol;g }}</p>
+<p [x]="/a&bsol;/b/"></p>
+<p [x]="/a&lsqb;/&rsqb;/.test(v)"></p>
+<p [x]="/[&sol;]/.test(v)"></p>
+<p [x]="/a&#47a;.test(v)"></p>
+<p>{{ /a&#x2F;.test(v) }}</p>
+<p (click)="/a&sol;.test(v); b()"></p>
+<p *ngIf="/a&sol;.test(v)"></p>
+<p [x]="&nbsp;/r/"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (member_expression
+                (regular_expression
+                  (regular_expression_pattern))
+                (identifier))
+              (arguments
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (member_expression
+                (regular_expression
+                  (regular_expression_pattern))
+                (identifier))
+              (arguments
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (regular_expression
+              (regular_expression_pattern)
+              (regular_expression_flags))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (regular_expression
+          (regular_expression_pattern)
+          (regular_expression_flags))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (regular_expression
+              (regular_expression_pattern))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (member_expression
+                (regular_expression
+                  (regular_expression_pattern))
+                (identifier))
+              (arguments
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (member_expression
+                (regular_expression
+                  (regular_expression_pattern))
+                (identifier))
+              (arguments
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (member_expression
+                (regular_expression
+                  (regular_expression_pattern))
+                (identifier))
+              (arguments
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (call_expression
+          (member_expression
+            (regular_expression
+              (regular_expression_pattern))
+            (identifier))
+          (arguments
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (member_expression
+                (regular_expression
+                  (regular_expression_pattern))
+                (identifier))
+              (arguments
+                (expression
+                  (identifier)))))
+          (expression
+            (call_expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (structural_expression
+            (expression
+              (call_expression
+                (member_expression
+                  (regular_expression
+                    (regular_expression_pattern))
+                  (identifier))
+                (arguments
+                  (expression
+                    (identifier)))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (regular_expression
+              (regular_expression_pattern))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A reference to a slash ends a regular expression in an interpolation
+:error
+==============================================
+
+<p>{{ /a&sol;b/.test(v) }}</p>
+
+---
+
+==============================================
+Regular expressions across lines
+==============================================
+
+<p [x]="/a
+b/.test(v)"></p>
+<p>{{ /a
+b/.test(v) }}</p>
+@if (/a
+b/.test(v)) {x}
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (member_expression
+                (regular_expression
+                  (regular_expression_pattern))
+                (identifier))
+              (arguments
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (call_expression
+          (member_expression
+            (regular_expression
+              (regular_expression_pattern))
+            (identifier))
+          (arguments
+            (expression
+              (identifier))))))
+    (end_tag
+      (tag_name)))
+  (if_statement
+    (control_keyword)
+    (if_condition
+      (expression
+        (call_expression
+          (member_expression
+            (regular_expression
+              (regular_expression_pattern))
+            (identifier))
+          (arguments
+            (expression
+              (identifier))))))
+    (statement_block
+      (text))))
+
+==============================================
+References to the braces and the dollar sign of a substitution in bindings
+==============================================
+
+<p [x]="`x${foo&rbrace;`"></p>
+<p [x]="`$&lbrace; 'a`' &rbrace;`"></p>
+<p [x]="`$&#123; 'a`' &#125;`"></p>
+<p [x]="`&dollar;{ 'a`' }`"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (template_string
+              (template_chars)
+              (template_substitution
+                (expression
+                  (identifier))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (template_string
+              (template_substitution
+                (expression
+                  (string))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (template_string
+              (template_substitution
+                (expression
+                  (string))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (template_string
+              (template_substitution
+                (expression
+                  (string))))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Numeric references with many leading zeros
+==============================================
+
+<p [x]="&#000000000000000000000000000096;x&#96;"></p>
+<p>{{ &#000000000000000000000000000096;x&#96; }}</p>
+<p>{{ a&#000000000000000000000000000032;+b }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (template_string
+              (template_chars))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (expression
+        (template_string
+          (template_chars))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (identifier))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A reference to whitespace that the expression lexer doesn't skip
+:error
+==============================================
+
+<p [x]="a&ensp;+b"></p>
+
+---
+
+==============================================
+Two operands with a reference to whitespace between them
+:error
+==============================================
+
+<p [x]="a&#32a;b"></p>
+
+---
+==============================================
+Strings in bindings that apostrophe references open and close, holding a double quote or a backtick
+==============================================
+
+<p [title]="&apos;12&quot; display&apos;"></p>
+<p [x]="&apos;`&apos;"></p>
+<p [x]='&apos;a"b&apos;'></p>
+<p [x]="&#39;a&grave;b&apos;"></p>
+<p bind-x="&apos;a&QUOT;b&#x27;"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (string)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (string)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (string)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (string)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (string)))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Strings in events and two-way bindings that apostrophe references open and close
+==============================================
+
+<p (x)="f(&apos;a&#34;b&apos;)"></p>
+<p (x)='f(&apos;a`b&apos;)'></p>
+<p [(x)]="m[&apos;a&#x60;b&apos;]"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)
+              (arguments
+                (expression
+                  (string))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)
+              (arguments
+                (expression
+                  (string))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (two_way_binding
+          (binding_name
+            (identifier))
+          (expression
+            (bracket_expression
+              (identifier)
+              (expression
+                (string)))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A string that an apostrophe reference opens and nothing closes
+:error
+==============================================
+
+<p [x]="&apos;a&quot;b"></p>
+
+---

@@ -1,0 +1,205 @@
+==============================================
+A unary operator before ** in a block parameter keeps the block
+==============================================
+
+@if (-a ** 2) {<i>x</i>}
+
+---
+
+(document
+  (if_statement
+    (control_keyword)
+    (ERROR)
+    condition: (if_condition
+      (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (number))))
+    consequence: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name))))))
+
+==============================================
+A unary operator before ** in a binding keeps the next binding
+==============================================
+
+<p [a]="-a ** 2" [b]="ok"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (ERROR)
+          (binary_expression
+            left: (expression
+              (identifier))
+            right: (expression
+              (number)))))
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (identifier)))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A unary operator before ** in an interpolation keeps the interpolation
+==============================================
+
+{{ -a ** 2 }}<b>y</b>{{ ok }}
+
+---
+
+(document
+  (interpolation
+    (ERROR)
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (expression
+        (number))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name)))
+  (interpolation
+    (expression
+      (identifier))))
+
+==============================================
+A word operator before ** in a structural directive keeps the directive
+==============================================
+
+<p *ngIf="typeof a ** 2" c="d"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (structural_directive
+          (identifier)
+          (ERROR)
+          (structural_expression
+            (binary_expression
+              left: (expression
+                (identifier))
+              right: (expression
+                (number))))))
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (attribute_value))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Each of several unary operators before ** is an error
+==============================================
+
+<p (a)="- !a.b(c) ** 2; ok()"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (ERROR)
+          (binary_expression
+            left: (expression
+              (call_expression
+                function: (member_expression
+                  object: (identifier)
+                  property: (identifier))
+                arguments: (arguments
+                  (expression
+                    (identifier)))))
+            right: (expression
+              (number)))
+          (expression
+            (call_expression
+              function: (identifier))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A unary operator before the second ** keeps the first
+==============================================
+
+@let x = 2 ** -a ** 2;<b>y</b>
+
+---
+
+(document
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      name: (identifier)
+      value: (binary_expression
+        left: (expression
+          (number))
+        (ERROR)
+        right: (binary_expression
+          left: (expression
+            (identifier))
+          right: (expression
+            (number))))))
+  (element
+    (start_tag
+      (tag_name))
+    (text)
+    (end_tag
+      (tag_name))))
+
+==============================================
+A unary operator before ** in a for expression keeps track
+==============================================
+
+@for (x of -a ** 2; track x) {<i>x</i>}
+
+---
+
+(document
+  (for_statement
+    (control_keyword)
+    declaration: (for_declaration
+      name: (identifier)
+      (special_keyword)
+      (ERROR)
+      value: (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (number)))
+      (special_keyword)
+      track: (expression
+        (identifier)))
+    body: (statement_block
+      (element
+        (start_tag
+          (tag_name))
+        (text)
+        (end_tag
+          (tag_name))))))

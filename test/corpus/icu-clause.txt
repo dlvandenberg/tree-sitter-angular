@@ -1,0 +1,55 @@
+=======================================
+An ICU type other than plural or select
+=======================================
+
+{n, selectordinal, =1 {1st} other {nth}}
+
+---
+
+(document
+  (icu_expression
+    (expression
+      (identifier))
+    (icu_clause)
+    (icu_case
+      (icu_category)
+      (text))
+    (icu_case
+      (icu_category)
+      (text))))
+
+=================================
+An ICU type with spaces around it
+=================================
+
+{n,  plural , =1 {one} other {many}}
+
+---
+
+(document
+  (icu_expression
+    (expression
+      (identifier))
+    (icu_clause)
+    (icu_case
+      (icu_category)
+      (text))
+    (icu_case
+      (icu_category)
+      (text))))
+
+=================
+An empty ICU type
+=================
+
+{n, , a {b}}
+
+---
+
+(document
+  (icu_expression
+    (expression
+      (identifier))
+    (icu_case
+      (icu_category)
+      (text))))

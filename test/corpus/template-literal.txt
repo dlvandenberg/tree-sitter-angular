@@ -112,7 +112,8 @@ Untagged template literal - complex
               (template_chars)
               (template_substitution
                 (expression
-                  (identifier)
+                  (expression
+                    (identifier))
                   (pipe_sequence
                     (pipe_operator)
                     (pipe_call
@@ -155,13 +156,157 @@ Untagged template literal - interpolation with pipe
 (document
   (interpolation
     (expression
+      (expression
         (template_string
-        (template_chars)
-        (template_substitution
-          (expression
-            (identifier))))
+          (template_chars)
+          (template_substitution
+            (expression
+              (identifier)))))
       (pipe_sequence
         (pipe_operator)
         (pipe_call
           (identifier))))))
 
+========================
+Tagged template literal
+========================
+
+{{ tag`Hello ${name}` }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (tagged_template
+        tag: (identifier)
+        template: (template_string
+          (template_chars)
+          (template_substitution
+            (expression
+              (identifier))))))))
+
+========================
+Tagged template literal - member tag
+========================
+
+{{ i18n.format`Total: ${total}` }}
+
+---
+
+(document
+  (interpolation
+    (expression
+      (tagged_template
+        tag: (member_expression
+          object: (identifier)
+          property: (identifier))
+        template: (template_string
+          (template_chars)
+          (template_substitution
+            (expression
+              (identifier))))))))
+
+===============================================
+Tagged template literal in a binding and event
+===============================================
+
+<p [title]="tag`a${b}c`" (click)="log`clicked ${x}`"></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (tagged_template
+              (identifier)
+              (template_string
+                (template_chars)
+                (template_substitution
+                  (expression
+                    (identifier)))
+                (template_chars))))))
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (expression
+            (tagged_template
+              (identifier)
+              (template_string
+                (template_chars)
+                (template_substitution
+                  (expression
+                    (identifier)))))))))
+    (end_tag
+      (tag_name))))
+
+==================================================
+Tagged template literal next to calls and members
+==================================================
+
+{{ !tag`x` }} {{ a?.b`x` }} {{ f()`x` }} {{ a!`x` }} {{ tag`x`.length }} {{ tag`x`() }} {{ tag`x``y` }}
+
+---
+
+(document
+  (interpolation
+    (unary_expression
+      (unary_operator)
+      (expression
+        (tagged_template
+          (identifier)
+          (template_string
+            (template_chars))))))
+  (interpolation
+    (expression
+      (tagged_template
+        (member_expression
+          (identifier)
+          (identifier))
+        (template_string
+          (template_chars)))))
+  (interpolation
+    (expression
+      (tagged_template
+        (call_expression
+          (identifier))
+        (template_string
+          (template_chars)))))
+  (interpolation
+    (expression
+      (tagged_template
+        (non_null_expression
+          (identifier))
+        (template_string
+          (template_chars)))))
+  (interpolation
+    (expression
+      (member_expression
+        (tagged_template
+          (identifier)
+          (template_string
+            (template_chars)))
+        (identifier))))
+  (interpolation
+    (expression
+      (call_expression
+        (tagged_template
+          (identifier)
+          (template_string
+            (template_chars))))))
+  (interpolation
+    (expression
+      (tagged_template
+        (tagged_template
+          (identifier)
+          (template_string
+            (template_chars)))
+        (template_string
+          (template_chars))))))

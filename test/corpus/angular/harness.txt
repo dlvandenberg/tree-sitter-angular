@@ -1,0 +1,1208 @@
+===
+harness/animation-prefixed
+:cst
+===
+<b on-@fade.done="f()"></b>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:27     element
+0:0  - 0:23       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:22         attribute
+0:3  - 0:22           animation_binding
+0:3  - 0:7              "on-@"
+0:7  - 0:16             binding_name
+0:7  - 0:11               identifier `fade`
+0:11 - 0:12               "."
+0:11 - 0:12                 "."
+0:12 - 0:16               identifier `done`
+0:16 - 0:17             "="
+0:17 - 0:18             "\""
+0:18 - 0:21             expression
+0:18 - 0:21               call_expression
+0:18 - 0:19                 function: identifier `f`
+0:19 - 0:20                 "("
+0:20 - 0:21                 ")"
+0:21 - 0:22             "\""
+0:22 - 0:23         ">"
+0:23 - 0:27       end_tag
+0:23 - 0:25         "</"
+0:25 - 0:26         tag_name `b`
+0:26 - 0:27         ">"
+
+===
+harness/args-spread-control
+:cst
+===
+{{ f(...(a || b)) }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:20     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:17       expression
+0:3  - 0:17         call_expression
+0:3  - 0:4            function: identifier `f`
+0:4  - 0:5            "("
+0:5  - 0:16           arguments: arguments
+0:5  - 0:16             spread
+0:5  - 0:8                "..."
+0:8  - 0:16               expression
+0:8  - 0:16                 group
+0:8  - 0:9                    "("
+0:9  - 0:15                   conditional_expression
+0:9  - 0:10                     left: expression
+0:9  - 0:10                       identifier `a`
+0:11 - 0:13                     conditional_operator `||`
+0:14 - 0:15                     right: expression
+0:14 - 0:15                       identifier `b`
+0:15 - 0:16                   ")"
+0:16 - 0:17           ")"
+0:18 - 0:20       "}}"
+
+===
+harness/array
+:cst
+===
+<b [x]="[base, active ? 'on' : 'off']"></b>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:43     element
+0:0  - 0:39       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:38         attribute
+0:3  - 0:38           property_binding
+0:3  - 0:4              "["
+0:4  - 0:5              binding_name
+0:4  - 0:5                identifier `x`
+0:5  - 0:6              "]"
+0:6  - 0:7              "="
+0:7  - 0:8              "\""
+0:8  - 0:37             expression
+0:8  - 0:37               array
+0:8  - 0:9                  "["
+0:9  - 0:13                 expression
+0:9  - 0:13                   identifier `base`
+0:13 - 0:14                 ","
+0:15 - 0:36                 ternary_expression
+0:15 - 0:21                   condition: expression
+0:15 - 0:21                     identifier `active`
+0:22 - 0:23                   ternary_operator `?`
+0:24 - 0:28                   consequence: expression
+0:24 - 0:28                     string
+0:24 - 0:25                       "'"
+0:27 - 0:28                       "'"
+0:29 - 0:30                   ternary_operator `:`
+0:31 - 0:36                   alternative: expression
+0:31 - 0:36                     string
+0:31 - 0:32                       "'"
+0:35 - 0:36                       "'"
+0:36 - 0:37                 "]"
+0:37 - 0:38             "\""
+0:38 - 0:39         ">"
+0:39 - 0:43       end_tag
+0:39 - 0:41         "</"
+0:41 - 0:42         tag_name `b`
+0:42 - 0:43         ">"
+
+===
+harness/array-arrow
+:cst
+===
+{{ [x => x] }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:14     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:11       expression
+0:3  - 0:11         array
+0:3  - 0:4            "["
+0:4  - 0:10           arrow_function
+0:4  - 0:5              parameters: identifier `x`
+0:6  - 0:8              "=>"
+0:9  - 0:10             body: expression
+0:9  - 0:10               identifier `x`
+0:10 - 0:11           "]"
+0:12 - 0:14       "}}"
+
+===
+harness/array-holes
+:error
+===
+{{ [,] }}
+
+---
+
+
+===
+harness/array-spread
+:cst
+===
+{{ [...a || b] }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:17     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:14       expression
+0:3  - 0:14         array
+0:3  - 0:4            "["
+0:4  - 0:13           spread
+0:4  - 0:7              "..."
+0:7  - 0:13             conditional_expression
+0:7  - 0:8                left: expression
+0:7  - 0:8                  identifier `a`
+0:9  - 0:11               conditional_operator `||`
+0:12 - 0:13               right: expression
+0:12 - 0:13                 identifier `b`
+0:13 - 0:14           "]"
+0:15 - 0:17       "}}"
+
+===
+harness/arrow-binary
+:cst
+===
+{{ a + x => x }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:16     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:13       binary_expression
+0:3  - 0:4          left: expression
+0:3  - 0:4            identifier `a`
+0:5  - 0:6          "+"
+0:7  - 0:13         right: arrow_function
+0:7  - 0:8            parameters: identifier `x`
+0:9  - 0:11           "=>"
+0:12 - 0:13           body: expression
+0:12 - 0:13             identifier `x`
+0:14 - 0:16       "}}"
+
+===
+harness/arrow-conditional-assignment
+:cst
+===
+{{ x => x ? a = b : c }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:24     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:21       arrow_function
+0:3  - 0:4          parameters: identifier `x`
+0:5  - 0:7          "=>"
+0:8  - 0:21         body: ternary_expression
+0:8  - 0:9            condition: expression
+0:8  - 0:9              identifier `x`
+0:10 - 0:11           ternary_operator `?`
+0:12 - 0:17           consequence: assignment_expression
+0:12 - 0:13             name: identifier `a`
+0:14 - 0:15             "="
+0:16 - 0:17             value: expression
+0:16 - 0:17               identifier `b`
+0:18 - 0:19           ternary_operator `:`
+0:20 - 0:21           alternative: expression
+0:20 - 0:21             identifier `c`
+0:22 - 0:24       "}}"
+
+===
+harness/arrow-conditional-test
+:cst
+===
+{{ a ? b : x => x }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:20     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:17       ternary_expression
+0:3  - 0:4          condition: expression
+0:3  - 0:4            identifier `a`
+0:5  - 0:6          ternary_operator `?`
+0:7  - 0:8          consequence: expression
+0:7  - 0:8            identifier `b`
+0:9  - 0:10         ternary_operator `:`
+0:11 - 0:17         alternative: arrow_function
+0:11 - 0:12           parameters: identifier `x`
+0:13 - 0:15           "=>"
+0:16 - 0:17           body: expression
+0:16 - 0:17             identifier `x`
+0:18 - 0:20       "}}"
+
+===
+harness/arrow-middle-ternary
+:cst
+===
+{{ a ? x => x : y }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:20     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:17       ternary_expression
+0:3  - 0:4          condition: expression
+0:3  - 0:4            identifier `a`
+0:5  - 0:6          ternary_operator `?`
+0:7  - 0:13         consequence: arrow_function
+0:7  - 0:8            parameters: identifier `x`
+0:9  - 0:11           "=>"
+0:12 - 0:13           body: expression
+0:12 - 0:13             identifier `x`
+0:14 - 0:15         ternary_operator `:`
+0:16 - 0:17         alternative: expression
+0:16 - 0:17           identifier `y`
+0:18 - 0:20       "}}"
+
+===
+harness/binding-key-assign
+:cst
+===
+<b [x]="a[k] = b"></b>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:22     element
+0:0  - 0:18       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:17         attribute
+0:3  - 0:17           property_binding
+0:3  - 0:4              "["
+0:4  - 0:5              binding_name
+0:4  - 0:5                identifier `x`
+0:5  - 0:6              "]"
+0:6  - 0:7              "="
+0:7  - 0:8              "\""
+0:8  - 0:16             assignment_expression
+0:8  - 0:12               name: bracket_expression
+0:8  - 0:9                  object: identifier `a`
+0:9  - 0:10                 "["
+0:10 - 0:11                 property: expression
+0:10 - 0:11                   identifier `k`
+0:11 - 0:12                 "]"
+0:13 - 0:14               "="
+0:15 - 0:16               value: expression
+0:15 - 0:16                 identifier `b`
+0:16 - 0:17             "\""
+0:17 - 0:18         ">"
+0:18 - 0:22       end_tag
+0:18 - 0:20         "</"
+0:20 - 0:21         tag_name `b`
+0:21 - 0:22         ">"
+
+===
+harness/boundary-shorthand
+:cst
+===
+@boundary {} @error (let e, reset = $reset) {}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:12     boundary_statement
+0:0  - 0:1        "@"
+0:1  - 0:9        control_keyword `boundary`
+0:10 - 0:12       body: statement_block
+0:10 - 0:11         "{"
+0:11 - 0:12         "}"
+0:13 - 0:46     error: error_statement
+0:13 - 0:14       "@"
+0:14 - 0:19       control_keyword `error`
+0:20 - 0:43       error_parameters
+0:20 - 0:21         "("
+0:21 - 0:24         special_keyword `let`
+0:25 - 0:26         alias: identifier `e`
+0:26 - 0:27         ","
+0:28 - 0:42         alias: assignment_expression
+0:28 - 0:33           name: identifier `reset`
+0:34 - 0:35           "="
+0:36 - 0:42           value: expression
+0:36 - 0:42             identifier `$reset`
+0:42 - 0:43         ")"
+0:44 - 0:46       body: statement_block
+0:44 - 0:45         "{"
+0:45 - 0:46         "}"
+
+===
+harness/boundary-when-continuation
+:cst
+===
+@boundary {} @error (when x
+&& y) {}
+
+---
+
+0:0  - 2:0    document
+0:0  - 0:12     boundary_statement
+0:0  - 0:1        "@"
+0:1  - 0:9        control_keyword `boundary`
+0:10 - 0:12       body: statement_block
+0:10 - 0:11         "{"
+0:11 - 0:12         "}"
+0:13 - 1:8      error: error_statement
+0:13 - 0:14       "@"
+0:14 - 0:19       control_keyword `error`
+0:20 - 1:5        error_parameters
+0:20 - 0:21         "("
+0:21 - 0:25         special_keyword `when`
+0:26 - 1:4          condition: conditional_expression
+0:26 - 0:27           left: expression
+0:26 - 0:27             identifier `x`
+1:0  - 1:2            conditional_operator `&&`
+1:3  - 1:4            right: expression
+1:3  - 1:4              identifier `y`
+1:4  - 1:5          ")"
+1:6  - 1:8        body: statement_block
+1:6  - 1:7          "{"
+1:7  - 1:8          "}"
+
+===
+harness/content
+:cst
+===
+@content(row; let item, index) {}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:33     content_statement
+0:0  - 0:1        "@"
+0:1  - 0:8        control_keyword `content`
+0:8  - 0:9        "("
+0:9  - 0:12       name: identifier `row`
+0:12 - 0:29       reference: content_reference
+0:12 - 0:13         ";"
+0:14 - 0:17         special_keyword `let`
+0:18 - 0:22         identifier `item`
+0:22 - 0:23         ","
+0:24 - 0:29         identifier `index`
+0:29 - 0:30       ")"
+0:31 - 0:33       body: statement_block
+0:31 - 0:32         "{"
+0:32 - 0:33         "}"
+
+===
+harness/content-semi
+:cst
+===
+@content(row; let item;) {}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:27     content_statement
+0:0  - 0:1        "@"
+0:1  - 0:8        control_keyword `content`
+0:8  - 0:9        "("
+0:9  - 0:12       name: identifier `row`
+0:12 - 0:22       reference: content_reference
+0:12 - 0:13         ";"
+0:14 - 0:17         special_keyword `let`
+0:18 - 0:22         identifier `item`
+0:22 - 0:23       ";"
+0:23 - 0:24       ")"
+0:25 - 0:27       body: statement_block
+0:25 - 0:26         "{"
+0:26 - 0:27         "}"
+
+===
+harness/defer-hydrate-comma
+:cst
+===
+@defer (hydrate on idle, timer(5ms)) {}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:39     defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:36       defer_trigger
+0:7  - 0:8          "("
+0:8  - 0:35         condition: defer_trigger_condition
+0:8  - 0:15           hydrate_keyword `hydrate`
+0:16 - 0:18           special_keyword `on`
+0:19 - 0:23           trigger: identifier `idle`
+0:23 - 0:24           ","
+0:25 - 0:35           trigger: call_expression
+0:25 - 0:30             function: identifier `timer`
+0:30 - 0:31             "("
+0:31 - 0:34             arguments: arguments
+0:31 - 0:32               number `5`
+0:32 - 0:34               unit
+0:32 - 0:34                 "ms"
+0:34 - 0:35             ")"
+0:35 - 0:36         ")"
+0:37 - 0:39       body: statement_block
+0:37 - 0:38         "{"
+0:38 - 0:39         "}"
+
+===
+harness/defer-loading-after
+:cst
+===
+@defer {} @loading (minimum 2s; after 1s) {}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:9      defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:9        body: statement_block
+0:7  - 0:8          "{"
+0:8  - 0:9          "}"
+0:10 - 0:44     loading: loading_statement
+0:10 - 0:11       "@"
+0:11 - 0:18       control_keyword `loading`
+0:19 - 0:41       loading_condition
+0:19 - 0:20         "("
+0:20 - 0:30         condition: timed_expression
+0:20 - 0:27           special_keyword `minimum`
+0:28 - 0:29           value: number `2`
+0:29 - 0:30           unit
+0:29 - 0:30             "s"
+0:30 - 0:31         ";"
+0:32 - 0:40         condition: timed_expression
+0:32 - 0:37           special_keyword `after`
+0:38 - 0:39           value: number `1`
+0:39 - 0:40           unit
+0:39 - 0:40             "s"
+0:40 - 0:41         ")"
+0:42 - 0:44       body: statement_block
+0:42 - 0:43         "{"
+0:43 - 0:44         "}"
+
+===
+harness/defer-placeholder
+:error
+===
+@defer {} @placeholder (minimum 1s) {<b/>} @loading (after 1s; minimum 2s) {} @error {}
+
+---
+
+
+===
+harness/defer-placeholder-unit
+:cst
+===
+@defer {} @placeholder (minimum 100) {}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:9      defer_statement
+0:0  - 0:1        "@"
+0:1  - 0:6        control_keyword `defer`
+0:7  - 0:9        body: statement_block
+0:7  - 0:8          "{"
+0:8  - 0:9          "}"
+0:10 - 0:39     placeholder: placeholder_statement
+0:10 - 0:11       "@"
+0:11 - 0:22       control_keyword `placeholder`
+0:23 - 0:36       placeholder_minimum
+0:23 - 0:24         "("
+0:24 - 0:35         minimum: timed_expression
+0:24 - 0:31           special_keyword `minimum`
+0:32 - 0:35           value: number `100`
+0:35 - 0:36         ")"
+0:37 - 0:39       body: statement_block
+0:37 - 0:38         "{"
+0:38 - 0:39         "}"
+
+===
+harness/direct-call-return
+:cst
+===
+{{ f()() }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:11     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:8        expression
+0:3  - 0:8          call_expression
+0:3  - 0:6            function: call_expression
+0:3  - 0:4              function: identifier `f`
+0:4  - 0:5              "("
+0:5  - 0:6              ")"
+0:6  - 0:7            "("
+0:7  - 0:8            ")"
+0:9  - 0:11       "}}"
+
+===
+harness/entity-numeric-uppercase
+:cst
+===
+<p>&#X40;</p>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:13     element
+0:0  - 0:3        start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `p`
+0:2  - 0:3          ">"
+0:3  - 0:9        entity `&#X40;`
+0:9  - 0:13       end_tag
+0:9  - 0:11         "</"
+0:11 - 0:12         tag_name `p`
+0:12 - 0:13         ">"
+
+===
+harness/for-let
+:cst
+===
+@for (item of items; track item; let i = $index, j = $count) {}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:63     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:59       declaration: for_declaration
+0:6  - 0:10         name: identifier `item`
+0:11 - 0:13         special_keyword `of`
+0:14 - 0:19         value: expression
+0:14 - 0:19           identifier `items`
+0:19 - 0:20         ";"
+0:21 - 0:26         special_keyword `track`
+0:27 - 0:31         track: expression
+0:27 - 0:31           identifier `item`
+0:31 - 0:59         reference: for_reference
+0:31 - 0:32           ";"
+0:33 - 0:36           special_keyword `let`
+0:37 - 0:47           alias: assignment_expression
+0:37 - 0:38             name: identifier `i`
+0:39 - 0:40             "="
+0:41 - 0:47             value: expression
+0:41 - 0:47               identifier `$index`
+0:47 - 0:48           ","
+0:49 - 0:59           alias: assignment_expression
+0:49 - 0:50             name: identifier `j`
+0:51 - 0:52             "="
+0:53 - 0:59             value: expression
+0:53 - 0:59               identifier `$count`
+0:59 - 0:60       ")"
+0:61 - 0:63       body: statement_block
+0:61 - 0:62         "{"
+0:62 - 0:63         "}"
+
+===
+harness/for-track-as-ternary
+:cst
+===
+@for (item of items; track item ? a : b) {}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:43     for_statement
+0:0  - 0:1        "@"
+0:1  - 0:4        control_keyword `for`
+0:5  - 0:6        "("
+0:6  - 0:39       declaration: for_declaration
+0:6  - 0:10         name: identifier `item`
+0:11 - 0:13         special_keyword `of`
+0:14 - 0:19         value: expression
+0:14 - 0:19           identifier `items`
+0:19 - 0:20         ";"
+0:21 - 0:26         special_keyword `track`
+0:27 - 0:39         track: ternary_expression
+0:27 - 0:31           condition: expression
+0:27 - 0:31             identifier `item`
+0:32 - 0:33           ternary_operator `?`
+0:34 - 0:35           consequence: expression
+0:34 - 0:35             identifier `a`
+0:36 - 0:37           ternary_operator `:`
+0:38 - 0:39           alternative: expression
+0:38 - 0:39             identifier `b`
+0:39 - 0:40       ")"
+0:41 - 0:43       body: statement_block
+0:41 - 0:42         "{"
+0:42 - 0:43         "}"
+
+===
+harness/interpolation-key-assign
+:cst
+===
+{{ a[k] = b }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:14     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:11       assignment_expression
+0:3  - 0:7          name: bracket_expression
+0:3  - 0:4            object: identifier `a`
+0:4  - 0:5            "["
+0:5  - 0:6            property: expression
+0:5  - 0:6              identifier `k`
+0:6  - 0:7            "]"
+0:8  - 0:9          "="
+0:10 - 0:11         value: expression
+0:10 - 0:11           identifier `b`
+0:12 - 0:14       "}}"
+
+===
+harness/logical-assoc
+:cst
+===
+{{ a || b && c || d }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:22     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:19       conditional_expression
+0:3  - 0:14         left: conditional_expression
+0:3  - 0:4            left: expression
+0:3  - 0:4              identifier `a`
+0:5  - 0:7            conditional_operator `||`
+0:8  - 0:14           right: conditional_expression
+0:8  - 0:9              left: expression
+0:8  - 0:9                identifier `b`
+0:10 - 0:12             conditional_operator `&&`
+0:13 - 0:14             right: expression
+0:13 - 0:14               identifier `c`
+0:15 - 0:17         conditional_operator `||`
+0:18 - 0:19         right: expression
+0:18 - 0:19           identifier `d`
+0:20 - 0:22       "}}"
+
+===
+harness/non-null-call
+:cst
+===
+{{ f!() }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:10     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:7        expression
+0:3  - 0:7          call_expression
+0:3  - 0:5            function: non_null_expression
+0:3  - 0:4              identifier `f`
+0:4  - 0:5              "!"
+0:5  - 0:6            "("
+0:6  - 0:7            ")"
+0:8  - 0:10       "}}"
+
+===
+harness/non-null-double
+:cst
+===
+{{ a!! }}
+
+---
+
+0:0 - 1:0   document
+0:0 - 0:9     interpolation
+0:0 - 0:2       "{{"
+0:3 - 0:6       expression
+0:3 - 0:6         non_null_expression
+0:3 - 0:5           non_null_expression
+0:3 - 0:4             identifier `a`
+0:4 - 0:5             "!"
+0:5 - 0:6           "!"
+0:7 - 0:9       "}}"
+
+===
+harness/non-null-key
+:cst
+===
+{{ a![0] }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:11     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:8        expression
+0:3  - 0:8          bracket_expression
+0:3  - 0:5            object: non_null_expression
+0:3  - 0:4              identifier `a`
+0:4  - 0:5              "!"
+0:5  - 0:6            "["
+0:6  - 0:7            property: expression
+0:6  - 0:7              number `0`
+0:7  - 0:8            "]"
+0:9  - 0:11       "}}"
+
+===
+harness/op-nullish-combo
+:cst
+===
+{{ a || b ?? c | p }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:21     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:18       expression
+0:3  - 0:14         conditional_expression
+0:3  - 0:4            left: expression
+0:3  - 0:4              identifier `a`
+0:5  - 0:7            conditional_operator `||`
+0:8  - 0:14           right: nullish_coalescing_expression
+0:8  - 0:9              condition: expression
+0:8  - 0:9                identifier `b`
+0:10 - 0:12             coalescing_operator `??`
+0:13 - 0:14             default: expression
+0:13 - 0:14               identifier `c`
+0:15 - 0:18         pipes: pipe_sequence
+0:15 - 0:16           pipe_operator `|`
+0:17 - 0:18           pipe_call
+0:17 - 0:18             name: identifier `p`
+0:19 - 0:21       "}}"
+
+===
+harness/op-nullish-pipe
+:cst
+===
+{{ a ?? b | p }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:16     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:13       expression
+0:3  - 0:9          nullish_coalescing_expression
+0:3  - 0:4            condition: expression
+0:3  - 0:4              identifier `a`
+0:5  - 0:7            coalescing_operator `??`
+0:8  - 0:9            default: expression
+0:8  - 0:9              identifier `b`
+0:10 - 0:13         pipes: pipe_sequence
+0:10 - 0:11           pipe_operator `|`
+0:12 - 0:13           pipe_call
+0:12 - 0:13             name: identifier `p`
+0:14 - 0:16       "}}"
+
+===
+harness/pipe-arg-arrow
+:cst
+===
+{{ a | p:x => x }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:18     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:15       expression
+0:3  - 0:4          expression
+0:3  - 0:4            identifier `a`
+0:5  - 0:15         pipes: pipe_sequence
+0:5  - 0:6            pipe_operator `|`
+0:7  - 0:15           pipe_call
+0:7  - 0:8              name: identifier `p`
+0:8  - 0:15             arguments: pipe_arguments
+0:8  - 0:9                ":"
+0:9  - 0:15               arrow_function
+0:9  - 0:10                 parameters: identifier `x`
+0:11 - 0:13                 "=>"
+0:14 - 0:15                 body: expression
+0:14 - 0:15                   identifier `x`
+0:16 - 0:18       "}}"
+
+===
+harness/pipe-arrow
+:cst
+===
+{{ x => x | p }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:16     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:13       expression
+0:3  - 0:9          arrow_function
+0:3  - 0:4            parameters: identifier `x`
+0:5  - 0:7            "=>"
+0:8  - 0:9            body: expression
+0:8  - 0:9              identifier `x`
+0:10 - 0:13         pipes: pipe_sequence
+0:10 - 0:11           pipe_operator `|`
+0:12 - 0:13           pipe_call
+0:12 - 0:13             name: identifier `p`
+0:14 - 0:16       "}}"
+
+===
+harness/pipe-ternary-alias
+:cst
+===
+{{ (a ? b : c) | p }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:21     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:18       expression
+0:3  - 0:14         expression
+0:3  - 0:14           group
+0:3  - 0:4              "("
+0:4  - 0:13             ternary_expression
+0:4  - 0:5                condition: expression
+0:4  - 0:5                  identifier `a`
+0:6  - 0:7                ternary_operator `?`
+0:8  - 0:9                consequence: expression
+0:8  - 0:9                  identifier `b`
+0:10 - 0:11               ternary_operator `:`
+0:12 - 0:13               alternative: expression
+0:12 - 0:13                 identifier `c`
+0:13 - 0:14             ")"
+0:15 - 0:18         pipes: pipe_sequence
+0:15 - 0:16           pipe_operator `|`
+0:17 - 0:18           pipe_call
+0:17 - 0:18             name: identifier `p`
+0:19 - 0:21       "}}"
+
+===
+harness/regex
+:cst
+===
+{{ /a/i }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:10     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:7        expression
+0:3  - 0:7          regular_expression
+0:3  - 0:4            "/"
+0:4  - 0:5            pattern: regular_expression_pattern `a`
+0:5  - 0:6            "/"
+0:6  - 0:7            flags: regular_expression_flags `i`
+0:8  - 0:10       "}}"
+
+===
+harness/regex-optional-key
+:cst
+===
+{{ /a/?.[k] }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:14     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:11       expression
+0:3  - 0:11         bracket_expression
+0:3  - 0:6            object: regular_expression
+0:3  - 0:4              "/"
+0:4  - 0:5              pattern: regular_expression_pattern `a`
+0:5  - 0:6              "/"
+0:6  - 0:8            "?."
+0:8  - 0:9            "["
+0:9  - 0:10           property: expression
+0:9  - 0:10             identifier `k`
+0:10 - 0:11           "]"
+0:12 - 0:14       "}}"
+
+===
+harness/safe-after-call
+:cst
+===
+{{ f()?.[0]?.() }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:18     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:15       expression
+0:3  - 0:15         call_expression
+0:3  - 0:11           function: bracket_expression
+0:3  - 0:6              object: call_expression
+0:3  - 0:4                function: identifier `f`
+0:4  - 0:5                "("
+0:5  - 0:6                ")"
+0:6  - 0:8              "?."
+0:8  - 0:9              "["
+0:9  - 0:10             property: expression
+0:9  - 0:10               number `0`
+0:10 - 0:11             "]"
+0:11 - 0:13           "?."
+0:13 - 0:14           "("
+0:14 - 0:15           ")"
+0:16 - 0:18       "}}"
+
+===
+harness/single-animation
+:cst
+===
+<b [@fade]='state' (@fade.done)='f()'></b>
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:42     element
+0:0  - 0:38       start_tag
+0:0  - 0:1          "<"
+0:1  - 0:2          tag_name `b`
+0:3  - 0:18         attribute
+0:3  - 0:18           animation_binding
+0:3  - 0:5              "[@"
+0:5  - 0:9              binding_name
+0:5  - 0:9                identifier `fade`
+0:9  - 0:10             "]"
+0:10 - 0:11             "="
+0:11 - 0:12             "'"
+0:12 - 0:17             trigger: expression
+0:12 - 0:17               identifier `state`
+0:17 - 0:18             "'"
+0:19 - 0:37         attribute
+0:19 - 0:37           animation_binding
+0:19 - 0:21             "(@"
+0:21 - 0:30             binding_name
+0:21 - 0:25               identifier `fade`
+0:25 - 0:26               "."
+0:25 - 0:26                 "."
+0:26 - 0:30               identifier `done`
+0:30 - 0:31             ")"
+0:31 - 0:32             "="
+0:32 - 0:33             "'"
+0:33 - 0:36             expression
+0:33 - 0:36               call_expression
+0:33 - 0:34                 function: identifier `f`
+0:34 - 0:35                 "("
+0:35 - 0:36                 ")"
+0:36 - 0:37             "'"
+0:37 - 0:38         ">"
+0:38 - 0:42       end_tag
+0:38 - 0:40         "</"
+0:40 - 0:41         tag_name `b`
+0:41 - 0:42         ">"
+
+===
+harness/switch-comments
+:cst
+===
+@switch (x) { <!-- hi --> @case (1) {} }
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:40     switch_statement
+0:0  - 0:1        "@"
+0:1  - 0:7        control_keyword `switch`
+0:8  - 0:9        "("
+0:9  - 0:10       value: expression
+0:9  - 0:10         identifier `x`
+0:10 - 0:11       ")"
+0:12 - 0:40       body: switch_body
+0:12 - 0:13         "{"
+0:14 - 0:25         comment `<!-- hi -->`
+0:26 - 0:38         case_statement
+0:26 - 0:27           "@"
+0:27 - 0:31           control_keyword `case`
+0:32 - 0:33           "("
+0:33 - 0:34           value: expression
+0:33 - 0:34             number `1`
+0:34 - 0:35           ")"
+0:36 - 0:38           body: statement_block
+0:36 - 0:37             "{"
+0:37 - 0:38             "}"
+0:39 - 0:40         "}"
+
+===
+harness/switch-expr
+:cst
+===
+@switch (x + 1) { @case (2) {} }
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:32     switch_statement
+0:0  - 0:1        "@"
+0:1  - 0:7        control_keyword `switch`
+0:8  - 0:9        "("
+0:9  - 0:14       value: binary_expression
+0:9  - 0:10         left: expression
+0:9  - 0:10           identifier `x`
+0:11 - 0:12         "+"
+0:13 - 0:14         right: expression
+0:13 - 0:14           number `1`
+0:14 - 0:15       ")"
+0:16 - 0:32       body: switch_body
+0:16 - 0:17         "{"
+0:18 - 0:30         case_statement
+0:18 - 0:19           "@"
+0:19 - 0:23           control_keyword `case`
+0:24 - 0:25           "("
+0:25 - 0:26           value: expression
+0:25 - 0:26             number `2`
+0:26 - 0:27           ")"
+0:28 - 0:30           body: statement_block
+0:28 - 0:29             "{"
+0:29 - 0:30             "}"
+0:31 - 0:32         "}"
+
+===
+harness/tag-self-close-comment
+:cst
+===
+<x-c /*a*/ />
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:13     element
+0:0  - 0:13       self_closing_tag
+0:0  - 0:1          "<"
+0:1  - 0:4          tag_name `x-c`
+0:5  - 0:10         comment `/*a*/`
+0:11 - 0:13         "/>"
+
+===
+harness/tagged-after-call
+:cst
+===
+{{ f()`x` }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:12     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:9        expression
+0:3  - 0:9          tagged_template
+0:3  - 0:6            tag: call_expression
+0:3  - 0:4              function: identifier `f`
+0:4  - 0:5              "("
+0:5  - 0:6              ")"
+0:6  - 0:9            template: template_string
+0:6  - 0:7              "\`"
+0:7  - 0:8              template_chars `x`
+0:8  - 0:9              "\`"
+0:10 - 0:12       "}}"
+
+===
+harness/tagged-after-postfix
+:cst
+===
+{{ a!`` }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:10     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:7        expression
+0:3  - 0:7          tagged_template
+0:3  - 0:5            tag: non_null_expression
+0:3  - 0:4              identifier `a`
+0:4  - 0:5              "!"
+0:5  - 0:7            template: template_string
+0:5  - 0:6              "\`"
+0:6  - 0:7              "\`"
+0:8  - 0:10       "}}"
+
+===
+harness/tagged-key
+:cst
+===
+{{ a[b]`x` }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:13     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:10       expression
+0:3  - 0:10         tagged_template
+0:3  - 0:7            tag: bracket_expression
+0:3  - 0:4              object: identifier `a`
+0:4  - 0:5              "["
+0:5  - 0:6              property: expression
+0:5  - 0:6                identifier `b`
+0:6  - 0:7              "]"
+0:7  - 0:10           template: template_string
+0:7  - 0:8              "\`"
+0:8  - 0:9              template_chars `x`
+0:9  - 0:10             "\`"
+0:11 - 0:13       "}}"
+
+===
+harness/tagged-member
+:cst
+===
+{{ a.b`x` }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:12     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:9        expression
+0:3  - 0:9          tagged_template
+0:3  - 0:6            tag: member_expression
+0:3  - 0:4              object: identifier `a`
+0:4  - 0:5              "."
+0:5  - 0:6              property: identifier `b`
+0:6  - 0:9            template: template_string
+0:6  - 0:7              "\`"
+0:7  - 0:8              template_chars `x`
+0:8  - 0:9              "\`"
+0:10 - 0:12       "}}"
+
+===
+harness/ternary-assoc
+:cst
+===
+{{ a ? b ? c : d : e }}
+
+---
+
+0:0  - 1:0    document
+0:0  - 0:23     interpolation
+0:0  - 0:2        "{{"
+0:3  - 0:20       ternary_expression
+0:3  - 0:4          condition: expression
+0:3  - 0:4            identifier `a`
+0:5  - 0:6          ternary_operator `?`
+0:7  - 0:16         consequence: ternary_expression
+0:7  - 0:8            condition: expression
+0:7  - 0:8              identifier `b`
+0:9  - 0:10           ternary_operator `?`
+0:11 - 0:12           consequence: expression
+0:11 - 0:12             identifier `c`
+0:13 - 0:14           ternary_operator `:`
+0:15 - 0:16           alternative: expression
+0:15 - 0:16             identifier `d`
+0:17 - 0:18         ternary_operator `:`
+0:19 - 0:20         alternative: expression
+0:19 - 0:20           identifier `e`
+0:21 - 0:23       "}}"
+

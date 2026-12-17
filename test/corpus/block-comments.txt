@@ -1,0 +1,398 @@
+==============================================
+Comments in switch and case values
+==============================================
+
+@switch (a // note
+) {@case (1 // note
+) {x}}
+@switch (a // (b)) {@case ('a//b') {x}}
+@switch (a // c\) d) {@case (1 // c; ) {x}}
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    (expression
+      (identifier))
+    (comment)
+    (switch_body
+      (case_statement
+        (control_keyword)
+        (expression
+          (number))
+        (comment)
+        (statement_block
+          (text)))))
+  (switch_statement
+    (control_keyword)
+    (expression
+      (identifier))
+    (comment)
+    (switch_body
+      (case_statement
+        (control_keyword)
+        (expression
+          (string))
+        (statement_block
+          (text)))))
+  (switch_statement
+    (control_keyword)
+    (expression
+      (identifier))
+    (comment)
+    (switch_body
+      (case_statement
+        (control_keyword)
+        (expression
+          (number))
+        (comment)
+        (statement_block
+          (text))))))
+
+==============================================
+Comments in the parameters of a default never block
+==============================================
+
+@switch (x) { @default never (x // comment); }
+@switch (y) { @default never (// c); }
+@switch (z) { @default never (x; y // c); }
+@switch (w) { @default never (x // c; y); }
+
+---
+
+(document
+  (switch_statement
+    (control_keyword)
+    (expression
+      (identifier))
+    (switch_body
+      (default_statement
+        (control_keyword)
+        (special_keyword)
+        (expression
+          (identifier))
+        (comment))))
+  (switch_statement
+    (control_keyword)
+    (expression
+      (identifier))
+    (switch_body
+      (default_statement
+        (control_keyword)
+        (special_keyword)
+        (comment))))
+  (switch_statement
+    (control_keyword)
+    (expression
+      (identifier))
+    (switch_body
+      (default_statement
+        (control_keyword)
+        (special_keyword)
+        (expression
+          (identifier))
+        (expression
+          (identifier))
+        (comment))))
+  (switch_statement
+    (control_keyword)
+    (expression
+      (identifier))
+    (switch_body
+      (default_statement
+        (control_keyword)
+        (special_keyword)
+        (expression
+          (identifier))
+        (comment)
+        (expression
+          (identifier))))))
+
+==============================================
+Comments after the when conditions of defer and error blocks
+==============================================
+
+@defer (when ready // comment) {}
+@defer (prefetch when a // c) {}
+@defer (hydrate when a // c; prefetch when b // d) {}
+@defer (when a // c; on idle) {}
+@defer (on idle; when a // c) {} @placeholder {p}
+@boundary {} @error (when err // comment) {}
+@boundary {} @error (when err // c; let e) {}
+
+---
+
+(document
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      (defer_trigger_condition
+        (special_keyword)
+        (expression
+          (identifier))
+        (comment)))
+    (statement_block))
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      (defer_trigger_condition
+        (prefetch_keyword)
+        (special_keyword)
+        (expression
+          (identifier))
+        (comment)))
+    (statement_block))
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      (defer_trigger_condition
+        (hydrate_keyword)
+        (special_keyword)
+        (expression
+          (identifier))
+        (comment))
+      (defer_trigger_condition
+        (prefetch_keyword)
+        (special_keyword)
+        (expression
+          (identifier))
+        (comment)))
+    (statement_block))
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      (defer_trigger_condition
+        (special_keyword)
+        (expression
+          (identifier))
+        (comment))
+      (defer_trigger_condition
+        (special_keyword)
+        (identifier)))
+    (statement_block))
+  (defer_statement
+    (control_keyword)
+    (defer_trigger
+      (defer_trigger_condition
+        (special_keyword)
+        (identifier))
+      (defer_trigger_condition
+        (special_keyword)
+        (expression
+          (identifier))
+        (comment)))
+    (statement_block))
+  (placeholder_statement
+    (control_keyword)
+    (statement_block
+      (text)))
+  (boundary_statement
+    (control_keyword)
+    (statement_block))
+  (error_statement
+    (control_keyword)
+    (error_parameters
+      (special_keyword)
+      (expression
+        (identifier))
+      (comment))
+    (statement_block))
+  (boundary_statement
+    (control_keyword)
+    (statement_block))
+  (error_statement
+    (control_keyword)
+    (error_parameters
+      (special_keyword)
+      (expression
+        (identifier))
+      (comment)
+      (special_keyword)
+      (identifier))
+    (statement_block)))
+
+==============================================
+A comment in an on trigger
+:error
+==============================================
+
+@defer (on idle // c) {}
+
+---
+
+==============================================
+A comment after a let parameter of an error block
+:error
+==============================================
+
+@boundary {} @error (let e // c) {}
+
+---
+
+==============================================
+Comments in let values
+==============================================
+
+@let a = b // note;
+@let c = d //;
+@let e = f // 'g;h';
+@let i = j // note (k;
+@let l = m // n
+;
+@let o = p // "q;" more;
+@let r = s // `t;`;
+@let u = v // 'it\'s;';
+@let w = /re/.test(x) // c;
+
+---
+
+(document
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (identifier)))
+    (comment))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (identifier)))
+    (comment))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (identifier)))
+    (comment))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (identifier)))
+    (comment))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (identifier)))
+    (comment))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (identifier)))
+    (comment))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (identifier)))
+    (comment))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (identifier)))
+    (comment))
+  (let_statement
+    (control_keyword)
+    (assignment_expression
+      (identifier)
+      (expression
+        (call_expression
+          (member_expression
+            (regular_expression
+              (regular_expression_pattern))
+            (identifier))
+          (arguments
+            (expression
+              (identifier))))))
+    (comment)))
+
+==============================================
+A quote in a let comment opens a string
+:error
+==============================================
+
+@let x = a // it's;
+
+---
+
+==============================================
+Comments in ICU switch values
+==============================================
+
+{count // comment, plural, =0 {none}}
+{a // c, select, x {y} other {z}}
+{a // c
+, select, x {y} other {z}}
+{a // c } d, plural, other {z}}
+<span>{a // c, select, x {y} other {z}}</span>
+
+---
+
+(document
+  (icu_expression
+    (expression
+      (identifier))
+    (comment)
+    (icu_clause)
+    (icu_case
+      (icu_category)
+      (text)))
+  (icu_expression
+    (expression
+      (identifier))
+    (comment)
+    (icu_clause)
+    (icu_case
+      (icu_category)
+      (text))
+    (icu_case
+      (icu_category)
+      (text)))
+  (icu_expression
+    (expression
+      (identifier))
+    (comment)
+    (icu_clause)
+    (icu_case
+      (icu_category)
+      (text))
+    (icu_case
+      (icu_category)
+      (text)))
+  (icu_expression
+    (expression
+      (identifier))
+    (comment)
+    (icu_clause)
+    (icu_case
+      (icu_category)
+      (text)))
+  (element
+    (start_tag
+      (tag_name))
+    (icu_expression
+      (expression
+        (identifier))
+      (comment)
+      (icu_clause)
+      (icu_case
+        (icu_category)
+        (text))
+      (icu_case
+        (icu_category)
+        (text)))
+    (end_tag
+      (tag_name))))

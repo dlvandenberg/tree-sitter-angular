@@ -1,0 +1,233 @@
+==========================================
+Multiplication binds tighter than addition
+==========================================
+
+{{ a + b * c }} {{ a * b + c }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (identifier)))))
+  (interpolation
+    (binary_expression
+      left: (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (identifier)))
+      right: (expression
+        (identifier)))))
+
+=================================
+Additive operators associate left
+=================================
+
+{{ a - b - c }} {{ a + b - c }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (identifier)))
+      right: (expression
+        (identifier))))
+  (interpolation
+    (binary_expression
+      left: (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (identifier)))
+      right: (expression
+        (identifier)))))
+
+===============================
+Parentheses override precedence
+===============================
+
+{{ (a + b) * c }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (expression
+        (group
+          (binary_expression
+            left: (expression
+              (identifier))
+            right: (expression
+              (identifier)))))
+      right: (expression
+        (identifier)))))
+
+===============================
+Exponentiation associates right
+===============================
+
+{{ a ** b ** c }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (identifier))))))
+
+=======================================
+Unary operand of an additive expression
+=======================================
+
+{{ a + !b }}
+
+---
+
+(document
+  (interpolation
+    (binary_expression
+      left: (expression
+        (identifier))
+      right: (unary_expression
+        operator: (unary_operator)
+        value: (expression
+          (identifier))))))
+
+======================================
+Comparison inside a logical expression
+======================================
+
+{{ a % 2 === 0 && b > 1 }}
+
+---
+
+(document
+  (interpolation
+    (conditional_expression
+      left: (binary_expression
+        left: (binary_expression
+          left: (expression
+            (identifier))
+          right: (expression
+            (number)))
+        right: (expression
+          (number)))
+      (conditional_operator)
+      right: (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (number))))))
+
+=========================================
+Logical and binds tighter than logical or
+=========================================
+
+{{ a || b && c }}
+
+---
+
+(document
+  (interpolation
+    (conditional_expression
+      left: (expression
+        (identifier))
+      (conditional_operator)
+      right: (conditional_expression
+        left: (expression
+          (identifier))
+        (conditional_operator)
+        right: (expression
+          (identifier))))))
+
+=================================================
+Nullish coalescing binds tighter than logical and
+=================================================
+
+{{ a && b ?? c + d }}
+
+---
+
+(document
+  (interpolation
+    (conditional_expression
+      left: (expression
+        (identifier))
+      (conditional_operator)
+      right: (nullish_coalescing_expression
+        condition: (expression
+          (identifier))
+        (coalescing_operator)
+        default: (binary_expression
+          left: (expression
+            (identifier))
+          right: (expression
+            (identifier)))))))
+
+=====================================
+Binary expression as a ternary branch
+=====================================
+
+{{ a ? b + c : d }}
+
+---
+
+(document
+  (interpolation
+    (ternary_expression
+      condition: (expression
+        (identifier))
+      (ternary_operator)
+      consequence: (binary_expression
+        left: (expression
+          (identifier))
+        right: (expression
+          (identifier)))
+      (ternary_operator)
+      alternative: (expression
+        (identifier)))))
+
+============================================
+Compound assignment takes a whole expression
+============================================
+
+<button (click)="total += price * count"></button>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (event_binding
+          (binding_name
+            (identifier))
+          (binary_expression
+            left: (identifier)
+            right: (binary_expression
+              left: (expression
+                (identifier))
+              right: (expression
+                (identifier)))))))
+    (end_tag
+      (tag_name))))

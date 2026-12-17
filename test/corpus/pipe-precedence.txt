@@ -1,0 +1,208 @@
+================================================================================
+Pipe after a binary expression
+================================================================================
+
+{{ total / count | number }}
+
+--------------------------------------------------------------------------------
+
+(document
+  (interpolation
+    (expression
+      (binary_expression
+        (expression
+          (identifier))
+        (expression
+          (identifier)))
+      (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          (identifier))))))
+
+================================================================================
+Pipe after a logical expression
+================================================================================
+
+{{ a && b || c | json }}
+
+--------------------------------------------------------------------------------
+
+(document
+  (interpolation
+    (expression
+      (conditional_expression
+        (conditional_expression
+          (expression
+            (identifier))
+          (conditional_operator)
+          (expression
+            (identifier)))
+        (conditional_operator)
+        (expression
+          (identifier)))
+      (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          (identifier))))))
+
+================================================================================
+Pipe after a unary expression
+================================================================================
+
+{{ !loading | json }}
+
+--------------------------------------------------------------------------------
+
+(document
+  (interpolation
+    (expression
+      (unary_expression
+        (unary_operator)
+        (expression
+          (identifier)))
+      (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          (identifier))))))
+
+================================================================================
+Pipe in the else branch of a conditional
+================================================================================
+
+{{ ready ? total : count | number }}
+
+--------------------------------------------------------------------------------
+
+(document
+  (interpolation
+    (ternary_expression
+      (expression
+        (identifier))
+      (ternary_operator)
+      (expression
+        (identifier))
+      (ternary_operator)
+      (expression
+        (expression
+          (identifier))
+        (pipe_sequence
+          (pipe_operator)
+          (pipe_call
+            (identifier)))))))
+
+================================================================================
+Pipe arguments that are expressions
+================================================================================
+
+{{ items | slice:0:limit + 1 }}
+{{ value | date:'short':zone ?? 'UTC' }}
+{{ value | pick:wide ? 'long' : 'short' }}
+
+--------------------------------------------------------------------------------
+
+(document
+  (interpolation
+    (expression
+      (expression
+        (identifier))
+      (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          (identifier)
+          (pipe_arguments
+            (expression
+              (number))
+            (binary_expression
+              (expression
+                (identifier))
+              (expression
+                (number))))))))
+  (interpolation
+    (expression
+      (expression
+        (identifier))
+      (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          (identifier)
+          (pipe_arguments
+            (expression
+              (string))
+            (nullish_coalescing_expression
+              (expression
+                (identifier))
+              (coalescing_operator)
+              (expression
+                (string))))))))
+  (interpolation
+    (expression
+      (expression
+        (identifier))
+      (pipe_sequence
+        (pipe_operator)
+        (pipe_call
+          (identifier)
+          (pipe_arguments
+            (ternary_expression
+              (expression
+                (identifier))
+              (ternary_operator)
+              (expression
+                (string))
+              (ternary_operator)
+              (expression
+                (string)))))))))
+
+================================================================================
+Pipe after a binary expression in a call argument and a for loop
+================================================================================
+
+<p [title]="format(price * qty | currency, 2)"></p>
+@for (item of items | async; track item.id) {}
+
+--------------------------------------------------------------------------------
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (property_binding
+          (binding_name
+            (identifier))
+          (expression
+            (call_expression
+              (identifier)
+              (arguments
+                (expression
+                  (binary_expression
+                    (expression
+                      (identifier))
+                    (expression
+                      (identifier)))
+                  (pipe_sequence
+                    (pipe_operator)
+                    (pipe_call
+                      (identifier))))
+                (expression
+                  (number))))))))
+    (end_tag
+      (tag_name)))
+  (for_statement
+    (control_keyword)
+    (for_declaration
+      (identifier)
+      (special_keyword)
+      (expression
+        (expression
+          (identifier))
+        (pipe_sequence
+          (pipe_operator)
+          (pipe_call
+            (identifier))))
+      (special_keyword)
+      (expression
+        (member_expression
+          (identifier)
+          (identifier))))
+    (statement_block)))

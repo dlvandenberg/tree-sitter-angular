@@ -1,0 +1,262 @@
+==============================================
+Regular expressions with references after a '&' that starts the parser's literal run
+==============================================
+
+<p>{{ a && /foo&sol;/ }}</p>
+<p>{{ a && /foo&bsol;/ }}</p>
+<p>{{ a && /[a&rbrack;/]/ }}</p>
+<p>{{ a && /foo&#47;/ }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (regular_expression
+            (regular_expression_pattern)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (regular_expression
+            (regular_expression_pattern)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (regular_expression
+            (regular_expression_pattern)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (regular_expression
+            (regular_expression_pattern)))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A regular expression in a substitution after the literal run
+==============================================
+
+<p>{{ a && `b${/foo&sol;/}` }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (template_string
+            (template_chars)
+            (template_substitution
+              (expression
+                (regular_expression
+                  (regular_expression_pattern))))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Pieces after a regular expression that holds a reference
+==============================================
+
+<p>{{ a && /x&sol;/.test('&amp;') }}</p>
+<p>{{ a && [/x&sol;/, '&quot;'] }}</p>
+<p>{{ a && /x&sol;/.test(`&amp;${b}`) }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (call_expression
+            (member_expression
+              (regular_expression
+                (regular_expression_pattern))
+              (identifier))
+            (arguments
+              (expression
+                (string)))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (array
+            (expression
+              (regular_expression
+                (regular_expression_pattern)))
+            (expression
+              (string))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (call_expression
+            (member_expression
+              (regular_expression
+                (regular_expression_pattern))
+              (identifier))
+            (arguments
+              (expression
+                (template_string
+                  (template_chars)
+                  (template_substitution
+                    (expression
+                      (identifier))))))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Regular expressions in attribute interpolations after the literal run
+==============================================
+
+<p title="{{ a && /foo&sol;/ }}"></p>
+<p title='{{ a && /x&sol;/.test(b) && /y&sol;/ }}'></p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (conditional_expression
+              (expression
+                (identifier))
+              (conditional_operator)
+              (expression
+                (regular_expression
+                  (regular_expression_pattern))))))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (quoted_attribute_value
+          (interpolation
+            (conditional_expression
+              (conditional_expression
+                (expression
+                  (identifier))
+                (conditional_operator)
+                (expression
+                  (call_expression
+                    (member_expression
+                      (regular_expression
+                        (regular_expression_pattern))
+                      (identifier))
+                    (arguments
+                      (expression
+                        (identifier))))))
+              (conditional_operator)
+              (expression
+                (regular_expression
+                  (regular_expression_pattern))))))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+Regular expressions whose references decode
+==============================================
+
+<p>{{ a || /[&sol;]/ }}</p>
+<p>{{ a && /x;&lsqb;/]/ }}</p>
+
+---
+
+(document
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (regular_expression
+            (regular_expression_pattern)))))
+    (end_tag
+      (tag_name)))
+  (element
+    (start_tag
+      (tag_name))
+    (interpolation
+      (conditional_expression
+        (expression
+          (identifier))
+        (conditional_operator)
+        (expression
+          (regular_expression
+            (regular_expression_pattern)))))
+    (end_tag
+      (tag_name))))
+
+==============================================
+A reference that closes the pattern before a second slash
+:error
+==============================================
+
+<p>{{ a || /foo&sol;/ }}</p>
+
+---
